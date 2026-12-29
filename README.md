@@ -4,7 +4,7 @@ Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Fünf Reiter:
 
 - **Plan:** Trainingsplan mit drei Workouts pro Woche, einer Mobility- und einer Sprungkraft-Einheit, direkt in der App bearbeitbar
 - **Kalender:** Trainingstage eintragen, auch mehrere Workouts an einem Tag; jedes Workout hat eine eigene Farbe
-- **Übungen:** 36 Kraft- und 9 Mobility-Übungen mit animierten Figuren und Muskelkarten, das eigene Gewicht pro Übung einstellbar; die ersten Übungen als drehbare 3D-Figuren (waagerecht ziehen oder Blickwinkel antippen)
+- **Übungen:** 36 Kraft- und 9 Mobility-Übungen mit animierten Figuren und Muskelkarten, das eigene Gewicht pro Übung einstellbar; ein wachsender Teil davon als drehbare 3D-Figuren (waagerecht ziehen oder Blickwinkel antippen)
 - **Sprung:** 9 Sprungübungen für Schnell- und Sprungkraft, mit Hinweisen zu Umfang, Pausen und Steigerung
 - **Infos:** eigene Glocken einstellen („Meine Glocken“), Steigerung und Tipps
 
@@ -28,8 +28,91 @@ Alles, was du einträgst, bleibt auf deinem Gerät. Freunde, die denselben Link 
 - **Daten sichern:** speichert Plan, Gewichte, Glocken und Kalender als Datei, zum Beispiel in iCloud Drive.
 - **Importieren:** spielt eine geteilte oder gesicherte Datei ein.
 
-## Dateien
+## Aufbau des Repositories
 
-- `index.html` – die komplette App (Schriften, Grafiken und Daten sind eingebettet)
-- `manifest.webmanifest`, `icons/` – Name und App-Symbol
-- `sw.js` – Offline-Speicher
+Die App braucht weder Server noch Build-Schritt: GitHub Pages liefert die Dateien so aus, wie sie hier liegen.
+
+```
+mytraining/
+├── index.html            die komplette App in einer Datei
+├── sw.js                 Service Worker: Offline-Speicher und Updates
+├── manifest.webmanifest  Name, Farben und Symbole für „Zum Home-Bildschirm“
+├── icons/                App-Symbol als SVG (Vorlage) und als PNG in den Größen, die iOS und Android brauchen
+├── prototyp-3d.html      alte, eigenständige Testseite der 3D-Figuren (Goblet Squat, Halo, Skater Jumps); nicht Teil der App
+├── README.md             diese Beschreibung
+└── .nojekyll             sagt GitHub Pages, dass die Dateien ohne Umwandlung ausgeliefert werden
+```
+
+### index.html
+
+Alles, was die App ausmacht, steht in dieser einen Datei: Aussehen, Inhalte, Animationen und Programmlogik. Von oben nach unten:
+
+1. **`<head>` mit `<style>`:** das Design als CSS. Die beiden Schriften (Archivo für Text, Big Shoulders Display für Überschriften) sind als Base64 eingebettet, damit die App auch offline gleich aussieht. Sie machen den größten Teil der Datei aus.
+2. **`<body>`:** das HTML-Gerüst der Reiter (`<section id="plan">`, `kalender`, `uebungen`, `sprung`, `glocken` und `steigern` für den Reiter Infos) und die Leiste mit den Reitern unten. Die Übungskarten selbst entstehen erst beim Start aus den Daten.
+3. **`<script type="application/json" id="plan-data">`:** der Standardplan mit den Workouts A bis E als JSON.
+4. **`<script>`:** das JavaScript, in Abschnitte mit Überschriften wie `/* ===== data ===== */` gegliedert:
+
+| Abschnitt | Inhalt |
+|---|---|
+| `data` | `MUSCLES` (Muskelnamen), `GROUPS` (Kategorien und Filter) und `EX`, die Liste aller 54 Übungen mit Name, Gruppe, Glocken, Sätzen, Hauptmuskeln, Ausführungshinweisen und der flachen 2D-Animation |
+| `kinematics`, `figure renderer`, `animation controller` | Motor der flachen 2D-Figuren: Gelenke berechnen, Figur zeichnen, abspielen |
+| `3D figures (drag to rotate)` | Motor der drehbaren 3D-Figuren, gekapselt in `P3D` (siehe unten) |
+| `body map` | die Muskelkarte vorn und hinten als SVG-Pfade |
+| `build page` | baut aus `EX` die Übungskarten |
+| `app: tabs, plan, weights, calendar` | Trainingsplan und Plan-Editor, Gewicht pro Übung, „Meine Glocken“, Kalender, Teilen, Sichern, Importieren, Reiter, Offline-Modus und Update-Hinweis |
+
+### Wo die Animationen liegen und welcher Dateityp sie sind
+
+Die Animationen sind **keine eigenen Dateien** und weder Videos noch GIFs. Sie stehen als **JavaScript-Daten in `index.html`** und werden beim Abspielen im Browser rund 60-mal pro Sekunde als **SVG** gezeichnet, also als Vektorgrafik. Deshalb sind sie auf jedem Bildschirm scharf, brauchen kaum Speicher und lassen sich drehen.
+
+Jede Animation ist eine kurze Liste von **Schlüsselpositionen**. Das Programm rechnet die Bewegung dazwischen weich aus und prüft dabei die Gelenkwinkel. Pro Übung gibt es zwei Fassungen:
+
+- **2D-Figur:** im Eintrag der Übung in `EX`, Feld `anim.frames`. Die Gelenke sind dort als Winkel in der Bildebene angegeben, meist von der Seite gesehen.
+- **3D-Figur:** im Objekt `A3`, im Abschnitt `3D key poses per exercise`, zum Beispiel `A3.goblet`. Hat eine Übung einen Eintrag in `A3`, zeigt die App die 3D-Figur, sonst die 2D-Figur.
+
+So sieht eine 3D-Animation aus:
+
+```js
+A3.goblet = {theta:35, frames:[
+  {hip:[120, 94.6, 0], ...stand(), bells:[{h:'B', w:16, d:[0, 1, 0]}], hold:.35, dur:.9,
+   label:'Aufrecht, Glocke an der Brust'},
+  {hip:[96, 144, 0], t:30, bend:6, h:12, ...stand(), bells:[{h:'B', w:16, d:[0, 1, 0]}], hold:.35, dur:.9,
+   label:'Tief absitzen, Ellbogen innen an die Knie'}
+]};
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `theta` | Blickwinkel beim Start: 0 von der Seite, 90 von vorn |
+| `hip` | Position der Hüfte als `[x, y, z]`: x nach vorn, y nach unten, z zur rechten Körperseite; der Boden liegt bei y ≈ 188 |
+| `t`, `lean`, `bend`, `roll`, `tw` | Oberkörper: vor- und zurückneigen, seitlich neigen, Rücken rund oder hohl, um die Längsachse drehen, Schultern verdrehen |
+| `h` | Neigung des Kopfes |
+| `aR`, `aL`, `lR`, `lL` | rechter und linker Arm und rechtes und linkes Bein: entweder ein Zielpunkt für Hand oder Fuß (`ik`), aus dem das Programm Ellbogen oder Knie berechnet, oder Richtungen für die beiden Abschnitte (`a`, `b`) |
+| `bells` | Kettlebells: welche Hand (`R`, `L` oder `B` für beide), Gewicht in kg und Richtung, in die die Glocke hängt |
+| `hold`, `dur` | wie lange die Position gehalten wird und wie lange der Weg zur nächsten dauert, in Sekunden |
+| `label` | der Text unter der Figur |
+
+Hilfsfunktionen wie `stand()`, `foot()`, `both()` oder `goblet()` stehen direkt über den Übungen. Matte, Bänder, Türrahmen oder das Fersenpolster beim Nordic Curl stehen als `mat`, `band` und `props` im Eintrag der Übung.
+
+### Der 3D-Motor (`P3D`)
+
+- **Skelett:** Wirbelsäule in drei Abschnitten, Schultergürtel, Arme, Beine, Hände und Füße mit festen Längen.
+- **Gelenkgrenzen:** Ellbogen und Knie beugen sich höchstens 150° und überstrecken nicht. Beim Bewegen weichen die Arme Kopf und Hals aus. Die übrigen Grenzwerte (Schulter, Hüfte, Sprunggelenk) stehen als Kommentar über `ROM`.
+- **Zeichnen:** Gliedmaßen als weiche Formen. Die dir zugewandte Körperseite ist dunkel, die abgewandte hell, und was näher ist, liegt vorn.
+- **Abspielen:** `Player3D` spielt ab, springt zu Positionen und dreht die Figur beim Ziehen oder über die Knöpfe „Seite“, „Schräg“, „Vorn“, „Hinten“ und „Rundum“.
+
+### Offline und Updates (sw.js)
+
+`sw.js` speichert beim ersten Öffnen alle Dateien auf dem Gerät. Danach startet die App aus diesem Speicher und lädt im Hintergrund die neueste Fassung nach. Für eine neue Version wird der Name `CACHE` in `sw.js` hochgezählt, zum Beispiel `mytraining-v8`. Daran erkennt die App das Update und zeigt „Neu laden“.
+
+### Wo deine Daten liegen
+
+Nicht im Repository, sondern im Browser-Speicher (`localStorage`) deines Geräts:
+
+| Schlüssel | Inhalt |
+|---|---|
+| `kb-homegym-plan-v1` | dein Trainingsplan mit Gewichten pro Übung |
+| `mytraining-log-v1` | der Kalender, pro Tag die Buchstaben der Workouts, zum Beispiel `AE` |
+| `mytraining-bells-v1` | deine Glocken |
+| `mytraining-tab` | der zuletzt geöffnete Reiter |
+| `mytraining-mobility-v1`, `mytraining-plyo-v1` | Merker, dass die Workouts D und E einmalig in einen eigenen Plan übernommen wurden |
