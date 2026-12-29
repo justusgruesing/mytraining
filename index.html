@@ -318,6 +318,17 @@ html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .cal-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:16px 2px 0;font-size:14px;color:var(--iron-2)}
 .cal-legend span{display:inline-flex;align-items:center;gap:7px}
 .cal-legend .key{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;background:var(--wc);color:#fff;font:800 13px/1 var(--display);font-style:normal}
+.sh-chk{width:22px;height:22px;margin-left:auto;flex:none;border-radius:50%;background:var(--wc);color:#fff;padding:1px}
+.plyo-lede{max-width:68ch;margin:0 0 22px}
+.plyo-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:900px}
+.plyo-rules > div{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:16px 18px}
+.plyo-rules h3,.plyo-steps h3{margin:0 0 6px;font-size:19px}
+.plyo-rules p{margin:0}
+.plyo-steps{max-width:900px;margin-top:22px}
+.plyo-steps ol{margin:8px 0 10px;padding-left:22px}
+.plyo-steps li{margin:0 0 6px}
+.plyo-h{margin-top:40px}
+@media (max-width: 760px){ .plyo-rules{grid-template-columns:1fr} }
 .gear{display:contents}
 .wsel{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:12px 0 2px}
 .wsel-lab{font-size:13.5px;color:var(--iron-2);margin-right:4px}
@@ -335,7 +346,8 @@ html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .cd .dn{font-size:13.5px}
 .cd .pk{font-family:var(--display);font-weight:800;font-size:17px;line-height:1;color:var(--wc,#B9BEB6);opacity:.45}
 .cd .dk{font-family:var(--display);font-weight:800;font-size:19px;line-height:1}
-.cd.done{background:var(--wc,var(--iron));color:#fff}
+.cd.done{background:var(--wbg,var(--wc,var(--iron)));color:#fff}
+.cd.many .dk{font-size:15px}
 .cd.today{border-color:var(--iron)}
 .cd.done.today{box-shadow:inset 0 0 0 2px var(--paper)}
 .cd.future .dn{color:var(--iron-2)}
@@ -384,7 +396,7 @@ button,select,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:tr
 <div class="tabpanel" id="tab-plan" data-tab="plan">
 <section class="wrap" id="plan">
   <h2 id="planTitle">Trainingsplan: 3 Workouts pro Woche</h2>
-  <p class="plan-intro">Der Standardplan hat drei Ganzkörper-Workouts mit unterschiedlichem Schwerpunkt. Jedes trainiert Beine und Hüfte, Oberkörper und Rumpf, jeweils mit anderen Hauptübungen. Zwischen zwei Workouts liegt mindestens ein Ruhetag. Dazu kommt Workout D, eine Mobility-Einheit von etwa 15 Minuten für freie Tage oder nach dem Training; über „Plan bearbeiten“ kannst du ihr im Wochenstreifen einen festen Tag geben. Tipp auf eine Übung, um Animation, Muskelkarte und Hinweise aufzuklappen; dort stellst du auch dein Gewicht ein.</p>
+  <p class="plan-intro">Der Standardplan hat drei Ganzkörper-Workouts mit unterschiedlichem Schwerpunkt. Jedes trainiert Beine und Hüfte, Oberkörper und Rumpf, jeweils mit anderen Hauptübungen. Zwischen zwei Workouts liegt mindestens ein Ruhetag. Dazu kommt Workout D, eine Mobility-Einheit von etwa 15 Minuten für freie Tage oder nach dem Training; Workout E trainiert die Sprungkraft, mehr dazu im Reiter Sprung. Über „Plan bearbeiten“ gibst du beiden im Wochenstreifen einen festen Tag. Tipp auf eine Übung, um Animation, Muskelkarte und Hinweise aufzuklappen; dort stellst du auch dein Gewicht ein.</p>
   <div class="plan-tools" id="planTools"></div>
   <p class="edit-hint" id="editHint" hidden>Über das Auswahlfeld tauschst du eine Übung aus, die Glocken wählst du per Tipp, mit den Pfeilen änderst du die Reihenfolge. Ein Gewicht gilt für die Übung überall, im Plan und in der Übungsliste. „Supersatz mit der vorigen“ verbindet zwei Übungen zu a und b. Im Wochenstreifen legst du fest, an welchem Tag welches Workout dran ist. Jede Änderung wird sofort auf diesem Gerät gespeichert. „Plan teilen“ gibt nur den Plan weiter, zum Beispiel an Freunde, ohne deinen Kalender. „Daten sichern“ speichert Plan, Gewichte, Glocken und Kalender als Datei; mit „Importieren“ spielst du sie auf einem anderen Gerät wieder ein.</p>
   <div class="week" id="week" aria-label="Wochenrhythmus"></div>
@@ -410,7 +422,7 @@ button,select,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:tr
 <div class="tabpanel" id="tab-kalender" data-tab="kalender" hidden>
 <section class="wrap" id="kalender">
   <h2>Trainingskalender</h2>
-  <p class="cal-intro">Tipp auf einen Tag, um ein Training einzutragen, und wähl aus, welches Workout du gemacht hast. Jedes Workout hat seine eigene Farbe. Die blassen Buchstaben zeigen, welches Workout laut Wochenplan dran ist.</p>
+  <p class="cal-intro">Tipp auf einen Tag, um ein Training einzutragen, und wähl aus, welches Workout du gemacht hast. Hast du an einem Tag mehr gemacht, etwa Sprungkraft und danach Workout A, tipp den Tag noch einmal an und nimm das zweite dazu. Jedes Workout hat seine eigene Farbe. Die blassen Buchstaben zeigen, welches Workout laut Wochenplan dran ist.</p>
   <div class="cal" id="cal"></div>
   <div class="cal-stats" id="calStats"></div>
   <div class="cal-tools"><button type="button" class="tlink" data-act="export">Daten sichern</button><button type="button" class="tlink" data-act="import">Importieren</button><span class="cal-msg" id="calMsg" role="status"></span></div>
@@ -419,8 +431,8 @@ button,select,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:tr
 <div class="tabpanel" id="tab-uebungen" data-tab="uebungen" hidden>
 <section id="uebungen">
   <div class="wrap">
-    <h2>41 Übungen für den ganzen Körper</h2>
-    <p class="muted" style="max-width:68ch">33 Kraftübungen, davon 24 mit Kettlebell, vier auf der Matte und fünf mit dem Widerstandsband, dazu acht Mobility-Übungen für Wirbelsäule, Hüfte, Schultern und Sprunggelenke. Jede Figur zeigt den Ablauf schematisch, meist von der Seite: Die dir zugewandte Körperseite ist dunkel, die abgewandte hell. Mit den Nummern springst du zu einzelnen Positionen. Rechts siehst du, welche Muskeln arbeiten, bei den Mobility-Übungen, welche gedehnt und bewegt werden. Unter „Dein Gewicht“ stellst du ein, mit welcher Glocke du die Übung machst; das gilt auch im Trainingsplan.</p>
+    <h2>45 Übungen für den ganzen Körper</h2>
+    <p class="muted" style="max-width:68ch">36 Kraftübungen, davon 25 mit Kettlebell, sechs auf der Matte und fünf mit dem Widerstandsband, dazu neun Mobility-Übungen für Wirbelsäule, Hüfte, Schultern und Sprunggelenke. Die Sprungübungen findest du im Reiter Sprung. Jede Figur zeigt den Ablauf schematisch, meist von der Seite: Die dir zugewandte Körperseite ist dunkel, die abgewandte hell. Mit den Nummern springst du zu einzelnen Positionen. Rechts siehst du, welche Muskeln arbeiten, bei den Mobility-Übungen, welche gedehnt und bewegt werden. Unter „Dein Gewicht“ stellst du ein, mit welcher Glocke du die Übung machst; das gilt auch im Trainingsplan.</p>
   </div>
   <div class="filterbar">
     <div class="wrap">
@@ -435,10 +447,35 @@ button,select,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:tr
   <div class="wrap" id="exlist"></div>
 </section>
 </div>
+<div class="tabpanel" id="tab-sprung" data-tab="sprung" hidden>
+<section class="wrap" id="sprung">
+  <h2>Sprungkraft</h2>
+  <p class="plyo-lede">Sprungtraining, auch Plyometrie genannt, macht dich explosiver: Du lernst, die Spannung aus dem Ausholen ohne Verzögerung in den Absprung zu bringen. Für Beachvolleyball heißt das höher am Block und im Angriff und schnellere erste Schritte in der Abwehr. Die neun Übungen unten bauen aufeinander auf. Workout E im Plan fasst sie zu einer Einheit von etwa 30 Minuten zusammen, mit Nordic und Reverse Nordic zum Schluss, die die Knie und die Oberschenkelrückseite für das viele Springen kräftigen.</p>
+  <div class="plyo-rules">
+    <div><h3>Wie oft</h3><p>Zwei Einheiten pro Woche mit 48 bis 72 Stunden Abstand. Ein Beachtraining mit vielen Sprüngen zählt mit: In Wochen mit viel Spielbetrieb reicht eine Einheit, und am Tag vor einem Turnier springst du nicht.</p></div>
+    <div><h3>Wie viel</h3><p>Gezählt werden Bodenkontakte, also jede Landung. Für den Einstieg sind 80 bis 100 pro Einheit genug; Workout E hat etwa 95. Erst nach einigen Wochen auf 100 bis 120 steigern.</p></div>
+    <div><h3>Wie</h3><p>Jeder Sprung mit voller Absicht, dazwischen 60 bis 90 Sekunden Pause. Werden die Sprünge niedriger oder die Landungen laut, hörst du für heute auf. Vorher immer aufwärmen, am besten mit dem Aufwärmen aus dem Plan.</p></div>
+    <div><h3>Wo</h3><p>Rasen, Sand oder ein fester, leicht federnder Boden. Nicht auf Beton und nicht auf einer weichen Matte. Im Sand sind die Landungen sanfter und der Muskelkater geringer. Drinnen brauchst du Platz nach oben und Rücksicht auf die Nachbarn unter dir.</p></div>
+  </div>
+  <div class="plyo-steps">
+    <h3>So steigerst du</h3>
+    <ol>
+      <li><strong>Woche 1–2:</strong> Snap Down, Pogo Jumps, Squat Jump und Strecksprung. Erst muss die Landung sitzen.</li>
+      <li><strong>Woche 3–6:</strong> Workout E, so wie es im Plan steht, mit Standweitsprung, Skater Jumps und einbeinigen Sprüngen.</li>
+      <li><strong>Ab Woche 7:</strong> Hocksprung statt Pogo Jumps, Wechselsprung statt Snap Down und je Übung ein Satz mehr, bis etwa 120 Kontakte.</li>
+    </ol>
+    <p class="muted">Schmerzt es unterhalb der Kniescheibe oder an der Achillessehne, setz die Sprünge aus, bis es weg ist; das sind die typischen Überlastungsstellen beim Springen.</p>
+  </div>
+</section>
+<section class="wrap plyo-list">
+  <h2 class="plyo-h">Die Sprungübungen</h2>
+  <div id="plyolist"></div>
+</section>
+</div>
 <div class="tabpanel" id="tab-infos" data-tab="infos" hidden>
 <header class="wrap">
   <h1>mytraining</h1>
-  <p class="lede">Ein paar Kettlebells, eine Matte und ein Widerstandsband: Damit trainierst du zu Hause den ganzen Körper. Hier stellst du ein, welche Glocken du hast, und siehst, welche Glocke wofür ist. Die 41 Übungen findest du im Reiter Übungen, deinen Trainingsplan im Reiter Plan.</p>
+  <p class="lede">Ein paar Kettlebells, eine Matte und ein Widerstandsband: Damit trainierst du zu Hause den ganzen Körper. Hier stellst du ein, welche Glocken du hast, und siehst, welche Glocke wofür ist. Die 45 Übungen findest du im Reiter Übungen, die Sprungübungen im Reiter Sprung, deinen Trainingsplan im Reiter Plan.</p>
   <div class="bellset" id="bellSet"></div>
 
   <div class="rack" id="rack" aria-hidden="true"></div>
@@ -503,9 +540,9 @@ button,select,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:tr
 <dialog class="sheet" id="daySheet" aria-labelledby="sheetTitle"></dialog>
 <input type="file" id="dataFile" accept=".json,application/json" hidden>
 <div class="update" id="updateBar" role="status" hidden><span>mytraining wurde aktualisiert.</span><button type="button" class="tbtn" data-act="reload">Neu laden</button></div>
-<nav class="tabbar" aria-label="Bereiche"><a href="#plan" data-tab="plan" aria-current="page"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.2"/><path d="M9.5 4h5M8.5 10h7M8.5 14h7M8.5 18h4"/></svg></span><span>Plan</span></a><a href="#kalender" data-tab="kalender"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.5h2M14 14.5h2"/></svg></span><span>Kalender</span></a><a href="#uebungen" data-tab="uebungen"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 10 8.1 6.8C7.9 5.3 8.7 4.2 10.2 4.2h3.6c1.5 0 2.3 1.1 2.1 2.6L15.4 10"/><circle cx="12" cy="14.6" r="5.9"/></svg></span><span>Übungen</span></a><a href="#infos" data-tab="infos"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.6M12 7.7v.1"/></svg></span><span>Infos</span></a></nav>
+<nav class="tabbar" aria-label="Bereiche"><a href="#plan" data-tab="plan" aria-current="page"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.2"/><path d="M9.5 4h5M8.5 10h7M8.5 14h7M8.5 18h4"/></svg></span><span>Plan</span></a><a href="#kalender" data-tab="kalender"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.5h2M14 14.5h2"/></svg></span><span>Kalender</span></a><a href="#uebungen" data-tab="uebungen"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 10 8.1 6.8C7.9 5.3 8.7 4.2 10.2 4.2h3.6c1.5 0 2.3 1.1 2.1 2.6L15.4 10"/><circle cx="12" cy="14.6" r="5.9"/></svg></span><span>Übungen</span></a><a href="#sprung" data-tab="sprung"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.4" r="2.1"/><path d="M12 8.2v5.6M12 9.6 8 6.4M12 9.6l4-3.2M12 13.8l-3.3 2.9 1.4 3.6M12 13.8l3.3 2.9-1.4 3.6"/></svg></span><span>Sprung</span></a><a href="#infos" data-tab="infos"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.6M12 7.7v.1"/></svg></span><span>Infos</span></a></nav>
 
-<script type="application/json" id="plan-data">{"v":1,"week":["A","","B","","C","",""],"warm":[{"id":"halo","w":[8],"dose":"2 × 5 pro Richtung"},{"id":"pullapart","w":[],"dose":"1 × 15"},{"id":"deadlift","w":[16],"dose":"1 × 10 locker"},{"id":"goblet","w":[16],"dose":"30 s unten halten"},{"id":"pushup","w":[],"dose":"1 × 5"}],"workouts":[{"key":"A","title":"Hüfte und Drücken","time":"ca. 55 Minuten","items":[{"id":"swing","w":[24],"dose":"5 × 10","pause":"30–60 s"},{"id":"goblet","w":[16],"dose":"4 × 8–12","pause":"90 s"},{"id":"floorpress","w":[16],"dose":"3 × 8–10 / Seite"},{"id":"row","w":[24],"dose":"3 × 8–12 / Seite","pause":"60 s","ss":true},{"id":"thruster","w":[8],"dose":"3 × 6–8 / Seite"},{"id":"bandpulldown","w":[],"dose":"3 × 10–15","pause":"60 s","ss":true},{"id":"facepull","w":[],"dose":"3 × 15"},{"id":"deadbug","w":[],"dose":"3 × 8 / Seite","pause":"45 s","ss":true}]},{"key":"B","title":"Technik und Schultern","time":"ca. 55 Minuten","items":[{"id":"tgu","w":[8],"dose":"5 × 1 / Seite","pause":"nach Bedarf"},{"id":"windmill","w":[8],"dose":"2 × 5 / Seite","pause":"45 s"},{"id":"clean","w":[16],"dose":"4 × 5 / Seite","pause":"60 s"},{"id":"press","w":[8],"dose":"3 × 8–12 / Seite"},{"id":"gorillarow","w":[16,24],"dose":"3 × 8 / Seite","pause":"60 s","ss":true},{"id":"crosslunge","w":[16],"dose":"3 × 8 / Seite","pause":"60 s"},{"id":"uprightrow","w":[16],"dose":"3 × 10–12"},{"id":"woodchop","w":[8],"dose":"3 × 8 / Seite","pause":"45 s","ss":true}]},{"key":"C","title":"Zug, Rumpf und Kondition","time":"ca. 60 Minuten","items":[{"id":"sldl","w":[16],"dose":"3 × 8 / Seite","pause":"60 s"},{"id":"gorillaswing","w":[16],"dose":"3 × 15","pause":"60 s"},{"id":"pushup","w":[],"dose":"3 × 8–15"},{"id":"pullover","w":[8],"dose":"3 × 12","ss":true},{"id":"pronepulldown","w":[],"dose":"3 × 10–12, 2 s halten","pause":"60 s","ss":true},{"id":"curl","w":[8],"dose":"2 × 12"},{"id":"triceps","w":[8],"dose":"2 × 12","pause":"60 s","ss":true},{"id":"carry","w":[24],"dose":"3 × 40 s / Seite","pause":"60 s"},{"id":"situp","w":[],"dose":"3 × 12–15"},{"id":"russiantwist","w":[8],"dose":"3 × 10 / Seite","pause":"45 s","ss":true},{"id":"americanswing","w":[16],"dose":"Finisher: 6–10 Minuten lang zu Beginn jeder Minute 10 American Swings","pause":"Rest der Minute"}]},{"key":"D","title":"Mobility","time":"ca. 15 Minuten, an freien Tagen oder nach dem Training","items":[{"id":"catcow","w":[],"dose":"1 × 8–10, langsam"},{"id":"threadneedle","w":[],"dose":"1 × 6 / Seite"},{"id":"wgs","w":[],"dose":"2 × 5 / Seite"},{"id":"hip9090","w":[],"dose":"2 × 6–8 Wechsel"},{"id":"hipflexor","w":[],"dose":"2 × 30–45 s / Seite"},{"id":"ankle","w":[],"dose":"2 × 10 / Seite"},{"id":"pry","w":[16],"dose":"3 × 30 s"},{"id":"passthrough","w":[],"dose":"2 × 10"}]}]}</script>
+<script type="application/json" id="plan-data">{"v":1,"week":["A","","B","","C","",""],"warm":[{"id":"halo","w":[8],"dose":"2 × 5 pro Richtung"},{"id":"pullapart","w":[],"dose":"1 × 15"},{"id":"deadlift","w":[16],"dose":"1 × 10 locker"},{"id":"goblet","w":[16],"dose":"30 s unten halten"},{"id":"pushup","w":[],"dose":"1 × 5"}],"workouts":[{"key":"A","title":"Hüfte und Drücken","time":"ca. 55 Minuten","items":[{"id":"swing","w":[24],"dose":"5 × 10","pause":"30–60 s"},{"id":"goblet","w":[16],"dose":"4 × 8–12","pause":"90 s"},{"id":"floorpress","w":[16],"dose":"3 × 8–10 / Seite"},{"id":"row","w":[24],"dose":"3 × 8–12 / Seite","pause":"60 s","ss":true},{"id":"thruster","w":[8],"dose":"3 × 6–8 / Seite"},{"id":"bandpulldown","w":[],"dose":"3 × 10–15","pause":"60 s","ss":true},{"id":"facepull","w":[],"dose":"3 × 15"},{"id":"deadbug","w":[],"dose":"3 × 8 / Seite","pause":"45 s","ss":true}]},{"key":"B","title":"Technik und Schultern","time":"ca. 55 Minuten","items":[{"id":"tgu","w":[8],"dose":"5 × 1 / Seite","pause":"nach Bedarf"},{"id":"windmill","w":[8],"dose":"2 × 5 / Seite","pause":"45 s"},{"id":"clean","w":[16],"dose":"4 × 5 / Seite","pause":"60 s"},{"id":"press","w":[8],"dose":"3 × 8–12 / Seite"},{"id":"gorillarow","w":[16,24],"dose":"3 × 8 / Seite","pause":"60 s","ss":true},{"id":"crosslunge","w":[16],"dose":"3 × 8 / Seite","pause":"60 s"},{"id":"uprightrow","w":[16],"dose":"3 × 10–12"},{"id":"woodchop","w":[8],"dose":"3 × 8 / Seite","pause":"45 s","ss":true}]},{"key":"C","title":"Zug, Rumpf und Kondition","time":"ca. 60 Minuten","items":[{"id":"sldl","w":[16],"dose":"3 × 8 / Seite","pause":"60 s"},{"id":"gorillaswing","w":[16],"dose":"3 × 15","pause":"60 s"},{"id":"pushup","w":[],"dose":"3 × 8–15"},{"id":"pullover","w":[8],"dose":"3 × 12","ss":true},{"id":"pronepulldown","w":[],"dose":"3 × 10–12, 2 s halten","pause":"60 s","ss":true},{"id":"curl","w":[8],"dose":"2 × 12"},{"id":"triceps","w":[8],"dose":"2 × 12","pause":"60 s","ss":true},{"id":"carry","w":[24],"dose":"3 × 40 s / Seite","pause":"60 s"},{"id":"situp","w":[],"dose":"3 × 12–15"},{"id":"russiantwist","w":[8],"dose":"3 × 10 / Seite","pause":"45 s","ss":true},{"id":"americanswing","w":[16],"dose":"Finisher: 6–10 Minuten lang zu Beginn jeder Minute 10 American Swings","pause":"Rest der Minute"}]},{"key":"D","title":"Mobility","time":"ca. 15 Minuten, an freien Tagen oder nach dem Training","items":[{"id":"catcow","w":[],"dose":"1 × 8–10, langsam"},{"id":"threadneedle","w":[],"dose":"1 × 6 / Seite"},{"id":"wgs","w":[],"dose":"2 × 5 / Seite"},{"id":"hip9090","w":[],"dose":"2 × 6–8 Wechsel"},{"id":"hipflexor","w":[],"dose":"2 × 30–45 s / Seite"},{"id":"ankle","w":[],"dose":"2 × 10 / Seite"},{"id":"pry","w":[16],"dose":"3 × 30 s"},{"id":"passthrough","w":[],"dose":"2 × 10"}]},{"key":"E","title":"Sprungkraft","time":"ca. 30 Minuten, 2× pro Woche, etwa 95 Bodenkontakte","items":[{"id":"snapdown","w":[],"dose":"2 × 5","pause":"30 s"},{"id":"pogo","w":[],"dose":"2 × 10","pause":"60 s"},{"id":"cmj","w":[],"dose":"4 × 4","pause":"90 s"},{"id":"broadjump","w":[],"dose":"3 × 3","pause":"90 s"},{"id":"skater","w":[],"dose":"3 × 4 / Seite","pause":"60 s"},{"id":"singlehop","w":[],"dose":"2 × 4 / Seite","pause":"60 s"},{"id":"nordic","w":[],"dose":"2 × 3–5","pause":"90 s"},{"id":"reversenordic","w":[],"dose":"2 × 6","pause":"60 s"}]}]}</script>
 <script>
 (() => {
 'use strict';
@@ -532,7 +569,8 @@ const GROUPS = [
   {id:'schulter', name:'Schultern', muscles:['delts']},
   {id:'arme', name:'Arme', muscles:['biceps','triceps','forearms']},
   {id:'rumpf', name:'Rumpf', muscles:['abs','obliques']},
-  {id:'mobil', name:'Mobility', muscles:[]}
+  {id:'mobil', name:'Mobility', muscles:[]},
+  {id:'plyo', name:'Sprungkraft', muscles:[]}
 ];
 
 /* ---- pose helpers ---- */
@@ -569,6 +607,13 @@ const S90 = {hip:[120,168], t:0, h:0, ts:.9, aN:{ik:[90,177],k:[-1,0]}, aF:{ik:[
 const HKS = {hip:[104,134], t:0, h:0, aF:[176,170], lN:{ik:[62,179],k:[0,1],ft:270,fs:.45}, lF:{ik:[146,G],k:[1,0],ft:FT}, bells:[]};
 const HKA = {hip:[104,134], t:20, h:22, lN:{ik:[146,G],k:[1,0],ft:FT}, lF:{ik:[62,179],k:[0,1],ft:270,fs:.45},
   aN:{ik:[150,136],k:[0,1]}, aF:{ik:[147,138],k:[0,1]}, bells:[]};
+const KNEEL = x => ({hip:[x,133], t:0, h:0, lN:{a:[180,270],ft:270,fs:.45}, lF:{a:[180,270],ft:270,fs:.45}, bells:[]});
+const legsUp = (x, y, ft = 150) => ({lN:{ik:[x,y],k:[1,0],ft}, lF:{ik:[x-2,y+1],k:[1,0],ft}});
+const HIPH = (x, y, t) => { const c = Math.cos(t*Math.PI/180), sn = Math.sin(t*Math.PI/180);
+  return {aN:{ik:[x + c*9 + 1, y + sn*9 - 3],k:[-1,0]}, aF:{ik:[x + c*8, y + sn*8 - 2],k:[-1,0]}}; };
+const AIR = {hip:[114,99], t:84, h:96, lN:{ik:[120,G],k:[1,0],ft:FT}, lF:{a:[272,274],ft:184,fs:.7}, aN:[182,182,.95,.95], aF:[178,178,.95,.95], bells:[]};
+const SKL = {hip:[84,122], t:-10, h:-10, ts:.9, lN:{ik:[76,G],k:[-1,0],s:[.72,.74],ft:240,fs:.55}, lF:{ik:[100,160],k:[1,0],s:[.7,.6],ft:150,fs:.5}, aN:[200,200], aF:[236,246], bells:[]};
+const SKR = {hip:[156,122], t:10, h:10, ts:.9, lF:{ik:[164,G],k:[1,0],s:[.72,.74],ft:120,fs:.55}, lN:{ik:[140,160],k:[-1,0],s:[.7,.6],ft:210,fs:.5}, aF:[160,160], aN:[124,114], bells:[]};
 const PRY = {hip:[120,156], t:0, h:0, ts:.82,
   lN:{ik:[92,G],k:[-1,0],s:[.69,.96],ft:240,fs:.5}, lF:{ik:[148,G],k:[1,0],s:[.69,.96],ft:120,fs:.5},
   aN:{ik:[117,127],k:[0,1],s:[1,.93]}, aF:{ik:[123,127],k:[0,1],s:[1,.93]}, bells:[b('B',16,180,3)]};
@@ -1154,6 +1199,195 @@ const EX = [
    F({aN:[164,164], aF:[164,164], bells:[], hold:.35, dur:1, label:'Band weit greifen, die Arme gestreckt vor der Hüfte'}),
    F({aN:[-4,-4], aF:[-4,-4], bells:[], hold:.15, dur:1, label:'Mit gestreckten Armen über den Kopf'}),
    F({t:3, h:4, aN:[-158,-158], aF:[-158,-158], bells:[], hold:.4, dur:1, label:'Weiter nach hinten, bis die Hände hinter dem Po sind'})
+ ]}},
+/* ---------------- Beine: Hinge und Knie ---------------- */
+{id:'goodmorning', name:'Good Morning', group:'beine',
+ bells:[{w:16,note:'Start'},{w:24,note:'später'}], dose:'3 × 10–12',
+ prim:['hamstrings','glutes','erectors'], sec:['upperback','abs','adductors'],
+ cues:['Die Glocke an den Hörnern fest vor der Brust halten, Füße hüftbreit, Knie leicht gebeugt.',
+   'Die Hüfte weit nach hinten schieben und den Oberkörper mit langem Rücken nach vorn neigen, bis er fast waagerecht ist oder es hinten im Oberschenkel deutlich zieht.',
+   'Die Knie bleiben dabei fast im selben Winkel; die Bewegung kommt aus der Hüfte.',
+   'Mit festem Po und Rücken wieder aufrichten.'],
+ warn:'Der Rücken bleibt die ganze Zeit gerade, der Blick geht schräg nach unten. Geh nur so tief, wie du den Rücken lang halten kannst. Zum Lernen ohne Gewicht, die Hände hinter dem Kopf.',
+ anim:{frames:[
+   F({hip:[119,95], ...legsIK(121), ...GOB, bells:[b('B',16,180,3)], hold:.35, dur:1.1, label:'Aufrecht, die Glocke vor der Brust, Knie leicht gebeugt'}),
+   F({hip:[99,99], t:80, h:72, ...legsIK(121), aN:[250,102], aF:[250,102], bells:[b('B',16,238,3)], hold:.4, dur:1.1,
+      label:'Hüfte weit nach hinten, Oberkörper mit langem Rücken fast waagerecht'})
+ ]}},
+{id:'reversenordic', name:'Reverse Nordic', group:'beine', equip:'mat', noW:true,
+ bells:[], dose:'2–3 × 6–8, 3 s nach hinten',
+ prim:['quads'], sec:['abs','glutes'],
+ cues:['Auf der Matte knien, die Knie hüftbreit, die Fußrücken flach am Boden. Der Körper ist von den Knien bis zum Kopf gerade.',
+   'Po und Bauch anspannen und den ganzen Körper langsam nach hinten neigen, ohne in der Hüfte abzuknicken.',
+   'So weit zurück, wie du die Linie halten kannst, kurz halten und mit den Oberschenkeln wieder nach vorn ziehen.'],
+ warn:'Die Hüfte bleibt gestreckt; knickst du ab, wird es eine Dehnung statt Kraftarbeit. Beginne mit kleinem Bewegungsumfang und hör bei Schmerz unter der Kniescheibe auf. Leichter: ein Band vorn befestigen und daran festhalten.',
+ anim:{mat:true, frames:[
+   Object.assign({}, KNEEL(120), {aN:[90,90], aF:[92,92], hold:.4, dur:2.2, label:'Aufrecht knien, gerade Linie von den Knien bis zum Kopf'}),
+   Object.assign({}, KNEEL(120), {hip:[94.8,141], t:-35, h:-35, lN:{a:[145,270],ft:270,fs:.45}, lF:{a:[145,270],ft:270,fs:.45}, aN:[55,55], aF:[57,57], hold:.5, dur:1.2,
+     label:'Langsam als Ganzes nach hinten neigen, die Hüfte bleibt gestreckt'})
+ ]}},
+{id:'nordic', name:'Nordic Hamstring Curl', group:'beine', equip:'mat', noW:true,
+ bells:[], dose:'2–3 × 3–6',
+ prim:['hamstrings'], sec:['glutes','calves','erectors'],
+ cues:['Auf der Matte knien und die Fersen sichern: unter einem schweren Sofa einhaken oder von jemandem festhalten lassen. Ein Kissen unter die Knie legen.',
+   'Der Körper ist von den Knien bis zum Kopf gerade, der Po fest. Langsam nach vorn sinken und mit den hinteren Oberschenkeln so lange wie möglich bremsen.',
+   'Wenn es nicht mehr geht, mit den Händen abfangen wie bei einem Liegestütz.',
+   'Mit den Händen leicht abdrücken und mit den hinteren Oberschenkeln wieder hochziehen.'],
+ warn:'Die Hüfte bleibt gestreckt, nicht im Po abknicken. Die Übung ist hart und macht anfangs starken Muskelkater: Starte mit wenigen Wiederholungen. Die Verankerung der Fersen muss sicher halten.',
+ viewNote:'Die Fersen sind verankert, zum Beispiel unter einem Sofa; das ist hier nicht gezeigt.',
+ anim:{mat:true, frames:[
+   Object.assign({}, KNEEL(80), {aN:[168,20,1,.8], aF:[170,22,1,.8], hold:.35, dur:1.8, label:'Aufrecht knien, die Fersen sind fest verankert'}),
+   Object.assign({}, KNEEL(80), {hip:[108.3,143.3], t:40, h:44, lN:{a:[220,270],ft:270,fs:.45}, lF:{a:[220,270],ft:270,fs:.45}, aN:[128,82], aF:[130,84], hold:0, dur:1.2,
+     label:'Langsam nach vorn sinken, die hinteren Oberschenkel bremsen'}),
+   Object.assign({}, KNEEL(80), {hip:[122.7,166.4], t:76, h:80, lN:{a:[256,270],ft:270,fs:.45}, lF:{a:[256,270],ft:270,fs:.45}, aN:{ik:[178,183],k:[-1,0]}, aF:{ik:[180,183],k:[-1,0]}, hold:.35, dur:1,
+     label:'Mit den Händen abfangen wie bei einem Liegestütz'}),
+   Object.assign({}, KNEEL(80), {hip:[108.3,143.3], t:40, h:44, lN:{a:[220,270],ft:270,fs:.45}, lF:{a:[220,270],ft:270,fs:.45}, aN:[150,92], aF:[152,94], hold:0, dur:1.1,
+     label:'Leicht abdrücken und mit den hinteren Oberschenkeln hochziehen'})
+ ]}},
+
+/* ---------------- Mobility: Hip Airplane ---------------- */
+{id:'hipairplane', name:'Hip Airplane', group:'mobil', focus:'Hüftrotation, Gleichgewicht',
+ bells:[], dose:'2 × 5 pro Seite, langsam',
+ prim:['glutes'], sec:['hamstrings','adductors','obliques','abs'],
+ cues:['Auf einem Bein stehen, das Standbein leicht gebeugt.',
+   'Mit langem Rücken nach vorn neigen und das freie Bein nach hinten strecken, bis Oberkörper und Bein fast waagerecht sind.',
+   'Becken und Oberkörper langsam zur Seite des freien Beins aufdrehen, so weit es kontrolliert geht.',
+   'Zurück zur Mitte und dann zum Standbein hin eindrehen. Zum Schluss aufrichten; nach allen Wiederholungen die Seite wechseln.'],
+ warn:'Die Drehung kommt aus der Hüfte des Standbeins, das Knie bleibt über dem Fuß. Halt dich anfangs an einer Wand oder Stuhllehne fest. Es geht um Kontrolle, nicht um Weite; das stabilisiert die Hüfte für einbeinige Landungen.',
+ viewNote:'Vereinfacht: Die Drehung geht aus der Bildebene heraus. Der Arm, der zur Decke zeigt, steht für das Aufdrehen, der Arm zum Boden für das Eindrehen.',
+ anim:{frames:[
+   F({lN:{ik:[120,G],k:[1,0],ft:FT}, lF:{a:[200,232],ft:220,fs:.8}, aN:[180,176], aF:[184,180], hold:.3, dur:1, label:'Auf einem Bein stehen, das Standbein leicht gebeugt'}),
+   Object.assign({}, AIR, {hold:.45, dur:1, label:'Nach vorn neigen, das freie Bein nach hinten: ein waagerechtes T'}),
+   Object.assign({}, AIR, {t:80, h:64, aN:[192,192,-1,-1], lF:{a:[282,286],ft:200,fs:.7}, hold:.6, dur:1.2, label:'Becken und Oberkörper zur Seite des freien Beins aufdrehen'}),
+   Object.assign({}, AIR, {t:88, h:118, aN:[190,190,.85,.85], lF:{a:[264,262],ft:176,fs:.7}, hold:.6, dur:1.2, label:'Zum Standbein hin eindrehen, dann aufrichten'})
+ ]}},
+
+/* ---------------- Sprungkraft ---------------- */
+{id:'snapdown', name:'Snap Down (Landung üben)', group:'plyo', focus:'Landetechnik',
+ bells:[], dose:'2 × 5',
+ prim:['quads','glutes'], sec:['hamstrings','calves','abs'],
+ cues:['Aufrecht auf die Zehenspitzen gehen und die Arme gestreckt über den Kopf nehmen.',
+   'Blitzschnell die Arme nach hinten reißen und in die Landeposition fallen: Hüfte zurück, Knie gebeugt, die ganze Fußsohle am Boden.',
+   'Zwei Sekunden halten: Brust oben, Knie über den Zehen, das Gewicht auf dem Mittelfuß.'],
+ warn:'So übst du die Landung, bevor du hoch springst. Die Knie kippen nicht nach innen, und die Landung ist leise. Jede Landung bei den anderen Sprüngen soll genau so aussehen.',
+ anim:{frames:[
+   F({hip:[121,88], h:-4, ...legsUp(121,172), aN:[2,2], aF:[6,6], hold:.45, dur:.24, label:'Auf den Zehenspitzen, die Arme gestreckt über dem Kopf'}),
+   F({hip:[104,122], t:36, h:20, ...legsIK(120), aN:[218,218], aF:[222,222], hold:1, dur:.8, label:'Blitzschnell in die Landeposition: Hüfte zurück, Arme nach hinten, halten'})
+ ]}},
+{id:'pogo', name:'Pogo Jumps (Fußgelenksprünge)', group:'plyo', focus:'Reaktivkraft der Füße',
+ bells:[], dose:'2–3 × 10–15',
+ prim:['calves'], sec:['quads','glutes'],
+ cues:['Hüftbreit stehen, die Knie fast gestreckt.',
+   'Mit kurzen, schnellen Sprüngen aus den Fußgelenken hüpfen, wie ein Flummi. Nur der Ballen berührt den Boden.',
+   'Der Bodenkontakt ist so kurz wie möglich, die Sprunghöhe bleibt klein.'],
+ warn:'Die Fersen berühren den Boden kaum, die Knie federn nicht ab: steif, aber nicht verkrampft. Hör auf, sobald die Kontakte langsamer werden.',
+ anim:{pingpong:true, frames:[
+   F({hip:[120,91], ...legsUp(120,176,150), aN:[196,150,1,.85], aF:[200,154,1,.85], hold:0, dur:.17, label:'Kurzer Bodenkontakt auf dem Ballen, die Knie fast gestreckt'}),
+   F({hip:[120,77], ...legsUp(120,162,162), aN:[192,146,1,.85], aF:[196,150,1,.85], hold:0, dur:.17, label:'Aus den Fußgelenken nach oben federn'})
+ ]}},
+{id:'squatjump', name:'Squat Jump (aus der Hocke)', group:'plyo', focus:'Sprungkraft ohne Schwung',
+ bells:[], dose:'3 × 5',
+ prim:['quads','glutes'], sec:['calves','hamstrings'],
+ cues:['In die halbe Hocke gehen, die Hände an der Hüfte, und zwei Sekunden still halten.',
+   'Ohne nochmal auszuholen explosiv nach oben springen.',
+   'Leise landen wie beim Snap Down, neu ausrichten und wieder zwei Sekunden halten.'],
+ warn:'Kein Nachwippen vor dem Sprung: Die Pause unten trainiert die Kraft, ohne Schwung loszuspringen. Jeder Sprung mit voller Spannung; lieber weniger Wiederholungen.',
+ anim:{frames:[
+   F({hip:[102,124], t:36, h:20, ...legsIK(120), ...HIPH(102,124,36), hold:1, dur:.25, label:'Halbe Hocke, Hände an der Hüfte: 2 Sekunden still halten'}),
+   F({hip:[121,88], t:4, ...legsUp(121,172), ...HIPH(121,88,4), hold:0, dur:.22, label:'Ohne auszuholen explosiv nach oben springen'}),
+   F({hip:[121,64], t:2, ...legsUp(121,148,160), ...HIPH(121,64,2), hold:.06, dur:.3, label:'In der Luft: der Körper ist lang'}),
+   F({hip:[104,121], t:32, h:18, ...legsIK(120), ...HIPH(104,121,32), hold:.3, dur:.6, label:'Weich landen, wieder in die Hocke und halten'})
+ ]}},
+{id:'cmj', name:'Strecksprung mit Armschwung', group:'plyo', focus:'Sprunghöhe für Block und Angriff',
+ bells:[], dose:'4 × 4',
+ prim:['quads','glutes','calves'], sec:['hamstrings','delts','abs'],
+ cues:['Hüftbreit stehen, die Arme locker an der Seite.',
+   'Schnell ausholen: Hüfte nach hinten, Knie beugen, die Arme schwingen nach hinten.',
+   'Ohne Pause explosiv strecken und die Arme kraftvoll nach oben schwingen, so hoch du kannst.',
+   'Weich landen und kurz stabil stehen, dann neu ansetzen.'],
+ warn:'Jeder Sprung mit voller Absicht und voller Pause; es zählt die Qualität, nicht die Menge. Der Armschwung bringt dir zusätzliche Höhe und ist dieselbe Bewegung wie beim Block und beim Angriffssprung.',
+ anim:{frames:[
+   F({aN:[178,174], aF:[182,178], hold:.35, dur:.45, label:'Aufrecht, hüftbreit, die Arme locker'}),
+   F({hip:[104,121], t:34, h:20, ...legsIK(120), aN:[222,222], aF:[226,226], hold:0, dur:.2, label:'Schnell ausholen: Hüfte zurück, Arme nach hinten'}),
+   F({hip:[121,88], t:4, ...legsUp(121,172), aN:[40,40], aF:[44,44], hold:0, dur:.22, label:'Explosiv strecken, die Arme schwingen nach oben'}),
+   F({hip:[121,70], t:2, h:-2, ...legsUp(121,154,160), aN:[28,28], aF:[32,32], hold:.06, dur:.28, label:'In der Luft: Körper lang, Arme oben'}),
+   F({hip:[105,120], t:32, h:18, ...legsIK(120), aN:[125,125], aF:[129,129], hold:.55, dur:.7, label:'Leise landen: Hüfte zurück, Knie über den Zehen'})
+ ]}},
+{id:'tuckjump', name:'Hocksprung (Tuck Jump)', group:'plyo', focus:'Explosivität, Körperspannung',
+ bells:[], dose:'3 × 4',
+ prim:['quads','glutes','abs'], sec:['calves','hamstrings'],
+ cues:['Wie beim Strecksprung ausholen und explosiv abspringen.',
+   'Oben die Knie schnell Richtung Brust ziehen.',
+   'Die Beine vor der Landung wieder strecken und weich landen.'],
+ warn:'Erst, wenn Strecksprung und Landung sicher sitzen. Zieh die Knie hoch, statt den Oberkörper nach unten zu beugen, und lande jedes Mal kontrolliert.',
+ anim:{frames:[
+   F({aN:[178,174], aF:[182,178], hold:.3, dur:.4, label:'Aufrecht, hüftbreit'}),
+   F({hip:[104,121], t:34, h:20, ...legsIK(120), aN:[222,222], aF:[226,226], hold:0, dur:.2, label:'Kurz ausholen'}),
+   F({hip:[121,88], t:4, ...legsUp(121,172), aN:[40,40], aF:[44,44], hold:0, dur:.2, label:'Explosiv abspringen'}),
+   F({hip:[121,64], t:10, h:6, lN:{a:[82,178],ft:150}, lF:{a:[86,182],ft:150}, aN:{ik:[160,60],k:[0,1]}, aF:{ik:[158,62],k:[0,1]}, hold:.06, dur:.24,
+      label:'Oben die Knie schnell zur Brust ziehen'}),
+   F({hip:[105,120], t:32, h:18, ...legsIK(120), aN:[125,125], aF:[129,129], hold:.5, dur:.55, label:'Beine strecken und weich landen'})
+ ]}},
+{id:'broadjump', name:'Standweitsprung (Broad Jump)', group:'plyo', focus:'Explosivität nach vorn',
+ bells:[], dose:'3 × 3',
+ prim:['glutes','quads','hamstrings'], sec:['calves','abs','erectors'],
+ cues:['Hüftbreit stehen und die Arme nach oben nehmen.',
+   'Schwungvoll ausholen: Arme nach hinten, Hüfte zurück.',
+   'Explosiv nach vorn oben abspringen und die Arme nach vorn schwingen.',
+   'Die Knie für die Landung nach vorn bringen, weich in der Hocke landen und halten. Zurückgehen und neu ansetzen.'],
+ warn:'Lande auf beiden Füßen gleichzeitig und halte die Landung, ohne nach vorn zu stolpern. Du brauchst etwa 3 m freie Fläche.',
+ anim:{frames:[
+   F({hip:[66,94.6], ...legsIK(66), aN:[6,6], aF:[10,10], hold:.25, dur:.45, label:'Hüftbreit stehen, die Arme oben'}),
+   F({hip:[50,121], t:38, h:22, ...legsIK(66), aN:[228,228], aF:[232,232], hold:.05, dur:.25, label:'Schwungvoll ausholen: Arme nach hinten, Hüfte zurück'}),
+   F({hip:[84,96], t:28, h:24, lN:{ik:[58,172],k:[1,0],ft:150}, lF:{ik:[56,173],k:[1,0],ft:150}, aN:[52,52], aF:[56,56], hold:0, dur:.25,
+      label:'Explosiv nach vorn oben abspringen, die Arme schwingen mit'}),
+   F({hip:[120,90], t:22, h:16, lN:{a:[110,175],ft:120}, lF:{a:[114,180],ft:120}, aN:[70,70], aF:[74,74], hold:0, dur:.3, label:'Die Knie für die Landung nach vorn bringen'}),
+   F({hip:[148,126], t:36, h:22, ...legsIK(164), aN:[108,108], aF:[112,112], hold:.6, dur:.45, label:'Weich in der Hocke landen und halten'}),
+   F({hip:[164,94.6], ...legsIK(164), aN:[178,174], aF:[182,178], hold:.15, dur:1.1, label:'Zurückgehen und neu ansetzen'})
+ ]}},
+{id:'skater', name:'Skater Jumps (seitliche Sprünge)', group:'plyo', focus:'Explosivität zur Seite',
+ bells:[], dose:'3 × 4 pro Seite',
+ prim:['glutes','quads','adductors'], sec:['calves','obliques','abs'],
+ cues:['Auf einem Bein stehen, das andere Bein locker hinter dir angewinkelt, die Hüfte leicht zurück.',
+   'Kraftvoll zur Seite abspringen und auf dem anderen Bein landen. Die Arme schwingen mit.',
+   'Weich landen, kurz halten und zur anderen Seite zurückspringen.'],
+ warn:'Die Landung zählt: Das Knie bleibt über dem Fuß und kippt nicht nach innen. Erst sicher landen, dann weiter und schneller springen. Das trainiert die seitlichen Antritte in der Abwehr.',
+ viewNote:'Diese Figur ist von vorn gezeigt.',
+ anim:{view:'front', pingpong:true, frames:[
+   Object.assign({}, SKL, {hold:.4, dur:.3, label:'Auf einem Bein landen, das Knie über dem Fuß'}),
+   {hip:[120,90], t:0, h:0, ts:.95, lN:{ik:[108,160],k:[-1,0],s:[.8,.8],ft:220,fs:.55}, lF:{ik:[132,160],k:[1,0],s:[.8,.8],ft:140,fs:.55},
+     aN:[236,236], aF:[124,124], bells:[], hold:0, dur:.3, label:'Kraftvoll zur Seite abspringen'},
+   Object.assign({}, SKR, {hold:.4, dur:.3, label:'Auf dem anderen Bein landen und kurz halten'})
+ ]}},
+{id:'splitjump', name:'Wechselsprung im Ausfallschritt', group:'plyo', focus:'Sprungkraft aus der Schrittstellung',
+ bells:[], dose:'2 × 5 pro Seite',
+ prim:['quads','glutes'], sec:['hamstrings','calves','adductors'],
+ cues:['Ausfallschritt: Das vordere Knie ist über dem Fuß, das hintere knapp über dem Boden.',
+   'Explosiv nach oben springen und die Beine in der Luft wechseln.',
+   'In der umgekehrten Schrittstellung weich landen und direkt weiterspringen.'],
+ warn:'Lande leise, und das hintere Knie schlägt nicht auf den Boden. Anfangs nur wenig hoch springen und zwischen den Sprüngen kurz stehen bleiben.',
+ anim:{pingpong:true, frames:[
+   F({hip:[104,130], t:4, h:4, lN:{ik:[140,G],k:[1,0],ft:FT}, lF:{ik:[58,176],k:[0,1],ft:115}, aN:[206,206], aF:[150,150], hold:.2, dur:.3,
+      label:'Ausfallschritt, das hintere Knie knapp über dem Boden'}),
+   F({hip:[104,84], t:2, h:2, lN:{ik:[112,166],k:[1,0],ft:150}, lF:{ik:[96,166],k:[1,0],ft:150}, aN:[178,178], aF:[178,178], hold:0, dur:.3,
+      label:'Explosiv hochspringen und die Beine in der Luft wechseln'}),
+   F({hip:[104,130], t:4, h:4, lF:{ik:[140,G],k:[1,0],ft:FT}, lN:{ik:[58,176],k:[0,1],ft:115}, aN:[150,150], aF:[206,206], hold:.2, dur:.3,
+      label:'In der umgekehrten Schrittstellung weich landen'})
+ ]}},
+{id:'singlehop', name:'Einbeiniger Sprung (Single Leg Hop)', group:'plyo', focus:'Einbeinige Kraft und Stabilität',
+ bells:[], dose:'2 × 4 pro Seite',
+ prim:['quads','glutes','calves'], sec:['hamstrings','adductors','abs'],
+ cues:['Auf einem Bein stehen, das andere Knie locker angewinkelt.',
+   'Kurz ausholen und auf einem Bein explosiv nach oben springen; die Arme schwingen mit.',
+   'Auf demselben Bein landen und zwei Sekunden stabil halten.'],
+ warn:'Das Knie bleibt über dem Fuß. Gelingt die stabile Landung nicht, spring niedriger. Einbeinige Kraft schützt Knie und Sprunggelenke bei Landungen und Richtungswechseln im Sand.',
+ anim:{frames:[
+   F({lN:{ik:[120,G],k:[1,0],ft:FT}, lF:{a:[172,262],ft:240,fs:.6}, aN:[178,172], aF:[182,176], hold:.3, dur:.4, label:'Auf einem Bein stehen, das andere locker angewinkelt'}),
+   F({hip:[106,119], t:30, h:18, lN:{ik:[120,G],k:[1,0],ft:FT}, lF:{a:[196,276],ft:250,fs:.6}, aN:[222,222], aF:[226,226], hold:0, dur:.2, label:'Kurz ausholen, die Arme nach hinten'}),
+   F({hip:[121,89], t:4, lN:{ik:[121,173],k:[1,0],ft:150}, lF:{a:[150,246],ft:240,fs:.6}, aN:[38,38], aF:[42,42], hold:0, dur:.22, label:'Auf einem Bein explosiv abspringen'}),
+   F({hip:[121,70], t:2, lN:{ik:[121,154],k:[1,0],ft:160}, lF:{a:[150,240],ft:240,fs:.6}, aN:[28,28], aF:[32,32], hold:.05, dur:.3, label:'In der Luft: Körper lang'}),
+   F({hip:[107,118], t:28, h:16, lN:{ik:[120,G],k:[1,0],ft:FT}, lF:{a:[196,276],ft:250,fs:.6}, aN:[118,118], aF:[122,122], hold:.9, dur:.6,
+      label:'Auf demselben Bein landen und 2 Sekunden stabil halten'})
  ]}}
 ];
 
@@ -1529,16 +1763,17 @@ document.getElementById('kblegend').innerHTML = [8,16,24,'mat','band'].map(g => 
 
 // chips
 const chipsEl = document.getElementById('chips');
-chipsEl.innerHTML = GROUPS.map((g, i) => `<button class="chip" type="button" data-g="${g.id}" aria-pressed="${i === 0}">${g.name}</button>`).join('');
+chipsEl.innerHTML = GROUPS.filter(g => g.id !== 'plyo').map((g, i) => `<button class="chip" type="button" data-g="${g.id}" aria-pressed="${i === 0}">${g.name}</button>`).join('');
 
 // exercise list
-const GROUP_ORDER = ['ganz','beine','brust','schulter','ruecken','arme','rumpf','mobil'];
+const GROUP_ORDER = ['ganz','beine','brust','schulter','ruecken','arme','rumpf','mobil','plyo'];
 const listEl = document.getElementById('exlist');
+const cardsFor = (gids, titles) => {
 let html = '';
-for (const gid of GROUP_ORDER){
+for (const gid of gids){
   const g = GROUPS.find(x => x.id === gid);
   const items = EX.filter(e => e.group === gid);
-  html += `<div class="grp" data-grp="${gid}"><h3 class="group-title">${g.name}</h3>`;
+  html += `<div class="grp" data-grp="${gid}">${titles ? `<h3 class="group-title">${g.name}</h3>` : ''}`;
   for (const e of items){
     const steps = e.anim.steps === false ? '' : `<div class="steps" role="group" aria-label="Positionen">${e.anim.frames.map((f, i) => `<button class="step" type="button" aria-label="Position ${i+1}: ${esc(f.label)}">${i+1}</button>`).join('')}</div>`;
     const bells = e.bells.map(x => `<span class="kbtag">${kbIcon(x.w,16)}${x.w} kg${x.note ? ` <span class="note">${x.note}</span>` : ''}</span>`).join('');
@@ -1564,7 +1799,10 @@ for (const gid of GROUP_ORDER){
   }
   html += `</div>`;
 }
-listEl.innerHTML = html;
+return html;
+};
+listEl.innerHTML = cardsFor(GROUP_ORDER.filter(g => g !== 'plyo'), true);
+document.getElementById('plyolist').innerHTML = cardsFor(['plyo'], false);
 
 // players
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1589,11 +1827,11 @@ chipsEl.addEventListener('click', ev => {
   const bt = ev.target.closest('.chip'); if (!bt) return;
   chipsEl.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === bt ? 'true' : 'false'));
   const g = GROUPS.find(x => x.id === bt.dataset.g);
-  EX.forEach(e => {
+  EX.filter(e => e.group !== 'plyo').forEach(e => {
     const show = g.id === 'all' || e.group === g.id || (e.group !== 'mobil' && (g.muscles || []).some(m => e.prim.includes(m)));
     document.getElementById('ex-' + e.id).hidden = !show;
   });
-  document.querySelectorAll('.grp').forEach(gr => { gr.hidden = !gr.querySelector('.ex:not([hidden])'); });
+  listEl.querySelectorAll('.grp').forEach(gr => { gr.hidden = !gr.querySelector('.ex:not([hidden])'); });
   const top = document.getElementById('uebungen').getBoundingClientRect().top + window.scrollY;
   if (window.scrollY > top) window.scrollTo({top, behavior: reduce ? 'auto' : 'smooth'});
 });
@@ -1675,15 +1913,16 @@ let editing = false, saveOK = true, toolMsg = '';
 const isCustom = () => canon(plan) !== DEFAULT_CANON;
 if (!isCustom()) planStore.del();
 {
-  const MOB_FLAG = 'mytraining-mobility-v1';
-  let seen = null; try { seen = localStorage.getItem(MOB_FLAG); } catch(e){}
-  if (!seen){
-    try { localStorage.setItem(MOB_FLAG, '1'); } catch(e){}
-    const isMob = id => byId[id] && byId[id].group === 'mobil';
-    const mob = DEFAULT_PLAN.workouts.find(w => w.items.length && w.items.every(x => isMob(x.id)));
+  const ADDONS = [{flag:'mytraining-mobility-v1', key:'D', group:'mobil'}, {flag:'mytraining-plyo-v1', key:'E', group:'plyo'}];
+  for (const a of ADDONS){
+    let seen = null; try { seen = localStorage.getItem(a.flag); } catch(e){}
+    if (seen) continue;
+    try { localStorage.setItem(a.flag, '1'); } catch(e){}
+    const inGroup = id => byId[id] && byId[id].group === a.group;
+    const src = DEFAULT_PLAN.workouts.find(w => w.key === a.key);
     const key = [...LETTERS].find(l => !plan.workouts.some(w => w.key === l));
-    if (isCustom() && mob && key && !plan.workouts.some(w => w.items.some(x => isMob(x.id)))){
-      plan.workouts.push(Object.assign(clone(mob), {key}));
+    if (isCustom() && src && key && !plan.workouts.some(w => w.items.some(x => inGroup(x.id)))){
+      plan.workouts.push(Object.assign(clone(src), {key}));
       saveOK = planStore.set(plan);
     }
   }
@@ -1695,17 +1934,20 @@ function persist(){
 }
 
 /* ---------- calendar data ---------- */
+// a day can hold several sessions, stored as their letters in plan order, e.g. "AD"
+const KEY_ORDER = 'ABCDEFG+';
+const keysOf = v => [...new Set(typeof v === 'string' ? v : '')].filter(c => KEY_ORDER.includes(c)).sort((a, c) => KEY_ORDER.indexOf(a) - KEY_ORDER.indexOf(c));
 function cleanLog(l){
   if (!l || typeof l !== 'object') return {};
   const out = {};
-  for (const [d, k] of Object.entries(l)) if (/^\d{4}-\d{2}-\d{2}$/.test(d) && typeof k === 'string' && /^[A-G+]$/.test(k)) out[d] = k;
+  for (const [d, k] of Object.entries(l)) if (/^\d{4}-\d{2}-\d{2}$/.test(d) && typeof k === 'string' && /^[A-G+]{1,8}$/.test(k)) out[d] = keysOf(k).join('');
   return out;
 }
 let log = cleanLog(logStore.get());
 const saveLog = () => logStore.set(log);
 
 /* ---------- weights per exercise ---------- */
-const showW = id => { const e = byId[id]; return e.bells.length > 0 || (e.equip !== 'band' && e.group !== 'mobil'); };
+const showW = id => { const e = byId[id]; return e.bells.length > 0 || (e.equip !== 'band' && !e.noW && e.group !== 'mobil' && e.group !== 'plyo'); };
 const wOf = id => plan.weights[id] || defaultW(byId[id]);
 const gearHTML = (id, size = 14) => wOf(id).map(w => gearTag(w, size)).join('') + (byId[id].equip ? gearTag(byId[id].equip, size) : '');
 const wChoices = id => [...new Set([...BELLS, ...wOf(id)])].sort((a, c) => a - c);
@@ -1722,7 +1964,7 @@ function refreshWeights(id){
   document.querySelectorAll(`.gear[data-ex="${id}"]`).forEach(g => { g.innerHTML = gearHTML(id); });
 }
 function renderCardWeights(){
-  document.querySelectorAll('#exlist .ex').forEach(card => {
+  document.querySelectorAll('#exlist .ex, #plyolist .ex').forEach(card => {
     const id = card.id.replace(/^ex-/, ''), meta = card.querySelector('.meta');
     if (!byId[id] || !meta) return;
     const old = card.querySelector('.ex-text > .wsel'); if (old) old.remove();
@@ -2018,14 +2260,20 @@ const wName = k => {
   const w = plan.workouts.find(x => x.key === k);
   return `Workout ${k}${w && w.title ? ': ' + w.title : ''}`;
 };
+function cellBg(ks){
+  if (ks.length === 1) return `--wc:${wc(ks[0])}`;
+  const n = ks.length, stops = ks.map((x, i) => `${wc(x)} ${(i*100/n).toFixed(1)}% ${((i+1)*100/n).toFixed(1)}%`).join(',');
+  return `--wc:${wc(ks[0])};--wbg:linear-gradient(135deg,${stops})`;
+}
 function renderCal(){
   const first = new Date(calY, calM, 1), days = new Date(calY, calM + 1, 0).getDate(), lead = (first.getDay() + 6) % 7, tk = keyOf(new Date());
   let cells = '';
   for (let i = 0; i < lead; i++) cells += '<span class="cd empty" aria-hidden="true"></span>';
   for (let d = 1; d <= days; d++){
-    const k = dkey(calY, calM, d), done = log[k], planned = plan.week[(lead + d - 1) % 7];
-    const label = `${d}. ${MONTHS[calM]}` + (done ? `: ${wName(done)}` : planned ? `, laut Plan Workout ${planned}` : '');
-    cells += `<button type="button" class="cd${done ? ' done' : ''}${k === tk ? ' today' : ''}${k > tk ? ' future' : ''}"${done || planned ? ` style="--wc:${wc(done || planned)}"` : ''} data-act="day-open" data-date="${k}" aria-label="${escA(label)}"><span class="dn">${d}</span>${done ? `<span class="dk">${done}</span>` : planned ? `<span class="pk" aria-hidden="true">${planned}</span>` : ''}</button>`;
+    const k = dkey(calY, calM, d), ks = keysOf(log[k]), done = ks.length > 0, planned = plan.week[(lead + d - 1) % 7];
+    const label = `${d}. ${MONTHS[calM]}` + (done ? `: ${ks.map(wName).join(' und ')}` : planned ? `, laut Plan Workout ${planned}` : '');
+    const st = done ? cellBg(ks) : planned ? `--wc:${wc(planned)}` : '';
+    cells += `<button type="button" class="cd${done ? ' done' : ''}${ks.length > 2 ? ' many' : ''}${k === tk ? ' today' : ''}${k > tk ? ' future' : ''}"${st ? ` style="${st}"` : ''} data-act="day-open" data-date="${k}" aria-label="${escA(label)}"><span class="dn">${d}</span>${done ? `<span class="dk">${ks.join('')}</span>` : planned ? `<span class="pk" aria-hidden="true">${planned}</span>` : ''}</button>`;
   }
   calEl.innerHTML = `<div class="cal-head"><button type="button" class="ib" data-act="cal-prev" aria-label="Vorheriger Monat">${ICON.left}</button><h3 aria-live="polite">${MONTHS[calM]} ${calY}</h3><button type="button" class="ib" data-act="cal-next" aria-label="Nächster Monat">${ICON.right}</button><button type="button" class="tlink" data-act="cal-today">Heute</button></div>
     <div class="cal-grid">${DAYS.map(d => `<span class="wd" aria-hidden="true">${d}</span>`).join('')}${cells}</div>
@@ -2034,28 +2282,32 @@ function renderCal(){
 }
 function renderStats(){
   const pre = `${calY}-${pad(calM + 1)}-`, month = Object.entries(log).filter(([k]) => k.startsWith(pre));
-  const counts = {}; month.forEach(([, v]) => { counts[v] = (counts[v] || 0) + 1; });
+  const counts = {}; let sessions = 0;
+  month.forEach(([, v]) => keysOf(v).forEach(x => { counts[x] = (counts[x] || 0) + 1; sessions++; }));
   const now = new Date(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (now.getDay() + 6) % 7);
   const plannedKeys = new Set(plan.week.filter(Boolean));
   let wk = 0, extra = 0;
   for (let i = 0; i < 7; i++){
     const v = log[keyOf(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i))];
-    if (v && plannedKeys.has(v)) wk++; else if (v) extra++;
+    keysOf(v).forEach(x => { if (plannedKeys.has(x)) wk++; else extra++; });
   }
   const target = plan.week.filter(Boolean).length;
   const parts = Object.keys(counts).sort((a, c) => (a === '+') - (c === '+') || a.localeCompare(c)).map(k => `<span class="cs-k" style="--wc:${wc(k)}"><span class="key">${k}</span>${counts[k]}×</span>`).join('');
-  statsEl.innerHTML = `<p><strong>${MONTHS[calM]}: ${month.length} ${month.length === 1 ? 'Training' : 'Trainings'}</strong>${parts ? `<span class="cs-row">${parts}</span>` : ''}</p>
+  statsEl.innerHTML = `<p><strong>${MONTHS[calM]}: ${sessions} ${sessions === 1 ? 'Training' : 'Trainings'}${sessions !== month.length ? (month.length === 1 ? ' an einem Tag' : ` an ${month.length} Tagen`) : ''}</strong>${parts ? `<span class="cs-row">${parts}</span>` : ''}</p>
     <p>Diese Woche: ${wk} von ${target} geplanten Workouts${extra ? `, dazu ${extra} ${extra === 1 ? 'weiteres Training' : 'weitere Trainings'}` : ''}.</p>`;
 }
-function openDay(k){
-  sheetDate = k;
-  const [y, m, d] = k.split('-').map(Number), dt = new Date(y, m - 1, d);
-  const planned = plan.week[(dt.getDay() + 6) % 7], cur = log[k];
-  const opt = (key, title, note) => `<button type="button" class="sh-opt${cur === key ? ' on' : ''}" style="--wc:${wc(key)}" data-act="day-set" data-k="${key}" aria-pressed="${cur === key}"><span class="key">${key}</span><span class="sh-t">${esc(title)}${note ? `<small>${note}</small>` : ''}</span></button>`;
+function renderSheet(){
+  const k = sheetDate, [y, m, d] = k.split('-').map(Number), dt = new Date(y, m - 1, d);
+  const planned = plan.week[(dt.getDay() + 6) % 7], cur = keysOf(log[k]);
+  const check = '<svg class="sh-chk" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5 8.5 14 15 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const opt = (key, title, note) => `<button type="button" class="sh-opt${cur.includes(key) ? ' on' : ''}" style="--wc:${wc(key)}" data-act="day-set" data-k="${key}" aria-pressed="${cur.includes(key)}"><span class="key">${key}</span><span class="sh-t">${esc(title)}${note ? `<small>${note}</small>` : ''}</span>${cur.includes(key) ? check : ''}</button>`;
   sheet.innerHTML = `<div class="sh-in"><h3 id="sheetTitle">${WD_LONG[dt.getDay()]}, ${d}. ${MONTHS[m - 1]} ${y}</h3>
-    <p class="sh-sub">${cur ? 'Eingetragen: ' + esc(wName(cur)) : 'Welches Training hast du an diesem Tag gemacht?'}</p>
+    <p class="sh-sub">${cur.length ? 'Eingetragen: ' + esc(cur.map(wName).join(' und ')) + '. Tipp ein weiteres Training an, um es dazuzunehmen, oder ein markiertes, um es zu entfernen.' : 'Welches Training hast du an diesem Tag gemacht?'}</p>
     <div class="sh-opts">${plan.workouts.map(w => opt(w.key, w.title || 'Workout ' + w.key, planned === w.key ? 'laut Plan dran' : '')).join('')}${opt('+', 'Sonstiges Training', '')}</div>
-    <div class="sh-foot">${cur ? '<button type="button" class="tlink danger" data-act="day-clear">Eintrag löschen</button>' : '<span></span>'}<button type="button" class="tbtn" data-act="day-close">Abbrechen</button></div></div>`;
+    <div class="sh-foot">${cur.length ? '<button type="button" class="tlink danger" data-act="day-clear">Eintrag löschen</button>' : '<span></span>'}<button type="button" class="tbtn" data-act="day-close">${cur.length ? 'Fertig' : 'Abbrechen'}</button></div></div>`;
+}
+function openDay(k){
+  sheetDate = k; renderSheet();
   if (typeof sheet.showModal === 'function') sheet.showModal(); else sheet.setAttribute('open', '');
   const on = sheet.querySelector('.sh-opt.on') || sheet.querySelector('.sh-opt'); if (on) on.focus();
 }
@@ -2068,7 +2320,7 @@ sheet.addEventListener('click', ev => { if (ev.target === sheet) closeDay(); });
 sheet.addEventListener('cancel', ev => { ev.preventDefault(); closeDay(); });
 
 /* ---------- tabs ---------- */
-const TABS = ['plan', 'kalender', 'uebungen', 'infos'];
+const TABS = ['plan', 'kalender', 'uebungen', 'sprung', 'infos'];
 const panels = Object.fromEntries(TABS.map(t => [t, document.getElementById('tab-' + t)]));
 const scrollPos = {};
 let curTab = null;
@@ -2111,7 +2363,13 @@ document.addEventListener('click', ev => {
   else if (act === 'cal-next'){ calM++; if (calM > 11){ calM = 0; calY++; } renderCal(); }
   else if (act === 'cal-today'){ const n = new Date(); calY = n.getFullYear(); calM = n.getMonth(); renderCal(); }
   else if (act === 'day-open'){ openDay(bt.dataset.date); }
-  else if (act === 'day-set'){ if (sheetDate){ log[sheetDate] = bt.dataset.k; saveLog(); const k = sheetDate; closeDay(); renderCal(); focusSel(`.cd[data-date="${k}"]`); } }
+  else if (act === 'day-set'){ if (sheetDate){
+    const k = sheetDate, key = bt.dataset.k, cur = keysOf(log[k]);
+    if (!cur.length){ log[k] = key; saveLog(); closeDay(); renderCal(); focusSel(`.cd[data-date="${k}"]`); return; }
+    const next = cur.includes(key) ? cur.filter(x => x !== key) : keysOf(cur.join('') + key);
+    if (next.length) log[k] = next.join(''); else delete log[k];
+    saveLog(); renderCal(); renderSheet(); focusSel(`.sh-opt[data-k="${key}"]`);
+  } }
   else if (act === 'day-clear'){ if (sheetDate){ delete log[sheetDate]; saveLog(); const k = sheetDate; closeDay(); renderCal(); focusSel(`.cd[data-date="${k}"]`); } }
   else if (act === 'day-close'){ closeDay(); }
 });

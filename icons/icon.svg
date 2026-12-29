@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1024" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#2C3037"/>
-      <stop offset="1" stop-color="#141619"/>
+      <stop offset="0" stop-color="#141414"/>
+      <stop offset="1" stop-color="#000000"/>
     </linearGradient>
     <radialGradient id="glow" cx="512" cy="600" r="520" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".06"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0" stop-color="#E50914" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#E50914" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="body" cx="440" cy="560" r="360" fx="410" fy="520" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#F45E51"/>
-      <stop offset=".5" stop-color="#DA352E"/>
-      <stop offset="1" stop-color="#A3201F"/>
+      <stop offset="0" stop-color="#FF3A40"/>
+      <stop offset=".5" stop-color="#E50914"/>
+      <stop offset="1" stop-color="#B20710"/>
     </radialGradient>
     <radialGradient id="core" cx="660" cy="820" r="330" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#5A0D0E" stop-opacity=".55"/>
-      <stop offset="1" stop-color="#5A0D0E" stop-opacity="0"/>
+      <stop offset="0" stop-color="#5C0306" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#5C0306" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="spec" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(418 520) rotate(-35) scale(120 78)">
       <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/>
@@ -23,8 +23,8 @@
       <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="handle" x1="300" y1="190" x2="720" y2="520" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#EA4A40"/>
-      <stop offset="1" stop-color="#A21E1E"/>
+      <stop offset="0" stop-color="#F0111C"/>
+      <stop offset="1" stop-color="#B20710"/>
     </linearGradient>
     <linearGradient id="hgloss" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#FFFFFF" stop-opacity=".0"/>
@@ -32,8 +32,8 @@
       <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="rim" x1="0" y1="820" x2="0" y2="888" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#3A0708" stop-opacity="0"/>
-      <stop offset="1" stop-color="#3A0708" stop-opacity=".45"/>
+      <stop offset="0" stop-color="#3A0204" stop-opacity="0"/>
+      <stop offset="1" stop-color="#3A0204" stop-opacity=".45"/>
     </linearGradient>
     <radialGradient id="shadow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(512 900) scale(270 36)">
       <stop offset="0" stop-color="#000" stop-opacity=".6"/>

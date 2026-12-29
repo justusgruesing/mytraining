@@ -1,10 +1,11 @@
 # mytraining
 
-Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Vier Reiter:
+Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Fünf Reiter:
 
-- **Plan:** Trainingsplan mit drei Workouts pro Woche und einer Mobility-Einheit, direkt in der App bearbeitbar
-- **Kalender:** Trainingstage eintragen und das jeweilige Workout auswählen; jedes Workout hat eine eigene Farbe
-- **Übungen:** 33 Kraft- und 8 Mobility-Übungen mit animierten Figuren und Muskelkarten, das eigene Gewicht pro Übung einstellbar
+- **Plan:** Trainingsplan mit drei Workouts pro Woche, einer Mobility- und einer Sprungkraft-Einheit, direkt in der App bearbeitbar
+- **Kalender:** Trainingstage eintragen, auch mehrere Workouts an einem Tag; jedes Workout hat eine eigene Farbe
+- **Übungen:** 36 Kraft- und 9 Mobility-Übungen mit animierten Figuren und Muskelkarten, das eigene Gewicht pro Übung einstellbar
+- **Sprung:** 9 Sprungübungen für Schnell- und Sprungkraft, mit Hinweisen zu Umfang, Pausen und Steigerung
 - **Infos:** eigene Glocken einstellen („Meine Glocken“), Steigerung und Tipps
 
 ## Installieren
