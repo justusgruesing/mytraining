@@ -301,6 +301,17 @@ footer p{max-width:72ch}
 .update .tbtn{border-color:var(--paper);color:var(--paper);padding:8px 14px}
 
 /* ---------- weights per exercise ---------- */
+/* ---------- my bells ---------- */
+.bellset{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:16px 18px 6px;margin-top:26px;max-width:780px}
+.bellset h3{margin:0 0 4px;font-size:21px}
+.bellset .muted{margin:0;font-size:15px;max-width:66ch}
+.bs-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.bs-msg{min-height:1.2em;margin:8px 0 6px;font-size:14px;color:#A8382C}
+.rack{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+.rack .bell svg{width:auto;height:auto;max-width:100%;max-height:100%}
+html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.rack-info{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+@media (max-width: 760px){ .rack-info{grid-template-columns:1fr} }
 .gear{display:contents}
 .wsel{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:12px 0 2px}
 .wsel-lab{font-size:13.5px;color:var(--iron-2);margin-right:4px}
@@ -369,7 +380,7 @@ button,select,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:tr
   <h2 id="planTitle">Trainingsplan: 3 Workouts pro Woche</h2>
   <p class="plan-intro">Der Standardplan hat drei Ganzkörper-Workouts mit unterschiedlichem Schwerpunkt. Jedes trainiert Beine und Hüfte, Oberkörper und Rumpf, jeweils mit anderen Hauptübungen. Zwischen zwei Workouts liegt mindestens ein Ruhetag. Tipp auf eine Übung, um Animation, Muskelkarte und Hinweise aufzuklappen; dort stellst du auch dein Gewicht ein.</p>
   <div class="plan-tools" id="planTools"></div>
-  <p class="edit-hint" id="editHint" hidden>Über das Auswahlfeld tauschst du eine Übung aus, die Glocken wählst du per Tipp, mit den Pfeilen änderst du die Reihenfolge. Ein Gewicht gilt für die Übung überall, im Plan und in der Übungsliste. „Supersatz mit der vorigen“ verbindet zwei Übungen zu a und b. Im Wochenstreifen legst du fest, an welchem Tag welches Workout dran ist. Jede Änderung wird sofort auf diesem Gerät gespeichert. Mit „Exportieren“ und „Importieren“ nimmst du Plan und Kalender auf ein anderes Gerät mit, zum Beispiel vom iPhone aufs iPad.</p>
+  <p class="edit-hint" id="editHint" hidden>Über das Auswahlfeld tauschst du eine Übung aus, die Glocken wählst du per Tipp, mit den Pfeilen änderst du die Reihenfolge. Ein Gewicht gilt für die Übung überall, im Plan und in der Übungsliste. „Supersatz mit der vorigen“ verbindet zwei Übungen zu a und b. Im Wochenstreifen legst du fest, an welchem Tag welches Workout dran ist. Jede Änderung wird sofort auf diesem Gerät gespeichert. „Plan teilen“ gibt nur den Plan weiter, zum Beispiel an Freunde, ohne deinen Kalender. „Daten sichern“ speichert Plan, Gewichte, Glocken und Kalender als Datei; mit „Importieren“ spielst du sie auf einem anderen Gerät wieder ein.</p>
   <div class="week" id="week" aria-label="Wochenrhythmus"></div>
   <div class="warm" id="warm"></div>
   <div class="plan" id="planTables"></div>
@@ -377,7 +388,7 @@ button,select,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:tr
   <div class="phases">
     <div>
       <h3>Woche 1–2: Einstieg</h3>
-      <p>Alle Übungen mit 2 Sätzen und am unteren Ende der Wiederholungen. Statt Swings machst du Kreuzheben mit 24&nbsp;kg (3 × 10) und übst den Swing mit der 16 (3 × 10). Den Finisher lässt du weg, bis der normale Swing sitzt; der Gorilla Swing hilft dir, den Hüftimpuls dafür zu lernen. Den Get-up lernst du erst ohne Gewicht.</p>
+      <p>Alle Übungen mit 2 Sätzen und am unteren Ende der Wiederholungen. Statt Swings machst du Kreuzheben mit deiner schweren Glocke (3 × 10) und übst den Swing mit einer leichteren (3 × 10). Den Finisher lässt du weg, bis der normale Swing sitzt; der Gorilla Swing hilft dir, den Hüftimpuls dafür zu lernen. Den Get-up lernst du erst ohne Gewicht.</p>
     </div>
     <div>
       <h3>Woche 3–8: Aufbau</h3>
@@ -396,7 +407,7 @@ button,select,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:tr
   <p class="cal-intro">Tipp auf einen Tag, um ein Training einzutragen, und wähl aus, welches Workout du gemacht hast. Die hellen Buchstaben zeigen, welches Workout laut Wochenplan dran ist.</p>
   <div class="cal" id="cal"></div>
   <div class="cal-stats" id="calStats"></div>
-  <div class="cal-tools"><button type="button" class="tlink" data-act="export">Exportieren</button><button type="button" class="tlink" data-act="import">Importieren</button><span class="cal-msg" id="calMsg" role="status"></span></div>
+  <div class="cal-tools"><button type="button" class="tlink" data-act="export">Daten sichern</button><button type="button" class="tlink" data-act="import">Importieren</button><span class="cal-msg" id="calMsg" role="status"></span></div>
 </section>
 </div>
 <div class="tabpanel" id="tab-uebungen" data-tab="uebungen" hidden>
@@ -421,18 +432,20 @@ button,select,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:tr
 <div class="tabpanel" id="tab-infos" data-tab="infos" hidden>
 <header class="wrap">
   <h1>mytraining</h1>
-  <p class="lede">Deine drei Glocken mit 8, 16 und 24&nbsp;kg, eine Matte und ein Widerstandsband: Damit trainierst du zu Hause den ganzen Körper. Hier steht, welche Glocke wofür ist, wie 33 Übungen ablaufen und welche Muskeln sie treffen, und wie du drei Workouts pro Woche aufbaust.</p>
+  <p class="lede">Ein paar Kettlebells, eine Matte und ein Widerstandsband: Damit trainierst du zu Hause den ganzen Körper. Hier stellst du ein, welche Glocken du hast, und siehst, welche Glocke wofür ist. Die 33 Übungen findest du im Reiter Übungen, deinen Trainingsplan im Reiter Plan.</p>
+  <div class="bellset" id="bellSet"></div>
 
   <div class="rack" id="rack" aria-hidden="true"></div>
   <div class="floor"></div>
   <div class="rack-info" id="rackInfo"></div>
-  <p class="total">Zusammen 48&nbsp;kg. Deine Atletica-Glocken sind schwarz; die Farben auf dieser Seite folgen dem Farbcode von Wettkampf-Kettlebells (8&nbsp;kg pink, 16&nbsp;kg gelb, 24&nbsp;kg grün) und zeigen bei jeder Übung, welche Glocke du brauchst.</p>
+  <p class="total" id="bellTotal"></p>
 </header>
 
 <section class="wrap" id="glocken">
   <div class="why">
     <div>
       <h2>Was du womit trainierst</h2>
+      <p class="muted">Der Standardplan ist für drei Glocken mit 8, 16 und 24&nbsp;kg gedacht, und so sind sie hier beschrieben. Hast du andere, stell sie oben unter „Meine Glocken“ ein: Die App nimmt dann bei jeder Übung die passende.</p>
       <p><strong>8&nbsp;kg für Überkopf, Technik und Arme.</strong> Strenges Drücken über Kopf ist für fast alle die schwächste Bewegung. Mit der 8 lernst du Schulterdrücken, Thruster, Turkish Get-up und Windmill sauber, und Halo, Pullover, Curls, Trizeps, Wood Chop und Russian Twist haben ein passendes Gewicht.</p>
       <p><strong>16&nbsp;kg ist der Allrounder.</strong> Goblet Squat, beide Ausfallschritte, Clean, Floor Press, Upright Row und einbeiniges Kreuzheben laufen über sie. Mit ihr lernst du den Swing, und der American Swing bleibt bei ihr. Später wird sie dein Ziel für Get-up, Schulterdrücken und Thruster. Auch der Gorilla Swing läuft über sie.</p>
       <p><strong>24&nbsp;kg für Hüfte, Zug und Tragen.</strong> Swing, Kreuzheben, Rudern, Gorilla Row und Suitcase Carry trainierst du von Anfang an mit ihr, später auch Goblet Squat und Floor Press.</p>
@@ -465,8 +478,8 @@ button,select,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:tr
     <div>
       <h2>Mit deinen Glocken</h2>
       <ul>
-        <li>Der Chromgriff ist glatt. Bei Swings und Cleans mit schwitzigen Händen hilft etwas Magnesia; wisch den Griff nach dem Training ab.</li>
-        <li>Die Gummihülle schützt den Boden, zum Fallenlassen sind die Glocken laut Atletica aber nicht gemacht. Setz sie kontrolliert ab.</li>
+        <li>Glatte Griffe, etwa aus Chrom, rutschen bei Swings und Cleans mit schwitzigen Händen. Etwas Magnesia hilft; wisch den Griff nach dem Training ab.</li>
+        <li>Setz die Glocken kontrolliert ab, statt sie fallen zu lassen. Das schont Boden und Glocke, auch mit Gummihülle.</li>
         <li>Swings und Cleans auf festem Boden oder einer dünnen Matte, nicht auf einer weichen Yogamatte.</li>
         <li>Platz: etwa 2&nbsp;m frei nach vorn für Swings, nach oben Raum für den gestreckten Arm.</li>
         <li>Prüf das Band vor jedem Training auf Risse und befestige es für Face Pulls mit einem Türanker oder an einem stabilen Pfosten.</li>
@@ -493,9 +506,8 @@ button,select,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:tr
 const SRC = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 
 /* ================= data ================= */
-const KB = {8:'var(--kb8)',12:'var(--kb12)',16:'var(--kb16)',20:'var(--kb20)',24:'var(--kb24)',32:'var(--kb32)'};
-const KBHEX = {8:'#EE7BB0',12:'#2D6CD2',16:'#F0B400',20:'#7A4CC3',24:'#2E9A55',32:'#D5392B'};
-const KBTEXT = {8:'#22262C',12:'#fff',16:'#22262C',20:'#fff',24:'#fff',32:'#fff'};
+const KBHEX = {4:'#C3C9CF',6:'#B4BBC2',8:'#EE7BB0',10:'#A6ADB5',12:'#2D6CD2',14:'#98A0A8',16:'#F0B400',18:'#8B939C',20:'#7A4CC3',22:'#7E8790',24:'#2E9A55',28:'#E8782A',32:'#D5392B',36:'#6B727A',40:'#5E656D',48:'#C9A227'};
+const KBTEXT = {4:'#22262C',6:'#22262C',8:'#22262C',10:'#22262C',12:'#fff',14:'#22262C',16:'#22262C',18:'#fff',20:'#fff',22:'#fff',24:'#fff',28:'#22262C',32:'#fff',36:'#fff',40:'#fff',48:'#22262C'};
 
 const MUSCLES = {
   traps:'Trapez (Nacken)', delts:'Schultern', chest:'Brust', biceps:'Bizeps', triceps:'Trizeps',
@@ -1380,18 +1392,6 @@ const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const stepsHTML = e => e.anim.steps === false ? '' : `<div class="steps" role="group" aria-label="Positionen">${e.anim.frames.map((f, i) => `<button class="step" type="button" aria-label="Position ${i+1}: ${esc(f.label)}">${i+1}</button>`).join('')}</div>`;
 
 // rack
-const ROLE = {8:'Überkopf, Technik und Arme', 16:'Der Allrounder', 24:'Hüfte, Zug und Tragen'};
-const SCALE = {8:.92, 16:1.12, 24:1.3};
-document.getElementById('rack').innerHTML = [8,16,24].map(w => `<div class="bell">${bigBell(w, SCALE[w])}</div>`).join('');
-document.getElementById('rackInfo').innerHTML = [8,16,24].map(w => {
-  const items = EX.filter(e => e.bells.some(x => x.w === w)).map(e => {
-    const note = e.bells.find(x => x.w === w).note;
-    const later = /später|Ziel/.test(note);
-    return `<li><a href="#ex-${e.id}">${esc(e.name)}</a>${later ? ` <span class="later">(${note})</span>` : ''}</li>`;
-  }).join('');
-  return `<div><p class="role">${w} kg</p><h3>${ROLE[w]}</h3><ul>${items}</ul></div>`;
-}).join('');
-
 document.getElementById('kblegend').innerHTML = [8,16,24,'mat','band'].map(g => `<span style="display:inline-flex;align-items:center;gap:5px;margin-right:10px">${typeof g === 'number' ? kbIcon(g,14) + g + ' kg' : eqIcon(g,14) + EQ[g]}</span>`).join('');
 
 // chips
@@ -1476,21 +1476,29 @@ const PLAN_KEY = 'kb-homegym-plan-v1';
 const LOG_KEY = 'mytraining-log-v1';
 const TAB_KEY = 'mytraining-tab';
 const LOCAL = location.protocol === 'file:';
-const WEIGHTS = [8,16,24];
+const ALL_W = [4,6,8,10,12,14,16,18,20,22,24,28,32,36,40,48];
+const STD_BELLS = [8,16,24];
+const BELLS_KEY = 'mytraining-bells-v1';
 const LETTERS = 'ABCDEFG';
 const DAYS = ['Mo','Di','Mi','Do','Fr','Sa','So'];
 const MONTHS = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const WD_LONG = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
 const escA = s => String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const clone = o => JSON.parse(JSON.stringify(o));
-const defaultW = e => e.bells.length ? (e.pair ? e.bells.map(x => x.w) : [e.bells[0].w]) : [];
-const wList = a => [...new Set((Array.isArray(a) ? a : []).map(Number).filter(w => WEIGHTS.includes(w)))].sort((a, c) => a - c);
+const wList = a => [...new Set((Array.isArray(a) ? a : []).map(Number).filter(w => ALL_W.includes(w)))].sort((a, c) => a - c);
 const keyStore = key => ({
   get(){ try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch(e){ return null; } },
   set(v){ try { localStorage.setItem(key, JSON.stringify(v)); return true; } catch(e){ return false; } },
   del(){ try { localStorage.removeItem(key); } catch(e){} }
 });
-const planStore = keyStore(PLAN_KEY), logStore = keyStore(LOG_KEY);
+const planStore = keyStore(PLAN_KEY), logStore = keyStore(LOG_KEY), bellStore = keyStore(BELLS_KEY);
+
+/* ---------- my bells ---------- */
+const cleanBells = a => { const l = wList(a); return l.length ? l : null; };
+let BELLS = cleanBells(bellStore.get()) || STD_BELLS.slice();
+const nearest = w => BELLS.reduce((b, x) => { const dx = Math.abs(x - w), db = Math.abs(b - w); return dx < db || (dx === db && x < b) ? x : b; }, BELLS[0]);
+const toBells = list => [...new Set(list.map(w => BELLS.includes(w) ? w : nearest(w)))].sort((a, c) => a - c);
+const defaultW = e => e.bells.length ? toBells(e.pair ? e.bells.map(x => x.w) : [e.bells[0].w]) : [];
 
 /* ---------- plan data ---------- */
 function cleanPlan(p){
@@ -1518,10 +1526,14 @@ function cleanPlan(p){
   return {v:2, week, warm, workouts, weights};
 }
 const canon = p => JSON.stringify({...p, weights:Object.keys(p.weights).sort().map(k => [k, p.weights[k]])});
-let DEFAULT_PLAN = null;
-try { DEFAULT_PLAN = cleanPlan(JSON.parse(document.getElementById('plan-data').textContent)); } catch(e){}
-if (!DEFAULT_PLAN) DEFAULT_PLAN = {v:2, week:DAYS.map(() => ''), warm:[], workouts:[], weights:{}};
-const DEFAULT_CANON = canon(DEFAULT_PLAN);
+let RAW_DEFAULT = null;
+try { RAW_DEFAULT = JSON.parse(document.getElementById('plan-data').textContent); } catch(e){}
+function buildDefault(){
+  const d = cleanPlan(RAW_DEFAULT) || {v:2, week:DAYS.map(() => ''), warm:[], workouts:[], weights:{}};
+  for (const id of Object.keys(d.weights)) d.weights[id] = toBells(d.weights[id]);
+  return d;
+}
+let DEFAULT_PLAN = buildDefault(), DEFAULT_CANON = canon(DEFAULT_PLAN);
 let plan = cleanPlan(planStore.get()) || clone(DEFAULT_PLAN);
 let editing = false, saveOK = true, toolMsg = '';
 const isCustom = () => canon(plan) !== DEFAULT_CANON;
@@ -1546,22 +1558,68 @@ const saveLog = () => logStore.set(log);
 const showW = id => { const e = byId[id]; return e.bells.length > 0 || e.equip !== 'band'; };
 const wOf = id => plan.weights[id] || defaultW(byId[id]);
 const gearHTML = (id, size = 14) => wOf(id).map(w => gearTag(w, size)).join('') + (byId[id].equip ? gearTag(byId[id].equip, size) : '');
-const wButtons = id => WEIGHTS.map(kg => `<button type="button" class="wbtn" data-act="setw" data-ex="${id}" data-kg="${kg}" aria-pressed="${wOf(id).includes(kg)}">${kbIcon(kg, 13)}${kg}&nbsp;kg</button>`).join('');
+const wChoices = id => [...new Set([...BELLS, ...wOf(id)])].sort((a, c) => a - c);
+const wButtons = id => wChoices(id).map(kg => `<button type="button" class="wbtn" data-act="setw" data-ex="${id}" data-kg="${kg}" aria-pressed="${wOf(id).includes(kg)}">${kbIcon(kg, 13)}${kg}&nbsp;kg</button>`).join('');
 const wRow = (id, label) => showW(id) ? `<div class="wsel" role="group" aria-label="${escA(label)}"><span class="wsel-lab">${esc(label)}</span>${wButtons(id)}</div>` : '';
 function setWeight(id, kg){
   const cur = wOf(id);
   plan.weights[id] = cur.includes(kg) ? cur.filter(v => v !== kg) : [...cur, kg].sort((a, c) => a - c);
-  persist(); refreshWeights(id);
+  persist(); refreshWeights(id); renderRack();
 }
 function refreshWeights(id){
   const list = wOf(id);
   document.querySelectorAll(`.wbtn[data-ex="${id}"]`).forEach(b => b.setAttribute('aria-pressed', String(list.includes(+b.dataset.kg))));
   document.querySelectorAll(`.gear[data-ex="${id}"]`).forEach(g => { g.innerHTML = gearHTML(id); });
 }
-document.querySelectorAll('#exlist .ex').forEach(card => {
-  const id = card.id.replace(/^ex-/, ''), meta = card.querySelector('.meta');
-  if (byId[id] && meta) meta.insertAdjacentHTML('afterend', wRow(id, 'Dein Gewicht'));
-});
+function renderCardWeights(){
+  document.querySelectorAll('#exlist .ex').forEach(card => {
+    const id = card.id.replace(/^ex-/, ''), meta = card.querySelector('.meta');
+    if (!byId[id] || !meta) return;
+    const old = card.querySelector('.ex-text > .wsel'); if (old) old.remove();
+    meta.insertAdjacentHTML('afterend', wRow(id, 'Dein Gewicht'));
+  });
+}
+renderCardWeights();
+
+/* ---------- infos: my bells, rack ---------- */
+const bellSetEl = document.getElementById('bellSet'), rackEl = document.getElementById('rack'), rackInfoEl = document.getElementById('rackInfo'), totalEl = document.getElementById('bellTotal');
+let bellMsg = '';
+function renderBells(){
+  bellSetEl.innerHTML = `<h3>Meine Glocken</h3><p class="muted">Tipp die Gewichte an, die du zu Hause hast. Die App wählt dann bei jeder Übung die passende Glocke aus, und du kannst nur zwischen deinen Glocken wählen.</p>
+    <div class="bs-chips" role="group" aria-label="Meine Glocken">${ALL_W.map(w => `<button type="button" class="wbtn" data-act="bell" data-kg="${w}" aria-pressed="${BELLS.includes(w)}">${kbIcon(w, 13)}${w}&nbsp;kg</button>`).join('')}</div>
+    <p class="bs-msg" role="status">${esc(bellMsg)}</p>`;
+}
+function bellRole(i, n){
+  if (n === 1) return 'Deine Glocke für alles';
+  if (i === 0) return 'Überkopf, Technik und Arme';
+  if (i === n - 1) return n === 2 ? 'Hüfte, Beine und Zug' : 'Hüfte, Zug und Tragen';
+  return n === 3 ? 'Der Allrounder' : 'Beine und Drücken';
+}
+function renderRack(){
+  const n = BELLS.length, lo = BELLS[0], hi = BELLS[n - 1];
+  const sc = w => n === 1 ? 1.1 : .9 + .4 * (w - lo) / (hi - lo);
+  rackEl.style.setProperty('--n', n);
+  rackEl.innerHTML = BELLS.map(w => `<div class="bell">${bigBell(w, sc(w))}</div>`).join('');
+  rackInfoEl.style.setProperty('--n', Math.min(n, 4));
+  rackInfoEl.innerHTML = BELLS.map((w, i) => {
+    const items = EX.filter(e => wOf(e.id).includes(w)).map(e => `<li><a href="#ex-${e.id}">${esc(e.name)}</a></li>`).join('');
+    return `<div><p class="role">${w}&nbsp;kg</p><h3>${bellRole(i, n)}</h3>${items ? `<ul>${items}</ul>` : '<p class="muted">Noch keiner Übung zugeordnet.</p>'}</div>`;
+  }).join('');
+  const sum = BELLS.reduce((a, c) => a + c, 0);
+  totalEl.innerHTML = `${n === 1 ? 'Eine Glocke' : 'Zusammen'} ${sum}&nbsp;kg. Die Farben folgen dem Farbcode von Wettkampf-Kettlebells (8&nbsp;kg pink, 12&nbsp;kg blau, 16&nbsp;kg gelb, 20&nbsp;kg lila, 24&nbsp;kg grün, 28&nbsp;kg orange, 32&nbsp;kg rot), andere Gewichte sind grau. So siehst du bei jeder Übung auf einen Blick, welche Glocke du brauchst, egal welche Farbe deine eigenen haben.`;
+}
+function toggleBell(kg){
+  const next = BELLS.includes(kg) ? BELLS.filter(w => w !== kg) : [...BELLS, kg].sort((a, c) => a - c);
+  if (!next.length){ bellMsg = 'Mindestens eine Glocke muss ausgewählt sein.'; renderBells(); return; }
+  const wasDefault = !isCustom();
+  BELLS = next; bellStore.set(BELLS); bellMsg = '';
+  DEFAULT_PLAN = buildDefault(); DEFAULT_CANON = canon(DEFAULT_PLAN);
+  if (wasDefault) plan = clone(DEFAULT_PLAN);
+  else for (const id of Object.keys(plan.weights)) plan.weights[id] = toBells(plan.weights[id]);
+  persist(); renderBells(); renderRack(); renderPlan(); renderCardWeights();
+  const b = bellSetEl.querySelector(`[data-kg="${kg}"]`); if (b) b.focus();
+}
+renderBells(); renderRack();
 
 /* ---------- plan rendering ---------- */
 function labels(items){
@@ -1636,7 +1694,7 @@ function renderTools(){
     : 'Standardplan');
   toolsEl.innerHTML = `<button type="button" class="tbtn" data-act="edit" aria-pressed="${editing}">${editing ? 'Fertig' : 'Plan bearbeiten'}</button><span class="tstat" role="status">${stat}</span>` +
     `<span class="tacts">${custom && LOCAL ? `<button type="button" class="tlink" data-act="file">Als Datei sichern</button>` : ''}` +
-    `<button type="button" class="tlink" data-act="export">Exportieren</button><button type="button" class="tlink" data-act="import">Importieren</button>` +
+    `<button type="button" class="tlink" data-act="share">Plan teilen</button><button type="button" class="tlink" data-act="export">Daten sichern</button><button type="button" class="tlink" data-act="import">Importieren</button>` +
     `${custom ? `<button type="button" class="tlink" data-act="reset">Standardplan wiederherstellen</button>` : ''}</span>`;
 }
 function renderWeek(){
@@ -1691,13 +1749,11 @@ function saveFile(){
 /* ---------- export / import: plan and calendar ---------- */
 const dataFile = document.getElementById('dataFile');
 function say(msg){ toolMsg = msg; renderTools(); const c = document.getElementById('calMsg'); if (c) c.textContent = msg; }
-function exportData(){
-  const data = JSON.stringify({app:'mytraining', v:2, exported:new Date().toISOString(), plan, log}, null, 1);
-  const name = 'mytraining-daten.json';
+function sendFile(name, data, title, okMsg){
   try {
     const file = new File([data], name, {type:'application/json'});
     if (navigator.canShare && navigator.share && navigator.canShare({files:[file]})){
-      navigator.share({files:[file], title:'mytraining: Plan und Kalender'}).then(() => say('Plan und Kalender exportiert.')).catch(() => {});
+      navigator.share({files:[file], title}).then(() => say(okMsg)).catch(() => {});
       return;
     }
   } catch(e){}
@@ -1705,7 +1761,17 @@ function exportData(){
   const a = document.createElement('a'); a.href = url; a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
-  say('Plan und Kalender als „' + name + '“ gespeichert.');
+  say(okMsg + ' Datei: „' + name + '“.');
+}
+function exportData(kind){
+  const exported = new Date().toISOString();
+  if (kind === 'plan'){
+    sendFile('mytraining-plan.json', JSON.stringify({app:'mytraining', v:3, kind:'plan', exported, plan}, null, 1),
+      'mytraining: Trainingsplan', 'Plan geteilt, ohne Kalender.');
+  } else {
+    sendFile('mytraining-sicherung.json', JSON.stringify({app:'mytraining', v:3, kind:'backup', exported, plan, log, bells:BELLS}, null, 1),
+      'mytraining: Sicherung', 'Plan, Gewichte, Glocken und Kalender gesichert.');
+  }
 }
 function importData(f){
   if (!f) return;
@@ -1713,14 +1779,18 @@ function importData(f){
     let j = null; try { j = JSON.parse(txt); } catch(e){}
     const p = j && cleanPlan(j.plan ? j.plan : j);
     const l = j && j.log ? cleanLog(j.log) : null;
+    const b = j && j.kind === 'backup' ? cleanBells(j.bells) : null;
     if (!p && !l){ say('Die Datei enthält keinen Plan und keinen Kalender von mytraining.'); return; }
-    const parts = [p ? 'den Plan' : '', l ? 'die Kalendereinträge' : ''].filter(Boolean).join(' und ');
-    if (!confirm(`${parts[0].toUpperCase() + parts.slice(1)} aus der Datei übernehmen? Dein Plan auf diesem Gerät wird ersetzt, Kalendereinträge werden ergänzt.`)) return;
-    if (p){ plan = p; persist(); }
+    const parts = [p ? 'den Plan' : '', l ? 'die Kalendereinträge' : '', b ? 'deine Glocken' : ''].filter(Boolean);
+    const list = parts.length > 1 ? parts.slice(0, -1).join(', ') + ' und ' + parts[parts.length - 1] : parts[0];
+    const q = `${list[0].toUpperCase() + list.slice(1)} aus der Datei übernehmen?` + (p ? ' Dein Plan auf diesem Gerät wird ersetzt.' : '') + (l ? ' Kalendereinträge werden ergänzt.' : '');
+    if (!confirm(q)) return;
+    if (b){ BELLS = b; bellStore.set(BELLS); DEFAULT_PLAN = buildDefault(); DEFAULT_CANON = canon(DEFAULT_PLAN); }
+    if (p){ plan = p; for (const id of Object.keys(plan.weights)) plan.weights[id] = toBells(plan.weights[id]); persist(); }
     if (l){ log = Object.assign({}, log, l); saveLog(); }
-    renderPlan(); renderCal();
-    document.querySelectorAll('#exlist .ex').forEach(card => refreshWeights(card.id.replace(/^ex-/, '')));
-    say(p && l ? 'Plan und Kalender importiert.' : p ? 'Plan importiert.' : 'Kalender importiert.');
+    renderBells(); renderRack(); renderPlan(); renderCal(); renderCardWeights();
+    const done = [p ? 'Plan' : '', l ? 'Kalender' : '', b ? 'Glocken' : ''].filter(Boolean);
+    say((done.length > 1 ? done.slice(0, -1).join(', ') + ' und ' + done[done.length - 1] : done[0]) + ' importiert.');
   }).catch(() => say('Die Datei konnte nicht gelesen werden.'));
 }
 dataFile.addEventListener('change', () => { importData(dataFile.files && dataFile.files[0]); dataFile.value = ''; });
@@ -1737,7 +1807,7 @@ planEl.addEventListener('click', ev => {
   if (act === 'reset'){
     if (!confirm('Alle Änderungen am Plan und an den Gewichten verwerfen und den Standardplan wiederherstellen?')) return;
     plan = clone(DEFAULT_PLAN); persist(); renderPlan();
-    document.querySelectorAll('#exlist .ex').forEach(card => refreshWeights(card.id.replace(/^ex-/, '')));
+    renderCardWeights(); renderRack();
     focusSel('[data-act="edit"]'); return;
   }
   if (act === 'addw'){
@@ -1877,7 +1947,9 @@ document.addEventListener('click', ev => {
   const bt = ev.target.closest('[data-act]'); if (!bt) return;
   const act = bt.dataset.act;
   if (act === 'setw'){ setWeight(bt.dataset.ex, +bt.dataset.kg); }
-  else if (act === 'export'){ exportData(); }
+  else if (act === 'export'){ exportData('backup'); }
+  else if (act === 'share'){ exportData('plan'); }
+  else if (act === 'bell'){ toggleBell(+bt.dataset.kg); }
   else if (act === 'import'){ dataFile.click(); }
   else if (act === 'reload'){ location.reload(); }
   else if (act === 'cal-prev'){ calM--; if (calM < 0){ calM = 11; calY--; } renderCal(); }
