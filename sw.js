@@ -1,6 +1,6 @@
 // mytraining – offline cache. Serves the saved copy first and refreshes it in the background,
 // so a new version shows up the next time the app is opened.
-const CACHE = 'mytraining-v1';
+const CACHE = 'mytraining-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -13,7 +13,9 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE)
+    .then(c => c.addAll(ASSETS.map(u => new Request(u, {cache: 'reload'}))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {

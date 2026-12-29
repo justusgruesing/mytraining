@@ -283,8 +283,70 @@ footer p{max-width:72ch}
   .ex{grid-template-columns:1fr;grid-template-areas:"name" "fig" "body" "text"}
   .ex-body svg{max-width:220px}
 }
+/* ---------- app shell: tabs ---------- */
+.tabpanel[hidden]{display:none}
+.tabpanel > section:first-child{margin-top:32px}
+@media (display-mode: standalone){ .tabpanel > section:first-child{margin-top:18px} }
+.ex{scroll-margin-top:84px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;gap:4px;background:color-mix(in srgb, var(--paper) 94%, transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--rule);padding:6px max(10px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left))}
+.tabbar a{flex:1;max-width:140px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:3px 2px;text-decoration:none;color:var(--iron-2);font:600 11.5px/1.1 var(--text);border-radius:10px}
+.tabbar .ti{display:grid;place-items:center;width:52px;height:30px;border-radius:999px}
+.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a[aria-current="page"]{color:var(--iron)}
+.tabbar a[aria-current="page"] .ti{background:var(--chalk)}
+.tabbar a[aria-current="page"] svg{stroke-width:2.2}
+.tabbar a:focus-visible{outline:2px solid var(--iron);outline-offset:-2px}
+.update{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:21;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:560px;margin:0 auto;background:var(--iron);color:var(--paper);border-radius:10px;padding:9px 10px 9px 16px;font-size:15px}
+.update[hidden]{display:none}
+.update .tbtn{border-color:var(--paper);color:var(--paper);padding:8px 14px}
+
+/* ---------- weights per exercise ---------- */
+.gear{display:contents}
+.wsel{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:12px 0 2px}
+.wsel-lab{font-size:13.5px;color:var(--iron-2);margin-right:4px}
+.xp .wsel{margin:0 0 12px}
+
+/* ---------- calendar ---------- */
+.cal-intro{max-width:68ch;color:var(--iron-2);margin:0 0 18px}
+.cal{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:14px 14px 16px;max-width:640px}
+.cal-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.cal-head h3{flex:1;text-align:center;margin:0;font-size:21px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal-grid .wd{font-size:12.5px;font-weight:600;color:var(--iron-2);text-align:center;padding-bottom:2px}
+.cd{min-height:48px;border:1.5px solid transparent;border-radius:9px;background:var(--chalk);color:var(--iron);font:600 14px/1 var(--text);cursor:pointer;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.cd.empty{background:transparent;cursor:default}
+.cd .dn{font-size:13.5px}
+.cd .pk{font-family:var(--display);font-weight:800;font-size:17px;line-height:1;color:#B9BEB6}
+.cd .dk{font-family:var(--display);font-weight:800;font-size:19px;line-height:1}
+.cd.done{background:var(--iron);color:var(--paper)}
+.cd.today{border-color:var(--iron)}
+.cd.done.today{box-shadow:inset 0 0 0 2px var(--paper)}
+.cd.future .dn{color:var(--iron-2)}
+.cd:focus-visible{outline:2px solid var(--muscle);outline-offset:2px}
+.cal-stats{max-width:640px;margin-top:14px;font-size:15.5px}
+.cal-stats p{margin:0 0 6px}
+.cs-row{display:inline-flex;flex-wrap:wrap;gap:4px 12px;margin-left:12px}
+.cs-k{display:inline-flex;align-items:center;gap:5px}
+.cs-k .key,.sh-opt .key{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;background:var(--iron);color:var(--paper);font:800 14px/1 var(--display);flex:none}
+.cal-tools{display:flex;gap:6px 18px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.cal-msg{font-size:14.5px;color:var(--iron-2)}
+
+/* ---------- day sheet ---------- */
+.sheet{border:0;padding:0;border-radius:14px;width:min(440px, calc(100vw - 24px));max-width:100%;background:var(--paper);color:var(--iron);box-shadow:0 18px 50px rgba(20,24,30,.28)}
+.sheet::backdrop{background:rgba(20,24,30,.45)}
+@media (max-width: 600px){ .sheet{margin:auto 0 0;width:100%;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom)} }
+.sh-in{padding:18px 18px 16px}
+.sh-in h3{margin:0 0 2px;font-size:21px}
+.sh-sub{margin:0 0 14px;color:var(--iron-2);font-size:15px}
+.sh-opts{display:flex;flex-direction:column;gap:8px}
+.sh-opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:11px 14px;border:1.5px solid var(--rule);border-radius:10px;background:var(--chalk);color:var(--iron);font:600 16px/1.25 var(--text);cursor:pointer}
+.sh-opt .key{width:30px;height:30px;font-size:19px;border-radius:7px}
+.sh-opt small{display:block;font-weight:500;font-size:13px;color:var(--iron-2);margin-top:2px}
+.sh-opt.on{border-color:var(--iron);background:var(--paper)}
+.sh-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
+
 /* ---------- app: safe areas, touch ---------- */
-body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 button,select,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media (display-mode: standalone){ header{padding-top:28px} }
 @media (pointer: coarse){
@@ -301,11 +363,65 @@ button,select,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:tr
 </style>
 </head>
 <body>
-
+<main id="app">
+<div class="tabpanel" id="tab-plan" data-tab="plan">
+<section class="wrap" id="plan">
+  <h2 id="planTitle">Trainingsplan: 3 Workouts pro Woche</h2>
+  <p class="plan-intro">Der Standardplan hat drei Ganzkörper-Workouts mit unterschiedlichem Schwerpunkt. Jedes trainiert Beine und Hüfte, Oberkörper und Rumpf, jeweils mit anderen Hauptübungen. Zwischen zwei Workouts liegt mindestens ein Ruhetag. Tipp auf eine Übung, um Animation, Muskelkarte und Hinweise aufzuklappen; dort stellst du auch dein Gewicht ein.</p>
+  <div class="plan-tools" id="planTools"></div>
+  <p class="edit-hint" id="editHint" hidden>Über das Auswahlfeld tauschst du eine Übung aus, die Glocken wählst du per Tipp, mit den Pfeilen änderst du die Reihenfolge. Ein Gewicht gilt für die Übung überall, im Plan und in der Übungsliste. „Supersatz mit der vorigen“ verbindet zwei Übungen zu a und b. Im Wochenstreifen legst du fest, an welchem Tag welches Workout dran ist. Jede Änderung wird sofort auf diesem Gerät gespeichert. Mit „Exportieren“ und „Importieren“ nimmst du Plan und Kalender auf ein anderes Gerät mit, zum Beispiel vom iPhone aufs iPad.</p>
+  <div class="week" id="week" aria-label="Wochenrhythmus"></div>
+  <div class="warm" id="warm"></div>
+  <div class="plan" id="planTables"></div>
+  <p class="plannote">Zahlen mit a und b sind Supersätze: ein Satz a, direkt danach ein Satz b, dann erst die Pause. Starte jeden Wiederholungsbereich am unteren Ende. Bei Übungen „pro Seite“ beginnst du mit der schwächeren Seite. Die Bandübungen gehen von einem langen Loop-Band aus. Für Face Pull und Latzug brauchst du einen sicheren Befestigungspunkt, zum Beispiel einen Türanker.</p>
+  <div class="phases">
+    <div>
+      <h3>Woche 1–2: Einstieg</h3>
+      <p>Alle Übungen mit 2 Sätzen und am unteren Ende der Wiederholungen. Statt Swings machst du Kreuzheben mit 24&nbsp;kg (3 × 10) und übst den Swing mit der 16 (3 × 10). Den Finisher lässt du weg, bis der normale Swing sitzt; der Gorilla Swing hilft dir, den Hüftimpuls dafür zu lernen. Den Get-up lernst du erst ohne Gewicht.</p>
+    </div>
+    <div>
+      <h3>Woche 3–8: Aufbau</h3>
+      <p>Der Plan wie oben. Schaffst du in allen Sätzen sauber die obere Wiederholungszahl, gehst du zur nächsten Glocke oder zur schwereren Variante. Notier dir Gewicht und Wiederholungen nach jedem Workout.</p>
+    </div>
+    <div>
+      <h3>Woche 9: Entlastung</h3>
+      <p>Gleiche Übungen und Gewichte, aber nur die Hälfte der Sätze. Danach startest du den nächsten Block mit den Gewichten und Varianten aus Woche 8.</p>
+    </div>
+  </div>
+</section>
+</div>
+<div class="tabpanel" id="tab-kalender" data-tab="kalender" hidden>
+<section class="wrap" id="kalender">
+  <h2>Trainingskalender</h2>
+  <p class="cal-intro">Tipp auf einen Tag, um ein Training einzutragen, und wähl aus, welches Workout du gemacht hast. Die hellen Buchstaben zeigen, welches Workout laut Wochenplan dran ist.</p>
+  <div class="cal" id="cal"></div>
+  <div class="cal-stats" id="calStats"></div>
+  <div class="cal-tools"><button type="button" class="tlink" data-act="export">Exportieren</button><button type="button" class="tlink" data-act="import">Importieren</button><span class="cal-msg" id="calMsg" role="status"></span></div>
+</section>
+</div>
+<div class="tabpanel" id="tab-uebungen" data-tab="uebungen" hidden>
+<section id="uebungen">
+  <div class="wrap">
+    <h2>33 Übungen für den ganzen Körper</h2>
+    <p class="muted" style="max-width:68ch">24 Kettlebell-Übungen, dazu vier Übungen auf der Matte und fünf mit dem Widerstandsband. Jede Figur zeigt den Ablauf schematisch, meist von der Seite: Die dir zugewandte Körperseite ist dunkel, die abgewandte hell. Mit den Nummern springst du zu einzelnen Positionen. Rechts siehst du, welche Muskeln arbeiten. Unter „Dein Gewicht“ stellst du ein, mit welcher Glocke du die Übung machst; das gilt auch im Trainingsplan.</p>
+  </div>
+  <div class="filterbar">
+    <div class="wrap">
+      <div class="chips" role="group" aria-label="Nach Muskelgruppe filtern" id="chips"></div>
+      <div class="legend">
+        <span><span class="sw" style="background:var(--muscle)"></span>Hauptmuskeln</span>
+        <span><span class="sw" style="background:var(--muscle-soft)"></span>unterstützend</span>
+        <span id="kblegend"></span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap" id="exlist"></div>
+</section>
+</div>
+<div class="tabpanel" id="tab-infos" data-tab="infos" hidden>
 <header class="wrap">
   <h1>mytraining</h1>
   <p class="lede">Deine drei Glocken mit 8, 16 und 24&nbsp;kg, eine Matte und ein Widerstandsband: Damit trainierst du zu Hause den ganzen Körper. Hier steht, welche Glocke wofür ist, wie 33 Übungen ablaufen und welche Muskeln sie treffen, und wie du drei Workouts pro Woche aufbaust.</p>
-  <nav class="toc" aria-label="Seiteninhalt"><a href="#glocken">Deine Glocken</a><a href="#uebungen">Übungen</a><a href="#plan">Trainingsplan</a><a href="#steigern">Steigern</a></nav>
 
   <div class="rack" id="rack" aria-hidden="true"></div>
   <div class="floor"></div>
@@ -336,49 +452,6 @@ button,select,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:tr
   </div>
 </section>
 
-<section id="uebungen">
-  <div class="wrap">
-    <h2>33 Übungen für den ganzen Körper</h2>
-    <p class="muted" style="max-width:68ch">24 Kettlebell-Übungen, dazu vier Übungen auf der Matte und fünf mit dem Widerstandsband. Jede Figur zeigt den Ablauf schematisch, meist von der Seite: Die dir zugewandte Körperseite ist dunkel, die abgewandte hell. Mit den Nummern springst du zu einzelnen Positionen. Rechts siehst du, welche Muskeln arbeiten.</p>
-  </div>
-  <div class="filterbar">
-    <div class="wrap">
-      <div class="chips" role="group" aria-label="Nach Muskelgruppe filtern" id="chips"></div>
-      <div class="legend">
-        <span><span class="sw" style="background:var(--muscle)"></span>Hauptmuskeln</span>
-        <span><span class="sw" style="background:var(--muscle-soft)"></span>unterstützend</span>
-        <span id="kblegend"></span>
-      </div>
-    </div>
-  </div>
-  <div class="wrap" id="exlist"></div>
-</section>
-
-<section class="wrap" id="plan">
-  <h2 id="planTitle">Trainingsplan: 3 Workouts pro Woche</h2>
-  <p class="plan-intro">Der Standardplan hat drei Ganzkörper-Workouts mit unterschiedlichem Schwerpunkt. Jedes trainiert Beine und Hüfte, Oberkörper und Rumpf, jeweils mit anderen Hauptübungen. Zwischen zwei Workouts liegt mindestens ein Ruhetag. Tipp auf eine Übung, um Animation, Muskelkarte und Hinweise aufzuklappen.</p>
-  <div class="plan-tools" id="planTools"></div>
-  <p class="edit-hint" id="editHint" hidden>Über das Auswahlfeld tauschst du eine Übung aus, die Glocken wählst du per Klick, mit den Pfeilen änderst du die Reihenfolge. „Supersatz mit der vorigen“ verbindet zwei Übungen zu a und b. Im Wochenstreifen legst du fest, an welchem Tag welches Workout dran ist. Jede Änderung wird sofort auf diesem Gerät gespeichert. Mit „Plan exportieren“ und „Plan importieren“ nimmst du deinen Plan auf ein anderes Gerät mit, zum Beispiel vom iPhone aufs iPad.</p>
-  <div class="week" id="week" aria-label="Wochenrhythmus"></div>
-  <div class="warm" id="warm"></div>
-  <div class="plan" id="planTables"></div>
-  <p class="plannote">Zahlen mit a und b sind Supersätze: ein Satz a, direkt danach ein Satz b, dann erst die Pause. Starte jeden Wiederholungsbereich am unteren Ende. Bei Übungen „pro Seite“ beginnst du mit der schwächeren Seite. Die Bandübungen gehen von einem langen Loop-Band aus. Für Face Pull und Latzug brauchst du einen sicheren Befestigungspunkt, zum Beispiel einen Türanker.</p>
-  <div class="phases">
-    <div>
-      <h3>Woche 1–2: Einstieg</h3>
-      <p>Alle Übungen mit 2 Sätzen und am unteren Ende der Wiederholungen. Statt Swings machst du Kreuzheben mit 24&nbsp;kg (3 × 10) und übst den Swing mit der 16 (3 × 10). Den Finisher lässt du weg, bis der normale Swing sitzt; der Gorilla Swing hilft dir, den Hüftimpuls dafür zu lernen. Den Get-up lernst du erst ohne Gewicht.</p>
-    </div>
-    <div>
-      <h3>Woche 3–8: Aufbau</h3>
-      <p>Der Plan wie oben. Schaffst du in allen Sätzen sauber die obere Wiederholungszahl, gehst du zur nächsten Glocke oder zur schwereren Variante. Notier dir Gewicht und Wiederholungen nach jedem Workout.</p>
-    </div>
-    <div>
-      <h3>Woche 9: Entlastung</h3>
-      <p>Gleiche Übungen und Gewichte, aber nur die Hälfte der Sätze. Danach startest du den nächsten Block mit den Gewichten und Varianten aus Woche 8.</p>
-    </div>
-  </div>
-</section>
-
 <section class="wrap" id="steigern">
   <div class="prog">
     <div>
@@ -405,6 +478,12 @@ button,select,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:tr
 <footer class="wrap">
   <p>Die Seite ersetzt keine Trainerstunde. Filme dich bei neuen Übungen mit dem Handy und vergleiche deine Haltung mit den Figuren. Bei Schmerz, der sich nicht wie Muskelarbeit anfühlt, brich die Übung ab. Die Figuren sind vereinfacht: Bewegungen, die aus der Bildebene herausgehen, sind verkürzt dargestellt.</p>
 </footer>
+</div>
+</main>
+<dialog class="sheet" id="daySheet" aria-labelledby="sheetTitle"></dialog>
+<input type="file" id="dataFile" accept=".json,application/json" hidden>
+<div class="update" id="updateBar" role="status" hidden><span>mytraining wurde aktualisiert.</span><button type="button" class="tbtn" data-act="reload">Neu laden</button></div>
+<nav class="tabbar" aria-label="Bereiche"><a href="#plan" data-tab="plan" aria-current="page"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.2"/><path d="M9.5 4h5M8.5 10h7M8.5 14h7M8.5 18h4"/></svg></span><span>Plan</span></a><a href="#kalender" data-tab="kalender"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.5h2M14 14.5h2"/></svg></span><span>Kalender</span></a><a href="#uebungen" data-tab="uebungen"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 10 8.1 6.8C7.9 5.3 8.7 4.2 10.2 4.2h3.6c1.5 0 2.3 1.1 2.1 2.6L15.4 10"/><circle cx="12" cy="14.6" r="5.9"/></svg></span><span>Übungen</span></a><a href="#infos" data-tab="infos"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.6M12 7.7v.1"/></svg></span><span>Infos</span></a></nav>
 
 <script type="application/json" id="plan-data">{"v":1,"week":["A","","B","","C","",""],"warm":[{"id":"halo","w":[8],"dose":"2 × 5 pro Richtung"},{"id":"pullapart","w":[],"dose":"1 × 15"},{"id":"deadlift","w":[16],"dose":"1 × 10 locker"},{"id":"goblet","w":[16],"dose":"30 s unten halten"},{"id":"pushup","w":[],"dose":"1 × 5"}],"workouts":[{"key":"A","title":"Hüfte und Drücken","time":"ca. 55 Minuten","items":[{"id":"swing","w":[24],"dose":"5 × 10","pause":"30–60 s"},{"id":"goblet","w":[16],"dose":"4 × 8–12","pause":"90 s"},{"id":"floorpress","w":[16],"dose":"3 × 8–10 / Seite"},{"id":"row","w":[24],"dose":"3 × 8–12 / Seite","pause":"60 s","ss":true},{"id":"thruster","w":[8],"dose":"3 × 6–8 / Seite"},{"id":"bandpulldown","w":[],"dose":"3 × 10–15","pause":"60 s","ss":true},{"id":"facepull","w":[],"dose":"3 × 15"},{"id":"deadbug","w":[],"dose":"3 × 8 / Seite","pause":"45 s","ss":true}]},{"key":"B","title":"Technik und Schultern","time":"ca. 55 Minuten","items":[{"id":"tgu","w":[8],"dose":"5 × 1 / Seite","pause":"nach Bedarf"},{"id":"windmill","w":[8],"dose":"2 × 5 / Seite","pause":"45 s"},{"id":"clean","w":[16],"dose":"4 × 5 / Seite","pause":"60 s"},{"id":"press","w":[8],"dose":"3 × 8–12 / Seite"},{"id":"gorillarow","w":[16,24],"dose":"3 × 8 / Seite","pause":"60 s","ss":true},{"id":"crosslunge","w":[16],"dose":"3 × 8 / Seite","pause":"60 s"},{"id":"uprightrow","w":[16],"dose":"3 × 10–12"},{"id":"woodchop","w":[8],"dose":"3 × 8 / Seite","pause":"45 s","ss":true}]},{"key":"C","title":"Zug, Rumpf und Kondition","time":"ca. 60 Minuten","items":[{"id":"sldl","w":[16],"dose":"3 × 8 / Seite","pause":"60 s"},{"id":"gorillaswing","w":[16],"dose":"3 × 15","pause":"60 s"},{"id":"pushup","w":[],"dose":"3 × 8–15"},{"id":"pullover","w":[8],"dose":"3 × 12","ss":true},{"id":"pronepulldown","w":[],"dose":"3 × 10–12, 2 s halten","pause":"60 s","ss":true},{"id":"curl","w":[8],"dose":"2 × 12"},{"id":"triceps","w":[8],"dose":"2 × 12","pause":"60 s","ss":true},{"id":"carry","w":[24],"dose":"3 × 40 s / Seite","pause":"60 s"},{"id":"situp","w":[],"dose":"3 × 12–15"},{"id":"russiantwist","w":[8],"dose":"3 × 10 / Seite","pause":"45 s","ss":true},{"id":"americanswing","w":[16],"dose":"Finisher: 6–10 Minuten lang zu Beginn jeder Minute 10 American Swings","pause":"Rest der Minute"}]}]}</script>
 <script>
@@ -1392,24 +1471,39 @@ document.getElementById('laterBells').innerHTML = [
   [16,'<b>Eine zweite 16 kg</b> für Übungen mit zwei Glocken, etwa Doppel-Frontkniebeuge und Doppel-Press.']
 ].map(([w, t]) => `<div>${kbIcon(w,26)}<span>${t}</span></div>`).join('');
 
-/* ================= plan: expandable + editable ================= */
+/* ================= app: tabs, plan, weights, calendar ================= */
 const PLAN_KEY = 'kb-homegym-plan-v1';
+const LOG_KEY = 'mytraining-log-v1';
+const TAB_KEY = 'mytraining-tab';
 const LOCAL = location.protocol === 'file:';
 const WEIGHTS = [8,16,24];
 const LETTERS = 'ABCDEFG';
 const DAYS = ['Mo','Di','Mi','Do','Fr','Sa','So'];
+const MONTHS = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const WD_LONG = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
 const escA = s => String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const clone = o => JSON.parse(JSON.stringify(o));
 const defaultW = e => e.bells.length ? (e.pair ? e.bells.map(x => x.w) : [e.bells[0].w]) : [];
+const wList = a => [...new Set((Array.isArray(a) ? a : []).map(Number).filter(w => WEIGHTS.includes(w)))].sort((a, c) => a - c);
+const keyStore = key => ({
+  get(){ try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch(e){ return null; } },
+  set(v){ try { localStorage.setItem(key, JSON.stringify(v)); return true; } catch(e){ return false; } },
+  del(){ try { localStorage.removeItem(key); } catch(e){} }
+});
+const planStore = keyStore(PLAN_KEY), logStore = keyStore(LOG_KEY);
 
+/* ---------- plan data ---------- */
 function cleanPlan(p){
   if (!p || typeof p !== 'object' || !Array.isArray(p.workouts)) return null;
   const str = v => typeof v === 'string' ? v.slice(0, 160) : '';
-  const item = (x, warm) => x && byId[x.id] ? {
-    id:x.id,
-    w:[...new Set((Array.isArray(x.w) ? x.w : []).map(Number).filter(w => WEIGHTS.includes(w)))].sort((a, c) => a - c),
-    dose:str(x.dose), pause:warm ? '' : str(x.pause), ss:!warm && x.ss === true
-  } : null;
+  const weights = {};
+  if (p.weights && typeof p.weights === 'object')
+    for (const [id, a] of Object.entries(p.weights)) if (byId[id]) weights[id] = wList(a);
+  const item = (x, warm) => {
+    if (!x || !byId[x.id]) return null;
+    if (Array.isArray(x.w) && !(x.id in weights)) weights[x.id] = wList(x.w);   // older plans kept weights per row
+    return {id:x.id, dose:str(x.dose), pause:warm ? '' : str(x.pause), ss:!warm && x.ss === true};
+  };
   const used = new Set();
   const workouts = p.workouts.slice(0, LETTERS.length).map(w => {
     const ok = w && typeof w.key === 'string' && w.key.length === 1 && LETTERS.includes(w.key) && !used.has(w.key);
@@ -1421,27 +1515,55 @@ function cleanPlan(p){
   });
   const week = DAYS.map((d, i) => { const k = Array.isArray(p.week) ? p.week[i] : ''; return used.has(k) ? k : ''; });
   const warm = (Array.isArray(p.warm) ? p.warm : []).map(x => item(x, true)).filter(Boolean);
-  return {v:1, week, warm, workouts};
+  return {v:2, week, warm, workouts, weights};
 }
-const store = {
-  get(){ try { return JSON.parse(localStorage.getItem(PLAN_KEY) || 'null'); } catch(e){ return null; } },
-  set(v){ try { localStorage.setItem(PLAN_KEY, JSON.stringify(v)); return true; } catch(e){ return false; } },
-  del(){ try { localStorage.removeItem(PLAN_KEY); } catch(e){} }
-};
+const canon = p => JSON.stringify({...p, weights:Object.keys(p.weights).sort().map(k => [k, p.weights[k]])});
 let DEFAULT_PLAN = null;
 try { DEFAULT_PLAN = cleanPlan(JSON.parse(document.getElementById('plan-data').textContent)); } catch(e){}
-if (!DEFAULT_PLAN) DEFAULT_PLAN = {v:1, week:DAYS.map(() => ''), warm:[], workouts:[]};
-const DEFAULT_JSON = JSON.stringify(DEFAULT_PLAN);
-let plan = cleanPlan(store.get()) || clone(DEFAULT_PLAN);
+if (!DEFAULT_PLAN) DEFAULT_PLAN = {v:2, week:DAYS.map(() => ''), warm:[], workouts:[], weights:{}};
+const DEFAULT_CANON = canon(DEFAULT_PLAN);
+let plan = cleanPlan(planStore.get()) || clone(DEFAULT_PLAN);
 let editing = false, saveOK = true, toolMsg = '';
-const isCustom = () => JSON.stringify(plan) !== DEFAULT_JSON;
-if (!isCustom()) store.del();
+const isCustom = () => canon(plan) !== DEFAULT_CANON;
+if (!isCustom()) planStore.del();
 function persist(){
-  if (isCustom()) saveOK = store.set(plan); else { store.del(); saveOK = true; }
+  if (isCustom()) saveOK = planStore.set(plan); else { planStore.del(); saveOK = true; }
   toolMsg = '';
   renderTools();
 }
 
+/* ---------- calendar data ---------- */
+function cleanLog(l){
+  if (!l || typeof l !== 'object') return {};
+  const out = {};
+  for (const [d, k] of Object.entries(l)) if (/^\d{4}-\d{2}-\d{2}$/.test(d) && typeof k === 'string' && /^[A-G+]$/.test(k)) out[d] = k;
+  return out;
+}
+let log = cleanLog(logStore.get());
+const saveLog = () => logStore.set(log);
+
+/* ---------- weights per exercise ---------- */
+const showW = id => { const e = byId[id]; return e.bells.length > 0 || e.equip !== 'band'; };
+const wOf = id => plan.weights[id] || defaultW(byId[id]);
+const gearHTML = (id, size = 14) => wOf(id).map(w => gearTag(w, size)).join('') + (byId[id].equip ? gearTag(byId[id].equip, size) : '');
+const wButtons = id => WEIGHTS.map(kg => `<button type="button" class="wbtn" data-act="setw" data-ex="${id}" data-kg="${kg}" aria-pressed="${wOf(id).includes(kg)}">${kbIcon(kg, 13)}${kg}&nbsp;kg</button>`).join('');
+const wRow = (id, label) => showW(id) ? `<div class="wsel" role="group" aria-label="${escA(label)}"><span class="wsel-lab">${esc(label)}</span>${wButtons(id)}</div>` : '';
+function setWeight(id, kg){
+  const cur = wOf(id);
+  plan.weights[id] = cur.includes(kg) ? cur.filter(v => v !== kg) : [...cur, kg].sort((a, c) => a - c);
+  persist(); refreshWeights(id);
+}
+function refreshWeights(id){
+  const list = wOf(id);
+  document.querySelectorAll(`.wbtn[data-ex="${id}"]`).forEach(b => b.setAttribute('aria-pressed', String(list.includes(+b.dataset.kg))));
+  document.querySelectorAll(`.gear[data-ex="${id}"]`).forEach(g => { g.innerHTML = gearHTML(id); });
+}
+document.querySelectorAll('#exlist .ex').forEach(card => {
+  const id = card.id.replace(/^ex-/, ''), meta = card.querySelector('.meta');
+  if (byId[id] && meta) meta.insertAdjacentHTML('afterend', wRow(id, 'Dein Gewicht'));
+});
+
+/* ---------- plan rendering ---------- */
 function labels(items){
   const out = []; let n = 0, grp = [];
   const flush = () => { grp.forEach((i, k) => { out[i] = grp.length > 1 ? n + 'abcdefghij'[k] : String(n); }); grp = []; };
@@ -1449,20 +1571,20 @@ function labels(items){
   flush();
   return out;
 }
-
 const ICON = {
   chev:'<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 L6 8 L9.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   up:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10 V2.5 M2.5 6 L6 2.5 L9.5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   down:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2 V9.5 M2.5 6 L6 9.5 L9.5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  del:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3 L9 9 M9 3 L3 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
+  del:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3 L9 9 M9 3 L3 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+  left:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 L4 6 L7.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  right:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 L8 6 L4.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
-const itemGear = (x, size = 14) => x.w.map(w => gearTag(w, size)).join('') + (byId[x.id].equip ? gearTag(byId[x.id].equip, size) : '');
 const exOptions = sel => GROUP_ORDER.map(gid => `<optgroup label="${escA(GROUPS.find(g => g.id === gid).name)}">${
   EX.filter(e => e.group === gid).map(e => `<option value="${e.id}"${e.id === sel ? ' selected' : ''}>${esc(e.name)}${e.equip ? ' (' + EQ[e.equip] + ')' : ''}</option>`).join('')}</optgroup>`).join('');
 
 function viewItem(x, lab){
   const e = byId[x.id];
-  return `<li><details class="pi" data-ex="${x.id}"><summary>${lab != null ? `<span class="n">${lab}</span>` : ''}<span class="pt"><span class="nm">${esc(e.name)}</span><span class="pm">${itemGear(x)}${x.dose ? `<span class="dz">${esc(x.dose)}</span>` : ''}${x.pause ? `<span class="pz">Pause ${esc(x.pause)}</span>` : ''}</span></span>${ICON.chev}</summary><div class="xp"></div></details></li>`;
+  return `<li><details class="pi" data-ex="${x.id}"><summary>${lab != null ? `<span class="n">${lab}</span>` : ''}<span class="pt"><span class="nm">${esc(e.name)}</span><span class="pm"><span class="gear" data-ex="${x.id}">${gearHTML(x.id)}</span>${x.dose ? `<span class="dz">${esc(x.dose)}</span>` : ''}${x.pause ? `<span class="pz">Pause ${esc(x.pause)}</span>` : ''}</span></span>${ICON.chev}</summary><div class="xp"></div></details></li>`;
 }
 function panelHTML(e){
   const primN = e.prim.map(m => MUSCLES[m]).join(', '), secN = e.sec.map(m => MUSCLES[m]).join(', ');
@@ -1470,7 +1592,7 @@ function panelHTML(e){
     <div class="xp-fig"><svg class="fig" role="img" aria-label="Animierte Figur: ${escA(e.name)}"></svg>
       <div class="ctrl"><button class="play" type="button"></button>${stepsHTML(e)}</div><p class="phase" aria-live="off"></p></div>
     <div class="xp-body">${bodyMap(e.prim, e.sec, 'Muskelkarte: Hauptmuskeln ' + primN)}<p class="musc"><span class="p">${primN}</span>${secN ? `<br><span class="muted">dazu ${secN}</span>` : ''}</p></div>
-    <div class="xp-text"><ol class="cues">${e.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ol>
+    <div class="xp-text">${wRow(e.id, 'Gewicht')}<ol class="cues">${e.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ol>
       <p class="warn"><strong>Achte auf:</strong> ${esc(e.warn)}</p>${e.viewNote ? `<p class="note-view">${esc(e.viewNote)}</p>` : ''}</div>
   </div>`;
 }
@@ -1490,12 +1612,11 @@ function dropPlanPlayers(){
   for (const p of planPlayers){ io.unobserve(p.root); p.playing = false; }
   players = players.filter(p => !planPlayers.includes(p)); planPlayers = [];
 }
-
 function editItem(x, lab, wi, i, n){
   const e = byId[x.id], warm = wi === 'warm';
   return `<li class="ed" data-wi="${wi}" data-i="${i}">${warm ? '' : `<span class="n">${lab}</span>`}<div class="edb">
     <select data-act="ex" aria-label="Übung">${exOptions(x.id)}</select>
-    <div class="e-row"><span class="e-w" role="group" aria-label="Glocken">${WEIGHTS.map(kg => `<button type="button" class="wbtn" data-act="w" data-kg="${kg}" aria-pressed="${x.w.includes(kg)}">${kbIcon(kg, 13)}${kg}&nbsp;kg</button>`).join('')}</span>${e.equip ? gearTag(e.equip, 13) : ''}</div>
+    <div class="e-row">${showW(x.id) ? `<span class="e-w" role="group" aria-label="Glocken">${wButtons(x.id)}</span>` : ''}${e.equip ? gearTag(e.equip, 13) : ''}</div>
     <div class="e-f${warm ? ' one' : ''}"><label><span>Sätze × Wdh.</span><input type="text" data-act="dose" value="${escA(x.dose)}"></label>${warm ? '' : `<label><span>Pause</span><input type="text" data-act="pause" value="${escA(x.pause)}"></label>`}</div>
     <div class="e-act">${!warm && i > 0 ? `<label class="e-ss"><input type="checkbox" data-act="ss"${x.ss ? ' checked' : ''}>Supersatz mit der vorigen</label>` : ''}<span class="e-btns"><button type="button" class="ib" data-act="up" aria-label="${escA(e.name)} nach oben"${i === 0 ? ' disabled' : ''}>${ICON.up}</button><button type="button" class="ib" data-act="down" aria-label="${escA(e.name)} nach unten"${i === n - 1 ? ' disabled' : ''}>${ICON.down}</button><button type="button" class="ib del" data-act="del" aria-label="${escA(e.name)} entfernen">${ICON.del}</button></span></div>
   </div></li>`;
@@ -1515,9 +1636,8 @@ function renderTools(){
     : 'Standardplan');
   toolsEl.innerHTML = `<button type="button" class="tbtn" data-act="edit" aria-pressed="${editing}">${editing ? 'Fertig' : 'Plan bearbeiten'}</button><span class="tstat" role="status">${stat}</span>` +
     `<span class="tacts">${custom && LOCAL ? `<button type="button" class="tlink" data-act="file">Als Datei sichern</button>` : ''}` +
-    `<button type="button" class="tlink" data-act="export">Plan exportieren</button><button type="button" class="tlink" data-act="import">Plan importieren</button>` +
-    `${custom ? `<button type="button" class="tlink" data-act="reset">Standardplan wiederherstellen</button>` : ''}</span>` +
-    `<input type="file" id="planFile" accept=".json,application/json" hidden>`;
+    `<button type="button" class="tlink" data-act="export">Exportieren</button><button type="button" class="tlink" data-act="import">Importieren</button>` +
+    `${custom ? `<button type="button" class="tlink" data-act="reset">Standardplan wiederherstellen</button>` : ''}</span>`;
 }
 function renderWeek(){
   const keys = plan.workouts.map(w => w.key);
@@ -1554,6 +1674,8 @@ function renderPlan(){
   document.getElementById('editHint').hidden = !editing;
   renderTools(); renderWeek(); renderWarm(); renderCards();
 }
+
+/* ---------- file save (only for the local HTML file) ---------- */
 function saveFile(){
   const re = /(<script[^>]*id="plan-data"[^>]*>)[\s\S]*?(<\/script>)/;
   if (!re.test(SRC)){ toolMsg = 'Die Datei konnte nicht erzeugt werden.'; renderTools(); return; }
@@ -1563,18 +1685,19 @@ function saveFile(){
   const a = document.createElement('a'); a.href = url; a.download = 'kettlebell-homegym.html';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
-  toolMsg = 'Datei mit deinem Plan heruntergeladen. Ersetze damit die alte Datei in deinem Trainingsordner.';
-  renderTools();
+  toolMsg = 'Datei mit deinem Plan heruntergeladen.'; renderTools();
 }
-function exportPlan(){
-  const data = JSON.stringify({app:'mytraining', v:1, exported:new Date().toISOString(), plan}, null, 1);
-  const name = 'mytraining-plan.json';
+
+/* ---------- export / import: plan and calendar ---------- */
+const dataFile = document.getElementById('dataFile');
+function say(msg){ toolMsg = msg; renderTools(); const c = document.getElementById('calMsg'); if (c) c.textContent = msg; }
+function exportData(){
+  const data = JSON.stringify({app:'mytraining', v:2, exported:new Date().toISOString(), plan, log}, null, 1);
+  const name = 'mytraining-daten.json';
   try {
     const file = new File([data], name, {type:'application/json'});
     if (navigator.canShare && navigator.share && navigator.canShare({files:[file]})){
-      navigator.share({files:[file], title:'mytraining: Trainingsplan'})
-        .then(() => { toolMsg = 'Plan exportiert.'; renderTools(); })
-        .catch(() => {});
+      navigator.share({files:[file], title:'mytraining: Plan und Kalender'}).then(() => say('Plan und Kalender exportiert.')).catch(() => {});
       return;
     }
   } catch(e){}
@@ -1582,32 +1705,40 @@ function exportPlan(){
   const a = document.createElement('a'); a.href = url; a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
-  toolMsg = 'Plan als Datei „' + name + '“ gespeichert.'; renderTools();
+  say('Plan und Kalender als „' + name + '“ gespeichert.');
 }
-function importPlan(f){
+function importData(f){
   if (!f) return;
   f.text().then(txt => {
-    let p = null;
-    try { const j = JSON.parse(txt); p = cleanPlan(j && j.plan ? j.plan : j); } catch(e){}
-    if (!p){ toolMsg = 'Die Datei enthält keinen gültigen Trainingsplan.'; renderTools(); return; }
-    if (!confirm('Den importierten Plan übernehmen? Dein aktueller Plan auf diesem Gerät wird ersetzt.')) return;
-    plan = p; persist(); toolMsg = 'Plan importiert.'; renderPlan();
-  }).catch(() => { toolMsg = 'Die Datei konnte nicht gelesen werden.'; renderTools(); });
+    let j = null; try { j = JSON.parse(txt); } catch(e){}
+    const p = j && cleanPlan(j.plan ? j.plan : j);
+    const l = j && j.log ? cleanLog(j.log) : null;
+    if (!p && !l){ say('Die Datei enthält keinen Plan und keinen Kalender von mytraining.'); return; }
+    const parts = [p ? 'den Plan' : '', l ? 'die Kalendereinträge' : ''].filter(Boolean).join(' und ');
+    if (!confirm(`${parts[0].toUpperCase() + parts.slice(1)} aus der Datei übernehmen? Dein Plan auf diesem Gerät wird ersetzt, Kalendereinträge werden ergänzt.`)) return;
+    if (p){ plan = p; persist(); }
+    if (l){ log = Object.assign({}, log, l); saveLog(); }
+    renderPlan(); renderCal();
+    document.querySelectorAll('#exlist .ex').forEach(card => refreshWeights(card.id.replace(/^ex-/, '')));
+    say(p && l ? 'Plan und Kalender importiert.' : p ? 'Plan importiert.' : 'Kalender importiert.');
+  }).catch(() => say('Die Datei konnte nicht gelesen werden.'));
 }
-const listOf = wi => wi === 'warm' ? plan.warm : (plan.workouts[+wi] || {}).items;
-const focusSel = (sel, alt) => { const n = planEl.querySelector(sel); if (n && !n.disabled) n.focus(); else if (alt){ const m = planEl.querySelector(alt); if (m) m.focus(); } };
+dataFile.addEventListener('change', () => { importData(dataFile.files && dataFile.files[0]); dataFile.value = ''; });
 
+/* ---------- plan events ---------- */
+const listOf = wi => wi === 'warm' ? plan.warm : (plan.workouts[+wi] || {}).items;
+const focusSel = (sel, alt) => { const n = document.querySelector(sel); if (n && !n.disabled) n.focus(); else if (alt){ const m = document.querySelector(alt); if (m) m.focus(); } };
 planEl.addEventListener('toggle', ev => { const d = ev.target; if (d.matches && d.matches('details.pi') && d.open) openPanel(d); }, true);
 planEl.addEventListener('click', ev => {
   const bt = ev.target.closest('button[data-act]'); if (!bt) return;
   const act = bt.dataset.act;
   if (act === 'edit'){ editing = !editing; renderPlan(); focusSel('[data-act="edit"]'); return; }
   if (act === 'file'){ saveFile(); return; }
-  if (act === 'export'){ exportPlan(); return; }
-  if (act === 'import'){ const inp = document.getElementById('planFile'); if (inp){ inp.value = ''; inp.click(); } return; }
   if (act === 'reset'){
-    if (!confirm('Alle Änderungen am Plan verwerfen und den Standardplan wiederherstellen?')) return;
-    plan = clone(DEFAULT_PLAN); persist(); renderPlan(); focusSel('[data-act="edit"]'); return;
+    if (!confirm('Alle Änderungen am Plan und an den Gewichten verwerfen und den Standardplan wiederherstellen?')) return;
+    plan = clone(DEFAULT_PLAN); persist(); renderPlan();
+    document.querySelectorAll('#exlist .ex').forEach(card => refreshWeights(card.id.replace(/^ex-/, '')));
+    focusSel('[data-act="edit"]'); return;
   }
   if (act === 'addw'){
     const key = [...LETTERS].find(l => !plan.workouts.some(w => w.key === l)); if (!key) return;
@@ -1622,11 +1753,6 @@ planEl.addEventListener('click', ev => {
   }
   const li = bt.closest('li[data-wi]'); if (!li) return;
   const wi = li.dataset.wi, list = listOf(wi), i = +li.dataset.i, x = list && list[i]; if (!x) return;
-  if (act === 'w'){
-    const kg = +bt.dataset.kg;
-    x.w = x.w.includes(kg) ? x.w.filter(v => v !== kg) : [...x.w, kg].sort((a, c) => a - c);
-    bt.setAttribute('aria-pressed', String(x.w.includes(kg))); persist(); return;
-  }
   let to = i;
   if (act === 'up' && i > 0){ list.splice(i - 1, 0, list.splice(i, 1)[0]); to = i - 1; }
   else if (act === 'down' && i < list.length - 1){ list.splice(i + 1, 0, list.splice(i, 1)[0]); to = i + 1; }
@@ -1639,19 +1765,17 @@ planEl.addEventListener('click', ev => {
   else focusSel(`${row} [data-act="${act}"]`, `${row} [data-act="${act === 'up' ? 'down' : 'up'}"]`);
 });
 planEl.addEventListener('change', ev => {
-  const t = ev.target;
-  if (t.id === 'planFile'){ importPlan(t.files && t.files[0]); return; }
-  const act = t.dataset.act; if (!act) return;
+  const t = ev.target, act = t.dataset.act; if (!act) return;
   if (act === 'day'){ plan.week[+t.dataset.d] = t.value; persist(); renderWeek(); focusSel(`[data-act="day"][data-d="${t.dataset.d}"]`); return; }
   if (act === 'add'){
     const e = byId[t.value], wi = t.dataset.wi, list = listOf(wi); if (!e || !list) return;
-    list.push({id:e.id, w:defaultW(e), dose:e.dose, pause:wi === 'warm' ? '' : '60 s', ss:false});
+    list.push({id:e.id, dose:e.dose, pause:wi === 'warm' ? '' : '60 s', ss:false});
     persist(); renderPlan(); focusSel(`[data-act="add"][data-wi="${wi}"]`); return;
   }
   const li = t.closest('li[data-wi]'); if (!li) return;
   const wi = li.dataset.wi, list = listOf(wi), x = list && list[+li.dataset.i]; if (!x) return;
   const row = `li[data-wi="${wi}"][data-i="${li.dataset.i}"]`;
-  if (act === 'ex'){ const e = byId[t.value]; if (!e) return; x.id = e.id; x.w = defaultW(e); x.dose = e.dose; persist(); renderPlan(); focusSel(`${row} [data-act="ex"]`); }
+  if (act === 'ex'){ const e = byId[t.value]; if (!e) return; x.id = e.id; x.dose = e.dose; persist(); renderPlan(); focusSel(`${row} [data-act="ex"]`); }
   else if (act === 'ss'){ x.ss = t.checked; persist(); renderPlan(); focusSel(`${row} [data-act="ss"]`); }
 });
 planEl.addEventListener('input', ev => {
@@ -1662,12 +1786,131 @@ planEl.addEventListener('input', ev => {
     if (x){ x[act] = t.value.slice(0, 160); persist(); }
   }
 });
-renderPlan();
 
+/* ---------- calendar ---------- */
+const calEl = document.getElementById('cal'), statsEl = document.getElementById('calStats'), sheet = document.getElementById('daySheet');
+const pad = n => String(n).padStart(2, '0');
+const dkey = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
+const keyOf = dt => dkey(dt.getFullYear(), dt.getMonth(), dt.getDate());
+let calY = new Date().getFullYear(), calM = new Date().getMonth(), sheetDate = null;
+const wName = k => {
+  if (k === '+') return 'Sonstiges Training';
+  const w = plan.workouts.find(x => x.key === k);
+  return `Workout ${k}${w && w.title ? ': ' + w.title : ''}`;
+};
+function renderCal(){
+  const first = new Date(calY, calM, 1), days = new Date(calY, calM + 1, 0).getDate(), lead = (first.getDay() + 6) % 7, tk = keyOf(new Date());
+  let cells = '';
+  for (let i = 0; i < lead; i++) cells += '<span class="cd empty" aria-hidden="true"></span>';
+  for (let d = 1; d <= days; d++){
+    const k = dkey(calY, calM, d), done = log[k], planned = plan.week[(lead + d - 1) % 7];
+    const label = `${d}. ${MONTHS[calM]}` + (done ? `: ${wName(done)}` : planned ? `, laut Plan Workout ${planned}` : '');
+    cells += `<button type="button" class="cd${done ? ' done' : ''}${k === tk ? ' today' : ''}${k > tk ? ' future' : ''}" data-act="day-open" data-date="${k}" aria-label="${escA(label)}"><span class="dn">${d}</span>${done ? `<span class="dk">${done}</span>` : planned ? `<span class="pk" aria-hidden="true">${planned}</span>` : ''}</button>`;
+  }
+  calEl.innerHTML = `<div class="cal-head"><button type="button" class="ib" data-act="cal-prev" aria-label="Vorheriger Monat">${ICON.left}</button><h3 aria-live="polite">${MONTHS[calM]} ${calY}</h3><button type="button" class="ib" data-act="cal-next" aria-label="Nächster Monat">${ICON.right}</button><button type="button" class="tlink" data-act="cal-today">Heute</button></div>
+    <div class="cal-grid">${DAYS.map(d => `<span class="wd" aria-hidden="true">${d}</span>`).join('')}${cells}</div>`;
+  renderStats();
+}
+function renderStats(){
+  const pre = `${calY}-${pad(calM + 1)}-`, month = Object.entries(log).filter(([k]) => k.startsWith(pre));
+  const counts = {}; month.forEach(([, v]) => { counts[v] = (counts[v] || 0) + 1; });
+  const now = new Date(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (now.getDay() + 6) % 7);
+  let wk = 0;
+  for (let i = 0; i < 7; i++) if (log[keyOf(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i))]) wk++;
+  const target = plan.week.filter(Boolean).length;
+  const parts = Object.keys(counts).sort().map(k => `<span class="cs-k"><span class="key">${k}</span>${counts[k]}×</span>`).join('');
+  statsEl.innerHTML = `<p><strong>${MONTHS[calM]}: ${month.length} ${month.length === 1 ? 'Training' : 'Trainings'}</strong>${parts ? `<span class="cs-row">${parts}</span>` : ''}</p>
+    <p>Diese Woche: ${wk} von ${target} geplanten Trainings.</p>`;
+}
+function openDay(k){
+  sheetDate = k;
+  const [y, m, d] = k.split('-').map(Number), dt = new Date(y, m - 1, d);
+  const planned = plan.week[(dt.getDay() + 6) % 7], cur = log[k];
+  const opt = (key, title, note) => `<button type="button" class="sh-opt${cur === key ? ' on' : ''}" data-act="day-set" data-k="${key}" aria-pressed="${cur === key}"><span class="key">${key}</span><span class="sh-t">${esc(title)}${note ? `<small>${note}</small>` : ''}</span></button>`;
+  sheet.innerHTML = `<div class="sh-in"><h3 id="sheetTitle">${WD_LONG[dt.getDay()]}, ${d}. ${MONTHS[m - 1]} ${y}</h3>
+    <p class="sh-sub">${cur ? 'Eingetragen: ' + esc(wName(cur)) : 'Welches Training hast du an diesem Tag gemacht?'}</p>
+    <div class="sh-opts">${plan.workouts.map(w => opt(w.key, w.title || 'Workout ' + w.key, planned === w.key ? 'laut Plan dran' : '')).join('')}${opt('+', 'Sonstiges Training', '')}</div>
+    <div class="sh-foot">${cur ? '<button type="button" class="tlink danger" data-act="day-clear">Eintrag löschen</button>' : '<span></span>'}<button type="button" class="tbtn" data-act="day-close">Abbrechen</button></div></div>`;
+  if (typeof sheet.showModal === 'function') sheet.showModal(); else sheet.setAttribute('open', '');
+  const on = sheet.querySelector('.sh-opt.on') || sheet.querySelector('.sh-opt'); if (on) on.focus();
+}
+function closeDay(){
+  if (typeof sheet.close === 'function' && sheet.open) sheet.close(); else sheet.removeAttribute('open');
+  const k = sheetDate; sheetDate = null;
+  if (k) focusSel(`.cd[data-date="${k}"]`);
+}
+sheet.addEventListener('click', ev => { if (ev.target === sheet) closeDay(); });
+sheet.addEventListener('cancel', ev => { ev.preventDefault(); closeDay(); });
+
+/* ---------- tabs ---------- */
+const TABS = ['plan', 'kalender', 'uebungen', 'infos'];
+const panels = Object.fromEntries(TABS.map(t => [t, document.getElementById('tab-' + t)]));
+const scrollPos = {};
+let curTab = null;
+function showTab(t, keepScroll){
+  if (!TABS.includes(t)) t = 'plan';
+  if (curTab === t){ if (!keepScroll) window.scrollTo(0, 0); return; }
+  if (curTab) scrollPos[curTab] = window.scrollY;
+  TABS.forEach(x => { panels[x].hidden = x !== t; });
+  document.querySelectorAll('.tabbar a').forEach(a => { if (a.dataset.tab === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  curTab = t;
+  try { localStorage.setItem(TAB_KEY, t); } catch(e){}
+  if (t === 'kalender') renderCal();
+  if (!keepScroll) window.scrollTo(0, scrollPos[t] || 0);
+  try { history.replaceState(null, '', '#' + t); } catch(e){}
+}
+function goTo(id){
+  const el = document.getElementById(id); if (!el) return false;
+  const panel = el.closest('.tabpanel'); if (!panel) return false;
+  showTab(panel.dataset.tab, true);
+  if (panels[panel.dataset.tab] === el.closest('.tabpanel') && el.matches('.tabpanel > section:first-child, .tabpanel > header:first-child')) window.scrollTo(0, 0);
+  else el.scrollIntoView({block:'start'});
+  return true;
+}
+
+/* ---------- global clicks ---------- */
+document.addEventListener('click', ev => {
+  const tab = ev.target.closest('.tabbar a[data-tab]');
+  if (tab){ ev.preventDefault(); showTab(tab.dataset.tab); return; }
+  const link = ev.target.closest('a[href^="#"]');
+  if (link && !link.closest('.tabbar')){ const id = link.getAttribute('href').slice(1); if (id && goTo(id)) ev.preventDefault(); return; }
+  const bt = ev.target.closest('[data-act]'); if (!bt) return;
+  const act = bt.dataset.act;
+  if (act === 'setw'){ setWeight(bt.dataset.ex, +bt.dataset.kg); }
+  else if (act === 'export'){ exportData(); }
+  else if (act === 'import'){ dataFile.click(); }
+  else if (act === 'reload'){ location.reload(); }
+  else if (act === 'cal-prev'){ calM--; if (calM < 0){ calM = 11; calY--; } renderCal(); }
+  else if (act === 'cal-next'){ calM++; if (calM > 11){ calM = 0; calY++; } renderCal(); }
+  else if (act === 'cal-today'){ const n = new Date(); calY = n.getFullYear(); calM = n.getMonth(); renderCal(); }
+  else if (act === 'day-open'){ openDay(bt.dataset.date); }
+  else if (act === 'day-set'){ if (sheetDate){ log[sheetDate] = bt.dataset.k; saveLog(); const k = sheetDate; closeDay(); renderCal(); focusSel(`.cd[data-date="${k}"]`); } }
+  else if (act === 'day-clear'){ if (sheetDate){ delete log[sheetDate]; saveLog(); const k = sheetDate; closeDay(); renderCal(); focusSel(`.cd[data-date="${k}"]`); } }
+  else if (act === 'day-close'){ closeDay(); }
+});
+
+renderPlan();
+{
+  const h = location.hash.slice(1);
+  let start = null; try { start = localStorage.getItem(TAB_KEY); } catch(e){}
+  if (TABS.includes(h)) showTab(h);
+  else if (h && document.getElementById(h)){ showTab('plan', true); setTimeout(() => goTo(h), 60); }
+  else showTab(TABS.includes(start) ? start : 'plan');
+}
+
+/* ---------- offline + updates ---------- */
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
-  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController) return;
+    const bar = document.getElementById('updateBar'); if (bar) bar.hidden = false;
+  });
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').then(reg => { reg.update().catch(() => {}); }).catch(() => {});
+  });
 }
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch(e){}
+
 if (!reduce) ensureLoop();
 window.__KB = {EX, prepareFrames, Figure, interp, players};
 })();
