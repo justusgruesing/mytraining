@@ -440,9 +440,15 @@ const yaw = (v, deg) => { const c = Math.cos(deg*D2R), s = Math.sin(deg*D2R); re
 const rotAxis = (v, k, ang) => { const c = Math.cos(ang), s = Math.sin(ang); return V.add(V.add(V.scale(v, c), V.cross(k, v), s), k, V.dot(k, v)*(1 - c)); };
 const segDist = (p, a, b) => { const ab = V.sub(b, a), t = clamp(V.dot(V.sub(p, a), ab) / (V.dot(ab, ab) || 1), 0, 1); return V.len(V.sub(p, V.add(a, ab, t))); };
 
-function ik3(a, target, l1, l2, hint){
+/* Normal range of motion used for the figures (degrees), from published reference tables (AAOS, CDC, DVA):
+   elbow flexion 0-150, no hyperextension; knee flexion 0-150, no hyperextension; shoulder flexion 0-180, extension 0-50,
+   abduction 0-180, adduction across the body 0-45; hip flexion 0-125, extension 0-25, abduction 0-45, adduction 0-25;
+   ankle dorsiflexion 0-20 (up to about 40 when loaded in a squat), plantarflexion 0-50; neck flexion and extension 0-45. */
+const ROM = {shOver:10, elbow:150, knee:150, shExt:50, shCross:45, hipFlex:125, hipExt:25, hipAbd:45, hipAdd:25, dorsi:40, plantar:50, neck:45, kneeAlign:12};
+function ik3(a, target, l1, l2, hint, maxFlex = 179){
   const dv = V.sub(target, a); let d = V.len(dv) || .001; const u = V.scale(dv, 1/d);
-  d = clamp(d, Math.abs(l1 - l2) + .01, l1 + l2 - .01);
+  const dMin = Math.sqrt(l1*l1 + l2*l2 - 2*l1*l2*Math.cos((180 - maxFlex)*D2R));
+  d = clamp(d, Math.max(Math.abs(l1 - l2) + .01, dMin), l1 + l2 - .01);
   const aa = (l1*l1 - l2*l2 + d*d) / (2*d), h = Math.sqrt(Math.max(0, l1*l1 - aa*aa));
   let n = V.sub(hint, V.scale(u, V.dot(hint, u)));
   if (V.len(n) < 1e-4) n = Math.abs(u[1]) < .9 ? V.sub([0,1,0], V.scale(u, u[1])) : [1,0,0];
@@ -463,20 +469,22 @@ const torsoDir = (t, lean) => V.norm([Math.sin(t*D2R)*Math.cos(lean*D2R), -Math.
 const ortho = (v, d) => V.norm(V.sub(v, V.scale(d, V.dot(v, d))));
 
 // arm with shoulder girdle and obstacle avoidance; state keeps the elbow swivel smooth between frames
-const AVOID = {on:true, head:15, neck:8.3};
+const AVOID = {on:true, head:14.5, neck:8};
+// shoulders about twice as wide as the head, as in adults
+const SHW = 18;
 function solveArm(J, side, A, state){
   const key = side > 0 ? 'R' : 'L', B = J.B;
-  let sh = V.add(J.sc, B.Ls, 15*side);
+  let sh = V.add(J.sc, B.Ls, SHW*side);
   const l1 = LEN.ua*A.s1, l2 = LEN.fa*A.s2;
   const base = (shoulder) => {
-    if (A.ik) return ik3(shoulder, A.ik, l1, l2, A.k);
+    if (A.ik) return ik3(shoulder, A.ik, l1, l2, A.k, ROM.elbow);
     const m = V.add(shoulder, A.D1 || sdir(A.a[0], A.b[0], side), l1);
     return {mid:m, end:V.add(m, A.D2 || sdir(A.a[1], A.b[1], side), l2)};
   };
   let r = base(sh);
   // shoulder girdle: raising the arm lifts the shoulder a little and draws it in
   const up = clamp(-V.norm(V.sub(r.mid, sh))[1], 0, 1);
-  sh = V.add(V.add(sh, [0, -1, 0], 3.6*up), B.Ls, -1.6*up*side);
+  sh = V.add(V.add(sh, [0, -1, 0], 3.6*up), B.Ls, -.8*up*side);
   r = base(sh);
   if (A.ik && AVOID.on){
     // keep the hand outside the head, then swivel the elbow around the shoulder-hand axis until arm clears head and neck
@@ -487,19 +495,20 @@ function solveArm(J, side, A, state){
     // among elbow positions that clear head and neck, take the one closest to last frame's elbow (smooth),
     // with a pull back toward the natural, hinted position; if none clears, take the one with most room
     const prev = state && state['e' + key] ? state['e' + key] : r.mid;
-    let pick = null, cost = Infinity, room = -Infinity, roomPick = r.mid;
-    for (let i = 0; i < 72; i++){
-      const m = at(i*5*D2R), c = clear(m, r.end);
-      if (c > room){ room = c; roomPick = m; }
-      if (c >= .5){ const k = V.len(V.sub(m, prev)) + .25*V.len(V.sub(m, r.mid)); if (k < cost){ cost = k; pick = m; } }
-    }
-    let m = pick || roomPick;
+    // cost: stay near the intended elbow and last frame's elbow; penalties for touching head or neck and for
+    // lifting the upper arm back past vertical (beyond normal shoulder flexion and abduction)
+    const upT = B.d, over = m => { const u = V.norm(V.sub(m, sh)), fw = V.dot(u, B.Fw), upc = V.dot(u, upT);
+      return upc > 0 && fw < 0 ? Math.atan2(-fw, upc) / D2R : 0; };
+    const score = m => { const c = clear(m, r.end);
+      return V.len(V.sub(m, r.mid)) + .35*V.len(V.sub(m, prev)) + 10*Math.max(0, .3 - c) + .8*Math.max(0, over(m) - ROM.shOver); };
+    let m = r.mid, cost = Infinity;
+    for (let i = 0; i < 72; i++){ const q = at(i*5*D2R), k = score(q); if (k < cost){ cost = k; m = q; } }
     if (state && state['e' + key]){
       // ease the elbow toward its new place, staying on the circle it can reach
       const c0 = V.add(sh, axis, V.dot(rel, axis)), rad = V.len(V.sub(r.mid, c0));
       let v = V.sub(V.lerp(prev, m, .45), c0); v = V.sub(v, V.scale(axis, V.dot(v, axis)));
       const ms = V.add(c0, V.norm(v), rad);
-      if (V.len(v) > .01 && clear(ms, r.end) >= 0) m = ms;
+      if (V.len(v) > .01 && clear(ms, r.end) >= Math.min(0, clear(m, r.end)) - .3 && over(ms) <= Math.max(ROM.shOver, over(m))) m = ms;
     }
     if (state) state['e' + key] = m;
     r = {mid:m, end:r.end};
@@ -522,7 +531,7 @@ function joints3(P, state){
     J['sh'+s] = arm.sh; J['el'+s] = arm.el; J['ha'+s] = arm.ha; J['fi'+s] = arm.fin;
     const Lg = P['l'+s], hp = V.add(S0, Lp, 8*side), l1 = LEN.th*Lg.s1, l2 = LEN.sh*Lg.s2;
     let kn, an;
-    if (Lg.ik){ const r = ik3(hp, Lg.ik, l1, l2, Lg.k); kn = r.mid; an = r.end; }
+    if (Lg.ik){ const r = ik3(hp, Lg.ik, l1, l2, Lg.k, ROM.knee); kn = r.mid; an = r.end; }
     else { kn = V.add(hp, Lg.D1 || sdir(Lg.a[0], Lg.b[0], side), l1); an = V.add(kn, Lg.D2 || sdir(Lg.a[1], Lg.b[1], side), l2); }
     const fd = V.norm(yaw(sdir(Lg.ft, 0), side*Lg.fy));
     Object.assign(J, {['hp'+s]:hp, ['kn'+s]:kn, ['an'+s]:an, ['to'+s]:V.add(an, fd, LEN.ft*Lg.fs), ['he'+s]:V.add(an, fd, -4.5*Lg.fs)});
@@ -681,7 +690,7 @@ class Fig3 {
     }
     // torso: elliptical cross-sections along the spine, joined into one smooth outline
     const B = J.B, sp = J.spine.map(pr);
-    const W = [[12.5, 9.5, B.Lp, B.Fp], [11, 8.5, V.norm(V.lerp(B.Lp, B.Ls, .5)), V.norm(V.lerp(B.Fp, B.Fw, .5))], [14.5, 10.5, B.Ls, B.Fw], [15.5, 9.5, B.Ls, B.Fw]];
+    const W = [[12.5, 9.5, B.Lp, B.Fp], [11, 8.5, V.norm(V.lerp(B.Lp, B.Ls, .5)), V.norm(V.lerp(B.Fp, B.Fw, .5))], [16, 10.5, B.Ls, B.Fw], [18.5, 9.5, B.Ls, B.Fw]];
     const left = [], right = [];
     sp.forEach((q, i) => {
       const a = sp[Math.max(0, i - 1)], b = sp[Math.min(3, i + 1)];
@@ -727,29 +736,46 @@ class Fig3 {
 }
 
 /* ---------- exercises ---------- */
-const foot = (side, x = 121, z = 12, kz = .25) => ({ik:[x, G, z*side], k:[1, 0, kz*side], ft:FT, fy:16});
+const foot = (side, x = 121, z = 16, fy = 12) => ({ik:[x, G, z*side], k:[Math.cos(fy*D2R), 0, side*Math.sin(fy*D2R)], ft:FT, fy});
 const goblet = (hip, t) => {
   const d = [Math.sin(t*D2R), -Math.cos(t*D2R), 0], fw = [Math.cos(t*D2R), Math.sin(t*D2R), 0];
   const sc = V.add(hip, d, LEN.lum + LEN.tho1 + LEN.tho2), c = V.add(V.add(sc, fw, 15), d, -15);
   return {aR:{ik:[c[0], c[1], 4], k:[0, 1, .45]}, aL:{ik:[c[0], c[1], -4], k:[0, 1, -.45]}};
 };
-// halo: continuous circle around the head; the handle keeps its left-right orientation, the elbows open around the head
-const HALO_HINT = {R:[[.2, 1, .6], [0, -.5, 1], [.8, -.6, .6], [1, -.1, .2]], L:[[.2, 1, -.6], [1, -.1, -.2], [.8, -.6, -.6], [0, -.5, -1]]};
-const ring = (keys, a) => { const n = keys.length, x = (a / (2*Math.PI)) * n, i = Math.floor(x), u = x - i, w = crw(u);
-  return V.norm([0, 1, 2].map(c => [-1, 0, 1, 2].reduce((acc, o, j) => acc + keys[((i + o) % n + n) % n][c]*w[j], 0))); };
-const HALO = {r:[23.25, -0.5, -1.75], y:[38, 5, 2], tilt:10, roll:9, spread:3.6};
-const fourier = (k, a) => k[0] + k[1]*Math.cos(a) + k[2]*Math.cos(2*a);
+// halo, keyed every 45 degrees of the bell's way around the head (0 = in front, 90 = right side, 180 = behind).
+// Right hand and right elbow are authored; the left side mirrors them (left at angle a = right at -a).
+// Hands are interpolated in cylinder coordinates around the head axis, so they travel around the head, never through it.
+// Elbow keys follow the technique: low in front, out to the side, pointing up behind the head, and the far
+// elbow rises past the ear so its forearm passes over the top of the head.
+const HAXIS = [122, 0];
+const HK = {
+  hR:[[139, 36, 4.5], [135, 29, 15], [123, 11, 19], [112, 11, 16], [105, 16, 4.5], [110, 8, -7], [122, 4, -12], [133, 20, -11]],
+  eR:[[130, 60, 24], [136, 48, 32], [138, 26, 34], [128, 6, 30], [122, 2, 17], [122, 2, 16], [123, 2, 16], [142, 16, 12]]
+};
+const mirK = keys => keys.map((_, i) => { const q = keys[(keys.length - i) % keys.length]; return [q[0], q[1], -q[2]]; });
+const toCyl = keys => { let last = -Infinity;
+  return keys.map(([x, y, z]) => { let az = Math.atan2(z, x - HAXIS[0]) / D2R; while (az < last) az += 360; last = az; return [Math.hypot(x - HAXIS[0], z - HAXIS[1]), az, y]; }); };
+HK.hL = mirK(HK.hR); HK.eL = mirK(HK.eR);
+const HC = {R:toCyl(HK.hR), L:toCyl(HK.hL)};
+const ringV = (keys, a, unwrap) => { const n = keys.length, x = (a / (2*Math.PI)) * n, i = Math.floor(x), u = x - i, w = crw(u);
+  return [0, 1, 2].map(c => [-1, 0, 1, 2].reduce((acc, o, j) => { const k = i + o, q = ((k % n) + n) % n; let v = keys[q][c];
+    if (unwrap && c === 1) v += 360*Math.floor(k / n); return acc + v*w[j]; }, 0)); };
+const cyl = ([r, az, y]) => [HAXIS[0] + r*Math.cos(az*D2R), y, HAXIS[1] + r*Math.sin(az*D2R)];
+const HALO = {tilt:12, roll:7};
 const haloPose = phase => {
-  const a = phase*2*Math.PI, r = fourier(HALO.r, a), y = fourier(HALO.y, a);
-  const cx = 120 + r*Math.cos(a), cz = r*Math.sin(a);
-  return makePose({hip:[120, 94.6, 0], lR:foot(1, 121, 10), lL:foot(-1, 121, 10),
+  const a = phase*2*Math.PI;
+  const hR = cyl(ringV(HC.R, a, true)), hL = cyl(ringV(HC.L, a, true));
+  const eR = ringV(HK.eR, a), eL = ringV(HK.eL, a), sh = side => [120, 35, (SHW - 1)*side];
+  // the bell continues the forearms: bottom up while the forearms point up in front, hanging while they point down behind
+  const d = V.norm(V.add(V.norm(V.sub(hR, eR)), V.norm(V.sub(hL, eL))));
+  return makePose({hip:[120, 94.6, 0], lR:foot(1, 121, 13), lL:foot(-1, 121, 13),
     h:HALO.tilt*(1 - Math.cos(a))/2, hl:-HALO.roll*Math.sin(a),
-    aR:{ik:[cx, y, cz + HALO.spread], k:ring(HALO_HINT.R, a)}, aL:{ik:[cx, y, cz - HALO.spread], k:ring(HALO_HINT.L, a)},
-    bells:[{h:'B', w:8, d:[0, -1, 0]}]});
+    aR:{ik:hR, k:V.sub(eR, sh(1))}, aL:{ik:hL, k:V.sub(eL, sh(-1))},
+    bells:[{h:'B', w:8, d}]});
 };
 const haloLabel = phase => { const g = phase*360;
-  return g < 35 || g >= 325 ? 'Die Glocke mit dem Boden nach oben vor der Brust' : g < 140 ? 'Eng am rechten Ohr vorbei, der Ellbogen öffnet nach oben'
-    : g < 220 ? 'Hinter dem Kopf, nah am Nacken' : 'Am linken Ohr vorbei zurück nach vorn'; };
+  return g < 35 || g >= 325 ? 'Die Glocke mit dem Boden nach oben vor dem Gesicht' : g < 140 ? 'Rechts am Kopf vorbei: der linke Oberarm geht ans linke Ohr, der Unterarm über den Kopf'
+    : g < 220 ? 'Hinter dem Kopf hängt die Glocke umgedreht, beide Ellbogen zeigen nach oben' : 'Links am Kopf vorbei: der rechte Unterarm geht über den Kopf, dann zurück nach vorn'; };
 
 const EX = [
   {id:'goblet', name:'Goblet Squat', theta:35,
@@ -757,24 +783,24 @@ const EX = [
    frames:[
      Object.assign({hip:[120, 94.6, 0], lR:foot(1), lL:foot(-1), bells:[{h:'B', w:16, d:[0, 1, 0]}], hold:.4, dur:1,
        label:'Aufrecht, die Glocke an den Hörnern vor der Brust'}, goblet([120, 94.6, 0], 0)),
-     Object.assign({hip:[96, 144, 0], t:30, bend:6, h:12, lR:foot(1, 121, 12, .6), lL:foot(-1, 121, 12, .6), bells:[{h:'B', w:16, d:[0, 1, 0]}], hold:.45, dur:1,
+     Object.assign({hip:[96, 144, 0], t:30, bend:6, h:12, lR:foot(1), lL:foot(-1), bells:[{h:'B', w:16, d:[0, 1, 0]}], hold:.45, dur:1,
        label:'Tief absitzen: die Knie gehen über die Zehen nach außen, Ellbogen innen an die Knie'}, goblet([96, 144, 0], 33))
    ]},
   {id:'halo', name:'Halo', theta:35, proc:{period:3.4, pose:haloPose, label:haloLabel},
-   note:'Von der Seite sieht der Halo aus wie ein Auf und Ab. Erst beim Drehen erkennst du, dass die Glocke eng um den Kopf kreist und die Ellbogen sich dabei öffnen.'},
+   note:'Von der Seite sieht der Halo aus wie ein Auf und Ab. Erst beim Drehen erkennst du, dass die Glocke eng um den Kopf kreist: Die Ellbogen gehen über den Kopf, und hinter dem Kopf zeigen beide nach oben.'},
   {id:'skater', name:'Skater Jumps', theta:65, pingpong:true,
    note:'Von der Seite springt die Figur fast nur auf dich zu und von dir weg. Dreh auf „Vorn“: Dann siehst du den Sprung zur Seite und das Bein, das hinten kreuzt.',
    frames:[
      {hip:[116, 124, 30], t:30, lean:8, h:18,
-      lR:{ik:[124, G, 36], k:[1, 0, .35], ft:FT, fy:10}, lL:{ik:[94, 163, 48], k:[.4, 1, 0], ft:205, fs:.85},
+      lR:{ik:[123, G, 33], k:[.98, 0, .17], ft:FT, fy:10}, lL:{ik:[96, 164, 40], k:[.5, 1, 0], ft:205, fs:.85},
       aL:{ik:[150, 116, 16], k:[0, 1, -.6]}, aR:{a:[215, 205], b:[12, 12]}, hold:.35, dur:.34,
       label:'Auf dem rechten Bein landen, das linke kreuzt hinten'},
      {hip:[120, 98, 0], t:18, h:10,
-      lR:{ik:[122, 168, 14], k:[1, .2, .4], ft:150}, lL:{ik:[122, 168, -14], k:[1, .2, -.4], ft:150},
+      lR:{ik:[122, 168, 13], k:[1, .2, .1], ft:150}, lL:{ik:[122, 168, -13], k:[1, .2, -.1], ft:150},
       aR:{a:[120, 140], b:[40, 30]}, aL:{a:[120, 140], b:[40, 30]}, hold:0, dur:.34,
       label:'Kraftvoll zur Seite abspringen'},
      {hip:[116, 124, -30], t:30, lean:-8, h:18,
-      lL:{ik:[124, G, -36], k:[1, 0, -.35], ft:FT, fy:10}, lR:{ik:[94, 163, -48], k:[.4, 1, 0], ft:205, fs:.85},
+      lL:{ik:[123, G, -33], k:[.98, 0, -.17], ft:FT, fy:10}, lR:{ik:[96, 164, -40], k:[.5, 1, 0], ft:205, fs:.85},
       aR:{ik:[150, 116, -16], k:[0, 1, .6]}, aL:{a:[215, 205], b:[12, 12]}, hold:.35, dur:.34,
       label:'Auf dem linken Bein landen und kurz halten'}
    ]}
@@ -864,7 +890,28 @@ list.innerHTML = EX.map(e => `<article class="p3" id="p3-${e.id}">
 const players = EX.map(e => new Player3(e, document.getElementById('p3-' + e.id)));
 players.forEach(p => p.step(0));
 loop.start();
-window.__P3 = {players, joints3, prepare, blend, AVOID, haloPose, HALO, HALO_HINT, ik3, V};
+function romReport(J){
+  const deg = x => x / D2R, ang = (a, b) => deg(Math.acos(clamp(V.dot(V.norm(a), V.norm(b)), -1, 1)));
+  const B = J.B, downT = V.scale(B.d, -1), downP = V.scale(V.norm(V.sub(J.spine[1], J.spine[0])), -1), o = {};
+  for (const [s, side] of [['R', 1], ['L', -1]]){
+    const ua = V.sub(J['el'+s], J['sh'+s]), fa = V.sub(J['ha'+s], J['el'+s]), th = V.sub(J['kn'+s], J['hp'+s]), sh = V.sub(J['an'+s], J['kn'+s]);
+    const ft = V.sub(J['to'+s], J['an'+s]), u = V.norm(ua), t = V.norm(th);
+    o['elbow'+s] = ang(ua, fa); o['knee'+s] = ang(th, sh);
+    const out = V.dot(u, V.scale(B.Ls, side)), fw = V.dot(u, B.Fw), dn = V.dot(u, downT);
+    o['shExt'+s] = fw < 0 && dn > 0 ? deg(Math.atan2(-fw, dn)) : 0;
+    o['shCross'+s] = out < 0 && Math.abs(fw) > .2 ? deg(Math.asin(-out)) : 0;
+    o['shOver'+s] = dn < 0 && fw < 0 ? deg(Math.atan2(-fw, -dn)) : 0;
+    o['handHead'+s] = -V.len(V.sub(J['ha'+s], J.head));
+    const Lp = V.scale(B.Lp, side), Fp = B.Fp;
+    o['hipFlex'+s] = deg(Math.atan2(V.dot(t, Fp), V.dot(t, V.scale(downP, 1))));
+    o['hipAbd'+s] = deg(Math.asin(clamp(V.dot(t, Lp), -1, 1)));
+    o['dorsi'+s] = 90 - ang(ft, V.scale(sh, -1));
+    const n = V.cross(th, sh);
+    o['kneeAlign'+s] = o['knee'+s] > 20 && J['an'+s][1] > G - 8 ? deg(Math.asin(clamp(Math.abs(V.dot(V.norm(n), V.norm([ft[0], 0, ft[2]]))), 0, 1))) : 0;
+  }
+  return o;
+}
+window.__P3 = {players, joints3, prepare, blend, AVOID, haloPose, HALO, HK, HC, ik3, V, romReport, ROM};
 })();
 
 </script>
