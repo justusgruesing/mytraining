@@ -384,6 +384,8 @@ button,select,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:tr
 }
 
 .p3-head{padding-top:34px}
+.p3-ol{fill:none;stroke:var(--paper);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.p3-olt{fill:var(--paper);stroke-width:3.6}
 .p3-head p{max-width:64ch;color:var(--iron-2)}
 .p3-back{font-weight:600;color:var(--iron)}
 .p3{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:10px 34px;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:22px 26px;margin-top:16px;max-width:900px}
@@ -408,11 +410,15 @@ body{padding-bottom:40px}
 <script>
 (() => {
 'use strict';
-/* ================= 3D figure prototype =================
+/* ================= 3D figure prototype, v2 =================
    World: X = forward of the person (screen right in the side view), Y = down, Z = the person's right side.
-   The camera orbits around the vertical axis by theta: 0 = side view (right side toward you), 90 = front view. */
+   The camera orbits the vertical axis by theta: 0 = side view (right side toward you), 90 = front view.
+   v2: spline motion, procedural halo, elbows steer around head and neck, segmented spine, shoulder girdle,
+   hands and feet, and smooth limb shapes without seams at the joints. */
 const D2R = Math.PI / 180, G = 181, FT = 107;
-const LEN = {torso:54, neck:19, ua:31, fa:29, th:44, sh:43, ft:17};
+const LEN = {lum:24, tho1:16, tho2:14, neck:19, ua:31, fa:29, th:44, sh:43, ft:17, hand:7.5};
+// half-widths of the limb shapes at their two ends
+const RAD = {th:[8, 5.9], sh:[5.7, 3.9], ua:[5.4, 4.2], fa:[4.2, 3.2], hand:[3.4, 3], ft:[3.8, 2.6]};
 const KBHEX = {8:'#EE7BB0', 16:'#F0B400', 24:'#2E9A55'}, KBTEXT = {8:'#22262C', 16:'#22262C', 24:'#fff'};
 const NEAR = [46, 51, 59], FAR = [166, 173, 182];
 const NS = 'http://www.w3.org/2000/svg';
@@ -429,11 +435,10 @@ const V = {
   norm:a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0]/l, a[1]/l, a[2]/l]; },
   lerp:(a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]
 };
-const nlerp = (a, b, t) => { const v = V.lerp(a, b, t), l = V.len(v); return l < 1e-4 ? (t < .5 ? a : b) : V.scale(v, 1/l); };
-// direction from a side-view angle a (0 up, 90 forward, 180 down) tilted b degrees away from the body on that side
 const sdir = (a, b = 0, side = 1) => [Math.sin(a*D2R)*Math.cos(b*D2R), -Math.cos(a*D2R)*Math.cos(b*D2R), side*Math.sin(b*D2R)];
-// turn around the vertical axis; positive turns the front toward the right side
 const yaw = (v, deg) => { const c = Math.cos(deg*D2R), s = Math.sin(deg*D2R); return [v[0]*c - v[2]*s, v[1], v[2]*c + v[0]*s]; };
+const rotAxis = (v, k, ang) => { const c = Math.cos(ang), s = Math.sin(ang); return V.add(V.add(V.scale(v, c), V.cross(k, v), s), k, V.dot(k, v)*(1 - c)); };
+const segDist = (p, a, b) => { const ab = V.sub(b, a), t = clamp(V.dot(V.sub(p, a), ab) / (V.dot(ab, ab) || 1), 0, 1); return V.len(V.sub(p, V.add(a, ab, t))); };
 
 function ik3(a, target, l1, l2, hint){
   const dv = V.sub(target, a); let d = V.len(dv) || .001; const u = V.scale(dv, 1/d);
@@ -445,98 +450,195 @@ function ik3(a, target, l1, l2, hint){
   return {mid:V.add(V.add(a, u, aa), n, h), end:V.add(a, u, d)};
 }
 
-/* ---------- pose -> joints ---------- */
+/* ---------- skeleton ---------- */
 function normLimb(x){
   const base = {s1:x.s ? x.s[0] : 1, s2:x.s ? x.s[1] : 1, ft:x.ft ?? FT, fy:x.fy ?? 0, fs:x.fs ?? 1};
   if (x.ik) return Object.assign(base, {ik:x.ik.slice(), k:(x.k || [1,0,0]).slice()});
+  if (x.D1) return Object.assign(base, {D1:x.D1, D2:x.D2});
   return Object.assign(base, {a:x.a.slice(), b:x.b ? x.b.slice() : [0,0]});
 }
-function basis(P){
-  const d = V.norm([Math.sin(P.t*D2R)*Math.cos(P.lean*D2R), -Math.cos(P.t*D2R)*Math.cos(P.lean*D2R), Math.sin(P.lean*D2R)]);
-  let Ls = yaw([0,0,1], P.tw); Ls = V.norm(V.sub(Ls, V.scale(d, V.dot(Ls, d))));
-  return {d, Ls, Fw:V.norm(V.cross(Ls, d)), Lp:V.norm(yaw([0,0,1], P.ptw))};
+const SCAL = ['t', 'lean', 'tw', 'ptw', 'h', 'hy', 'hl', 'bend'];
+const DEF = {t:0, lean:0, tw:0, ptw:0, h:0, hy:0, hl:0, bend:0};
+const torsoDir = (t, lean) => V.norm([Math.sin(t*D2R)*Math.cos(lean*D2R), -Math.cos(t*D2R)*Math.cos(lean*D2R), Math.sin(lean*D2R)]);
+const ortho = (v, d) => V.norm(V.sub(v, V.scale(d, V.dot(v, d))));
+
+// arm with shoulder girdle and obstacle avoidance; state keeps the elbow swivel smooth between frames
+const AVOID = {on:true, head:15, neck:8.3};
+function solveArm(J, side, A, state){
+  const key = side > 0 ? 'R' : 'L', B = J.B;
+  let sh = V.add(J.sc, B.Ls, 15*side);
+  const l1 = LEN.ua*A.s1, l2 = LEN.fa*A.s2;
+  const base = (shoulder) => {
+    if (A.ik) return ik3(shoulder, A.ik, l1, l2, A.k);
+    const m = V.add(shoulder, A.D1 || sdir(A.a[0], A.b[0], side), l1);
+    return {mid:m, end:V.add(m, A.D2 || sdir(A.a[1], A.b[1], side), l2)};
+  };
+  let r = base(sh);
+  // shoulder girdle: raising the arm lifts the shoulder a little and draws it in
+  const up = clamp(-V.norm(V.sub(r.mid, sh))[1], 0, 1);
+  sh = V.add(V.add(sh, [0, -1, 0], 3.6*up), B.Ls, -1.6*up*side);
+  r = base(sh);
+  if (A.ik && AVOID.on){
+    // keep the hand outside the head, then swivel the elbow around the shoulder-hand axis until arm clears head and neck
+    const obs = [{c:J.head, r:AVOID.head}, {c:V.lerp(J.sc, J.head, .5), r:AVOID.neck}];
+    const clear = (m, e) => Math.min(...obs.map(o => Math.min(segDist(o.c, sh, m) - o.r, segDist(o.c, m, e) - o.r)));
+    const axis = V.norm(V.sub(r.end, sh)), rel = V.sub(r.mid, sh);
+    const at = ang => V.add(sh, rotAxis(rel, axis, ang));
+    // among elbow positions that clear head and neck, take the one closest to last frame's elbow (smooth),
+    // with a pull back toward the natural, hinted position; if none clears, take the one with most room
+    const prev = state && state['e' + key] ? state['e' + key] : r.mid;
+    let pick = null, cost = Infinity, room = -Infinity, roomPick = r.mid;
+    for (let i = 0; i < 72; i++){
+      const m = at(i*5*D2R), c = clear(m, r.end);
+      if (c > room){ room = c; roomPick = m; }
+      if (c >= .5){ const k = V.len(V.sub(m, prev)) + .25*V.len(V.sub(m, r.mid)); if (k < cost){ cost = k; pick = m; } }
+    }
+    let m = pick || roomPick;
+    if (state && state['e' + key]){
+      // ease the elbow toward its new place, staying on the circle it can reach
+      const c0 = V.add(sh, axis, V.dot(rel, axis)), rad = V.len(V.sub(r.mid, c0));
+      let v = V.sub(V.lerp(prev, m, .45), c0); v = V.sub(v, V.scale(axis, V.dot(v, axis)));
+      const ms = V.add(c0, V.norm(v), rad);
+      if (V.len(v) > .01 && clear(ms, r.end) >= 0) m = ms;
+    }
+    if (state) state['e' + key] = m;
+    r = {mid:m, end:r.end};
+  }
+  const hd = V.norm(V.sub(r.end, r.mid));
+  return {sh, el:r.mid, ha:r.end, fin:V.add(r.end, hd, LEN.hand)};
 }
-function limbJ(root, L, l1, l2, side){
-  if (L.ik){ const r = ik3(root, L.ik, l1*L.s1, l2*L.s2, L.k); return [r.mid, r.end]; }
-  const d1 = L.D1 || sdir(L.a[0], L.b[0], side), d2 = L.D2 || sdir(L.a[1], L.b[1], side);
-  const m = V.add(root, d1, l1*L.s1);
-  return [m, V.add(m, d2, l2*L.s2)];
-}
-function joints3(P){
-  const B = basis(P), J = {B, hip:P.hip};
-  J.sc = V.add(P.hip, B.d, LEN.torso*P.ts);
-  J.head = V.add(J.sc, V.norm(yaw(sdir(P.h, P.lean), P.tw*.5 + P.hy)), LEN.neck);
+
+function joints3(P, state){
+  const dL = torsoDir(P.t - P.bend*.5, P.lean), dT = torsoDir(P.t + P.bend*.5, P.lean);
+  let Lp = yaw([0, 0, 1], P.ptw); Lp = ortho(Lp, dL);
+  const Ls = ortho(yaw([0, 0, 1], P.tw), dT);
+  const B = {d:dT, Ls, Lp, Fw:V.norm(V.cross(Ls, dT)), Fp:V.norm(V.cross(Lp, dL))};
+  const S0 = P.hip, S1 = V.add(S0, dL, LEN.lum), S2 = V.add(S1, dT, LEN.tho1), S3 = V.add(S2, dT, LEN.tho2);
+  const J = {B, hip:S0, spine:[S0, S1, S2, S3], sc:S3};
+  J.head = V.add(S3, V.norm(yaw(sdir(P.h, P.lean + P.hl), P.tw*.5 + P.hy)), LEN.neck);
   J.noseDir = V.norm(yaw(sdir(P.h + 90, 0), P.tw*.6 + P.hy));
   for (const [s, side] of [['R', 1], ['L', -1]]){
-    const sh = V.add(J.sc, B.Ls, 15*side), hp = V.add(P.hip, B.Lp, 8*side);
-    const Lg = P['l'+s], arm = limbJ(sh, P['a'+s], LEN.ua, LEN.fa, side), leg = limbJ(hp, Lg, LEN.th, LEN.sh, side);
-    Object.assign(J, {['sh'+s]:sh, ['el'+s]:arm[0], ['ha'+s]:arm[1], ['hp'+s]:hp, ['kn'+s]:leg[0], ['an'+s]:leg[1]});
+    const arm = solveArm(J, side, P['a'+s], state);
+    J['sh'+s] = arm.sh; J['el'+s] = arm.el; J['ha'+s] = arm.ha; J['fi'+s] = arm.fin;
+    const Lg = P['l'+s], hp = V.add(S0, Lp, 8*side), l1 = LEN.th*Lg.s1, l2 = LEN.sh*Lg.s2;
+    let kn, an;
+    if (Lg.ik){ const r = ik3(hp, Lg.ik, l1, l2, Lg.k); kn = r.mid; an = r.end; }
+    else { kn = V.add(hp, Lg.D1 || sdir(Lg.a[0], Lg.b[0], side), l1); an = V.add(kn, Lg.D2 || sdir(Lg.a[1], Lg.b[1], side), l2); }
     const fd = V.norm(yaw(sdir(Lg.ft, 0), side*Lg.fy));
-    J['to'+s] = V.add(leg[1], fd, LEN.ft*Lg.fs); J['he'+s] = V.add(leg[1], fd, -4*Lg.fs);
+    Object.assign(J, {['hp'+s]:hp, ['kn'+s]:kn, ['an'+s]:an, ['to'+s]:V.add(an, fd, LEN.ft*Lg.fs), ['he'+s]:V.add(an, fd, -4.5*Lg.fs)});
   }
   return J;
 }
-const SCAL = ['t', 'lean', 'tw', 'ptw', 'h', 'hy', 'ts'];
-const DEF = {t:0, lean:0, tw:0, ptw:0, h:0, hy:0, ts:1};
-function prepare(ex){
-  return ex.frames.map(f => {
-    const P = {hip:f.hip.slice(), label:f.label, hold:f.hold ?? .25, dur:f.dur ?? .8,
-      bells:(f.bells || []).map(b => ({h:b.h, w:b.w, d:V.norm(b.d || [0,1,0])}))};
-    for (const k of SCAL) P[k] = f[k] ?? DEF[k];
-    for (const k of ['aR','aL','lR','lL']) P[k] = normLimb(f[k]);
-    const J = joints3(P);
-    for (const [s] of [['R'], ['L']]){
-      const A = P['a'+s], Lg = P['l'+s];
-      A.D1 = V.norm(V.sub(J['el'+s], J['sh'+s])); A.D2 = V.norm(V.sub(J['ha'+s], J['el'+s]));
-      Lg.D1 = V.norm(V.sub(J['kn'+s], J['hp'+s])); Lg.D2 = V.norm(V.sub(J['an'+s], J['kn'+s]));
-    }
-    return P;
-  });
-}
-function interp(A, B, t){
-  const P = {hip:V.lerp(A.hip, B.hip, t)};
-  for (const k of SCAL) P[k] = lerp(A[k], B[k], t);
-  for (const k of ['aR','aL','lR','lL']){
-    const x = A[k], y = B[k], o = {s1:lerp(x.s1, y.s1, t), s2:lerp(x.s2, y.s2, t), ft:lerp(x.ft, y.ft, t), fy:lerp(x.fy, y.fy, t), fs:lerp(x.fs, y.fs, t)};
-    if (x.ik && y.ik) Object.assign(o, {ik:V.lerp(x.ik, y.ik, t), k:V.lerp(x.k, y.k, t)});
-    else Object.assign(o, {D1:nlerp(x.D1, y.D1, t), D2:nlerp(x.D2, y.D2, t)});
-    P[k] = o;
-  }
-  P.bells = A.bells.map((b, i) => ({h:b.h, w:b.w, d:nlerp(b.d, (B.bells[i] || b).d, t)}));
+
+/* ---------- key poses and spline motion ---------- */
+function makePose(f){
+  const P = {hip:f.hip.slice(), label:f.label, hold:f.hold ?? 0, dur:f.dur ?? .8,
+    bells:(f.bells || []).map(b => ({h:b.h, w:b.w, d:V.norm(b.d || [0,1,0])}))};
+  for (const k of SCAL) P[k] = f[k] ?? DEF[k];
+  for (const k of ['aR','aL','lR','lL']) P[k] = normLimb(f[k]);
   return P;
 }
+function prepare(ex){
+  const frames = ex.frames.map(makePose);
+  // a limb keeps its target-based (IK) form only if every key pose gives a target; otherwise it turns by direction
+  const modes = {};
+  for (const k of ['aR','aL','lR','lL']) modes[k] = frames.every(f => f[k].ik) ? 'ik' : 'dir';
+  for (const P of frames){
+    const J = joints3(P, null);
+    for (const [s] of [['R'], ['L']]){
+      const sets = [['a'+s, J['sh'+s], J['el'+s], J['ha'+s]], ['l'+s, J['hp'+s], J['kn'+s], J['an'+s]]];
+      for (const [k, r, m, e] of sets){
+        const L = P[k];
+        L.D1 = V.norm(V.sub(m, r)); L.D2 = V.norm(V.sub(e, m));
+        if (modes[k] === 'ik'){ const ax = V.norm(V.sub(e, r)); L.k = V.sub(V.sub(m, r), V.scale(ax, V.dot(V.sub(m, r), ax))); }
+        else { delete L.ik; }
+      }
+    }
+  }
+  return {frames, modes};
+}
+// Catmull-Rom blend of four key poses
+function blend(Q, w, modes){
+  const sum = get => { const v0 = get(Q[0]); if (Array.isArray(v0)){ const o = [0, 0, 0]; Q.forEach((q, i) => { const v = get(q); o[0] += v[0]*w[i]; o[1] += v[1]*w[i]; o[2] += v[2]*w[i]; }); return o; } return Q.reduce((a, q, i) => a + get(q)*w[i], 0); };
+  const P = {hip:sum(q => q.hip)};
+  for (const k of SCAL) P[k] = sum(q => q[k]);
+  for (const k of ['aR','aL','lR','lL']){
+    const L = {s1:sum(q => q[k].s1), s2:sum(q => q[k].s2), ft:sum(q => q[k].ft), fy:sum(q => q[k].fy), fs:sum(q => q[k].fs)};
+    if (modes[k] === 'ik'){ L.ik = sum(q => q[k].ik); L.k = sum(q => q[k].k); }
+    else { L.D1 = V.norm(sum(q => q[k].D1)); L.D2 = V.norm(sum(q => q[k].D2)); }
+    P[k] = L;
+  }
+  P.bells = Q[1].bells.map((b, i) => ({h:b.h, w:b.w, d:V.norm(sum(q => (q.bells[i] || b).d))}));
+  return P;
+}
+const crw = u => [(-u*u*u + 2*u*u - u)/2, (3*u*u*u - 5*u*u + 2)/2, (-3*u*u*u + 4*u*u + u)/2, (u*u*u - u*u)/2];
+// time warp: key poses with a hold come to a stop, the others are passed through at speed
+const warp = (u, s0, s1) => s0 && s1 ? u*u*(3 - 2*u) : s0 ? u*u*(2 - u) : s1 ? 1 - (1 - u)*(1 - u)*(1 + u) : u;
 
-/* ---------- renderer ---------- */
+/* ---------- drawing helpers ---------- */
 const mix = k => `rgb(${NEAR.map((c, i) => Math.round(lerp(c, FAR[i], k))).join(',')})`;
 const f2 = v => v[0].toFixed(2) + ',' + v[1].toFixed(2);
+const a2 = (p, v, s) => [p[0] + v[0]*s, p[1] + v[1]*s];
+function capsule(P, Q, r1, r2){
+  const dx = Q[0] - P[0], dy = Q[1] - P[1], L = Math.hypot(dx, dy);
+  if (L < .05){ const r = Math.max(r1, r2); return `M${f2([P[0] - r, P[1]])}A${r} ${r} 0 1 0 ${f2([P[0] + r, P[1]])}A${r} ${r} 0 1 0 ${f2([P[0] - r, P[1]])}Z`; }
+  const u = [dx/L, dy/L], n = [-u[1], u[0]], k1 = .5523*r1, k2 = .5523*r2;
+  const a = a2(P, n, r1), b = a2(Q, n, r2), m2 = a2(Q, u, r2), c = a2(Q, n, -r2), d = a2(P, n, -r1), m1 = a2(P, u, -r1);
+  return `M${f2(a)}L${f2(b)}C${f2(a2(b, u, k2))} ${f2(a2(m2, n, k2))} ${f2(m2)}C${f2(a2(m2, n, -k2))} ${f2(a2(c, u, k2))} ${f2(c)}L${f2(d)}C${f2(a2(d, u, -k1))} ${f2(a2(m1, n, -k1))} ${f2(m1)}C${f2(a2(m1, n, k1))} ${f2(a2(a, u, -k1))} ${f2(a)}Z`;
+}
+// outline along the two long sides only, starting a little away from the joint, so that a limb has no seam at the elbow or knee
+function sides(P, Q, r1, r2){
+  const dx = Q[0] - P[0], dy = Q[1] - P[1], L = Math.hypot(dx, dy);
+  if (L < r1) return '';
+  const u = [dx/L, dy/L], n = [-u[1], u[0]], o = Math.min(L*.4, r1*.8), ro = lerp(r1, r2, o/L);
+  const s = a2(P, u, o);
+  return `M${f2(a2(s, n, ro))}L${f2(a2(Q, n, r2))}M${f2(a2(s, n, -ro))}L${f2(a2(Q, n, -r2))}`;
+}
+// smooth closed curve through points (Catmull-Rom to cubic Bezier)
+function smooth(pts){
+  const n = pts.length; let d = `M${f2(pts[0])}`;
+  for (let i = 0; i < n; i++){
+    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+    const c1 = [p1[0] + (p2[0] - p0[0])/6, p1[1] + (p2[1] - p0[1])/6], c2 = [p2[0] - (p3[0] - p1[0])/6, p2[1] - (p3[1] - p1[1])/6];
+    d += `C${f2(c1)} ${f2(c2)} ${f2(p2)}`;
+  }
+  return d + 'Z';
+}
+
+let FIGN = 0;
 class Fig3 {
   constructor(svg){
+    this.id = 'f' + (FIGN++);
     svg.setAttribute('viewBox', '0 -42 240 234');
+    this.defs = el('defs', {}, svg);
     const g = el('g', {}, svg);
     this.shadow = el('ellipse', {cx:120, cy:187, rx:30, ry:3.2, class:'shadow'}, g);
     el('line', {x1:6, y1:188.2, x2:234, y2:188.2, class:'ground'}, g);
     this.layer = el('g', {}, g);
-    this.items = []; this.it = {};
-    const W = {th:14, sh:10.5, ua:10, fa:8.2, ft:6.2};
-    const limb = (name, w, hand) => {
-      const grp = el('g', {}), o = el('line', {class:'ln ol', 'stroke-width':w + 3.2}, grp), i = el('line', {class:'ln', 'stroke-width':w}, grp);
-      const h = hand ? el('circle', {r:4.6, stroke:'var(--paper)', 'stroke-width':1.6}, grp) : null;
-      this.it[name] = {grp, o, i, h, z:0}; this.items.push(this.it[name]);
+    this.items = []; this.it = {}; this.state = {};
+    const grad = name => {
+      const lg = el('linearGradient', {id:this.id + name, gradientUnits:'userSpaceOnUse'}, this.defs);
+      return {lg, s0:el('stop', {offset:'0'}, lg), s1:el('stop', {offset:'1'}, lg)};
     };
-    for (const s of ['R', 'L']){ limb('th'+s, W.th); limb('sh'+s, W.sh); limb('ft'+s, W.ft); limb('ua'+s, W.ua); limb('fa'+s, W.fa, true); }
+    // a limb segment; the distal one carries the hand or the foot
+    const seg = (name, end) => {
+      const grp = el('g', {}), ol = el('path', {class:'p3-ol'}, grp), gr = grad(name), fill = el('path', {fill:`url(#${this.id}${name})`}, grp);
+      const it = {grp, ol, fill, gr, z:0};
+      if (end){ it.endO = el('path', {class:'p3-ol'}, grp); it.end = el('path', {}, grp); }
+      this.it[name] = it; this.items.push(it);
+    };
+    for (const s of ['R', 'L']){ seg('th'+s); seg('sh'+s, true); seg('ua'+s); seg('fa'+s, true); }
     const tg = el('g', {});
-    this.torsoO = el('path', {class:'ln ol', fill:'var(--paper)', 'stroke-width':9}, tg);
-    this.torso = el('path', {class:'ln near nearf', 'stroke-width':6}, tg);
-    this.pelvis = el('circle', {r:11.5, class:'nearf'}, tg);
-    this.neck = el('line', {class:'ln near', 'stroke-width':8}, tg);
+    this.torsoO = el('path', {class:'p3-ol p3-olt'}, tg);
+    this.torso = el('path', {class:'nearf'}, tg);
+    this.neck = el('line', {class:'ln near', 'stroke-width':8.5}, tg);
     this.it.torso = {grp:tg, z:0}; this.items.push(this.it.torso);
     const hg = el('g', {});
-    this.headO = el('circle', {r:12.6, fill:'var(--paper)'}, hg);
+    this.headO = el('circle', {r:12.7, fill:'var(--paper)'}, hg);
     this.head = el('circle', {r:11, class:'nearf'}, hg);
     this.nose = el('circle', {r:2.6, class:'nearf'}, hg);
     this.it.head = {grp:hg, z:0}; this.items.push(this.it.head);
-    this.bells = [];
-    this.order = '';
+    this.bells = []; this.order = '';
   }
   bell(i, w){
     if (!this.bells[i]){
@@ -552,58 +654,72 @@ class Fig3 {
     const pr = p => [120 + (p[0] - 120)*c - p[2]*s, p[1]];
     const dp = p => (p[0] - 120)*s + p[2]*c;
     const pv = v => [v[0]*c - v[2]*s, v[1]];
+    const dv = v => v[0]*s + v[2]*c;
     const dot2 = (a, b) => a[0]*b[0] + a[1]*b[1];
-    const J = joints3(P), zT = dp(V.lerp(J.sc, J.hip, .5));
-    const line = (name, a, b) => {
-      const it = this.it[name], A = pr(a), B = pr(b);
-      for (const e of [it.o, it.i]){ e.setAttribute('x1', A[0].toFixed(2)); e.setAttribute('y1', A[1].toFixed(2)); e.setAttribute('x2', B[0].toFixed(2)); e.setAttribute('y2', B[1].toFixed(2)); }
-      it.z = (dp(a) + dp(b)) / 2;
-      const col = mix(clamp((zT - it.z - 2) / 12, 0, 1));
-      it.i.style.stroke = col;
-      if (it.h){ it.h.setAttribute('cx', B[0].toFixed(2)); it.h.setAttribute('cy', B[1].toFixed(2)); it.h.style.fill = col; }
+    const J = joints3(P, this.state), zT = dp(V.lerp(J.spine[1], J.spine[2], .5));
+    // like the 2D figures: the side of the body that faces you is dark, the side turned away is light
+    const facing = {R:dv(J.B.Ls), L:-dv(J.B.Ls)}, facingLeg = {R:dv(J.B.Lp), L:-dv(J.B.Lp)};
+    const tone = f => mix(clamp(-f*1.15, 0, 1));
+    const limb = (name, a, b, r, end, endR) => {
+      const it = this.it[name], A = pr(a), Bp = pr(b), za = dp(a), zb = dp(b), side = name.slice(-1);
+      const col = tone(/^(th|sh)/.test(name) ? facingLeg[side] : facing[side]);
+      it.ol.setAttribute('d', sides(A, Bp, r[0], r[1]));
+      it.fill.setAttribute('d', capsule(A, Bp, r[0], r[1]));
+      const g = it.gr; g.lg.setAttribute('x1', A[0].toFixed(2)); g.lg.setAttribute('y1', A[1].toFixed(2)); g.lg.setAttribute('x2', Bp[0].toFixed(2)); g.lg.setAttribute('y2', Bp[1].toFixed(2));
+      g.s0.setAttribute('stop-color', col); g.s1.setAttribute('stop-color', col);
+      it.z = (za + zb) / 2;
+      if (end){
+        const E0 = pr(end[0]), E1 = pr(end[1]), dpath = capsule(E0, E1, endR[0], endR[1]);
+        it.endO.setAttribute('d', dpath); it.end.setAttribute('d', dpath); it.end.setAttribute('fill', col);
+      }
     };
     for (const k of ['R', 'L']){
-      line('th'+k, J['hp'+k], J['kn'+k]); line('sh'+k, J['kn'+k], J['an'+k]); line('ft'+k, J['he'+k], J['to'+k]);
-      line('ua'+k, J['sh'+k], J['el'+k]); line('fa'+k, J['el'+k], J['ha'+k]);
+      limb('th'+k, J['hp'+k], J['kn'+k], RAD.th);
+      limb('sh'+k, J['kn'+k], J['an'+k], RAD.sh, [J['he'+k], J['to'+k]], RAD.ft);
+      limb('ua'+k, J['sh'+k], J['el'+k], RAD.ua);
+      limb('fa'+k, J['el'+k], J['ha'+k], RAD.fa, [J['ha'+k], J['fi'+k]], RAD.hand);
     }
-    // torso: an elliptical cross-section seen from the current angle
-    const sc = pr(J.sc), hp = pr(J.hip);
-    let u = [sc[0] - hp[0], sc[1] - hp[1]]; const ul = Math.hypot(u[0], u[1]) || 1; u = [u[0]/ul, u[1]/ul];
-    const p = [-u[1], u[0]], fw = Math.abs(dot2(pv(J.B.Fw), p));
-    const wS = Math.hypot(15.5*dot2(pv(J.B.Ls), p), 10.5*fw), wH = Math.hypot(11*dot2(pv(J.B.Lp), p), 9.5*fw);
-    const pts = [[sc[0] - p[0]*wS - u[0]*2, sc[1] - p[1]*wS - u[1]*2], [sc[0] + p[0]*wS - u[0]*2, sc[1] + p[1]*wS - u[1]*2], [hp[0] + p[0]*wH, hp[1] + p[1]*wH], [hp[0] - p[0]*wH, hp[1] - p[1]*wH]];
-    const d = 'M' + pts.map(f2).join('L') + 'Z';
+    // torso: elliptical cross-sections along the spine, joined into one smooth outline
+    const B = J.B, sp = J.spine.map(pr);
+    const W = [[12.5, 9.5, B.Lp, B.Fp], [11, 8.5, V.norm(V.lerp(B.Lp, B.Ls, .5)), V.norm(V.lerp(B.Fp, B.Fw, .5))], [14.5, 10.5, B.Ls, B.Fw], [15.5, 9.5, B.Ls, B.Fw]];
+    const left = [], right = [];
+    sp.forEach((q, i) => {
+      const a = sp[Math.max(0, i - 1)], b = sp[Math.min(3, i + 1)];
+      let u = [b[0] - a[0], b[1] - a[1]]; const ul = Math.hypot(u[0], u[1]) || 1; u = [u[0]/ul, u[1]/ul];
+      const p = [-u[1], u[0]], [w, d, L, F] = W[i];
+      const hw = Math.max(5, Math.hypot(w*dot2(pv(L), p), d*dot2(pv(F), p)));
+      left.push(a2(q, p, hw)); right.push(a2(q, p, -hw));
+      if (i === 0) this.uBot = u; if (i === 3) this.uTop = u;
+    });
+    const top = a2(sp[3], this.uTop, 3.5), bot = a2(sp[0], this.uBot, -7);
+    const outline = [bot, ...left, top, ...right.slice().reverse()];
+    const d = smooth(outline);
     this.torso.setAttribute('d', d); this.torsoO.setAttribute('d', d);
-    this.pelvis.setAttribute('cx', hp[0].toFixed(2)); this.pelvis.setAttribute('cy', hp[1].toFixed(2)); this.pelvis.setAttribute('r', (11.5*fw).toFixed(2));
-    const hd = pr(J.head);
+    const hd = pr(J.head), sc = sp[3];
     this.neck.setAttribute('x1', sc[0].toFixed(2)); this.neck.setAttribute('y1', sc[1].toFixed(2));
     this.neck.setAttribute('x2', hd[0].toFixed(2)); this.neck.setAttribute('y2', hd[1].toFixed(2));
     this.it.torso.z = zT - 3;
     for (const e of [this.head, this.headO]){ e.setAttribute('cx', hd[0].toFixed(2)); e.setAttribute('cy', hd[1].toFixed(2)); }
     const n3 = V.add(J.head, J.noseDir, 10.4), n2 = pr(n3);
-    const showNose = dp(n3) > dp(J.head) - 5 && Math.hypot(n2[0] - hd[0], n2[1] - hd[1]) > 3;
-    this.nose.style.display = showNose ? '' : 'none';
+    this.nose.style.display = dp(n3) > dp(J.head) - 5 && Math.hypot(n2[0] - hd[0], n2[1] - hd[1]) > 3 ? '' : 'none';
     this.nose.setAttribute('cx', n2[0].toFixed(2)); this.nose.setAttribute('cy', n2[1].toFixed(2));
     this.it.head.z = dp(J.head) + 1;
-    // bells
     P.bells.forEach((bs, i) => {
-      const B = this.bell(i, bs.w), hand3 = bs.h === 'R' ? J.haR : bs.h === 'L' ? J.haL : V.lerp(J.haR, J.haL, .5);
-      const c3 = V.add(hand3, bs.d, B.r + 3.6), C = pr(c3), H = pr(hand3);
+      const Bl = this.bell(i, bs.w), hand3 = bs.h === 'R' ? J.haR : bs.h === 'L' ? J.haL : V.lerp(J.haR, J.haL, .5);
+      const c3 = V.add(hand3, bs.d, Bl.r + 3.6), C = pr(c3), H = pr(hand3);
       let v = [C[0] - H[0], C[1] - H[1]]; const vl = Math.hypot(v[0], v[1]);
       v = vl < 1 ? [0, -1] : [v[0]/vl, v[1]/vl];
-      const q = [-v[1], v[0]], hw = B.r*.66, add2 = (a, b, k) => [a[0] + b[0]*k, a[1] + b[1]*k];
-      const A1 = add2(add2(C, v, -B.r*.55), q, hw), D1 = add2(add2(C, v, -B.r*.55), q, -hw);
-      const C1 = add2(add2(H, v, -3.6), q, hw*1.15), C2 = add2(add2(H, v, -3.6), q, -hw*1.15);
-      B.handle.setAttribute('d', `M${f2(A1)}C${f2(C1)} ${f2(C2)} ${f2(D1)}`);
-      B.body.setAttribute('cx', C[0].toFixed(2)); B.body.setAttribute('cy', C[1].toFixed(2));
-      B.txt.setAttribute('x', C[0].toFixed(2)); B.txt.setAttribute('y', (C[1] + .4).toFixed(2));
-      B.z = dp(c3) + .5;
+      const q = [-v[1], v[0]], hw = Bl.r*.66;
+      const A1 = a2(a2(C, v, -Bl.r*.55), q, hw), D1 = a2(a2(C, v, -Bl.r*.55), q, -hw);
+      const C1 = a2(a2(H, v, -3.6), q, hw*1.15), C2 = a2(a2(H, v, -3.6), q, -hw*1.15);
+      Bl.handle.setAttribute('d', `M${f2(A1)}C${f2(C1)} ${f2(C2)} ${f2(D1)}`);
+      Bl.body.setAttribute('cx', C[0].toFixed(2)); Bl.body.setAttribute('cy', C[1].toFixed(2));
+      Bl.txt.setAttribute('x', C[0].toFixed(2)); Bl.txt.setAttribute('y', (C[1] + .4).toFixed(2));
+      Bl.z = dp(c3) + .5;
     });
-    // shadow under the figure
     const xs = ['hip', 'anR', 'anL', 'toR', 'toL', 'heR', 'heL', 'head'].map(k => pr(J[k])[0]);
     const lo = Math.min(...xs), hi = Math.max(...xs);
     this.shadow.setAttribute('cx', ((lo + hi)/2).toFixed(1)); this.shadow.setAttribute('rx', Math.max(26, (hi - lo)/2 + 8).toFixed(1));
-    // paint back to front
     const sorted = this.items.slice().sort((a, b) => a.z - b.z);
     const key = sorted.map(x => this.items.indexOf(x)).join(',');
     if (key !== this.order){ this.order = key; sorted.forEach(x => this.layer.appendChild(x.grp)); }
@@ -611,52 +727,55 @@ class Fig3 {
 }
 
 /* ---------- exercises ---------- */
-const foot = (side, x = 121, z = 11, kz = .25) => ({ik:[x, G, z*side], k:[1, 0, kz*side], ft:FT, fy:14});
-// hands in front of the chest for a goblet hold, given hip position and torso angle
+const foot = (side, x = 121, z = 12, kz = .25) => ({ik:[x, G, z*side], k:[1, 0, kz*side], ft:FT, fy:16});
 const goblet = (hip, t) => {
   const d = [Math.sin(t*D2R), -Math.cos(t*D2R), 0], fw = [Math.cos(t*D2R), Math.sin(t*D2R), 0];
-  const sc = V.add(hip, d, LEN.torso), c = V.add(V.add(sc, fw, 14), d, -14);
-  return {aR:{ik:[c[0], c[1], 4], k:[0, 1, .5]}, aL:{ik:[c[0], c[1], -4], k:[0, 1, -.5]}};
+  const sc = V.add(hip, d, LEN.lum + LEN.tho1 + LEN.tho2), c = V.add(V.add(sc, fw, 15), d, -15);
+  return {aR:{ik:[c[0], c[1], 4], k:[0, 1, .45]}, aL:{ik:[c[0], c[1], -4], k:[0, 1, -.45]}};
 };
-// halo: both hands on the horns, the bell circles the head at angle phi (0 = in front, 90 = right ear, 180 = behind)
-const halo = (phi, label) => {
-  const a = phi*D2R, r = 21 - Math.cos(a), y = 38 + 6*Math.cos(a), cx = 120 + r*Math.cos(a), cz = r*Math.sin(a);
-  const tg = [-Math.sin(a), 0, Math.cos(a)], front = (1 + Math.cos(a)) / 2;
-  return {hip:[120, 94.6, 0], lR:foot(1, 121, 10), lL:foot(-1, 121, 10),
-    aR:{ik:[cx + tg[0]*3.6, y, cz + tg[2]*3.6], k:[.7*(1 - front), front*.9 - .35, 1]},
-    aL:{ik:[cx - tg[0]*3.6, y, cz - tg[2]*3.6], k:[.7*(1 - front), front*.9 - .35, -1]},
-    bells:[{h:'B', w:8, d:[0, -1, 0]}], hold:phi === 0 ? .15 : 0, dur:.34, label};
+// halo: continuous circle around the head; the handle keeps its left-right orientation, the elbows open around the head
+const HALO_HINT = {R:[[.2, 1, .6], [0, -.5, 1], [.8, -.6, .6], [1, -.1, .2]], L:[[.2, 1, -.6], [1, -.1, -.2], [.8, -.6, -.6], [0, -.5, -1]]};
+const ring = (keys, a) => { const n = keys.length, x = (a / (2*Math.PI)) * n, i = Math.floor(x), u = x - i, w = crw(u);
+  return V.norm([0, 1, 2].map(c => [-1, 0, 1, 2].reduce((acc, o, j) => acc + keys[((i + o) % n + n) % n][c]*w[j], 0))); };
+const HALO = {r:[23.25, -0.5, -1.75], y:[38, 5, 2], tilt:10, roll:9, spread:3.6};
+const fourier = (k, a) => k[0] + k[1]*Math.cos(a) + k[2]*Math.cos(2*a);
+const haloPose = phase => {
+  const a = phase*2*Math.PI, r = fourier(HALO.r, a), y = fourier(HALO.y, a);
+  const cx = 120 + r*Math.cos(a), cz = r*Math.sin(a);
+  return makePose({hip:[120, 94.6, 0], lR:foot(1, 121, 10), lL:foot(-1, 121, 10),
+    h:HALO.tilt*(1 - Math.cos(a))/2, hl:-HALO.roll*Math.sin(a),
+    aR:{ik:[cx, y, cz + HALO.spread], k:ring(HALO_HINT.R, a)}, aL:{ik:[cx, y, cz - HALO.spread], k:ring(HALO_HINT.L, a)},
+    bells:[{h:'B', w:8, d:[0, -1, 0]}]});
 };
+const haloLabel = phase => { const g = phase*360;
+  return g < 35 || g >= 325 ? 'Die Glocke mit dem Boden nach oben vor der Brust' : g < 140 ? 'Eng am rechten Ohr vorbei, der Ellbogen öffnet nach oben'
+    : g < 220 ? 'Hinter dem Kopf, nah am Nacken' : 'Am linken Ohr vorbei zurück nach vorn'; };
+
 const EX = [
   {id:'goblet', name:'Goblet Squat', theta:35,
    note:'Dreh auf „Vorn“: Dann siehst du, wie die Knie über die Zehen nach außen gehen und die Ellbogen unten innen an den Knien landen.',
    frames:[
-     Object.assign({hip:[120, 94.6, 0], lR:foot(1), lL:foot(-1), bells:[{h:'B', w:16, d:[0, 1, 0]}], hold:.35, dur:.9,
+     Object.assign({hip:[120, 94.6, 0], lR:foot(1), lL:foot(-1), bells:[{h:'B', w:16, d:[0, 1, 0]}], hold:.4, dur:1,
        label:'Aufrecht, die Glocke an den Hörnern vor der Brust'}, goblet([120, 94.6, 0], 0)),
-     Object.assign({hip:[96, 144, 0], t:32, h:10, lR:foot(1, 121, 11, .6), lL:foot(-1, 121, 11, .6), bells:[{h:'B', w:16, d:[0, 1, 0]}], hold:.35, dur:.9,
-       label:'Tief absitzen: die Knie gehen über die Zehen nach außen, Ellbogen innen an die Knie'}, goblet([96, 144, 0], 32))
+     Object.assign({hip:[96, 144, 0], t:30, bend:6, h:12, lR:foot(1, 121, 12, .6), lL:foot(-1, 121, 12, .6), bells:[{h:'B', w:16, d:[0, 1, 0]}], hold:.45, dur:1,
+       label:'Tief absitzen: die Knie gehen über die Zehen nach außen, Ellbogen innen an die Knie'}, goblet([96, 144, 0], 33))
    ]},
-  {id:'halo', name:'Halo', theta:35, steps:false,
-   note:'Von der Seite sieht der Halo aus wie ein Auf und Ab. Erst beim Drehen erkennst du, dass die Glocke eng um den Kopf kreist und hinter dem Nacken vorbeigeht.',
-   frames:[
-     halo(0, 'Die Glocke mit dem Boden nach oben vor der Brust'), halo(45, 'Eng am rechten Ohr vorbei'), halo(90, 'Eng am rechten Ohr vorbei'),
-     halo(135, 'Hinter dem Kopf, nah am Nacken'), halo(180, 'Hinter dem Kopf, nah am Nacken'), halo(225, 'Am linken Ohr vorbei'),
-     halo(270, 'Am linken Ohr vorbei'), halo(315, 'Zurück nach vorn, nach den Wiederholungen die Richtung wechseln')
-   ]},
+  {id:'halo', name:'Halo', theta:35, proc:{period:3.4, pose:haloPose, label:haloLabel},
+   note:'Von der Seite sieht der Halo aus wie ein Auf und Ab. Erst beim Drehen erkennst du, dass die Glocke eng um den Kopf kreist und die Ellbogen sich dabei öffnen.'},
   {id:'skater', name:'Skater Jumps', theta:65, pingpong:true,
    note:'Von der Seite springt die Figur fast nur auf dich zu und von dir weg. Dreh auf „Vorn“: Dann siehst du den Sprung zur Seite und das Bein, das hinten kreuzt.',
    frames:[
      {hip:[116, 124, 30], t:30, lean:8, h:18,
       lR:{ik:[124, G, 36], k:[1, 0, .35], ft:FT, fy:10}, lL:{ik:[94, 163, 48], k:[.4, 1, 0], ft:205, fs:.85},
-      aL:{ik:[150, 116, 16], k:[0, 1, -.6]}, aR:{a:[215, 205], b:[12, 12]}, hold:.4, dur:.32,
+      aL:{ik:[150, 116, 16], k:[0, 1, -.6]}, aR:{a:[215, 205], b:[12, 12]}, hold:.35, dur:.34,
       label:'Auf dem rechten Bein landen, das linke kreuzt hinten'},
      {hip:[120, 98, 0], t:18, h:10,
       lR:{ik:[122, 168, 14], k:[1, .2, .4], ft:150}, lL:{ik:[122, 168, -14], k:[1, .2, -.4], ft:150},
-      aR:{a:[120, 140], b:[40, 30]}, aL:{a:[120, 140], b:[40, 30]}, hold:0, dur:.32,
+      aR:{a:[120, 140], b:[40, 30]}, aL:{a:[120, 140], b:[40, 30]}, hold:0, dur:.34,
       label:'Kraftvoll zur Seite abspringen'},
      {hip:[116, 124, -30], t:30, lean:-8, h:18,
       lL:{ik:[124, G, -36], k:[1, 0, -.35], ft:FT, fy:10}, lR:{ik:[94, 163, -48], k:[.4, 1, 0], ft:205, fs:.85},
-      aR:{ik:[150, 116, -16], k:[0, 1, .6]}, aL:{a:[215, 205], b:[12, 12]}, hold:.4, dur:.32,
+      aR:{ik:[150, 116, -16], k:[0, 1, .6]}, aL:{a:[215, 205], b:[12, 12]}, hold:.35, dur:.34,
       label:'Auf dem linken Bein landen und kurz halten'}
    ]}
 ];
@@ -667,20 +786,22 @@ const VIEWS = [['Seite', 0], ['Schräg', 35], ['Vorn', 90], ['Hinten', 180]];
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 class Player3 {
   constructor(ex, root){
-    this.ex = ex; this.frames = prepare(ex); this.fig = new Fig3(root.querySelector('svg.fig'));
-    this.theta = ex.theta; this.tween = null; this.time = 0; this.cur = -1; this.playing = !reduce; this.dirty = true;
+    this.ex = ex; this.fig = new Fig3(root.querySelector('svg.fig'));
+    this.theta = ex.theta; this.tween = null; this.time = 0; this.cur = ''; this.playing = !reduce; this.dirty = true;
     this.label = root.querySelector('.phase'); this.btn = root.querySelector('.play'); this.stepBtns = [...root.querySelectorAll('.step')];
     this.viewBtns = [...root.querySelectorAll('[data-th]')];
-    const n = this.frames.length, segs = [];
-    if (ex.pingpong){ for (let i = 0; i < n - 1; i++) segs.push({from:i, to:i + 1, hold:this.frames[i].hold, dur:this.frames[i].dur}); for (let i = n - 1; i > 0; i--) segs.push({from:i, to:i - 1, hold:this.frames[i].hold, dur:this.frames[i - 1].dur}); }
-    else for (let i = 0; i < n; i++) segs.push({from:i, to:(i + 1) % n, hold:this.frames[i].hold, dur:this.frames[i].dur});
-    this.segs = segs; this.total = segs.reduce((a, x) => a + x.hold + x.dur, 0);
+    if (ex.proc){ this.total = ex.proc.period; }
+    else {
+      const prep = prepare(ex); this.keys = prep.frames; this.modes = prep.modes;
+      const n = this.keys.length;
+      this.seq = ex.pingpong ? [...Array(n).keys(), ...Array.from({length:n - 2}, (_, i) => n - 2 - i)] : [...Array(n).keys()];
+      this.total = this.seq.reduce((a, i) => a + this.keys[i].hold + this.keys[i].dur, 0);
+    }
     this.btn.addEventListener('click', () => { this.playing = !this.playing; this.updBtn(); loop.start(); });
     this.stepBtns.forEach((b, i) => b.addEventListener('click', () => this.show(i)));
     this.viewBtns.forEach(b => b.addEventListener('click', () => {
       if (b.dataset.th === 'spin') this.turnTo(this.theta + 360, 4); else this.turnTo(this.nearestTurn(+b.dataset.th), .5);
     }));
-    // drag horizontally to rotate; vertical swipes keep scrolling the page
     const svg = root.querySelector('svg.fig'); let drag = null;
     svg.addEventListener('pointerdown', e => { drag = {x:e.clientX, th:this.theta}; this.tween = null; svg.setPointerCapture(e.pointerId); svg.classList.add('dragging'); });
     svg.addEventListener('pointermove', e => { if (!drag) return; this.theta = drag.th - (e.clientX - drag.x)*.8; this.dirty = true; this.updViews(); loop.start(); });
@@ -692,24 +813,36 @@ class Player3 {
   turnTo(target, dur){ this.tween = {from:this.theta, to:target, t:0, dur}; loop.start(); }
   updViews(){ const a = ((this.theta % 360) + 360) % 360; this.viewBtns.forEach(b => { if (b.dataset.th !== 'spin') b.setAttribute('aria-pressed', String(Math.abs(a - +b.dataset.th) < 1.5)); }); }
   poseAt(time){
-    let t = time % this.total;
-    for (const s of this.segs){
-      if (t < s.hold) return {P:this.frames[s.from], idx:s.from};
-      t -= s.hold;
-      if (t < s.dur){ const k = t / s.dur; return {P:interp(this.frames[s.from], this.frames[s.to], ease(k)), idx:k < .12 ? s.from : s.to}; }
-      t -= s.dur;
+    let t = ((time % this.total) + this.total) % this.total;
+    if (this.ex.proc){ const ph = t / this.total; return {P:this.ex.proc.pose(ph), label:this.ex.proc.label(ph), idx:-1}; }
+    const S = this.seq, K = this.keys, n = S.length;
+    for (let j = 0; j < n; j++){
+      const f = K[S[j]];
+      if (t < f.hold) return {P:f, label:f.label, idx:S[j]};
+      t -= f.hold;
+      if (t < f.dur){
+        const nx = K[S[(j + 1) % n]], u = warp(t / f.dur, f.hold > 0, nx.hold > 0);
+        const Q = [K[S[(j - 1 + n) % n]], f, nx, K[S[(j + 2) % n]]];
+        const idx = t / f.dur < .15 ? S[j] : S[(j + 1) % n];
+        return {P:blend(Q, crw(u), this.modes), label:K[idx].label, idx};
+      }
+      t -= f.dur;
     }
-    return {P:this.frames[0], idx:0};
+    return {P:K[0], label:K[0].label, idx:0};
   }
   step(dt){
     let moved = false;
     if (this.tween){ const w = this.tween; w.t = Math.min(1, w.t + dt / w.dur); this.theta = lerp(w.from, w.to, ease(w.t)); moved = true; if (w.t >= 1){ this.tween = null; this.theta = ((this.theta % 360) + 360) % 360; } this.updViews(); }
     if (this.playing){ this.time += dt; moved = true; }
-    if (moved || this.dirty){ const {P, idx} = this.poseAt(this.time); this.fig.draw(P, this.theta); this.setIdx(idx); this.dirty = false; }
+    if (moved || this.dirty){ const r = this.poseAt(this.time); this.fig.draw(r.P, this.theta); this.setLabel(r.label, r.idx); this.dirty = false; }
     return this.playing || !!this.tween;
   }
-  setIdx(i){ if (i === this.cur) return; this.cur = i; this.label.textContent = this.frames[i].label; this.stepBtns.forEach((b, k) => b.setAttribute('aria-current', String(k === i))); }
-  show(i){ this.playing = false; this.updBtn(); let t = 0; for (const s of this.segs){ if (s.from === i){ this.time = t + s.hold*.5; break; } t += s.hold + s.dur; } this.dirty = true; loop.start(); }
+  setLabel(text, idx){ if (text === this.cur) return; this.cur = text; this.label.textContent = text; this.stepBtns.forEach((b, k) => b.setAttribute('aria-current', String(k === idx))); }
+  show(i){
+    this.playing = false; this.updBtn(); let t = 0;
+    for (const j of this.seq){ const f = this.keys[j]; if (j === i){ this.time = t + f.hold*.5; break; } t += f.hold + f.dur; }
+    this.dirty = true; loop.start();
+  }
   updBtn(){ this.btn.innerHTML = this.playing
     ? '<svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="0" width="3" height="10" fill="currentColor"/><rect x="6" y="0" width="3" height="10" fill="currentColor"/></svg>Pause'
     : '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0 L10 5 L1 10Z" fill="currentColor"/></svg>Abspielen'; }
@@ -723,7 +856,7 @@ list.innerHTML = EX.map(e => `<article class="p3" id="p3-${e.id}">
   <div class="p3-fig"><svg class="fig" role="img" aria-label="Drehbare Figur: ${esc(e.name)}"></svg>
     <p class="p3-hint">Waagerecht über die Figur ziehen, um sie zu drehen</p></div>
   <div class="p3-text"><h3>${esc(e.name)}</h3>
-    <div class="ctrl"><button class="play" type="button"></button>${e.steps === false ? '' : `<div class="steps" role="group" aria-label="Positionen">${e.frames.map((f, i) => `<button class="step" type="button" aria-label="Position ${i + 1}: ${esc(f.label)}">${i + 1}</button>`).join('')}</div>`}</div>
+    <div class="ctrl"><button class="play" type="button"></button>${e.proc ? '' : `<div class="steps" role="group" aria-label="Positionen">${e.frames.map((f, i) => `<button class="step" type="button" aria-label="Position ${i + 1}: ${esc(f.label)}">${i + 1}</button>`).join('')}</div>`}</div>
     <p class="phase" aria-live="off"></p>
     <div class="p3-views" role="group" aria-label="Blickwinkel">${VIEWS.map(([n, a]) => `<button type="button" class="chip" data-th="${a}">${n}</button>`).join('')}<button type="button" class="chip" data-th="spin">Rundum</button></div>
     <p class="p3-note">${esc(e.note)}</p></div>
@@ -731,7 +864,7 @@ list.innerHTML = EX.map(e => `<article class="p3" id="p3-${e.id}">
 const players = EX.map(e => new Player3(e, document.getElementById('p3-' + e.id)));
 players.forEach(p => p.step(0));
 loop.start();
-window.__P3 = {players, joints3, interp, prepare};
+window.__P3 = {players, joints3, prepare, blend, AVOID, haloPose, HALO, HALO_HINT, ik3, V};
 })();
 
 </script>
