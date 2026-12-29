@@ -2,9 +2,9 @@
 
 Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Vier Reiter:
 
-- **Plan:** Trainingsplan mit drei Workouts pro Woche, direkt in der App bearbeitbar
-- **Kalender:** Trainingstage eintragen und das jeweilige Workout auswählen
-- **Übungen:** 33 Übungen mit animierten Figuren und Muskelkarten, das eigene Gewicht pro Übung einstellbar
+- **Plan:** Trainingsplan mit drei Workouts pro Woche und einer Mobility-Einheit, direkt in der App bearbeitbar
+- **Kalender:** Trainingstage eintragen und das jeweilige Workout auswählen; jedes Workout hat eine eigene Farbe
+- **Übungen:** 33 Kraft- und 8 Mobility-Übungen mit animierten Figuren und Muskelkarten, das eigene Gewicht pro Übung einstellbar
 - **Infos:** eigene Glocken einstellen („Meine Glocken“), Steigerung und Tipps
 
 ## Installieren
@@ -16,6 +16,8 @@ Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Vier Reiter:
 ## Updates
 
 Die App aktualisiert sich selbst. Neue Versionen lädt sie im Hintergrund, sobald sie online geöffnet wird, und zeigt dann „mytraining wurde aktualisiert – Neu laden“.
+
+Nur das App-Symbol auf dem Home-Bildschirm übernimmt iOS nicht automatisch. Für ein neues Symbol: erst **Daten sichern**, die App vom Home-Bildschirm entfernen, in Safari neu hinzufügen und die Sicherung **importieren**.
 
 ## Daten, Freunde und mehrere Geräte
 

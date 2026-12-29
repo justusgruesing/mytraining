@@ -174,7 +174,7 @@ aside.alt .kbline svg{flex:none;margin-top:3px}
 .plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
 .plan .card{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:18px 22px 8px}
 .ch{display:flex;gap:14px;align-items:center;padding-bottom:12px;border-bottom:1.5px solid var(--iron)}
-.ch .key{font-family:var(--display);font-weight:800;font-size:60px;line-height:.82}
+.ch .key{font-family:var(--display);font-weight:800;font-size:60px;line-height:.82;color:var(--wc,var(--iron))}
 .ch h3{font-size:21px;margin:0}
 .ch .sub{margin:3px 0 0}
 .pl{list-style:none;padding:0;margin:0}
@@ -312,6 +312,12 @@ footer p{max-width:72ch}
 html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .rack-info{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
 @media (max-width: 760px){ .rack-info{grid-template-columns:1fr} }
+.mlab{font-size:13px;color:var(--iron-2)}
+.day.on{background:var(--wc,var(--iron));border-color:var(--wc,var(--iron))}
+.day.on .d{color:rgba(255,255,255,.8)}
+.cal-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:16px 2px 0;font-size:14px;color:var(--iron-2)}
+.cal-legend span{display:inline-flex;align-items:center;gap:7px}
+.cal-legend .key{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;background:var(--wc);color:#fff;font:800 13px/1 var(--display);font-style:normal}
 .gear{display:contents}
 .wsel{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:12px 0 2px}
 .wsel-lab{font-size:13.5px;color:var(--iron-2);margin-right:4px}
@@ -325,11 +331,11 @@ html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .cal-grid .wd{font-size:12.5px;font-weight:600;color:var(--iron-2);text-align:center;padding-bottom:2px}
 .cd{min-height:48px;border:1.5px solid transparent;border-radius:9px;background:var(--chalk);color:var(--iron);font:600 14px/1 var(--text);cursor:pointer;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.cd.empty{background:transparent;cursor:default}
+.cd.empty{background:transparent;cursor:default;margin:0}
 .cd .dn{font-size:13.5px}
-.cd .pk{font-family:var(--display);font-weight:800;font-size:17px;line-height:1;color:#B9BEB6}
+.cd .pk{font-family:var(--display);font-weight:800;font-size:17px;line-height:1;color:var(--wc,#B9BEB6);opacity:.45}
 .cd .dk{font-family:var(--display);font-weight:800;font-size:19px;line-height:1}
-.cd.done{background:var(--iron);color:var(--paper)}
+.cd.done{background:var(--wc,var(--iron));color:#fff}
 .cd.today{border-color:var(--iron)}
 .cd.done.today{box-shadow:inset 0 0 0 2px var(--paper)}
 .cd.future .dn{color:var(--iron-2)}
@@ -338,7 +344,7 @@ html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .cal-stats p{margin:0 0 6px}
 .cs-row{display:inline-flex;flex-wrap:wrap;gap:4px 12px;margin-left:12px}
 .cs-k{display:inline-flex;align-items:center;gap:5px}
-.cs-k .key,.sh-opt .key{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;background:var(--iron);color:var(--paper);font:800 14px/1 var(--display);flex:none}
+.cs-k .key,.sh-opt .key{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;background:var(--wc,var(--iron));color:#fff;font:800 14px/1 var(--display);flex:none}
 .cal-tools{display:flex;gap:6px 18px;margin-top:12px;flex-wrap:wrap;align-items:center}
 .cal-msg{font-size:14.5px;color:var(--iron-2)}
 
@@ -378,7 +384,7 @@ button,select,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:tr
 <div class="tabpanel" id="tab-plan" data-tab="plan">
 <section class="wrap" id="plan">
   <h2 id="planTitle">Trainingsplan: 3 Workouts pro Woche</h2>
-  <p class="plan-intro">Der Standardplan hat drei Ganzkörper-Workouts mit unterschiedlichem Schwerpunkt. Jedes trainiert Beine und Hüfte, Oberkörper und Rumpf, jeweils mit anderen Hauptübungen. Zwischen zwei Workouts liegt mindestens ein Ruhetag. Tipp auf eine Übung, um Animation, Muskelkarte und Hinweise aufzuklappen; dort stellst du auch dein Gewicht ein.</p>
+  <p class="plan-intro">Der Standardplan hat drei Ganzkörper-Workouts mit unterschiedlichem Schwerpunkt. Jedes trainiert Beine und Hüfte, Oberkörper und Rumpf, jeweils mit anderen Hauptübungen. Zwischen zwei Workouts liegt mindestens ein Ruhetag. Dazu kommt Workout D, eine Mobility-Einheit von etwa 15 Minuten für freie Tage oder nach dem Training; über „Plan bearbeiten“ kannst du ihr im Wochenstreifen einen festen Tag geben. Tipp auf eine Übung, um Animation, Muskelkarte und Hinweise aufzuklappen; dort stellst du auch dein Gewicht ein.</p>
   <div class="plan-tools" id="planTools"></div>
   <p class="edit-hint" id="editHint" hidden>Über das Auswahlfeld tauschst du eine Übung aus, die Glocken wählst du per Tipp, mit den Pfeilen änderst du die Reihenfolge. Ein Gewicht gilt für die Übung überall, im Plan und in der Übungsliste. „Supersatz mit der vorigen“ verbindet zwei Übungen zu a und b. Im Wochenstreifen legst du fest, an welchem Tag welches Workout dran ist. Jede Änderung wird sofort auf diesem Gerät gespeichert. „Plan teilen“ gibt nur den Plan weiter, zum Beispiel an Freunde, ohne deinen Kalender. „Daten sichern“ speichert Plan, Gewichte, Glocken und Kalender als Datei; mit „Importieren“ spielst du sie auf einem anderen Gerät wieder ein.</p>
   <div class="week" id="week" aria-label="Wochenrhythmus"></div>
@@ -404,7 +410,7 @@ button,select,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:tr
 <div class="tabpanel" id="tab-kalender" data-tab="kalender" hidden>
 <section class="wrap" id="kalender">
   <h2>Trainingskalender</h2>
-  <p class="cal-intro">Tipp auf einen Tag, um ein Training einzutragen, und wähl aus, welches Workout du gemacht hast. Die hellen Buchstaben zeigen, welches Workout laut Wochenplan dran ist.</p>
+  <p class="cal-intro">Tipp auf einen Tag, um ein Training einzutragen, und wähl aus, welches Workout du gemacht hast. Jedes Workout hat seine eigene Farbe. Die blassen Buchstaben zeigen, welches Workout laut Wochenplan dran ist.</p>
   <div class="cal" id="cal"></div>
   <div class="cal-stats" id="calStats"></div>
   <div class="cal-tools"><button type="button" class="tlink" data-act="export">Daten sichern</button><button type="button" class="tlink" data-act="import">Importieren</button><span class="cal-msg" id="calMsg" role="status"></span></div>
@@ -413,8 +419,8 @@ button,select,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:tr
 <div class="tabpanel" id="tab-uebungen" data-tab="uebungen" hidden>
 <section id="uebungen">
   <div class="wrap">
-    <h2>33 Übungen für den ganzen Körper</h2>
-    <p class="muted" style="max-width:68ch">24 Kettlebell-Übungen, dazu vier Übungen auf der Matte und fünf mit dem Widerstandsband. Jede Figur zeigt den Ablauf schematisch, meist von der Seite: Die dir zugewandte Körperseite ist dunkel, die abgewandte hell. Mit den Nummern springst du zu einzelnen Positionen. Rechts siehst du, welche Muskeln arbeiten. Unter „Dein Gewicht“ stellst du ein, mit welcher Glocke du die Übung machst; das gilt auch im Trainingsplan.</p>
+    <h2>41 Übungen für den ganzen Körper</h2>
+    <p class="muted" style="max-width:68ch">33 Kraftübungen, davon 24 mit Kettlebell, vier auf der Matte und fünf mit dem Widerstandsband, dazu acht Mobility-Übungen für Wirbelsäule, Hüfte, Schultern und Sprunggelenke. Jede Figur zeigt den Ablauf schematisch, meist von der Seite: Die dir zugewandte Körperseite ist dunkel, die abgewandte hell. Mit den Nummern springst du zu einzelnen Positionen. Rechts siehst du, welche Muskeln arbeiten, bei den Mobility-Übungen, welche gedehnt und bewegt werden. Unter „Dein Gewicht“ stellst du ein, mit welcher Glocke du die Übung machst; das gilt auch im Trainingsplan.</p>
   </div>
   <div class="filterbar">
     <div class="wrap">
@@ -432,7 +438,7 @@ button,select,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:tr
 <div class="tabpanel" id="tab-infos" data-tab="infos" hidden>
 <header class="wrap">
   <h1>mytraining</h1>
-  <p class="lede">Ein paar Kettlebells, eine Matte und ein Widerstandsband: Damit trainierst du zu Hause den ganzen Körper. Hier stellst du ein, welche Glocken du hast, und siehst, welche Glocke wofür ist. Die 33 Übungen findest du im Reiter Übungen, deinen Trainingsplan im Reiter Plan.</p>
+  <p class="lede">Ein paar Kettlebells, eine Matte und ein Widerstandsband: Damit trainierst du zu Hause den ganzen Körper. Hier stellst du ein, welche Glocken du hast, und siehst, welche Glocke wofür ist. Die 41 Übungen findest du im Reiter Übungen, deinen Trainingsplan im Reiter Plan.</p>
   <div class="bellset" id="bellSet"></div>
 
   <div class="rack" id="rack" aria-hidden="true"></div>
@@ -450,6 +456,7 @@ button,select,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:tr
       <p><strong>16&nbsp;kg ist der Allrounder.</strong> Goblet Squat, beide Ausfallschritte, Clean, Floor Press, Upright Row und einbeiniges Kreuzheben laufen über sie. Mit ihr lernst du den Swing, und der American Swing bleibt bei ihr. Später wird sie dein Ziel für Get-up, Schulterdrücken und Thruster. Auch der Gorilla Swing läuft über sie.</p>
       <p><strong>24&nbsp;kg für Hüfte, Zug und Tragen.</strong> Swing, Kreuzheben, Rudern, Gorilla Row und Suitcase Carry trainierst du von Anfang an mit ihr, später auch Goblet Squat und Floor Press.</p>
       <p><strong>Matte und Band füllen die Lücken.</strong> Liegestütze und Rumpfübungen auf der Matte ergänzen das Drücken und den Bauch. Das Band übernimmt kleine Muskeln wie die seitliche und hintere Schulter, für die selbst 8&nbsp;kg zu schwer wären.</p>
+      <p><strong>Mobility hält dich beweglich.</strong> Die acht Mobility-Übungen brauchen fast nur die Matte. Zusammen sind sie Workout D und dauern etwa 15 Minuten; einzelne davon passen auch ins Aufwärmen.</p>
     </div>
     <aside class="alt" aria-label="Von 8 auf 16 kg">
       <h3>Von 8 auf 16&nbsp;kg</h3>
@@ -498,7 +505,7 @@ button,select,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:tr
 <div class="update" id="updateBar" role="status" hidden><span>mytraining wurde aktualisiert.</span><button type="button" class="tbtn" data-act="reload">Neu laden</button></div>
 <nav class="tabbar" aria-label="Bereiche"><a href="#plan" data-tab="plan" aria-current="page"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.2"/><path d="M9.5 4h5M8.5 10h7M8.5 14h7M8.5 18h4"/></svg></span><span>Plan</span></a><a href="#kalender" data-tab="kalender"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.5h2M14 14.5h2"/></svg></span><span>Kalender</span></a><a href="#uebungen" data-tab="uebungen"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 10 8.1 6.8C7.9 5.3 8.7 4.2 10.2 4.2h3.6c1.5 0 2.3 1.1 2.1 2.6L15.4 10"/><circle cx="12" cy="14.6" r="5.9"/></svg></span><span>Übungen</span></a><a href="#infos" data-tab="infos"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.6M12 7.7v.1"/></svg></span><span>Infos</span></a></nav>
 
-<script type="application/json" id="plan-data">{"v":1,"week":["A","","B","","C","",""],"warm":[{"id":"halo","w":[8],"dose":"2 × 5 pro Richtung"},{"id":"pullapart","w":[],"dose":"1 × 15"},{"id":"deadlift","w":[16],"dose":"1 × 10 locker"},{"id":"goblet","w":[16],"dose":"30 s unten halten"},{"id":"pushup","w":[],"dose":"1 × 5"}],"workouts":[{"key":"A","title":"Hüfte und Drücken","time":"ca. 55 Minuten","items":[{"id":"swing","w":[24],"dose":"5 × 10","pause":"30–60 s"},{"id":"goblet","w":[16],"dose":"4 × 8–12","pause":"90 s"},{"id":"floorpress","w":[16],"dose":"3 × 8–10 / Seite"},{"id":"row","w":[24],"dose":"3 × 8–12 / Seite","pause":"60 s","ss":true},{"id":"thruster","w":[8],"dose":"3 × 6–8 / Seite"},{"id":"bandpulldown","w":[],"dose":"3 × 10–15","pause":"60 s","ss":true},{"id":"facepull","w":[],"dose":"3 × 15"},{"id":"deadbug","w":[],"dose":"3 × 8 / Seite","pause":"45 s","ss":true}]},{"key":"B","title":"Technik und Schultern","time":"ca. 55 Minuten","items":[{"id":"tgu","w":[8],"dose":"5 × 1 / Seite","pause":"nach Bedarf"},{"id":"windmill","w":[8],"dose":"2 × 5 / Seite","pause":"45 s"},{"id":"clean","w":[16],"dose":"4 × 5 / Seite","pause":"60 s"},{"id":"press","w":[8],"dose":"3 × 8–12 / Seite"},{"id":"gorillarow","w":[16,24],"dose":"3 × 8 / Seite","pause":"60 s","ss":true},{"id":"crosslunge","w":[16],"dose":"3 × 8 / Seite","pause":"60 s"},{"id":"uprightrow","w":[16],"dose":"3 × 10–12"},{"id":"woodchop","w":[8],"dose":"3 × 8 / Seite","pause":"45 s","ss":true}]},{"key":"C","title":"Zug, Rumpf und Kondition","time":"ca. 60 Minuten","items":[{"id":"sldl","w":[16],"dose":"3 × 8 / Seite","pause":"60 s"},{"id":"gorillaswing","w":[16],"dose":"3 × 15","pause":"60 s"},{"id":"pushup","w":[],"dose":"3 × 8–15"},{"id":"pullover","w":[8],"dose":"3 × 12","ss":true},{"id":"pronepulldown","w":[],"dose":"3 × 10–12, 2 s halten","pause":"60 s","ss":true},{"id":"curl","w":[8],"dose":"2 × 12"},{"id":"triceps","w":[8],"dose":"2 × 12","pause":"60 s","ss":true},{"id":"carry","w":[24],"dose":"3 × 40 s / Seite","pause":"60 s"},{"id":"situp","w":[],"dose":"3 × 12–15"},{"id":"russiantwist","w":[8],"dose":"3 × 10 / Seite","pause":"45 s","ss":true},{"id":"americanswing","w":[16],"dose":"Finisher: 6–10 Minuten lang zu Beginn jeder Minute 10 American Swings","pause":"Rest der Minute"}]}]}</script>
+<script type="application/json" id="plan-data">{"v":1,"week":["A","","B","","C","",""],"warm":[{"id":"halo","w":[8],"dose":"2 × 5 pro Richtung"},{"id":"pullapart","w":[],"dose":"1 × 15"},{"id":"deadlift","w":[16],"dose":"1 × 10 locker"},{"id":"goblet","w":[16],"dose":"30 s unten halten"},{"id":"pushup","w":[],"dose":"1 × 5"}],"workouts":[{"key":"A","title":"Hüfte und Drücken","time":"ca. 55 Minuten","items":[{"id":"swing","w":[24],"dose":"5 × 10","pause":"30–60 s"},{"id":"goblet","w":[16],"dose":"4 × 8–12","pause":"90 s"},{"id":"floorpress","w":[16],"dose":"3 × 8–10 / Seite"},{"id":"row","w":[24],"dose":"3 × 8–12 / Seite","pause":"60 s","ss":true},{"id":"thruster","w":[8],"dose":"3 × 6–8 / Seite"},{"id":"bandpulldown","w":[],"dose":"3 × 10–15","pause":"60 s","ss":true},{"id":"facepull","w":[],"dose":"3 × 15"},{"id":"deadbug","w":[],"dose":"3 × 8 / Seite","pause":"45 s","ss":true}]},{"key":"B","title":"Technik und Schultern","time":"ca. 55 Minuten","items":[{"id":"tgu","w":[8],"dose":"5 × 1 / Seite","pause":"nach Bedarf"},{"id":"windmill","w":[8],"dose":"2 × 5 / Seite","pause":"45 s"},{"id":"clean","w":[16],"dose":"4 × 5 / Seite","pause":"60 s"},{"id":"press","w":[8],"dose":"3 × 8–12 / Seite"},{"id":"gorillarow","w":[16,24],"dose":"3 × 8 / Seite","pause":"60 s","ss":true},{"id":"crosslunge","w":[16],"dose":"3 × 8 / Seite","pause":"60 s"},{"id":"uprightrow","w":[16],"dose":"3 × 10–12"},{"id":"woodchop","w":[8],"dose":"3 × 8 / Seite","pause":"45 s","ss":true}]},{"key":"C","title":"Zug, Rumpf und Kondition","time":"ca. 60 Minuten","items":[{"id":"sldl","w":[16],"dose":"3 × 8 / Seite","pause":"60 s"},{"id":"gorillaswing","w":[16],"dose":"3 × 15","pause":"60 s"},{"id":"pushup","w":[],"dose":"3 × 8–15"},{"id":"pullover","w":[8],"dose":"3 × 12","ss":true},{"id":"pronepulldown","w":[],"dose":"3 × 10–12, 2 s halten","pause":"60 s","ss":true},{"id":"curl","w":[8],"dose":"2 × 12"},{"id":"triceps","w":[8],"dose":"2 × 12","pause":"60 s","ss":true},{"id":"carry","w":[24],"dose":"3 × 40 s / Seite","pause":"60 s"},{"id":"situp","w":[],"dose":"3 × 12–15"},{"id":"russiantwist","w":[8],"dose":"3 × 10 / Seite","pause":"45 s","ss":true},{"id":"americanswing","w":[16],"dose":"Finisher: 6–10 Minuten lang zu Beginn jeder Minute 10 American Swings","pause":"Rest der Minute"}]},{"key":"D","title":"Mobility","time":"ca. 15 Minuten, an freien Tagen oder nach dem Training","items":[{"id":"catcow","w":[],"dose":"1 × 8–10, langsam"},{"id":"threadneedle","w":[],"dose":"1 × 6 / Seite"},{"id":"wgs","w":[],"dose":"2 × 5 / Seite"},{"id":"hip9090","w":[],"dose":"2 × 6–8 Wechsel"},{"id":"hipflexor","w":[],"dose":"2 × 30–45 s / Seite"},{"id":"ankle","w":[],"dose":"2 × 10 / Seite"},{"id":"pry","w":[16],"dose":"3 × 30 s"},{"id":"passthrough","w":[],"dose":"2 × 10"}]}]}</script>
 <script>
 (() => {
 'use strict';
@@ -524,7 +531,8 @@ const GROUPS = [
   {id:'brust', name:'Brust', muscles:['chest']},
   {id:'schulter', name:'Schultern', muscles:['delts']},
   {id:'arme', name:'Arme', muscles:['biceps','triceps','forearms']},
-  {id:'rumpf', name:'Rumpf', muscles:['abs','obliques']}
+  {id:'rumpf', name:'Rumpf', muscles:['abs','obliques']},
+  {id:'mobil', name:'Mobility', muscles:[]}
 ];
 
 /* ---- pose helpers ---- */
@@ -553,6 +561,17 @@ const GRW = {hip:[94,117], t:75, h:70, ...legsIK(122)};
 const PRONE = {hip:[92,172], lN:{a:[270,270],ft:185,fs:.5}, lF:{a:[270,270],ft:185,fs:.5}};
 const HK = {hip:[120,140], lN:{a:[245,180],s:[.55,.75],ft:240,fs:.55}, lF:{a:[180,180],s:[1,.1],ft:180,fs:.2}};
 const b = (h,w,d,z=2) => ({h,w,d,z});
+const QUAD = {hip:[92,133], t:81, h:100, aN:{ik:[148,183],k:[-1,0]}, aF:{ik:[150,183],k:[-1,0]},
+  lN:{a:[180,270],ft:270,fs:.45}, lF:{a:[180,270],ft:270,fs:.45}, bells:[]};
+const WGS = {hip:[102,148], t:65, h:85, aN:{ik:[146,183],k:[-1,0]}, aF:{ik:[143,183],k:[-1,0]},
+  lN:{ik:[156,G],k:[1,0],ft:FT}, lF:{ik:[19,174],k:[0,1],ft:118,fs:.6}, bells:[]};
+const S90 = {hip:[120,168], t:0, h:0, ts:.9, aN:{ik:[90,177],k:[-1,0]}, aF:{ik:[150,177],k:[1,0]}, bells:[]};
+const HKS = {hip:[104,134], t:0, h:0, aF:[176,170], lN:{ik:[62,179],k:[0,1],ft:270,fs:.45}, lF:{ik:[146,G],k:[1,0],ft:FT}, bells:[]};
+const HKA = {hip:[104,134], t:20, h:22, lN:{ik:[146,G],k:[1,0],ft:FT}, lF:{ik:[62,179],k:[0,1],ft:270,fs:.45},
+  aN:{ik:[150,136],k:[0,1]}, aF:{ik:[147,138],k:[0,1]}, bells:[]};
+const PRY = {hip:[120,156], t:0, h:0, ts:.82,
+  lN:{ik:[92,G],k:[-1,0],s:[.69,.96],ft:240,fs:.5}, lF:{ik:[148,G],k:[1,0],s:[.69,.96],ft:120,fs:.5},
+  aN:{ik:[117,127],k:[0,1],s:[1,.93]}, aF:{ik:[123,127],k:[0,1],s:[1,.93]}, bells:[b('B',16,180,3)]};
 
 const EX = [
 /* ---------------- Ganzkörper ---------------- */
@@ -1024,6 +1043,117 @@ const EX = [
  anim:{view:'front', band:[[[113,184],'hN'],[[127,184],'hF']], bandZ:2, frames:[
    FS_({aN:[180,180], aF:[180,180], bells:[], hold:.3, dur:.8, label:'Auf dem Band stehen, Arme hängen locker'}),
    FS_({aN:[268,262], aF:[92,98], bells:[], hold:.35, dur:.9, label:'Seitlich bis Schulterhöhe heben, Arme leicht gebeugt'})
+ ]}},
+/* ---------------- Mobility ---------------- */
+{id:'catcow', name:'Katze-Kuh', group:'mobil', equip:'mat', focus:'Wirbelsäule',
+ bells:[], dose:'2 × 8–10, langsam',
+ prim:['erectors','abs'], sec:['upperback','traps','obliques'],
+ cues:['Vierfüßlerstand auf der Matte: Hände unter den Schultern, Knie unter der Hüfte.',
+   'Kuh: Beim Einatmen das Becken nach hinten kippen, den Bauch sinken lassen und die Brust nach vorn schieben. Der Blick geht leicht nach vorn.',
+   'Katze: Beim Ausatmen den Rücken Wirbel für Wirbel rund machen, die Hände vom Boden wegdrücken und das Kinn zur Brust nehmen.',
+   'Langsam im Atemrhythmus zwischen beiden Positionen wechseln.'],
+ warn:'Beweg dich nur so weit, wie es angenehm ist, und lass die Bewegung aus der ganzen Wirbelsäule kommen, nicht nur aus dem Nacken. Ein guter Start in jede Mobility-Einheit.',
+ anim:{mat:true, frames:[
+   Object.assign({}, QUAD, {h:100, hold:.35, dur:1.1, label:'Vierfüßlerstand: Hände unter den Schultern, Knie unter der Hüfte'}),
+   Object.assign({}, QUAD, {hip:[92,132], t:79, h:62, cv:7, hold:.5, dur:1.3, label:'Kuh: einatmen, der Bauch sinkt, die Brust geht nach vorn'}),
+   Object.assign({}, QUAD, {hip:[92,131], t:84, h:152, cv:-10, hold:.5, dur:1.1, label:'Katze: ausatmen, Rücken rund, Kinn zur Brust'})
+ ]}},
+{id:'threadneedle', name:'Thread the Needle', group:'mobil', equip:'mat', focus:'Brustwirbelsäule, Schultern',
+ bells:[], dose:'2 × 6 pro Seite',
+ prim:['upperback','obliques'], sec:['delts','lats','traps'],
+ cues:['Vierfüßlerstand, die Hüfte über den Knien. Eine Hand bleibt fest unter der Schulter.',
+   'Den freien Arm seitlich zur Decke aufdrehen. Der Blick folgt der Hand, die Brust öffnet sich.',
+   'Dann den Arm unter dem Körper zur anderen Seite durchfädeln, bis Schulter und Ohr Richtung Matte sinken.',
+   'Unten ausatmen, dann wieder zur Decke aufdrehen. Nach allen Wiederholungen die Seite wechseln.'],
+ warn:'Die Hüfte bleibt über den Knien und dreht nicht mit; die Drehung kommt aus dem oberen Rücken. Langsam bewegen, nicht schwingen.',
+ viewNote:'Vereinfacht: Der Arm bewegt sich quer zur Bildebene. Von der Seite siehst du ihn nach oben zur Decke und nach unten unter den Körper gehen.',
+ anim:{mat:true, pingpong:true, frames:[
+   Object.assign({}, QUAD, {t:78, h:58, aN:[6,6], hold:.45, dur:1.4, label:'Arm zur Decke aufdrehen, der Blick folgt der Hand'}),
+   Object.assign({}, QUAD, {hip:[92,134], t:90, h:156, aN:[12,12,-.8,-.8], aF:{ik:[150,183],k:[-1,0]}, hold:.5, dur:1.4,
+     label:'Arm unter dem Körper durchfädeln, die Schulter sinkt zur Matte'})
+ ]}},
+{id:'wgs', name:'World’s Greatest Stretch', group:'mobil', equip:'mat', focus:'Hüfte, Brustwirbelsäule',
+ bells:[], dose:'2 × 5 pro Seite',
+ prim:['quads','adductors','upperback'], sec:['hamstrings','glutes','obliques','chest'],
+ cues:['Aus dem Stand einen großen Schritt nach vorn machen und beide Hände innen neben dem vorderen Fuß aufsetzen. Das hintere Bein ist lang, das Knie über dem Boden.',
+   'Den Ellbogen auf der Seite des vorderen Beins innen Richtung Fußknöchel sinken lassen und zwei Atemzüge halten.',
+   'Dann denselben Arm zur Decke aufdrehen. Der Blick folgt der Hand.',
+   'Hand zurück auf den Boden, Schritt zurück und Seite wechseln.'],
+ warn:'Das hintere Bein bleibt aktiv und der Po fest; so dehnst du die Hüfte vorn, statt ins Hohlkreuz zu fallen. Kommst du mit dem Ellbogen nicht tief, leg das hintere Knie ab.',
+ viewNote:'Vereinfacht: Beim Aufdrehen dreht sich der Oberkörper zur Seite. Von der Seite siehst du den Arm nach oben gehen.',
+ anim:{mat:true, pingpong:true, frames:[
+   Object.assign({}, WGS, {hold:.4, dur:1, label:'Großer Ausfallschritt, beide Hände innen neben dem vorderen Fuß'}),
+   Object.assign({}, WGS, {hip:[99,151], t:71, h:105, aN:[176,232,1,.72], hold:.5, dur:1.1, label:'Ellbogen innen Richtung Knöchel sinken lassen'}),
+   Object.assign({}, WGS, {hip:[101,148], t:60, h:28, aN:[184,184,-1,-1], hold:.55, dur:1.1, label:'Arm zur Decke aufdrehen, der Blick folgt der Hand'})
+ ]}},
+{id:'hip9090', name:'90/90 Hip Switch', group:'mobil', equip:'mat', focus:'Hüftrotation',
+ bells:[], dose:'2 × 6–8 Wechsel',
+ prim:['glutes'], sec:['adductors','abs','obliques'],
+ cues:['Auf die Matte setzen, die Füße etwas weiter als hüftbreit aufstellen und die Hände hinter dir aufstützen.',
+   'Beide Knie zur selben Seite ablegen, bis beide Beine etwa einen rechten Winkel bilden: vorn liegt ein Bein quer vor dir, das andere zeigt zur Seite.',
+   'Den Oberkörper aufrichten und kurz halten. Dann die Knie über die Mitte zur anderen Seite drehen.',
+   'Die Bewegung kommt aus der Hüfte; die Füße bleiben etwa am selben Platz.'],
+ warn:'Beide Sitzbeinhöcker bleiben möglichst am Boden. Zieht es im Knie, stell die Füße weiter auseinander. Schwerer: ohne die Hände abzustützen.',
+ viewNote:'Diese Figur ist von vorn und leicht von oben gezeigt. Das hintere Bein zeigt jeweils zur Seite, sein Unterschenkel nach hinten.',
+ anim:{view:'front', mat:true, pingpong:true, order:['z0','armF','armN','torso','legF','legN','z1','z2','z3'], frames:[
+   Object.assign({}, S90, {t:3, h:3, lN:{a:[178,90],s:[.3,1],ft:180,fs:.3}, lF:{a:[84,0],s:[.95,.24],ft:0,fs:.3}, hold:.45, dur:1,
+     label:'Beide Knie zur einen Seite: vorn und hinten ein rechter Winkel'}),
+   Object.assign({}, S90, {lN:{a:[320,175],s:[.75,.85],ft:200,fs:.4}, lF:{a:[40,185],s:[.75,.85],ft:160,fs:.4}, hold:.05, dur:1,
+     label:'Die Knie über die Mitte drehen, die Füße bleiben stehen'}),
+   Object.assign({}, S90, {t:-3, h:-3, lN:{a:[276,360],s:[.95,.24],ft:0,fs:.3}, lF:{a:[182,270],s:[.3,1],ft:180,fs:.3}, hold:.45, dur:1,
+     label:'Zur anderen Seite ablegen, der Oberkörper bleibt aufrecht'})
+ ]}},
+{id:'hipflexor', name:'Hüftbeuger-Dehnung im Halbknien', group:'mobil', equip:'mat', focus:'Hüftbeuger, Oberschenkel vorn',
+ bells:[], dose:'2 × 30–45 s pro Seite',
+ prim:['quads'], sec:['abs','obliques','lats'],
+ cues:['Halbkniestand auf der Matte: das hintere Knie unter der Hüfte, der vordere Fuß flach, beide Knie im rechten Winkel.',
+   'Den Po auf der Seite des hinteren Beins fest anspannen und das Becken leicht aufrichten, als würdest du den Gürtel Richtung Rippen ziehen.',
+   'Die Hüfte langsam nach vorn schieben, bis es vorn in der Leiste zieht.',
+   'Den Arm auf der Seite des hinteren Beins nach oben strecken und leicht zur anderen Seite neigen. Ruhig weiteratmen.'],
+ warn:'Kein Hohlkreuz: Spürst du die Dehnung im unteren Rücken statt in der Leiste, schieb die Hüfte weniger weit vor und spann den Po fester an. Ein gefaltetes Handtuch unter dem Knie schont es.',
+ viewNote:'Das hintere, kniende Bein ist dunkel: Auf dieser Seite dehnt sich die Hüfte.',
+ anim:{mat:true, pingpong:true, frames:[
+   Object.assign({}, HKS, {aN:[182,176], hold:.45, dur:1.1, label:'Halbkniestand, den Po des hinteren Beins anspannen'}),
+   Object.assign({}, HKS, {hip:[115,136], t:-5, h:-6, aN:[348,348], hold:.8, dur:1.2,
+     label:'Hüfte nach vorn schieben, Arm hoch: es zieht vorn in der Leiste'})
+ ]}},
+{id:'ankle', name:'Knöchel-Mobilisation im Halbknien', group:'mobil', equip:'mat', focus:'Sprunggelenk, Waden',
+ bells:[], dose:'2 × 10 pro Seite',
+ prim:['calves'], sec:['quads'],
+ cues:['Halbkniestand auf der Matte, der vordere Fuß flach, das Schienbein senkrecht. Die Hände liegen auf dem vorderen Knie.',
+   'Das Knie langsam so weit wie möglich über die Zehen nach vorn schieben. Die Ferse bleibt am Boden.',
+   'Kurz halten, zurück und wiederholen. Danach die Seite wechseln.'],
+ warn:'Das Knie wandert etwa über den zweiten Zeh und kippt nicht nach innen. Hebt sich die Ferse, bist du zu weit. Schwerer: eine Glocke auf den vorderen Oberschenkel legen.',
+ anim:{mat:true, pingpong:true, frames:[
+   Object.assign({}, HKA, {hold:.4, dur:1, label:'Halbkniestand, das Schienbein senkrecht, Hände am Knie'}),
+   Object.assign({}, HKA, {hip:[121,138], t:22, h:24, aN:{ik:[166,139],k:[0,1]}, aF:{ik:[163,141],k:[0,1]}, hold:.6, dur:1,
+     label:'Knie weit über die Zehen schieben, die Ferse bleibt unten'})
+ ]}},
+{id:'pry', name:'Goblet Squat mit Hüftöffnen', group:'mobil', focus:'Hüfte, Sprunggelenke',
+ bells:[{w:16,note:''}], dose:'3 × 30 s',
+ prim:['adductors','glutes'], sec:['quads','calves','erectors'],
+ cues:['Die Glocke an den Hörnern vor der Brust halten und tief in die Goblet-Hocke absitzen.',
+   'Unten bleiben: Die Ellbogen liegen innen an den Knien und drücken sie sanft nach außen.',
+   'Die Hüfte langsam von einer Seite zur anderen schieben und dabei ruhig atmen.'],
+ warn:'Die Fersen bleiben am Boden, die Brust oben. Lieber etwas weniger tief und dafür mit langem Rücken. Die Glocke wirkt als Gegengewicht und hilft dir, unten aufrecht zu bleiben.',
+ viewNote:'Diese Figur ist von vorn gezeigt.',
+ anim:{view:'front', pingpong:true, order:['z0','torso','legF','legN','z1','z2','armF','armN','z3'], frames:[
+   Object.assign({}, PRY, {hip:[128,153], t:-5, h:-6, hold:.4, dur:1.1, label:'Hüfte zur einen Seite schieben, der Ellbogen drückt das Knie nach außen'}),
+   Object.assign({}, PRY, {hold:.3, dur:1.1, label:'Tief in der Goblet-Hocke, die Ellbogen innen an den Knien'}),
+   Object.assign({}, PRY, {hip:[112,153], t:5, h:6, hold:.4, dur:1.1, label:'Zur anderen Seite schieben'})
+ ]}},
+{id:'passthrough', name:'Schulter-Durchzug mit Band', group:'mobil', equip:'band', focus:'Schultern, Brust',
+ bells:[], dose:'2 × 10',
+ prim:['delts','chest'], sec:['upperback','lats','biceps'],
+ cues:['Das Band weit greifen, deutlich breiter als schulterbreit, und mit gestreckten Armen vor die Hüfte halten.',
+   'Mit gestreckten Armen in einem großen Bogen über den Kopf führen.',
+   'Weiter nach hinten, bis die Hände hinter dem Po sind. Dann im gleichen Bogen zurück.'],
+ warn:'Die Ellbogen bleiben gestreckt, und du stehst aufrecht, ohne ins Hohlkreuz zu gehen. Kommst du nicht ohne Zwang nach hinten, greif breiter.',
+ viewNote:'Von der Seite gezeigt: Das Band spannst du quer zwischen den Händen, deshalb ist es hier nicht zu sehen.',
+ anim:{pingpong:true, frames:[
+   F({aN:[164,164], aF:[164,164], bells:[], hold:.35, dur:1, label:'Band weit greifen, die Arme gestreckt vor der Hüfte'}),
+   F({aN:[-4,-4], aF:[-4,-4], bells:[], hold:.15, dur:1, label:'Mit gestreckten Armen über den Kopf'}),
+   F({t:3, h:4, aN:[-158,-158], aF:[-158,-158], bells:[], hold:.4, dur:1, label:'Weiter nach hinten, bis die Hände hinter dem Po sind'})
  ]}}
 ];
 
@@ -1084,7 +1214,7 @@ function ik(a, target, l1, l2, hint){
 
 function normLimb(x, isLeg){
   if (Array.isArray(x)) return {a1:x[0], a2:x[1], s1:x[2] ?? 1, s2:x[3] ?? 1, ft:0, fs:1};
-  if (x.ik) return {ik:x.ik.slice(), k:(x.k || [1,0]).slice(), s1:1, s2:1, ft:x.ft ?? FT, fs:x.fs ?? 1};
+  if (x.ik) return {ik:x.ik.slice(), k:(x.k || [1,0]).slice(), s1:x.s ? x.s[0] : 1, s2:x.s ? x.s[1] : 1, ft:x.ft ?? FT, fs:x.fs ?? 1};
   return {a1:x.a[0], a2:x.a[1], s1:x.s ? x.s[0] : 1, s2:x.s ? x.s[1] : 1, ft:x.ft ?? FT, fs:x.fs ?? 1};
 }
 
@@ -1099,10 +1229,10 @@ function joints(p, view, pf){
   } else { J.shN = J.shF = J.sc; J.hpN = J.hpF = p.hip; }
   for (const s of ['N','F']){
     const A = p['a'+s], sh = J['sh'+s];
-    if (A.ik){ const r = ik(sh, A.ik, LEN.ua, LEN.fa, A.k); J['el'+s] = r.mid; J['ha'+s] = r.end; }
+    if (A.ik){ const r = ik(sh, A.ik, LEN.ua*(A.s1 ?? 1), LEN.fa*(A.s2 ?? 1), A.k); J['el'+s] = r.mid; J['ha'+s] = r.end; }
     else { J['el'+s] = add(sh, dir(A.a1), LEN.ua*A.s1); J['ha'+s] = add(J['el'+s], dir(A.a2), LEN.fa*A.s2); }
     const Lg = p['l'+s], hp = J['hp'+s];
-    if (Lg.ik){ const r = ik(hp, Lg.ik, LEN.th, LEN.sh, Lg.k); J['kn'+s] = r.mid; J['an'+s] = r.end; }
+    if (Lg.ik){ const r = ik(hp, Lg.ik, LEN.th*(Lg.s1 ?? 1), LEN.sh*(Lg.s2 ?? 1), Lg.k); J['kn'+s] = r.mid; J['an'+s] = r.end; }
     else { J['kn'+s] = add(hp, dir(Lg.a1), LEN.th*(Lg.s1 ?? 1)); J['an'+s] = add(J['kn'+s], dir(Lg.a2), LEN.sh*(Lg.s2 ?? 1)); }
     const fd = dir(Lg.ft);
     J['to'+s] = add(J['an'+s], fd, LEN.ft*Lg.fs); J['he'+s] = add(J['an'+s], fd, -4*Lg.fs);
@@ -1113,7 +1243,7 @@ function joints(p, view, pf){
 function prepareFrames(ex){
   const view = ex.anim.view || 'side';
   return ex.anim.frames.map(f => {
-    const P = {hip:f.hip.slice(), t:f.t, h:f.h, ts:f.ts ?? 1, label:f.label, hold:f.hold ?? .25, dur:f.dur ?? .8,
+    const P = {hip:f.hip.slice(), t:f.t, h:f.h, ts:f.ts ?? 1, cv:f.cv ?? 0, label:f.label, hold:f.hold ?? .25, dur:f.dur ?? .8,
       bells:(f.bells || []).map(x => Object.assign({}, x))};
     for (const k of ['aN','aF']) P[k] = normLimb(f[k], false);
     for (const k of ['lN','lF']) P[k] = normLimb(f[k], true);
@@ -1133,10 +1263,10 @@ function lerpAng(a, c, t, shortest){
   return lerp(a, c, t);
 }
 function interp(A, B, t){
-  const P = {hip:lerp2(A.hip, B.hip, t), t:lerp(A.t, B.t, t), h:lerp(A.h, B.h, t), ts:lerp(A.ts ?? 1, B.ts ?? 1, t)};
+  const P = {hip:lerp2(A.hip, B.hip, t), t:lerp(A.t, B.t, t), h:lerp(A.h, B.h, t), ts:lerp(A.ts ?? 1, B.ts ?? 1, t), cv:lerp(A.cv ?? 0, B.cv ?? 0, t)};
   for (const k of ['aN','aF','lN','lF']){
     const x = A[k], y = B[k];
-    if (x.ik && y.ik) P[k] = {ik:lerp2(x.ik, y.ik, t), k:lerp2(x.k, y.k, t), ft:lerp(x.ft, y.ft, t), fs:lerp(x.fs, y.fs, t)};
+    if (x.ik && y.ik) P[k] = {ik:lerp2(x.ik, y.ik, t), k:lerp2(x.k, y.k, t), s1:lerp(x.s1, y.s1, t), s2:lerp(x.s2, y.s2, t), ft:lerp(x.ft, y.ft, t), fs:lerp(x.fs, y.fs, t)};
     else {
       const sh = !!(x.derived || y.derived);
       P[k] = {a1:lerpAng(x.a1, y.a1, t, sh), a2:lerpAng(x.a2, y.a2, t, sh), s1:lerp(x.s1, y.s1, t), s2:lerp(x.s2, y.s2, t),
@@ -1234,7 +1364,10 @@ class Figure {
     let pts;
     if (this.view === 'front') pts = [add(sc, pr, -15.5), add(sc, pr, 15.5), add(hp, pr, 11), add(hp, pr, -11)];
     else pts = [add(add(sc, pr, -10.5), J.td, -2), add(add(sc, pr, 10.5), J.td, -2), add(hp, pr, 9.5), add(hp, pr, -9.5)];
-    const d = 'M' + pts.map(q => q[0].toFixed(2)+','+q[1].toFixed(2)).join('L') + 'Z';
+    const fq = q => q[0].toFixed(2)+','+q[1].toFixed(2), cv = P.cv || 0;
+    // cv bends the spine: positive bulges toward the belly (hollow back), negative toward the back (round back)
+    const d = Math.abs(cv) < .05 ? 'M' + pts.map(fq).join('L') + 'Z'
+      : `M${fq(pts[0])}L${fq(pts[1])}Q${fq(add(lerp2(pts[1], pts[2], .5), pr, cv*2))} ${fq(pts[2])}L${fq(pts[3])}Q${fq(add(lerp2(pts[3], pts[0], .5), pr, cv*2))} ${fq(pts[0])}Z`;
     this.torso.setAttribute('d', d); this.torsoO.setAttribute('d', d);
     this.pelvis.setAttribute('cx', hp[0].toFixed(2)); this.pelvis.setAttribute('cy', hp[1].toFixed(2));
     this.neck.setAttribute('x1', sc[0]); this.neck.setAttribute('y1', sc[1]);
@@ -1399,7 +1532,7 @@ const chipsEl = document.getElementById('chips');
 chipsEl.innerHTML = GROUPS.map((g, i) => `<button class="chip" type="button" data-g="${g.id}" aria-pressed="${i === 0}">${g.name}</button>`).join('');
 
 // exercise list
-const GROUP_ORDER = ['ganz','beine','brust','schulter','ruecken','arme','rumpf'];
+const GROUP_ORDER = ['ganz','beine','brust','schulter','ruecken','arme','rumpf','mobil'];
 const listEl = document.getElementById('exlist');
 let html = '';
 for (const gid of GROUP_ORDER){
@@ -1418,14 +1551,14 @@ for (const gid of GROUP_ORDER){
       </div>
       <h3 class="ex-name">${esc(e.name)}</h3>
       <div class="ex-text">
-        <div class="meta">${bells}${e.equip ? gearTag(e.equip, 16) : ''}<span class="dose"><span class="lab">Sätze × Wdh.</span> ${e.dose}</span></div>
+        <div class="meta">${bells}${e.equip ? gearTag(e.equip, 16) : ''}<span class="dose"><span class="lab">Sätze × Wdh.</span> ${e.dose}</span>${e.focus ? `<span class="dose"><span class="lab">Fokus</span> ${esc(e.focus)}</span>` : ''}</div>
         <ol class="cues">${e.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ol>
         <p class="warn"><strong>Achte auf:</strong> ${esc(e.warn)}</p>
         ${e.viewNote ? `<p class="note-view">${esc(e.viewNote)}</p>` : ''}
       </div>
       <div class="ex-body">
-        ${bodyMap(e.prim, e.sec, 'Muskelkarte: Hauptmuskeln ' + primN)}
-        <p class="musc"><span class="p">${primN}</span>${secN ? `<br><span class="muted">dazu ${secN}</span>` : ''}</p>
+        ${bodyMap(e.prim, e.sec, (e.group === 'mobil' ? 'Muskelkarte: gedehnt werden ' : 'Muskelkarte: Hauptmuskeln ') + primN)}
+        <p class="musc">${e.group === 'mobil' ? '<span class="mlab">Dehnt und mobilisiert</span><br>' : ''}<span class="p">${primN}</span>${secN ? `<br><span class="muted">dazu ${secN}</span>` : ''}</p>
       </div>
     </article>`;
   }
@@ -1457,7 +1590,7 @@ chipsEl.addEventListener('click', ev => {
   chipsEl.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === bt ? 'true' : 'false'));
   const g = GROUPS.find(x => x.id === bt.dataset.g);
   EX.forEach(e => {
-    const show = g.id === 'all' || e.group === g.id || (g.muscles || []).some(m => e.prim.includes(m));
+    const show = g.id === 'all' || e.group === g.id || (e.group !== 'mobil' && (g.muscles || []).some(m => e.prim.includes(m)));
     document.getElementById('ex-' + e.id).hidden = !show;
   });
   document.querySelectorAll('.grp').forEach(gr => { gr.hidden = !gr.querySelector('.ex:not([hidden])'); });
@@ -1480,6 +1613,9 @@ const ALL_W = [4,6,8,10,12,14,16,18,20,22,24,28,32,36,40,48];
 const STD_BELLS = [8,16,24];
 const BELLS_KEY = 'mytraining-bells-v1';
 const LETTERS = 'ABCDEFG';
+// one colour per workout letter; '+' is any other training
+const WCOL = {A:'#CF4338', B:'#2F6EB8', C:'#B26E0C', D:'#13827C', E:'#8357C5', F:'#B5437C', G:'#55822A', '+':'#68707A'};
+const wc = k => WCOL[k] || '#22262C';
 const DAYS = ['Mo','Di','Mi','Do','Fr','Sa','So'];
 const MONTHS = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const WD_LONG = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
@@ -1538,6 +1674,20 @@ let plan = cleanPlan(planStore.get()) || clone(DEFAULT_PLAN);
 let editing = false, saveOK = true, toolMsg = '';
 const isCustom = () => canon(plan) !== DEFAULT_CANON;
 if (!isCustom()) planStore.del();
+{
+  const MOB_FLAG = 'mytraining-mobility-v1';
+  let seen = null; try { seen = localStorage.getItem(MOB_FLAG); } catch(e){}
+  if (!seen){
+    try { localStorage.setItem(MOB_FLAG, '1'); } catch(e){}
+    const isMob = id => byId[id] && byId[id].group === 'mobil';
+    const mob = DEFAULT_PLAN.workouts.find(w => w.items.length && w.items.every(x => isMob(x.id)));
+    const key = [...LETTERS].find(l => !plan.workouts.some(w => w.key === l));
+    if (isCustom() && mob && key && !plan.workouts.some(w => w.items.some(x => isMob(x.id)))){
+      plan.workouts.push(Object.assign(clone(mob), {key}));
+      saveOK = planStore.set(plan);
+    }
+  }
+}
 function persist(){
   if (isCustom()) saveOK = planStore.set(plan); else { planStore.del(); saveOK = true; }
   toolMsg = '';
@@ -1555,7 +1705,7 @@ let log = cleanLog(logStore.get());
 const saveLog = () => logStore.set(log);
 
 /* ---------- weights per exercise ---------- */
-const showW = id => { const e = byId[id]; return e.bells.length > 0 || e.equip !== 'band'; };
+const showW = id => { const e = byId[id]; return e.bells.length > 0 || (e.equip !== 'band' && e.group !== 'mobil'); };
 const wOf = id => plan.weights[id] || defaultW(byId[id]);
 const gearHTML = (id, size = 14) => wOf(id).map(w => gearTag(w, size)).join('') + (byId[id].equip ? gearTag(byId[id].equip, size) : '');
 const wChoices = id => [...new Set([...BELLS, ...wOf(id)])].sort((a, c) => a - c);
@@ -1649,7 +1799,7 @@ function panelHTML(e){
   return `<div class="xp-in">
     <div class="xp-fig"><svg class="fig" role="img" aria-label="Animierte Figur: ${escA(e.name)}"></svg>
       <div class="ctrl"><button class="play" type="button"></button>${stepsHTML(e)}</div><p class="phase" aria-live="off"></p></div>
-    <div class="xp-body">${bodyMap(e.prim, e.sec, 'Muskelkarte: Hauptmuskeln ' + primN)}<p class="musc"><span class="p">${primN}</span>${secN ? `<br><span class="muted">dazu ${secN}</span>` : ''}</p></div>
+    <div class="xp-body">${bodyMap(e.prim, e.sec, (e.group === 'mobil' ? 'Muskelkarte: gedehnt werden ' : 'Muskelkarte: Hauptmuskeln ') + primN)}<p class="musc">${e.group === 'mobil' ? '<span class="mlab">Dehnt und mobilisiert</span><br>' : ''}<span class="p">${primN}</span>${secN ? `<br><span class="muted">dazu ${secN}</span>` : ''}</p></div>
     <div class="xp-text">${wRow(e.id, 'Gewicht')}<ol class="cues">${e.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ol>
       <p class="warn"><strong>Achte auf:</strong> ${esc(e.warn)}</p>${e.viewNote ? `<p class="note-view">${esc(e.viewNote)}</p>` : ''}</div>
   </div>`;
@@ -1702,8 +1852,8 @@ function renderWeek(){
   weekEl.classList.toggle('editing', editing);
   weekEl.innerHTML = DAYS.map((d, i) => {
     const k = plan.week[i];
-    if (editing) return `<label class="day${k ? ' on' : ''}"><span class="d">${d}</span><select class="k" data-act="day" data-d="${i}" aria-label="${d}: Workout wählen"><option value="">–</option>${keys.map(x => `<option${x === k ? ' selected' : ''}>${x}</option>`).join('')}</select></label>`;
-    return `<div class="day${k ? ' on' : ''}"${k ? '' : ` aria-label="${d}: Ruhetag"`}><span class="d">${d}</span><span class="k">${k || '–'}</span></div>`;
+    if (editing) return `<label class="day${k ? ' on' : ''}"${k ? ` style="--wc:${wc(k)}"` : ''}><span class="d">${d}</span><select class="k" data-act="day" data-d="${i}" aria-label="${d}: Workout wählen"><option value="">–</option>${keys.map(x => `<option${x === k ? ' selected' : ''}>${x}</option>`).join('')}</select></label>`;
+    return `<div class="day${k ? ' on' : ''}"${k ? ` style="--wc:${wc(k)}"` : ` aria-label="${d}: Ruhetag"`}><span class="d">${d}</span><span class="k">${k || '–'}</span></div>`;
   }).join('');
   const n = plan.week.filter(Boolean).length;
   document.getElementById('planTitle').textContent = `Trainingsplan: ${n} ${n === 1 ? 'Workout' : 'Workouts'} pro Woche`;
@@ -1718,8 +1868,8 @@ function renderCards(){
   cardsEl.innerHTML = plan.workouts.map((w, wi) => {
     const lab = labels(w.items);
     const head = editing
-      ? `<div class="ch"><span class="key" aria-hidden="true">${w.key}</span><div class="ch-ed"><label><span>Name von Workout ${w.key}</span><input type="text" data-act="title" data-wi="${wi}" value="${escA(w.title)}"></label><label><span>Dauer</span><input type="text" data-act="time" data-wi="${wi}" value="${escA(w.time)}" placeholder="ca. 45 Minuten"></label></div></div>`
-      : `<div class="ch"><span class="key" aria-hidden="true">${w.key}</span><div><h3>Workout ${w.key}${w.title ? ': ' + esc(w.title) : ''}</h3>${w.time ? `<p class="sub">${esc(w.time)}</p>` : ''}</div></div>`;
+      ? `<div class="ch"><span class="key" aria-hidden="true" style="--wc:${wc(w.key)}">${w.key}</span><div class="ch-ed"><label><span>Name von Workout ${w.key}</span><input type="text" data-act="title" data-wi="${wi}" value="${escA(w.title)}"></label><label><span>Dauer</span><input type="text" data-act="time" data-wi="${wi}" value="${escA(w.time)}" placeholder="ca. 45 Minuten"></label></div></div>`
+      : `<div class="ch"><span class="key" aria-hidden="true" style="--wc:${wc(w.key)}">${w.key}</span><div><h3>Workout ${w.key}${w.title ? ': ' + esc(w.title) : ''}</h3>${w.time ? `<p class="sub">${esc(w.time)}</p>` : ''}</div></div>`;
     const body = editing
       ? `<ol class="pl">${w.items.map((x, i) => editItem(x, lab[i], wi, i, w.items.length)).join('')}${addRow(wi)}</ol><button type="button" class="tlink danger delw" data-act="delw" data-wi="${wi}">Workout ${w.key} löschen</button>`
       : w.items.length ? `<ol class="pl">${w.items.map((x, i) => viewItem(x, lab[i])).join('')}</ol>` : `<p class="empty">Noch keine Übungen. Über „Plan bearbeiten“ fügst du welche hinzu.</p>`;
@@ -1875,28 +2025,33 @@ function renderCal(){
   for (let d = 1; d <= days; d++){
     const k = dkey(calY, calM, d), done = log[k], planned = plan.week[(lead + d - 1) % 7];
     const label = `${d}. ${MONTHS[calM]}` + (done ? `: ${wName(done)}` : planned ? `, laut Plan Workout ${planned}` : '');
-    cells += `<button type="button" class="cd${done ? ' done' : ''}${k === tk ? ' today' : ''}${k > tk ? ' future' : ''}" data-act="day-open" data-date="${k}" aria-label="${escA(label)}"><span class="dn">${d}</span>${done ? `<span class="dk">${done}</span>` : planned ? `<span class="pk" aria-hidden="true">${planned}</span>` : ''}</button>`;
+    cells += `<button type="button" class="cd${done ? ' done' : ''}${k === tk ? ' today' : ''}${k > tk ? ' future' : ''}"${done || planned ? ` style="--wc:${wc(done || planned)}"` : ''} data-act="day-open" data-date="${k}" aria-label="${escA(label)}"><span class="dn">${d}</span>${done ? `<span class="dk">${done}</span>` : planned ? `<span class="pk" aria-hidden="true">${planned}</span>` : ''}</button>`;
   }
   calEl.innerHTML = `<div class="cal-head"><button type="button" class="ib" data-act="cal-prev" aria-label="Vorheriger Monat">${ICON.left}</button><h3 aria-live="polite">${MONTHS[calM]} ${calY}</h3><button type="button" class="ib" data-act="cal-next" aria-label="Nächster Monat">${ICON.right}</button><button type="button" class="tlink" data-act="cal-today">Heute</button></div>
-    <div class="cal-grid">${DAYS.map(d => `<span class="wd" aria-hidden="true">${d}</span>`).join('')}${cells}</div>`;
+    <div class="cal-grid">${DAYS.map(d => `<span class="wd" aria-hidden="true">${d}</span>`).join('')}${cells}</div>
+    <div class="cal-legend">${plan.workouts.map(w => `<span style="--wc:${wc(w.key)}"><i class="key">${w.key}</i>${esc(w.title || 'Workout ' + w.key)}</span>`).join('')}<span style="--wc:${wc('+')}"><i class="key">+</i>Sonstiges</span></div>`;
   renderStats();
 }
 function renderStats(){
   const pre = `${calY}-${pad(calM + 1)}-`, month = Object.entries(log).filter(([k]) => k.startsWith(pre));
   const counts = {}; month.forEach(([, v]) => { counts[v] = (counts[v] || 0) + 1; });
   const now = new Date(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (now.getDay() + 6) % 7);
-  let wk = 0;
-  for (let i = 0; i < 7; i++) if (log[keyOf(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i))]) wk++;
+  const plannedKeys = new Set(plan.week.filter(Boolean));
+  let wk = 0, extra = 0;
+  for (let i = 0; i < 7; i++){
+    const v = log[keyOf(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i))];
+    if (v && plannedKeys.has(v)) wk++; else if (v) extra++;
+  }
   const target = plan.week.filter(Boolean).length;
-  const parts = Object.keys(counts).sort().map(k => `<span class="cs-k"><span class="key">${k}</span>${counts[k]}×</span>`).join('');
+  const parts = Object.keys(counts).sort((a, c) => (a === '+') - (c === '+') || a.localeCompare(c)).map(k => `<span class="cs-k" style="--wc:${wc(k)}"><span class="key">${k}</span>${counts[k]}×</span>`).join('');
   statsEl.innerHTML = `<p><strong>${MONTHS[calM]}: ${month.length} ${month.length === 1 ? 'Training' : 'Trainings'}</strong>${parts ? `<span class="cs-row">${parts}</span>` : ''}</p>
-    <p>Diese Woche: ${wk} von ${target} geplanten Trainings.</p>`;
+    <p>Diese Woche: ${wk} von ${target} geplanten Workouts${extra ? `, dazu ${extra} ${extra === 1 ? 'weiteres Training' : 'weitere Trainings'}` : ''}.</p>`;
 }
 function openDay(k){
   sheetDate = k;
   const [y, m, d] = k.split('-').map(Number), dt = new Date(y, m - 1, d);
   const planned = plan.week[(dt.getDay() + 6) % 7], cur = log[k];
-  const opt = (key, title, note) => `<button type="button" class="sh-opt${cur === key ? ' on' : ''}" data-act="day-set" data-k="${key}" aria-pressed="${cur === key}"><span class="key">${key}</span><span class="sh-t">${esc(title)}${note ? `<small>${note}</small>` : ''}</span></button>`;
+  const opt = (key, title, note) => `<button type="button" class="sh-opt${cur === key ? ' on' : ''}" style="--wc:${wc(key)}" data-act="day-set" data-k="${key}" aria-pressed="${cur === key}"><span class="key">${key}</span><span class="sh-t">${esc(title)}${note ? `<small>${note}</small>` : ''}</span></button>`;
   sheet.innerHTML = `<div class="sh-in"><h3 id="sheetTitle">${WD_LONG[dt.getDay()]}, ${d}. ${MONTHS[m - 1]} ${y}</h3>
     <p class="sh-sub">${cur ? 'Eingetragen: ' + esc(wName(cur)) : 'Welches Training hast du an diesem Tag gemacht?'}</p>
     <div class="sh-opts">${plan.workouts.map(w => opt(w.key, w.title || 'Workout ' + w.key, planned === w.key ? 'laut Plan dran' : '')).join('')}${opt('+', 'Sonstiges Training', '')}</div>
