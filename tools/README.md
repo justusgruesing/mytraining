@@ -14,6 +14,7 @@ Für die App selbst ist dieser Ordner nicht nötig: Sie läuft allein aus `index
 | `poses.js` | zeigt ohne Browser Gelenkpositionen und -winkel jeder Position einer Übung |
 | `check_joints.py` | Gelenkcheck aller 3D-Übungen, Bild für Bild |
 | `check_smooth.py` | findet ruckelnde Stellen in einer Animation |
+| `check_perf.py` | misst in einem iPad-großen Fenster, wie oft und wie lange beim Scrollen Figuren gezeichnet werden |
 | `check_3d_ui.py` | prüft die Bedienung der 3D-Figuren in der App |
 | `sheet3d.py`, `closeup3d.py` | Kontaktbogen und Nahaufnahmen der 3D-Figuren als Bild |
 | `sheet2d.py` | Kontaktbogen der flachen 2D-Figuren |

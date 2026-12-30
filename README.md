@@ -107,6 +107,7 @@ Hilfsfunktionen wie `stand()`, `foot()`, `both()` oder `goblet()` stehen direkt 
 - **Gelenkgrenzen:** Ellbogen und Knie beugen sich höchstens 150° und überstrecken nicht. Beim Bewegen weichen die Arme Kopf und Hals aus. Die übrigen Grenzwerte (Schulter, Hüfte, Sprunggelenk) stehen als Kommentar über `ROM`.
 - **Zeichnen:** Gliedmaßen als weiche Formen. Die dir zugewandte Körperseite ist dunkel, die abgewandte hell, und was näher ist, liegt vorn.
 - **Abspielen:** `Player3D` spielt ab, springt zu Positionen und dreht die Figur beim Ziehen oder über die Knöpfe „Seite“, „Schräg“, „Vorn“, „Hinten“ und „Rundum“.
+- **Leistung:** Die Schleife `loop` in index.html bewegt nur Figuren, die mindestens zu einem Drittel im Bild sind, und zeichnet sie höchstens 30-mal pro Sekunde (`FIG_FPS`). Während die Seite gescrollt wird, halten die Figuren an und laufen kurz danach weiter. Ist keine Figur im Bild, läuft die Schleife gar nicht. Beim Zeichnen werden nur Werte geschrieben, die sich geändert haben, und eine gehaltene Position wird nicht immer wieder neu gezeichnet. Die Leisten oben und unten haben keinen Weichzeichner, weil der beim Scrollen auf dem iPad viel Rechenzeit kostet.
 
 ### Offline und Updates (sw.js)
 

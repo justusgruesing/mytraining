@@ -82,7 +82,8 @@ aside.alt .kbline svg{flex:none;margin-top:3px}
 .bridge li{margin-bottom:7px;padding-left:2px}
 
 /* ---------- filter ---------- */
-.filterbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb, var(--chalk) 92%, transparent);backdrop-filter:blur(6px);padding:12px 0;border-bottom:1px solid var(--rule);margin-top:10px}
+svg.fig{contain:layout paint}
+.filterbar{position:sticky;top:0;z-index:5;background:var(--chalk);padding:12px 0;border-bottom:1px solid var(--rule);margin-top:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font:600 15px/1 var(--text);font-stretch:95%;padding:9px 14px;border-radius:999px;border:1.5px solid var(--iron);background:transparent;color:var(--iron);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--iron);color:var(--paper)}
@@ -288,7 +289,7 @@ footer p{max-width:72ch}
 .tabpanel > section:first-child{margin-top:32px}
 @media (display-mode: standalone){ .tabpanel > section:first-child{margin-top:18px} }
 .ex{scroll-margin-top:84px}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;gap:4px;background:color-mix(in srgb, var(--paper) 94%, transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--rule);padding:6px max(10px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left))}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;gap:4px;background:var(--paper);border-top:1px solid var(--rule);padding:6px max(10px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left))}
 .tabbar a{flex:1;max-width:140px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:3px 2px;text-decoration:none;color:var(--iron-2);font:600 11.5px/1.1 var(--text);border-radius:10px}
 .tabbar .ti{display:grid;place-items:center;width:52px;height:30px;border-radius:999px}
 .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -1835,6 +1836,8 @@ const crw = u => [(-u*u*u + 2*u*u - u)/2, (3*u*u*u - 5*u*u + 2)/2, (-3*u*u*u + 4
 const warp = (u, s0, s1) => s0 && s1 ? u*u*(3 - 2*u) : s0 ? u*u*(2 - u) : s1 ? 1 - (1 - u)*(1 - u)*(1 + u) : u;
 
 /* ---------- drawing helpers ---------- */
+// write an SVG attribute only when its value changed: unchanged writes still cost the browser style work
+const SA = (e, k, v) => { const key = '_' + k; if (e[key] !== v){ e[key] = v; e.setAttribute(k, v); } };
 const mix = k => `rgb(${NEAR.map((c, i) => Math.round(lerp(c, FAR[i], k))).join(',')})`;
 const f2 = v => v[0].toFixed(2) + ',' + v[1].toFixed(2);
 const a2 = (p, v, s) => [p[0] + v[0]*s, p[1] + v[1]*s];
@@ -1939,14 +1942,14 @@ class Fig3 {
     const limb = (name, a, b, r, end, endR) => {
       const it = this.it[name], A = pr(a), Bp = pr(b), za = dp(a), zb = dp(b), side = name.slice(-1);
       const col = tone(/^(th|sh)/.test(name) ? facingLeg[side] : facing[side]);
-      it.ol.setAttribute('d', sides(A, Bp, r[0], r[1]));
-      it.fill.setAttribute('d', capsule(A, Bp, r[0], r[1]));
-      const g = it.gr; g.lg.setAttribute('x1', A[0].toFixed(2)); g.lg.setAttribute('y1', A[1].toFixed(2)); g.lg.setAttribute('x2', Bp[0].toFixed(2)); g.lg.setAttribute('y2', Bp[1].toFixed(2));
-      g.s0.setAttribute('stop-color', col); g.s1.setAttribute('stop-color', col);
+      SA(it.ol, 'd', sides(A, Bp, r[0], r[1]));
+      SA(it.fill, 'd', capsule(A, Bp, r[0], r[1]));
+      const g = it.gr; SA(g.lg, 'x1', A[0].toFixed(2)); SA(g.lg, 'y1', A[1].toFixed(2)); SA(g.lg, 'x2', Bp[0].toFixed(2)); SA(g.lg, 'y2', Bp[1].toFixed(2));
+      SA(g.s0, 'stop-color', col); SA(g.s1, 'stop-color', col);
       it.z = (za + zb) / 2;
       if (end){
         const E0 = pr(end[0]), E1 = pr(end[1]), dpath = capsule(E0, E1, endR[0], endR[1]);
-        it.endO.setAttribute('d', dpath); it.end.setAttribute('d', dpath); it.end.setAttribute('fill', col);
+        SA(it.endO, 'd', dpath); SA(it.end, 'd', dpath); SA(it.end, 'fill', col);
       }
     };
     for (const k of ['R', 'L']){
@@ -1974,7 +1977,7 @@ class Fig3 {
     const top = a2(sp[3], this.uTop, 3.5), bot = a2(sp[0], this.uBot, -7);
     const outline = [bot, ...left, top, ...right.slice().reverse()];
     const d = smooth(outline);
-    this.torso.setAttribute('d', d); this.torsoO.setAttribute('d', d);
+    SA(this.torso, 'd', d); SA(this.torsoO, 'd', d);
     // plus the hull of each pair of neighbouring cross-sections: from any angle, also end-on, the trunk keeps its round shape
     const rings = J.spine.map((c3, i) => { const [w, dd, L, F] = W[i];
       return Array.from({length:18}, (_, k) => { const ph = k/18*2*Math.PI; return pr(V.add(V.add(c3, L, w*Math.cos(ph)), F, dd*Math.sin(ph))); }); });
@@ -1983,15 +1986,15 @@ class Fig3 {
       for (const q of P.reverse()){ while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
       return lo.slice(0, -1).concat(up.slice(0, -1)); };
     const hd3 = [0, 1, 2].map(i => 'M' + hull(rings[i].concat(rings[i + 1])).map(f2).join('L') + 'Z').join('');
-    this.torsoH.setAttribute('d', hd3); this.torsoHO.setAttribute('d', hd3);
+    SA(this.torsoH, 'd', hd3); SA(this.torsoHO, 'd', hd3);
     const hd = pr(J.head), sc = sp[3];
-    this.neck.setAttribute('x1', sc[0].toFixed(2)); this.neck.setAttribute('y1', sc[1].toFixed(2));
-    this.neck.setAttribute('x2', hd[0].toFixed(2)); this.neck.setAttribute('y2', hd[1].toFixed(2));
+    SA(this.neck, 'x1', sc[0].toFixed(2)); SA(this.neck, 'y1', sc[1].toFixed(2));
+    SA(this.neck, 'x2', hd[0].toFixed(2)); SA(this.neck, 'y2', hd[1].toFixed(2));
     this.it.torso.z = zT - 3;
-    for (const e of [this.head, this.headO]){ e.setAttribute('cx', hd[0].toFixed(2)); e.setAttribute('cy', hd[1].toFixed(2)); }
+    for (const e of [this.head, this.headO]){ SA(e, 'cx', hd[0].toFixed(2)); SA(e, 'cy', hd[1].toFixed(2)); }
     const n3 = V.add(J.head, J.noseDir, 10.4), n2 = pr(n3);
     this.nose.style.display = dp(n3) > dp(J.head) - 5 && Math.hypot(n2[0] - hd[0], n2[1] - hd[1]) > 3 ? '' : 'none';
-    this.nose.setAttribute('cx', n2[0].toFixed(2)); this.nose.setAttribute('cy', n2[1].toFixed(2));
+    SA(this.nose, 'cx', n2[0].toFixed(2)); SA(this.nose, 'cy', n2[1].toFixed(2));
     this.it.head.z = dp(J.head) + 1;
     P.bells.forEach((bs, i) => {
       const Bl = this.bell(i, bs.w), hand3 = bs.h === 'R' ? J.haR : bs.h === 'L' ? J.haL : V.lerp(J.haR, J.haL, .5);
@@ -2001,35 +2004,35 @@ class Fig3 {
       const q = [-v[1], v[0]], hw = Bl.r*.66;
       const A1 = a2(a2(C, v, -Bl.r*.55), q, hw), D1 = a2(a2(C, v, -Bl.r*.55), q, -hw);
       const C1 = a2(a2(H, v, -3.6), q, hw*1.15), C2 = a2(a2(H, v, -3.6), q, -hw*1.15);
-      Bl.handle.setAttribute('d', `M${f2(A1)}C${f2(C1)} ${f2(C2)} ${f2(D1)}`);
-      Bl.body.setAttribute('cx', C[0].toFixed(2)); Bl.body.setAttribute('cy', C[1].toFixed(2));
-      Bl.txt.setAttribute('x', C[0].toFixed(2)); Bl.txt.setAttribute('y', (C[1] + .4).toFixed(2));
+      SA(Bl.handle, 'd', `M${f2(A1)}C${f2(C1)} ${f2(C2)} ${f2(D1)}`);
+      SA(Bl.body, 'cx', C[0].toFixed(2)); SA(Bl.body, 'cy', C[1].toFixed(2));
+      SA(Bl.txt, 'x', C[0].toFixed(2)); SA(Bl.txt, 'y', (C[1] + .4).toFixed(2));
       Bl.z = dp(c3) + .5;
     });
     for (const p of this.props){
       const A = pr(p.a), Bq = pr(p.b), dpath = capsule(A, Bq, p.r, p.r);
-      p.body.setAttribute('d', dpath); p.ol.setAttribute('d', sides(A, Bq, p.r, p.r));
+      SA(p.body, 'd', dpath); SA(p.ol, 'd', sides(A, Bq, p.r, p.r));
       p.z = (dp(p.a) + dp(p.b))/2 + (p.dz || 0);
-      p.grp.setAttribute('opacity', p.fade && p.z > 45 ? '.22' : '1');
+      SA(p.grp, 'opacity', p.fade && p.z > 45 ? '.22' : '1');
     }
     for (const b of this.bands){
       const [A, Bq] = b.ends.map(e => typeof e === 'string' ? J[e] : e), a = pr(A), q = pr(Bq);
-      b.ln.setAttribute('x1', a[0].toFixed(2)); b.ln.setAttribute('y1', a[1].toFixed(2)); b.ln.setAttribute('x2', q[0].toFixed(2)); b.ln.setAttribute('y2', q[1].toFixed(2));
-      b.ln.setAttribute('stroke-width', clamp(6 - Math.hypot(q[0] - a[0], q[1] - a[1])/30, 2.4, 5).toFixed(2));
+      SA(b.ln, 'x1', a[0].toFixed(2)); SA(b.ln, 'y1', a[1].toFixed(2)); SA(b.ln, 'x2', q[0].toFixed(2)); SA(b.ln, 'y2', q[1].toFixed(2));
+      SA(b.ln, 'stroke-width', clamp(6 - Math.hypot(q[0] - a[0], q[1] - a[1])/30, 2.4, 5).toFixed(2));
       b.z = (dp(A) + dp(Bq))/2 + .3;
     }
     if (this.mat && this.pitch){
       const m = this.matR, q = [[m.x0, -m.w], [m.x1, -m.w], [m.x1, m.w], [m.x0, m.w]].map(([x, z]) => pr([x, 182.5, z]));
-      this.mat.setAttribute('d', 'M' + q.map(f2).join('L') + 'Z');
+      SA(this.mat, 'd', 'M' + q.map(f2).join('L') + 'Z');
     } else if (this.mat){
       const m = this.matR, xs2 = [[m.x0, -m.w], [m.x0, m.w], [m.x1, -m.w], [m.x1, m.w]].map(([x, z]) => 120 + (x - 120)*c - z*s);
       const lo2 = Math.min(...xs2), hi2 = Math.max(...xs2);
-      this.mat.setAttribute('x', lo2.toFixed(1)); this.mat.setAttribute('width', (hi2 - lo2).toFixed(1));
+      SA(this.mat, 'x', lo2.toFixed(1)); SA(this.mat, 'width', (hi2 - lo2).toFixed(1));
     }
     const xs = ['hip', 'anR', 'anL', 'toR', 'toL', 'heR', 'heL', 'head'].map(k => pr(J[k])[0]);
     const lo = Math.min(...xs), hi = Math.max(...xs);
-    this.shadow.setAttribute('cx', ((lo + hi)/2).toFixed(1)); this.shadow.setAttribute('rx', Math.max(26, (hi - lo)/2 + 8).toFixed(1));
-    if (this.pitch){ const sc0 = pr([J.hip[0], 187, J.hip[2]]); this.shadow.setAttribute('cy', sc0[1].toFixed(1)); this.shadow.setAttribute('ry', (3.2 + 30*sn).toFixed(1)); }
+    SA(this.shadow, 'cx', ((lo + hi)/2).toFixed(1)); SA(this.shadow, 'rx', Math.max(26, (hi - lo)/2 + 8).toFixed(1));
+    if (this.pitch){ const sc0 = pr([J.hip[0], 187, J.hip[2]]); SA(this.shadow, 'cy', sc0[1].toFixed(1)); SA(this.shadow, 'ry', (3.2 + 30*sn).toFixed(1)); }
     const sorted = this.items.slice().sort((a, b) => a.z - b.z);
     const key = sorted.map(x => this.items.indexOf(x)).join(',');
     if (key !== this.order){ this.order = key; sorted.forEach(x => this.layer.appendChild(x.grp)); }
@@ -2732,7 +2735,10 @@ class Player3D {
     }));
     let drag = null;
     svg.addEventListener('pointerdown', e => { drag = {x:e.clientX, th:this.theta}; this.tween = null; try { svg.setPointerCapture(e.pointerId); } catch (err) {} svg.classList.add('dragging'); });
-    svg.addEventListener('pointermove', e => { if (!drag) return; this.theta = drag.th - (e.clientX - drag.x)*.8; this.redraw(); this.updViews(); });
+    // while dragging, redraw at most once per screen frame
+    let pend = false;
+    svg.addEventListener('pointermove', e => { if (!drag) return; this.theta = drag.th - (e.clientX - drag.x)*.8;
+      if (!pend){ pend = true; requestAnimationFrame(() => { pend = false; this.redraw(); this.updViews(); }); } });
     const end = () => { if (!drag) return; drag = null; svg.classList.remove('dragging'); this.theta = ((this.theta % 360) + 360) % 360; this.updViews(); };
     svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
     this.updViews();
@@ -2773,7 +2779,10 @@ class Player3D {
     return {P:K[0], label:K[0].label, idx:0};
   }
   render(){
-    const r = this.poseAt(this.time); this.lastP = r.P; this.fig3.draw(r.P, this.theta); this.setIdx(r.idx, r.label);
+    const r = this.poseAt(this.time);
+    // while a position is held the pose does not change: after a few frames (the elbows settle) there is nothing to redraw
+    if (r.P === this.lastP && this.theta === this.lastTh && !this.fig3.ticks){ if (++this.same > 4) return; } else this.same = 0;
+    this.lastP = r.P; this.lastTh = this.theta; this.fig3.draw(r.P, this.theta); this.setIdx(r.idx, r.label);
     if (this.fig3.ticks){
       // the ground slides by at walking speed, as seen from the current angle (still when walking toward you)
       const dt = this.time - this.tickT; this.tickT = this.time;
@@ -2866,13 +2875,25 @@ class Player {
   }
 }
 
-let players = [], last = 0, looping = false;
+/* Animation loop. To keep scrolling smooth, especially on iPads with 120 Hz screens:
+   - only figures that are mostly on screen move (see the IntersectionObserver below),
+   - they are drawn at most 30 times a second, which is plenty for these slow movements,
+   - while the page is being scrolled the figures hold still and continue right after,
+   - the loop stops completely when no figure is on screen. */
+const FIG_FPS = 30;
+let players = [], last = 0, looping = false, lastDraw = 0, scrollQuiet = 0;
 function loop(ts){
-  const dt = Math.min(0.05, (ts - last)/1000 || 0); last = ts;
-  let any = false;
-  for (const p of players){ if (p.playing && p.visible){ p.time += dt; p.render(); any = true; } }
-  if (any || players.some(p => p.playing)) requestAnimationFrame(loop); else looping = false;
+  last = ts;
+  const vis = players.filter(p => p.playing && p.visible);
+  if (!vis.length){ looping = false; return; }
+  if (ts >= scrollQuiet && ts - lastDraw >= 1000/FIG_FPS - 4){
+    // after a scroll pause the figures pick up where they stopped instead of jumping ahead
+    const step = lastDraw ? Math.min(0.1, (ts - lastDraw)/1000) : 1/FIG_FPS; lastDraw = ts;
+    for (const p of vis){ p.time += step; p.render(); }
+  }
+  requestAnimationFrame(loop);
 }
+window.addEventListener('scroll', () => { scrollQuiet = performance.now() + 160; lastDraw = 0; }, {passive:true});
 function ensureLoop(){ if (!looping){ looping = true; last = performance.now(); requestAnimationFrame(loop); } }
 
 /* ================= body map ================= */
@@ -2988,13 +3009,17 @@ players = EX.map(e => {
   return p;
 });
 window.__P3D = Object.assign({players:() => players}, P3D.test);
+// a figure counts as on screen when at least a third of it is visible; the observer watches the figure itself, not the whole card
+const figOf = new WeakMap();
 const io = new IntersectionObserver(entries => {
   for (const en of entries){
-    const p = players.find(x => x.root === en.target);
-    if (p){ p.visible = en.isIntersecting; if (p.visible && p.playing) ensureLoop(); }
+    const p = figOf.get(en.target);
+    if (p){ p.visible = en.isIntersecting && en.intersectionRatio >= .33; if (p.visible && p.playing) ensureLoop(); }
   }
-}, {rootMargin:'80px'});
-players.forEach(p => { p.root = document.getElementById('ex-' + p.ex.id); io.observe(p.root); });
+}, {threshold:[0, .33, .66]});
+const watchFig = p => { const f = p.root.querySelector('svg.fig') || p.root; figOf.set(f, p); io.observe(f); };
+const unwatchFig = p => io.unobserve(p.root.querySelector('svg.fig') || p.root);
+players.forEach(p => { p.root = document.getElementById('ex-' + p.ex.id); watchFig(p); });
 
 // filter
 chipsEl.addEventListener('click', ev => {
@@ -3230,10 +3255,10 @@ function openPanel(det){
   const still = Math.min(1, p.frames.length - 1);
   p.fig.draw(p.frames[reduce ? still : 0]); p.setIdx(reduce ? still : 0);
   p.playing = !reduce; p.updBtn();
-  p.root = box; players.push(p); planPlayers.push(p); io.observe(box);
+  p.root = box; players.push(p); planPlayers.push(p); watchFig(p);
 }
 function dropPlanPlayers(){
-  for (const p of planPlayers){ io.unobserve(p.root); p.playing = false; }
+  for (const p of planPlayers){ unwatchFig(p); p.playing = false; }
   players = players.filter(p => !planPlayers.includes(p)); planPlayers = [];
 }
 function editItem(x, lab, wi, i, n){

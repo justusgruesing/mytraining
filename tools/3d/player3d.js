@@ -28,7 +28,10 @@ class Player3D {
     }));
     let drag = null;
     svg.addEventListener('pointerdown', e => { drag = {x:e.clientX, th:this.theta}; this.tween = null; try { svg.setPointerCapture(e.pointerId); } catch (err) {} svg.classList.add('dragging'); });
-    svg.addEventListener('pointermove', e => { if (!drag) return; this.theta = drag.th - (e.clientX - drag.x)*.8; this.redraw(); this.updViews(); });
+    // while dragging, redraw at most once per screen frame
+    let pend = false;
+    svg.addEventListener('pointermove', e => { if (!drag) return; this.theta = drag.th - (e.clientX - drag.x)*.8;
+      if (!pend){ pend = true; requestAnimationFrame(() => { pend = false; this.redraw(); this.updViews(); }); } });
     const end = () => { if (!drag) return; drag = null; svg.classList.remove('dragging'); this.theta = ((this.theta % 360) + 360) % 360; this.updViews(); };
     svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
     this.updViews();
@@ -69,7 +72,10 @@ class Player3D {
     return {P:K[0], label:K[0].label, idx:0};
   }
   render(){
-    const r = this.poseAt(this.time); this.lastP = r.P; this.fig3.draw(r.P, this.theta); this.setIdx(r.idx, r.label);
+    const r = this.poseAt(this.time);
+    // while a position is held the pose does not change: after a few frames (the elbows settle) there is nothing to redraw
+    if (r.P === this.lastP && this.theta === this.lastTh && !this.fig3.ticks){ if (++this.same > 4) return; } else this.same = 0;
+    this.lastP = r.P; this.lastTh = this.theta; this.fig3.draw(r.P, this.theta); this.setIdx(r.idx, r.label);
     if (this.fig3.ticks){
       // the ground slides by at walking speed, as seen from the current angle (still when walking toward you)
       const dt = this.time - this.tickT; this.tickT = this.time;
