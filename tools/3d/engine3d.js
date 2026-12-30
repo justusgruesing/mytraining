@@ -239,7 +239,8 @@ let FIGN = 0;
 class Fig3 {
   constructor(svg, opts = {}){
     this.id = 'f' + (FIGN++);
-    svg.setAttribute('viewBox', '0 -42 240 234');
+    // top: where the picture starts; figures that lie on the floor all the time leave out the empty space above them
+    const top = opts.top ?? -42; svg.setAttribute('viewBox', `0 ${top} 240 ${192 - top}`);
     this.defs = el('defs', {}, svg);
     const g = el('g', {}, svg);
     // a mat on the floor: X range and half width; seen from the side it is a thin strip whose length follows the rotation
@@ -277,16 +278,20 @@ class Fig3 {
     this.nose = el('circle', {r:2.6, class:'nearf'}, hg);
     this.it.head = {grp:hg, z:0}; this.items.push(this.it.head);
     this.bells = []; this.order = '';
-    // bands: each end is a fixed point [x, y, z] or a joint name such as 'haR'
+    // bands: each end is a fixed point [x, y, z], a joint name such as 'haR' or a function of the joints; a third entry moves it forward
     // fixed objects such as an anchor, a door frame or a padded bar: capsules between two 3D points;
     // with fade they turn see-through while they stand between you and the figure
     // box:[x0, x1, y0, y1, z0, z1] is a crate with shaded sides, disc:{c:[x, z], r, y0, y1} a flat plate on the floor
-    const build = it => { const p = it, grp = el('g', {}), ol = el('path', {class:p.bar ? 'p3-ol p3-olb' : 'p3-ol'}, grp), body = el('path', {class:p.cls || (p.box ? 'box3' : p.disc ? 'pad3' : 'anchor')}, grp);
+    const build = it => { const p = it, grp = el('g', {}), ol = el('path', {class:p.bar ? 'p3-ol p3-olb' : 'p3-ol'}, grp), body = el('path', {class:p.cls || (p.box ? 'box3' : p.ball ? 'ball3' : p.disc ? 'pad3' : 'anchor')}, grp);
       Object.assign(it, {grp, ol, body, z:0}); if (p.box) it.side = el('path', {class:'box3s'}, grp);
       // prism: a convex outline [[x, y], …] seen from the side, w:[z0, z1] wide; its sides and its top get their own shade
       if (p.prism){ it.side = el('path', {class:(p.cls || 'm-fr') + ' m-side'}, grp); it.topf = el('path', {class:(p.cls || 'm-fr') + ' m-top'}, grp); }
       // num(kg): a number on it, as an item of its own in front of the posts at z = ±rail (or x = ±railX) from its middle
       if (p.num && !p.cyl){ it.txt = el('text', {class:'m-num'}); it.lab = {grp:it.txt, z:0}; this.items.push(it.lab); }
+      // ball: {ball:middle, r, sq:[across, high]} a soft ball, pressed flat by sq; ring: {ring:J => ({c, u, v}), half:±1} one half of a hoop
+      // around c, with the half-axes u (to the pad) and v; two halves, so that a limb can pass through it
+      if (p.ball) it.shine = el('path', {class:'ball3s'}, grp);
+      if (p.ring){ body.setAttribute('class', p.cls || 'ring3'); it.pads = el('path', {class:'ring3p'}, grp); it.ol.setAttribute('class', 'ring3o'); }
       // cyl: a flat round plate between the two points of its axis, with a hub on the side facing you
       if (p.cyl){ if (p.tint) body.removeAttribute('class');
         it.side = el('path', p.tint ? {} : {class:(p.cls || 'm-fr') + ' m-side'}); grp.insertBefore(it.side, body); it.hub = el('path', p.tint ? {} : {class:'m-hub'}, grp); if (p.num) it.txt = el('text', {class:'d-num'}, grp); }
@@ -434,6 +439,14 @@ class Fig3 {
     const veil = p => SA(p.grp, 'opacity', p.fade && (p.ref ? dp0(p.ref) : p.z) > (p.fade === true ? 45 : p.fade) ? '.22' : '1');   // ref: one point that decides for all parts of a group
     for (const p of this.props){
       if (p.on){ const v = p.on(load); if (v && !p.grp) this.build(p); if (p.grp) SA(p.grp, 'display', v ? 'inline' : 'none'); p._on = v; if (!v) continue; }
+      if (p.ball){
+        const c3 = at(p.ball), m = pr(c3), R = typeof p.r === 'function' ? p.r(J, load) : p.r, [q0, q1] = p.sq || [1, 1], a = R*q0, h = R*Math.hypot(q1*cp, q0*sn), oval = (x, y, k) => `M${(x - a*k).toFixed(2)} ${y.toFixed(2)}a${(a*k).toFixed(2)} ${(h*k).toFixed(2)} 0 1 0 ${(2*a*k).toFixed(2)} 0a${(a*k).toFixed(2)} ${(h*k).toFixed(2)} 0 1 0 ${(-2*a*k).toFixed(2)} 0Z`;
+        SA(p.body, 'd', oval(m[0], m[1], 1)); SA(p.ol, 'd', oval(m[0], m[1], 1)); SA(p.shine, 'd', oval(m[0] - a*.3, m[1] - h*.34, .3)); p.z = dp(c3) + (p.dz || 0); continue;
+      }
+      if (p.ring){
+        const {c:c3, u, v} = p.ring(J, load), pt = q => V.add(V.add(c3, u, Math.cos(q)), v, Math.sin(q)*p.half), arc = Array.from({length:19}, (_, i) => pr(pt(i/18*Math.PI))), d = 'M' + arc.map(f2).join('L');
+        SA(p.body, 'd', d); SA(p.ol, 'd', d); SA(p.pads, 'd', [[0, .17], [Math.PI - .17, Math.PI]].map(([q0, q1]) => 'M' + [0, .5, 1].map(k => f2(pr(pt(lerp(q0, q1, k))))).join('L')).join('')); p.z = dp(pt(Math.PI/2)) + (p.dz || 0); continue;
+      }
       if (p.cyl){
         const a = at(p.cyl[0]), b = at(p.cyl[1]), ax = V.norm(V.sub(b, a)), u = V.norm(V.cross(ax, Math.abs(ax[1]) < .9 ? [0, 1, 0] : [1, 0, 0])), v = V.cross(ax, u), face = dv(ax);
         const ring = (c3, r) => Array.from({length:24}, (_, i) => { const q = i/12*Math.PI; return pr(V.add(V.add(c3, u, r*Math.cos(q)), v, r*Math.sin(q))); });
@@ -484,16 +497,16 @@ class Fig3 {
         p.z = dp([D.c[0], D.y0, D.c[1]]) + (p.dz || 0);
         continue;
       }
-      const a3 = at(p.a), b3 = at(p.b), A = pr(a3), Bq = pr(b3), dpath = capsule(A, Bq, p.r, p.r);
-      SA(p.body, 'd', dpath); SA(p.ol, 'd', p.bar ? edges(A, Bq, p.r) : sides(A, Bq, p.r, p.r));
+      const a3 = at(p.a), b3 = at(p.b), A = pr(a3), Bq = pr(b3), pR = of(p.r), dpath = capsule(A, Bq, pR, pR);
+      SA(p.body, 'd', dpath); SA(p.ol, 'd', p.bar ? edges(A, Bq, pR) : sides(A, Bq, pR, pR));
       p.z = (dp(a3) + dp(b3))/2 + (p.dz || 0); veil(p); if (p.bar) p.seg = [A, Bq, dp(a3), dp(b3), a3, b3];
     }
     this.weave(J);
     for (const b of this.bands){
-      const [A, Bq] = b.ends.map(e => typeof e === 'string' ? J[e] : e), a = pr(A), q = pr(Bq);
+      const [A, Bq] = b.ends.slice(0, 2).map(e => typeof e === 'function' ? e(J) : typeof e === 'string' ? J[e] : e), a = pr(A), q = pr(Bq);
       SA(b.ln, 'x1', a[0].toFixed(2)); SA(b.ln, 'y1', a[1].toFixed(2)); SA(b.ln, 'x2', q[0].toFixed(2)); SA(b.ln, 'y2', q[1].toFixed(2));
       SA(b.ln, 'stroke-width', clamp(6 - Math.hypot(q[0] - a[0], q[1] - a[1])/30, 2.4, 5).toFixed(2));
-      b.z = (dp(A) + dp(Bq))/2 + .3;
+      b.z = (dp(A) + dp(Bq))/2 + .3 + (b.ends[2] || 0);
     }
     if (this.mat && this.pitch){
       const m = this.matR, q = [[m.x0, -m.w], [m.x1, -m.w], [m.x1, m.w], [m.x0, m.w]].map(([x, z]) => pr([x, 182.5, z]));

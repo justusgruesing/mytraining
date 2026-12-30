@@ -1,6 +1,6 @@
 # mytraining
 
-Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Sieben Reiter:
+Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Acht Reiter:
 
 - **Plan:** Trainingsplan mit drei Workouts pro Woche, einer Mobility- und einer Sprungkraft-Einheit, direkt in der App bearbeitbar
 - **Kalender:** Trainingstage eintragen, auch mehrere Workouts an einem Tag; jedes Workout hat eine eigene Farbe. Zu jedem Eintrag gehören die Übungen des Workouts mit deinen Werten für Sätze, Wiederholungen und Gewicht. Du hakst ab, was du gemacht hast, änderst Werte, tauschst Übungen oder nimmst weitere dazu. Falsch eingetragen? Training gedrückt halten und auf den richtigen Tag ziehen; Sätze, Gewichte und Haken ziehen mit um. In einen anderen Monat geht es im Tag über „Auf anderen Tag verschieben“
@@ -8,6 +8,7 @@ Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Sieben Reiter:
 - **Übungen:** 43 Kraft- und 10 Mobility-Übungen mit animierten Figuren und Muskelkarten, das eigene Gewicht und die eigenen Sätze × Wiederholungen pro Übung einstellbar; alle als drehbare 3D-Figuren (waagerecht ziehen oder Blickwinkel antippen)
 - **Geräte:** 44 Übungen fürs Fitnessstudio mit frei einstellbarem Gewicht in kg und einem Filter nach Gerät: 11 an Maschinen (Beinpresse mit beiden Beinen und einbeinig, Beinstrecker, Beinbeuger, Adduktoren, Abduktoren, Latzug, Rudermaschine, Brustpresse, Butterfly, Schulterpresse), 10 am Kabelturm (Trizepsdrücken, Bizepscurl, Face Pull, Fliegende, Rudern, Überzug, Seitheben, Holzhacker, Pallof Press, Kickback), 11 mit der Kurzhantel (Bankdrücken flach und schräg, Fliegende, Schulterdrücken, Seitheben, Reverse Flys, Rudern, Bizepscurl, Skull Crusher, Bulgarian Split Squat, rumänisches Kreuzheben), 7 mit der Langhantel (Kniebeuge, Kreuzheben, rumänisches Kreuzheben, Ausfallschritt, vorgebeugtes Rudern, Bankdrücken, Schulterdrücken) und 5 an der Landmine (Press, Rudern, Kniebeuge, Ausfallschritt, Rotation)
 - **Sprung:** 11 Sprungübungen für Schnell- und Sprungkraft, mit Hinweisen zu Umfang, Pausen und Steigerung
+- **Pilates:** 31 Übungen auf der Matte, 15 davon klassisch ohne Hilfsmittel, die übrigen mit Redondo-Ball, Band, Ring, kleinen Hanteln oder Gewichtsmanschetten. Was du nicht hast, wählst du unter Infos ab, dann blendet die App die Übungen dazu aus. Workout F im Standardplan ist eine Einheit von etwa 25 Minuten
 - **Gewicht an der Figur:** Die Figur zeigt das Gewicht, das du bei der Übung wählst: Kettlebells wechseln Farbe, Größe und Zahl, auf Langhantel, Landmine und Beinpresse liegen die passenden Scheiben, Kurzhanteln werden größer und tragen die Zahl, und am Gewichtsstapel von Maschinen und Kabelturm steht sie auch. Bei Langhantel und Landmine steht darunter, welche Scheiben du brauchst
 - **Infos:** Rundgang durch die App starten (ganz oder nur für einen Bereich), Freunde, Profile für mehrere Personen, Abgleich zwischen Geräten, eigene Glocken einstellen („Meine Glocken“), Steigerung und Tipps
 
@@ -67,7 +68,7 @@ Alles, was die App ausmacht, steht in dieser einen Datei: Aussehen, Inhalte, Ani
 
 | Abschnitt | Inhalt |
 |---|---|
-| `data` | `MUSCLES` (Muskelnamen), `GROUPS` (Kategorien und Filter) und `EX`, die Liste aller 108 Übungen mit Name, Gruppe, Glocken, Sätzen, Hauptmuskeln, Ausführungshinweisen und der flachen 2D-Animation |
+| `data` | `MUSCLES` (Muskelnamen), `GROUPS` (Kategorien und Filter) und `EX`, die Liste aller 139 Übungen mit Name, Gruppe, Glocken, Sätzen, Hauptmuskeln, Ausführungshinweisen und der flachen 2D-Animation |
 | `kinematics`, `figure renderer`, `animation controller` | Motor der flachen 2D-Figuren: Gelenke berechnen, Figur zeichnen, abspielen. Hier entstehen auch alle Figuren: die des sichtbaren Reiters sofort (`makeTab`), die übrigen kurz danach in kleinen Portionen (`makeRest`) |
 | `3D figures (drag to rotate)` | Motor der drehbaren 3D-Figuren, gekapselt in `P3D` (siehe unten) |
 | `body map` | die Muskelkarte vorn und hinten als SVG-Pfade |
@@ -93,7 +94,7 @@ Die Animationen sind **keine eigenen Dateien** und weder Videos noch GIFs. Sie s
 Jede Animation ist eine kurze Liste von **Schlüsselpositionen**. Das Programm rechnet die Bewegung dazwischen weich aus und prüft dabei die Gelenkwinkel. Pro Übung gibt es zwei Fassungen:
 
 - **2D-Figur (Rückfall):** im Eintrag der Übung in `EX`, Feld `anim.frames`. Die Gelenke sind dort als Winkel in der Bildebene angegeben, meist von der Seite gesehen. Die App zeigt sie nur noch, wenn zu einer Übung keine 3D-Figur existiert.
-- **3D-Figur:** im Objekt `A3`, im Abschnitt `3D key poses per exercise`, zum Beispiel `A3.goblet`. Inzwischen haben alle 108 Übungen einen Eintrag, die Maschinen in der Datei `machines3d.js`, Langhantel, Landmine und der Schwimmer in `barbell3d.js`, der Kabelturm in `cable3d.js`, die Kurzhanteln in `dumbbell3d.js`, die neueren einbeinigen Übungen in `single3d.js`; hätte eine Übung keinen, zeigte die App die 2D-Figur. Die gut lesbare Quelle dafür ist `tools/3d/exercises3d.js`; `tools/build3d.py` setzt sie in `index.html` ein.
+- **3D-Figur:** im Objekt `A3`, im Abschnitt `3D key poses per exercise`, zum Beispiel `A3.goblet`. Inzwischen haben alle 139 Übungen einen Eintrag, die Maschinen in der Datei `machines3d.js`, Langhantel, Landmine und der Schwimmer in `barbell3d.js`, der Kabelturm in `cable3d.js`, die Kurzhanteln in `dumbbell3d.js`, Pilates in `pilates3d.js`, die neueren einbeinigen Übungen in `single3d.js`; hätte eine Übung keinen, zeigte die App die 2D-Figur. Die gut lesbare Quelle dafür ist `tools/3d/exercises3d.js`; `tools/build3d.py` setzt sie in `index.html` ein.
 
 So sieht eine 3D-Animation aus:
 
@@ -150,7 +151,8 @@ Beides steht in `index.html` als eigener Abschnitt, `Prof` und `Sync`.
 
 - **Profile:** Das erste Profil behält die Schlüssel aus der Tabelle unten, jedes weitere hängt seine Kennung an, zum Beispiel `mytraining-log-v1@p3k9x2a`. Beim Wechsel lädt die App neu; sie arbeitet immer nur mit den Daten eines Profils.
 - **Abgleich:** Ein Code mit 24 Zeichen verbindet dasselbe Profil auf mehreren Geräten, ohne Konto. Aus ihm entstehen auf dem Gerät der Schlüssel (AES-GCM) und die Adresse im Speicher; der Server in [`cloudflare/`](cloudflare/) bekommt nur verschlüsselte Pakete. Die Adresse des Speichers steht in `index.html` bei `SYNC_URL`; ist sie leer, zeigt die App davon nichts und sendet nichts.
-- **Zusammenführen:** Verglichen werden einzelne Teile: Plan, Glocken, Name mit Farbe und jeder Kalendertag. Jeder Teil trägt den Zeitpunkt seiner letzten Änderung, der spätere gewinnt. So können zwei Geräte gleichzeitig offline benutzt werden, und auch gelöschte Tage werden übertragen. Nur wenn derselbe Teil auf beiden geändert wurde, zählt allein die spätere Änderung.
+- **Zusammenführen:** Verglichen werden einzelne Teile: Plan, Glocken, Hilfsmittel, Name mit Farbe und jeder Kalendertag. Jeder Teil trägt den Zeitpunkt seiner letzten Änderung, der spätere gewinnt. So können zwei Geräte gleichzeitig offline benutzt werden, und auch gelöschte Tage werden übertragen. Nur wenn derselbe Teil auf beiden geändert wurde, zählt allein die spätere Änderung.
+- **Verschiedene App-Versionen:** Kennt ein Gerät neue Übungen noch nicht, lässt es sie weg. Bei gleichem Zeitstempel bleibt deshalb die Fassung mit mehr Übungen, und nach einem Update holt sich die App einmal alles neu. Kommen Übungen dazu, `DATA_VER` in `index.html` um eins erhöhen.
 - **Code zum Ansehen:** Er öffnet dieselben Daten, enthält aber kein Schreibrecht. Das Training erscheint als eigenes Profil, in dem sich nichts ändern lässt.
 
 ### Freunde
@@ -179,7 +181,8 @@ Nicht im Repository, sondern im Browser-Speicher (`localStorage`) deines Geräts
 | `mytraining-friends-cache-v1` | der zuletzt geladene Stand deiner Freunde |
 | `mytraining-planbak-v1` | dein Plan von vor der letzten Übernahme |
 | `mytraining-tab` | der zuletzt geöffnete Reiter |
-| `mytraining-mobility-v1`, `mytraining-plyo-v1` | Merker, dass die Workouts D und E einmalig in einen eigenen Plan übernommen wurden |
+| `mytraining-aids-v1` | welche Pilates-Hilfsmittel du abgewählt hast (`off`) |
+| `mytraining-mobility-v1`, `mytraining-plyo-v1`, `mytraining-pilates-v1` | Merker, dass die Workouts D, E und F einmalig in einen eigenen Plan übernommen wurden |
 
 ### Statistik
 

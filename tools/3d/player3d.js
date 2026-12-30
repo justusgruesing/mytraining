@@ -5,7 +5,7 @@ class Player3D {
   constructor(ex, root){
     const def = A3[ex.id]; this.ex = ex; this.def = def; this.root = root;
     const svg = root.querySelector('svg.fig'); svg.classList.add('f3');
-    this.fig3 = new Fig3(svg, {mat:def.mat, band:def.band, props:def.props, walk:def.walk, pitch:def.pitch}); this.tick = 0; this.tickT = 0;
+    this.fig3 = new Fig3(svg, {mat:def.mat, band:def.band, props:def.props, walk:def.walk, pitch:def.pitch, top:def.top}); this.tick = 0; this.tickT = 0;
     this.theta = def.theta ?? 35; this.tween = null;
     if (def.proc){
       this.total = def.proc.period;

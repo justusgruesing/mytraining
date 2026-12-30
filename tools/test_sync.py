@@ -83,6 +83,10 @@ with sync_playwright() as p:
     t.tab('plan'); t.p.click('[data-act=edit]'); t.p.fill('[data-act=title][data-wi="0"]', 'Vom iPad'); t.p.click('[data-act=edit]'); t.p.wait_for_timeout(300); t.sync(); a.sync(); ok('plan travels', a.plan()['workouts'][0]['title'] == 'Vom iPad')
     t.tab('infos'); t.p.click('#bellSet [data-kg="12"]'); t.p.wait_for_timeout(300); t.sync(); a.sync(); ok('bells travel, plan stays', 12 in a.ls('mytraining-bells-v1') and a.plan()['workouts'][0]['title'] == 'Vom iPad', a.ls('mytraining-bells-v1'))
 
+    # small equipment, and the Pilates workout which must neither get lost nor come twice
+    t.tab('infos'); t.p.click('#aidSet [data-id=piring]'); t.p.wait_for_timeout(300); t.sync(); a.sync(); ok('choice of the equipment travels', a.ls('mytraining-aids-v1')['off'] == ['piring'] and a.p.get_attribute('#aidSet [data-id=piring]', 'aria-pressed') == 'false', a.ls('mytraining-aids-v1'))
+    F = lambda d: [w['title'] for w in (d.plan() or {'workouts':[]})['workouts']].count('Pilates'); ok('one Pilates workout on both', F(a) == F(t) == 1, (F(a), F(t)))
+
     # 4) both offline, different days and the same day
     a.c.set_offline(True); t.c.set_offline(True); a.mark(D[4], 'A'); a.mark(D[5], 'A'); ok('offline: the app keeps working', a.log()[D[4]] == 'A' and a.sync() == 'net'); a.tab('infos'); ok('offline is said calmly', 'Keine Verbindung' in a.p.inner_text('#syncLine'))
     t.mark(D[2], 'C'); t.p.wait_for_timeout(50); t.mark(D[5], 'B'); ok('unsent changes are remembered', a.ls('mytraining-sync-v1')['dirty'])
@@ -107,6 +111,21 @@ with sync_playwright() as p:
     o.mark(D[3], 'C'); o.p.click('[data-act=prof-menu]')
     with o.p.expect_navigation(): o.p.click('#profSheet [data-id=p1]')
     o.ready(); a.sync(); ok('a change just before switching is not lost', 'C' in a.log().get(D[3], ''), a.log())
+
+    # 8b) devices with different versions of the app: OLD does not know Pilates yet
+    import subprocess
+    try: open(out('old28.html'), 'w', encoding='utf-8').write(subprocess.run(['git', 'show', '78cebae:index.html'], capture_output=True, check=True, text=True).stdout); old = True
+    except Exception: old = False; print('note: old version not in the repository, skipped')
+    if old:
+        def dev(name, page='', data=None):
+            d = Dev(b, name, data); d.page = page; d.p.goto(URL + page); d.ready(); return d
+        base = json.loads(json.dumps(a.plan())); base['workouts'] = [w for w in base['workouts'] if w['title'] != 'Pilates']; base['title'] = 'x'
+        m = Dev(b, 'old A'); m.p.goto(URL + 'tools/out/old28.html'); m.p.evaluate("p => { localStorage.clear(); localStorage.setItem('mytraining-sync-url', '%s'); for (const f of ['mobility', 'plyo']) localStorage.setItem('mytraining-' + f + '-v1', '1'); localStorage.setItem('kb-homegym-plan-v1', JSON.stringify(p)); }" % SERVER, base); m.load(); m.tab('infos'); m.p.click('[data-act=sync-new]'); m.p.wait_for_selector('.scode'); c8 = m.p.get_attribute('.scode', 'data-code'); m.p.click('[data-act=prof-close]')
+        o2 = Dev(b, 'old B'); o2.p.goto(URL + 'tools/out/old28.html'); o2.p.evaluate("() => { localStorage.clear(); localStorage.setItem('mytraining-sync-url', '%s'); }" % SERVER); o2.load(); o2.tab('infos'); o2.p.click('[data-act=sync-join]'); o2.p.fill('#syIn', c8); o2.p.click('[data-act=sync-do]'); o2.p.wait_for_function("!document.querySelector('#profSheet').open"); o2.sync()
+        m.p.goto(URL); m.ready(); m.sync(); m.sync(); n = [w for w in m.plan()['workouts'] if w['title'] == 'Pilates']; ok('updated device adds the workout once', len(n) == 1 and len(n[0]['items']) == 14, m.plan()['workouts']); m.tab('infos'); m.p.click('#aidSet [data-id=piball]'); m.p.wait_for_timeout(300); m.sync()
+        o2.sync(); o2.mark(D[0], 'A'); o2.sync(); m.sync(); ok('the older one does no harm', [len(w['items']) for w in m.plan()['workouts'] if w['title'] == 'Pilates'] == [14] and D[0] in m.log())
+        o2.p.goto(URL); o2.ready(); o2.sync(); o2.sync(); m.sync(); g = lambda d: [len(w['items']) for w in d.plan()['workouts'] if w['title'] == 'Pilates']; ok('after its update everything is there, once', g(o2) == g(m) == [14], (g(o2), g(m), [w['title'] for w in o2.plan()['workouts']])); ok('and the choice of the first one counts', o2.ls('mytraining-aids-v1')['off'] == m.ls('mytraining-aids-v1')['off'] == ['piball'], (o2.ls('mytraining-aids-v1'), m.ls('mytraining-aids-v1')))
+        ok('no errors with mixed versions', not m.er and not o2.er, (m.er, o2.er))
 
     # 9) ending: here only, then everywhere
     t.sync(); t.tab('infos'); t.p.click('[data-act=sync-stop]'); t.p.click('[data-act=sync-off]'); t.p.wait_for_function("!document.querySelector('#profSheet').open"); keep = t.log(); ok('ended here: data stays, others go on', keep == a.log() and t.ls('mytraining-sync-v1') is None and a.sync() == 'ok'); n = len(t.sent); t.mark(D[1], 'B'); t.p.wait_for_timeout(2300); ok('nothing is sent any more', len(t.sent) == n)

@@ -47,7 +47,7 @@ async def main():
         check('Fünf Abschnitte in der richtigen Reihenfolge', list(grp) == ['geraet', 'kabel', 'kurzhantel', 'langhantel', 'landmine'] and grp == {'geraet': IDS, 'kabel': CABLE, 'kurzhantel': DB, 'langhantel': BAR, 'landmine': LM}, {k: len(v) for k, v in grp.items()})
         n = len(IDS + CABLE + DB + BAR + LM)
         dup = await pg.evaluate("(l => l.filter((x, i) => l.indexOf(x) !== i))(__KB.EX.map(e => e.id))")
-        check('Jede Kennung nur einmal, 108 Übungen', not dup and await pg.evaluate('__KB.EX.length') == 108, dup or '')
+        check('Jede Kennung nur einmal, 139 Übungen', not dup and await pg.evaluate('__KB.EX.length') == 139, dup or '')
         check('Zu jeder Übung gehört genau eine 3D-Figur', await pg.evaluate("__KB.EX.every(e => __P3D.A3[e.id]) && Object.keys(__P3D.A3).length === __KB.EX.length"))
         check('Alle mit 3D-Figur', await pg.locator('#machlist svg.f3').count() == n, n)
         check('Nicht in der Übungsliste', await pg.locator('#exlist [data-group=geraet], #exlist [data-group=langhantel], #exlist [data-group=landmine]').count() == 0)
@@ -135,7 +135,7 @@ async def main():
             await p2.set_viewport_size({'width': w, 'height': 800}); await p2.wait_for_timeout(60)
             r = await p2.evaluate("""() => { const a = [...document.querySelectorAll('.tabbar a')]; const t = a.map(x => { const s = x.lastElementChild; const q = document.createRange(); q.selectNodeContents(s); const b = q.getBoundingClientRect(), c = x.getBoundingClientRect(); return [b.left - c.left, c.right - b.right]; });
               return {n: a.length, over: document.documentElement.scrollWidth - innerWidth, min: Math.min(...t.flat())}; }""")
-            check(f'Sieben Reiter passen bei {w} px', r['n'] == 7 and r['over'] <= 0 and r['min'] >= 0, round(r['min'], 1))
+            check(f'Acht Reiter passen bei {w} px', r['n'] == 8 and r['over'] <= 0 and r['min'] >= 0, round(r['min'], 1))
         check('Keine Seitenfehler', not errs and not e2, errs + e2)
         await b.close()
     sys.exit(1 if fails else 0)

@@ -93,7 +93,7 @@ svg.fig{contain:layout paint}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
 
 /* ---------- exercises ---------- */
-@media (max-width: 480px){ #gymchips{flex-wrap:wrap;overflow:visible;margin-left:0;margin-right:0;padding:0;gap:6px} #gymchips .chip{padding:9px 10px;font-size:14.5px} }
+@media (max-width: 480px){ #gymchips,#pilchips{flex-wrap:wrap;overflow:visible;margin-left:0;margin-right:0;padding:0;gap:6px} #gymchips .chip,#pilchips .chip{padding:9px 10px;font-size:14.5px} }
 .group-note{max-width:68ch;color:var(--iron-2);margin:4px 0 14px}
 .group-title{font-family:var(--display);font-weight:800;font-size:40px;margin:46px 0 4px}
 .ex{display:grid;grid-template-columns:300px minmax(0,1fr) 236px;grid-template-areas:"fig name body" "fig text body";grid-template-rows:auto 1fr;column-gap:34px;row-gap:0;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:26px 28px;margin-top:16px;scroll-margin-top:80px}
@@ -311,6 +311,7 @@ footer p{max-width:72ch}
 .bellset h3{margin:0 0 4px;font-size:21px}
 .bellset .muted{margin:0;font-size:15px;max-width:66ch}
 .bs-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pil-hint{margin:12px 0 0;font-size:15px;color:var(--iron-2)}
 .bs-msg{min-height:1.2em;margin:8px 0 6px;font-size:14px;color:#A8382C}
 .rack{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
 .rack .bell svg{width:auto;height:auto;max-width:100%;max-height:100%}
@@ -430,6 +431,8 @@ button,select,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:tr
   .tabbar{gap:0;padding-left:max(4px, env(safe-area-inset-left));padding-right:max(4px, env(safe-area-inset-right))}
   .tabbar a{font-size:10.5px;min-width:0;padding-left:0;padding-right:0}
   .tabbar .ti{width:min(48px, 100%)}
+}
+@media (max-width: 400px){ .tabbar a{font-size:9.8px;font-stretch:88%}
 }
 
 /* ---------- day sheet: what was done ---------- */
@@ -701,6 +704,12 @@ main.tour-run{padding-bottom:75vh}
 .fig .m-cab{fill:#3A3F47}
 .fig .box3{fill:#D8C3A0;stroke:#B89F78;stroke-width:1;stroke-linejoin:round}
 .fig .box3s{fill:#C6AC82;stroke:#B89F78;stroke-width:1;stroke-linejoin:round}
+.fig .ball3{fill:#3E9BB5}
+.fig .ball3s{fill:#8CCBDC}
+.fig .ring3,.fig .ring3o,.fig .ring3p{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fig .ring3{stroke:#D9622B;stroke-width:2.6}
+.fig .ring3o{stroke:var(--paper);stroke-width:5.6}
+.fig .ring3p{stroke:#22262C;stroke-width:5}
 .views3{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .vw{font:600 13px/1 var(--text);padding:6px 10px;border-radius:999px;border:1.5px solid var(--rule);background:transparent;color:var(--iron-2);cursor:pointer}
 .vw[aria-pressed="true"]{background:var(--iron);border-color:var(--iron);color:var(--paper)}
@@ -716,7 +725,7 @@ main.tour-run{padding-bottom:75vh}
 <section class="wrap" id="plan">
   <div class="tour-start" id="tourHint" hidden><h3>Neu hier?</h3><p>Der Rundgang zeigt dir Schritt für Schritt, wo du was findest.</p><div class="tour-acts"><button type="button" class="tbtn tourgo" data-act="tour">Rundgang starten</button><button type="button" class="tlink" data-act="tour-no">Nicht jetzt</button></div></div>
   <h2 id="planTitle">Trainingsplan: 3 Workouts pro Woche</h2>
-  <p class="plan-intro">Der Standardplan hat drei Ganzkörper-Workouts mit unterschiedlichem Schwerpunkt. Jedes trainiert Beine und Hüfte, Oberkörper und Rumpf, jeweils mit anderen Hauptübungen. Zwischen zwei Workouts liegt mindestens ein Ruhetag. Dazu kommt Workout D, eine Mobility-Einheit von etwa 15 Minuten für freie Tage oder nach dem Training; Workout E trainiert die Sprungkraft, mehr dazu im Reiter Sprung. Über „Plan bearbeiten“ gibst du beiden im Wochenstreifen einen festen Tag. Tipp auf eine Übung, um Animation, Muskelkarte und Hinweise aufzuklappen; dort stellst du auch dein Gewicht ein.</p>
+  <p class="plan-intro">Der Standardplan hat drei Ganzkörper-Workouts mit unterschiedlichem Schwerpunkt. Jedes trainiert Beine und Hüfte, Oberkörper und Rumpf, jeweils mit anderen Hauptübungen. Zwischen zwei Workouts liegt mindestens ein Ruhetag. Dazu kommt Workout D, eine Mobility-Einheit von etwa 15 Minuten für freie Tage oder nach dem Training; Workout E trainiert die Sprungkraft, mehr dazu im Reiter Sprung. Workout F ist eine Pilates-Einheit von etwa 25 Minuten auf der Matte. Über „Plan bearbeiten“ gibst du D, E und F im Wochenstreifen einen festen Tag. Tipp auf eine Übung, um Animation, Muskelkarte und Hinweise aufzuklappen; dort stellst du auch dein Gewicht ein.</p>
   <div class="plan-tools" id="planTools"></div>
   <p class="edit-hint" id="editHint" hidden>Über das Auswahlfeld tauschst du eine Übung aus, die Glocken wählst du per Tipp, mit den Pfeilen änderst du die Reihenfolge. Ein Gewicht gilt für die Übung überall, im Plan und in der Übungsliste. „Supersatz mit der vorigen“ verbindet zwei Übungen zu a und b. Im Wochenstreifen legst du fest, an welchem Tag welches Workout dran ist. Jede Änderung wird sofort auf diesem Gerät gespeichert. „Plan teilen“ gibt nur den Plan weiter, zum Beispiel an Freunde, ohne deinen Kalender. „Daten sichern“ speichert Plan, Gewichte, Glocken und Kalender als Datei; mit „Importieren“ spielst du sie auf einem anderen Gerät wieder ein.</p>
   <div class="week" id="week" aria-label="Wochenrhythmus"></div>
@@ -760,7 +769,7 @@ main.tour-run{padding-bottom:75vh}
 <section id="uebungen">
   <div class="wrap">
     <h2><span id="exTotal">53</span> Übungen für den ganzen Körper</h2>
-    <p class="muted" style="max-width:68ch"><span id="exStrength">43</span> Kraftübungen mit Kettlebell, mit dem Widerstandsband, auf der Matte oder nur mit deinem Körpergewicht, dazu <span id="exMob">10</span> Mobility-Übungen für Wirbelsäule, Hüfte, Schultern und Sprunggelenke. Maschinen, Kabelturm, Kurzhantel, Langhantel und Landmine fürs Fitnessstudio findest du im Reiter Geräte, die Sprungübungen im Reiter Sprung. Jede Figur zeigt den Ablauf dreidimensional: Die dir zugewandte Körperseite ist dunkel, die abgewandte hell. Du drehst eine Figur, indem du waagerecht über sie ziehst oder auf „Seite“, „Schräg“, „Vorn“, „Hinten“ oder „Rundum“ tippst. Mit den Nummern springst du zu einzelnen Positionen. Rechts siehst du, welche Muskeln arbeiten, bei den Mobility-Übungen, welche gedehnt und bewegt werden. Unter „Dein Gewicht“ stellst du ein, mit welcher Glocke du die Übung machst; das gilt auch im Trainingsplan.</p>
+    <p class="muted" style="max-width:68ch"><span id="exStrength">43</span> Kraftübungen mit Kettlebell, mit dem Widerstandsband, auf der Matte oder nur mit deinem Körpergewicht, dazu <span id="exMob">10</span> Mobility-Übungen für Wirbelsäule, Hüfte, Schultern und Sprunggelenke. Maschinen, Kabelturm, Kurzhantel, Langhantel und Landmine fürs Fitnessstudio findest du im Reiter Geräte, die Sprungübungen im Reiter Sprung, Pilates im Reiter Pilates. Jede Figur zeigt den Ablauf dreidimensional: Die dir zugewandte Körperseite ist dunkel, die abgewandte hell. Du drehst eine Figur, indem du waagerecht über sie ziehst oder auf „Seite“, „Schräg“, „Vorn“, „Hinten“ oder „Rundum“ tippst. Mit den Nummern springst du zu einzelnen Positionen. Rechts siehst du, welche Muskeln arbeiten, bei den Mobility-Übungen, welche gedehnt und bewegt werden. Unter „Dein Gewicht“ stellst du ein, mit welcher Glocke du die Übung machst; das gilt auch im Trainingsplan.</p>
   </div>
   <div class="filterbar">
     <div class="wrap">
@@ -821,15 +830,34 @@ main.tour-run{padding-bottom:75vh}
   <div id="plyolist"></div>
 </section>
 </div>
+<div class="tabpanel" id="tab-pilates" data-tab="pilates" hidden>
+<section class="wrap" id="pilates">
+  <h2>Pilates</h2>
+  <p class="plyo-lede">Pilates kräftigt die Körpermitte und hält die Wirbelsäule beweglich: wenige Wiederholungen, dafür langsam und genau. Du findest hier <span id="pilMat">15</span> klassische Übungen auf der Matte und <span id="pilAid">16</span> mit Hilfsmitteln wie Redondo-Ball, Band oder Ring. Workout F im Plan macht aus den Mattenübungen eine Einheit von etwa 25 Minuten.</p>
+  <div class="plyo-rules">
+    <div><h3>Atmen</h3><p>Durch die Nase seitlich in die Rippen einatmen, durch den Mund ausatmen. Bei der Anstrengung atmest du aus. Halt die Luft nie an.</p></div>
+    <div><h3>Mitte</h3><p>Vor jeder Bewegung den Bauch sanft nach innen und oben ziehen, als würdest du einen engen Reißverschluss schließen. Du kannst dabei weiter atmen und sprechen.</p></div>
+    <div><h3>Tempo</h3><p>Langsam und fließend, ohne Schwung. Meist reichen 5 bis 10 Wiederholungen. Werden sie unsauber, hörst du auf oder nimmst die leichtere Variante.</p></div>
+    <div><h3>Nacken und Rücken</h3><p>Der Kopf folgt der Wirbelsäule, das Kinn bleibt eine Faust breit von der Brust weg. Wird der Nacken müde, leg den Kopf ab. Bei Rückenbeschwerden, Osteoporose oder in der Schwangerschaft klär vorher mit Arzt oder Physiotherapie, was für dich passt.</p></div>
+  </div>
+</section>
+<section class="wrap plyo-list">
+  <h2 class="plyo-h">Die Übungen</h2>
+  <div class="chips" role="group" aria-label="Nach Hilfsmittel filtern" id="pilchips"></div>
+  <p class="pil-hint" id="pilhint"></p>
+  <div id="pillist"></div>
+</section>
+</div>
 <div class="tabpanel" id="tab-infos" data-tab="infos" hidden>
 <header class="wrap">
   <h1>mytraining</h1>
-  <p class="lede">Ein paar Kettlebells, eine Matte und ein Widerstandsband: Damit trainierst du zu Hause den ganzen Körper. Hier startest du den Rundgang durch die App, verbindest dich mit Freunden, stellst ein, welche Glocken du hast, und siehst, welche Glocke wofür ist.</p>
+  <p class="lede">Ein paar Kettlebells, eine Matte und ein Widerstandsband: Damit trainierst du zu Hause den ganzen Körper. Hier startest du den Rundgang durch die App, verbindest dich mit Freunden, stellst ein, welche Glocken und Hilfsmittel du hast, und siehst, welche Glocke wofür ist.</p>
   <div class="tour-start" id="tourCard"><h3>Rundgang durch die App</h3><p>In kurzen Schritten siehst du, wo du was findest. Du kannst jederzeit aufhören, und an deinen Daten ändert sich nichts.</p><button type="button" class="tbtn tourgo" data-act="tour">Rundgang starten</button><p class="tour-part">Oder nur ein Bereich:</p><div class="chips" id="tourParts"></div></div>
   <div class="pcard" id="frCard" hidden></div>
   <div class="pcard" id="profCard"></div>
   <div class="pcard" id="syncCard" hidden></div>
   <div class="bellset" id="bellSet"></div>
+  <div class="bellset" id="aidSet"></div>
 
   <div class="rack" id="rack" aria-hidden="true"></div>
   <div class="floor"></div>
@@ -897,9 +925,9 @@ main.tour-run{padding-bottom:75vh}
 <input type="file" id="profFile" accept=".json,application/json" hidden>
 <div class="update" id="updateBar" role="status" hidden><span>mytraining wurde aktualisiert.</span><button type="button" class="tbtn" data-act="reload">Neu laden</button></div>
 <nav class="tabbar" aria-label="Bereiche"><a href="#plan" data-tab="plan" aria-current="page"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.2"/><path d="M9.5 4h5M8.5 10h7M8.5 14h7M8.5 18h4"/></svg></span><span>Plan</span></a><a href="#kalender" data-tab="kalender"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.5h2M14 14.5h2"/></svg></span><span>Kalender</span></a><a href="#statistik" data-tab="statistik"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16.5v-4.5M12 16.5V6.5M17 16.5v-7.5"/></svg></span><span>Statistik</span></a>
-<a href="#uebungen" data-tab="uebungen"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 10 8.1 6.8C7.9 5.3 8.7 4.2 10.2 4.2h3.6c1.5 0 2.3 1.1 2.1 2.6L15.4 10"/><circle cx="12" cy="14.6" r="5.9"/></svg></span><span>Übungen</span></a><a href="#geraete" data-tab="geraete"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5"/></svg></span><span>Geräte</span></a><a href="#sprung" data-tab="sprung"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.4" r="2.1"/><path d="M12 8.2v5.6M12 9.6 8 6.4M12 9.6l4-3.2M12 13.8l-3.3 2.9 1.4 3.6M12 13.8l3.3 2.9-1.4 3.6"/></svg></span><span>Sprung</span></a><a href="#infos" data-tab="infos"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.6M12 7.7v.1"/></svg></span><span>Infos</span></a></nav>
+<a href="#uebungen" data-tab="uebungen"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 10 8.1 6.8C7.9 5.3 8.7 4.2 10.2 4.2h3.6c1.5 0 2.3 1.1 2.1 2.6L15.4 10"/><circle cx="12" cy="14.6" r="5.9"/></svg></span><span>Übungen</span></a><a href="#geraete" data-tab="geraete"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5"/></svg></span><span>Geräte</span></a><a href="#sprung" data-tab="sprung"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.4" r="2.1"/><path d="M12 8.2v5.6M12 9.6 8 6.4M12 9.6l4-3.2M12 13.8l-3.3 2.9 1.4 3.6M12 13.8l3.3 2.9-1.4 3.6"/></svg></span><span>Sprung</span></a><a href="#pilates" data-tab="pilates"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.6" cy="8" r="2.3"/><path d="M7.2 11.5 11 18.5 20.5 8.5M9.3 13.2 16 10M3.500 21h17"/></svg></span><span>Pilates</span></a><a href="#infos" data-tab="infos"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.6M12 7.7v.1"/></svg></span><span>Infos</span></a></nav>
 
-<script type="application/json" id="plan-data">{"v":1,"week":["A","","B","","C","",""],"warm":[{"id":"halo","w":[8],"dose":"2 × 5 pro Richtung"},{"id":"pullapart","w":[],"dose":"1 × 15"},{"id":"deadlift","w":[16],"dose":"1 × 10 locker"},{"id":"goblet","w":[16],"dose":"30 s unten halten"},{"id":"pushup","w":[],"dose":"1 × 5"}],"workouts":[{"key":"A","title":"Hüfte und Drücken","time":"ca. 55 Minuten","items":[{"id":"swing","w":[24],"dose":"5 × 10","pause":"30–60 s"},{"id":"goblet","w":[16],"dose":"4 × 8–12","pause":"90 s"},{"id":"floorpress","w":[16],"dose":"3 × 8–10 / Seite"},{"id":"row","w":[24],"dose":"3 × 8–12 / Seite","pause":"60 s","ss":true},{"id":"thruster","w":[8],"dose":"3 × 6–8 / Seite"},{"id":"bandpulldown","w":[],"dose":"3 × 10–15","pause":"60 s","ss":true},{"id":"facepull","w":[],"dose":"3 × 15"},{"id":"deadbug","w":[],"dose":"3 × 8 / Seite","pause":"45 s","ss":true}]},{"key":"B","title":"Technik und Schultern","time":"ca. 55 Minuten","items":[{"id":"tgu","w":[8],"dose":"5 × 1 / Seite","pause":"nach Bedarf"},{"id":"windmill","w":[8],"dose":"2 × 5 / Seite","pause":"45 s"},{"id":"clean","w":[16],"dose":"4 × 5 / Seite","pause":"60 s"},{"id":"press","w":[8],"dose":"3 × 8–12 / Seite"},{"id":"gorillarow","w":[16,24],"dose":"3 × 8 / Seite","pause":"60 s","ss":true},{"id":"crosslunge","w":[16],"dose":"3 × 8 / Seite","pause":"60 s"},{"id":"uprightrow","w":[16],"dose":"3 × 10–12"},{"id":"woodchop","w":[8],"dose":"3 × 8 / Seite","pause":"45 s","ss":true}]},{"key":"C","title":"Zug, Rumpf und Kondition","time":"ca. 60 Minuten","items":[{"id":"sldl","w":[16],"dose":"3 × 8 / Seite","pause":"60 s"},{"id":"gorillaswing","w":[16],"dose":"3 × 15","pause":"60 s"},{"id":"pushup","w":[],"dose":"3 × 8–15"},{"id":"pullover","w":[8],"dose":"3 × 12","ss":true},{"id":"pronepulldown","w":[],"dose":"3 × 10–12, 2 s halten","pause":"60 s","ss":true},{"id":"curl","w":[8],"dose":"2 × 12"},{"id":"triceps","w":[8],"dose":"2 × 12","pause":"60 s","ss":true},{"id":"carry","w":[24],"dose":"3 × 40 s / Seite","pause":"60 s"},{"id":"situp","w":[],"dose":"3 × 12–15"},{"id":"russiantwist","w":[8],"dose":"3 × 10 / Seite","pause":"45 s","ss":true},{"id":"americanswing","w":[16],"dose":"Finisher: 6–10 Minuten lang zu Beginn jeder Minute 10 American Swings","pause":"Rest der Minute"}]},{"key":"D","title":"Mobility","time":"ca. 15 Minuten, an freien Tagen oder nach dem Training","items":[{"id":"catcow","w":[],"dose":"1 × 8–10, langsam"},{"id":"threadneedle","w":[],"dose":"1 × 6 / Seite"},{"id":"wgs","w":[],"dose":"2 × 5 / Seite"},{"id":"hip9090","w":[],"dose":"2 × 6–8 Wechsel"},{"id":"hipflexor","w":[],"dose":"2 × 30–45 s / Seite"},{"id":"ankle","w":[],"dose":"2 × 10 / Seite"},{"id":"pry","w":[16],"dose":"3 × 30 s"},{"id":"passthrough","w":[],"dose":"2 × 10"}]},{"key":"E","title":"Sprungkraft","time":"ca. 30 Minuten, 2× pro Woche, etwa 95 Bodenkontakte","items":[{"id":"snapdown","w":[],"dose":"2 × 5","pause":"30 s"},{"id":"pogo","w":[],"dose":"2 × 10","pause":"60 s"},{"id":"cmj","w":[],"dose":"4 × 4","pause":"90 s"},{"id":"broadjump","w":[],"dose":"3 × 3","pause":"90 s"},{"id":"skater","w":[],"dose":"3 × 4 / Seite","pause":"60 s"},{"id":"singlehop","w":[],"dose":"2 × 4 / Seite","pause":"60 s"},{"id":"nordic","w":[],"dose":"2 × 3–5","pause":"90 s"},{"id":"reversenordic","w":[],"dose":"2 × 6","pause":"60 s"}]}]}</script>
+<script type="application/json" id="plan-data">{"v":1,"week":["A","","B","","C","",""],"warm":[{"id":"halo","w":[8],"dose":"2 × 5 pro Richtung"},{"id":"pullapart","w":[],"dose":"1 × 15"},{"id":"deadlift","w":[16],"dose":"1 × 10 locker"},{"id":"goblet","w":[16],"dose":"30 s unten halten"},{"id":"pushup","w":[],"dose":"1 × 5"}],"workouts":[{"key":"A","title":"Hüfte und Drücken","time":"ca. 55 Minuten","items":[{"id":"swing","w":[24],"dose":"5 × 10","pause":"30–60 s"},{"id":"goblet","w":[16],"dose":"4 × 8–12","pause":"90 s"},{"id":"floorpress","w":[16],"dose":"3 × 8–10 / Seite"},{"id":"row","w":[24],"dose":"3 × 8–12 / Seite","pause":"60 s","ss":true},{"id":"thruster","w":[8],"dose":"3 × 6–8 / Seite"},{"id":"bandpulldown","w":[],"dose":"3 × 10–15","pause":"60 s","ss":true},{"id":"facepull","w":[],"dose":"3 × 15"},{"id":"deadbug","w":[],"dose":"3 × 8 / Seite","pause":"45 s","ss":true}]},{"key":"B","title":"Technik und Schultern","time":"ca. 55 Minuten","items":[{"id":"tgu","w":[8],"dose":"5 × 1 / Seite","pause":"nach Bedarf"},{"id":"windmill","w":[8],"dose":"2 × 5 / Seite","pause":"45 s"},{"id":"clean","w":[16],"dose":"4 × 5 / Seite","pause":"60 s"},{"id":"press","w":[8],"dose":"3 × 8–12 / Seite"},{"id":"gorillarow","w":[16,24],"dose":"3 × 8 / Seite","pause":"60 s","ss":true},{"id":"crosslunge","w":[16],"dose":"3 × 8 / Seite","pause":"60 s"},{"id":"uprightrow","w":[16],"dose":"3 × 10–12"},{"id":"woodchop","w":[8],"dose":"3 × 8 / Seite","pause":"45 s","ss":true}]},{"key":"C","title":"Zug, Rumpf und Kondition","time":"ca. 60 Minuten","items":[{"id":"sldl","w":[16],"dose":"3 × 8 / Seite","pause":"60 s"},{"id":"gorillaswing","w":[16],"dose":"3 × 15","pause":"60 s"},{"id":"pushup","w":[],"dose":"3 × 8–15"},{"id":"pullover","w":[8],"dose":"3 × 12","ss":true},{"id":"pronepulldown","w":[],"dose":"3 × 10–12, 2 s halten","pause":"60 s","ss":true},{"id":"curl","w":[8],"dose":"2 × 12"},{"id":"triceps","w":[8],"dose":"2 × 12","pause":"60 s","ss":true},{"id":"carry","w":[24],"dose":"3 × 40 s / Seite","pause":"60 s"},{"id":"situp","w":[],"dose":"3 × 12–15"},{"id":"russiantwist","w":[8],"dose":"3 × 10 / Seite","pause":"45 s","ss":true},{"id":"americanswing","w":[16],"dose":"Finisher: 6–10 Minuten lang zu Beginn jeder Minute 10 American Swings","pause":"Rest der Minute"}]},{"key":"D","title":"Mobility","time":"ca. 15 Minuten, an freien Tagen oder nach dem Training","items":[{"id":"catcow","w":[],"dose":"1 × 8–10, langsam"},{"id":"threadneedle","w":[],"dose":"1 × 6 / Seite"},{"id":"wgs","w":[],"dose":"2 × 5 / Seite"},{"id":"hip9090","w":[],"dose":"2 × 6–8 Wechsel"},{"id":"hipflexor","w":[],"dose":"2 × 30–45 s / Seite"},{"id":"ankle","w":[],"dose":"2 × 10 / Seite"},{"id":"pry","w":[16],"dose":"3 × 30 s"},{"id":"passthrough","w":[],"dose":"2 × 10"}]},{"key":"E","title":"Sprungkraft","time":"ca. 30 Minuten, 2× pro Woche, etwa 95 Bodenkontakte","items":[{"id":"snapdown","w":[],"dose":"2 × 5","pause":"30 s"},{"id":"pogo","w":[],"dose":"2 × 10","pause":"60 s"},{"id":"cmj","w":[],"dose":"4 × 4","pause":"90 s"},{"id":"broadjump","w":[],"dose":"3 × 3","pause":"90 s"},{"id":"skater","w":[],"dose":"3 × 4 / Seite","pause":"60 s"},{"id":"singlehop","w":[],"dose":"2 × 4 / Seite","pause":"60 s"},{"id":"nordic","w":[],"dose":"2 × 3–5","pause":"90 s"},{"id":"reversenordic","w":[],"dose":"2 × 6","pause":"60 s"}]},{"key":"F","title":"Pilates","time":"ca. 25 Minuten, an freien Tagen oder zum Aufwärmen","items":[{"id":"pihundred","w":[],"dose":"1 × 100 Armschläge"},{"id":"pirollup","w":[],"dose":"1 × 5"},{"id":"picircle","w":[],"dose":"1 × 5 / Seite und Richtung"},{"id":"pirolling","w":[],"dose":"1 × 6"},{"id":"pisls","w":[],"dose":"1 × 8 / Seite"},{"id":"pidls","w":[],"dose":"1 × 6"},{"id":"picriss","w":[],"dose":"1 × 6 / Seite"},{"id":"pispine","w":[],"dose":"1 × 4"},{"id":"pisaw","w":[],"dose":"1 × 4 / Seite"},{"id":"piswan","w":[],"dose":"1 × 5"},{"id":"pibridge","w":[],"dose":"1 × 4 / Seite"},{"id":"pisidekick","w":[],"dose":"1 × 8 / Seite"},{"id":"piteaser","w":[],"dose":"1 × 3"},{"id":"piswim","w":[],"dose":"1 × 20 s"}]}]}</script>
 <script>
 (() => {
 'use strict';
@@ -932,18 +960,35 @@ const GROUPS = [
   {id:'kabel', name:'Kabelturm', muscles:[]},
   {id:'kurzhantel', name:'Kurzhantel', muscles:[]},
   {id:'langhantel', name:'Langhantel', muscles:[]},
-  {id:'landmine', name:'Landmine', muscles:[]}
+  {id:'landmine', name:'Landmine', muscles:[]},
+  {id:'pilates', name:'Pilates auf der Matte', muscles:[]},
+  {id:'piball', name:'Pilates mit Redondo-Ball', muscles:[]},
+  {id:'piband', name:'Pilates mit Band', muscles:[]},
+  {id:'piring', name:'Pilates mit Ring', muscles:[]},
+  {id:'pihantel', name:'Pilates mit kleinen Hanteln', muscles:[]},
+  {id:'picuff', name:'Pilates mit Gewichtsmanschetten', muscles:[]}
 ];
+// The sections of the tab Pilates. All but the first need something small; what you don't own is switched off in Infos and then left out.
+const PIL = ['pilates', 'piball', 'piband', 'piring', 'pihantel', 'picuff'];
+const AIDS = [
+  {id:'piball', eq:'rball', name:'Redondo-Ball', chip:'Redondo-Ball'}, {id:'piband', eq:'pband', name:'Pilatesband', chip:'Band'}, {id:'piring', eq:'pring', name:'Pilates-Ring', chip:'Ring'},
+  {id:'pihantel', eq:'phantel', name:'Kleine Hanteln', chip:'Kleine Hanteln'}, {id:'picuff', eq:'pcuff', name:'Gewichtsmanschetten', chip:'Manschetten'}];
 // the sections of the tab Geräte
 const GYM = ['geraet', 'kabel', 'kurzhantel', 'langhantel', 'landmine'];
 const GROUP_NOTE = {
   kabel:'Am Kabel zieht das Gewicht über den ganzen Weg gleichmäßig, und du stellst die Rolle für jede Übung auf eine andere Höhe. Die Gewichte sind von Turm zu Turm verschieden, vergleich deine Werte deshalb nur am selben Gerät.',
   kurzhantel:'Jede Seite arbeitet für sich, das gleicht Unterschiede aus und lässt den Schultern mehr Freiheit. Das Gewicht gilt pro Hantel. In der Figur werden die Hanteln mit dem Gewicht größer.',
   langhantel:'Die Grundübungen mit der freien Stange. Dein Gewicht zählt die Stange immer mit, sie wiegt meist 20 kg. Sichere die Scheiben mit Verschlüssen, und stell bei Kniebeuge und Bankdrücken die Sicherungsstangen im Rack ein.',
-  landmine:'Ein Ende der Langhantel steckt in einem drehbaren Gelenk am Boden, du bewegst das andere Ende im Bogen. Das führt die Bewegung und schont Schultern und Rücken. Auch hier zählt die Stange beim Gewicht mit.'
+  landmine:'Ein Ende der Langhantel steckt in einem drehbaren Gelenk am Boden, du bewegst das andere Ende im Bogen. Das führt die Bewegung und schont Schultern und Rücken. Auch hier zählt die Stange beim Gewicht mit.',
+  pilates:'Klassische Übungen, für die du nur eine Matte brauchst, ungefähr in der überlieferten Reihenfolge.',
+  piball:'Der weiche Ball ist etwa 18 bis 26 cm groß. Lass etwas Luft ab, wenn er unter dem Rücken liegt: Dann gibt er nach und rollt nicht weg.',
+  piband:'Ein flaches, etwa zwei Meter langes Gymnastikband. Für die Muschel bindest du es zur Schlaufe oder nimmst ein kurzes Loop-Band.',
+  piring:'Der federnde Ring gibt Widerstand, wenn du ihn zusammendrückst. Drück langsam und lass ihn genauso langsam wieder los.',
+  pihantel:'Leichte Hanteln von 0,5 bis 1 kg genügen, die Arme arbeiten lange und langsam. Das Gewicht gilt pro Hantel.',
+  picuff:'Manschetten von 0,5 bis 2 kg liegen knapp über dem Knöchel. Üb die Bewegung erst ohne Gewicht.'
 };
 // groups with a tab of their own; the tab Übungen leaves them out
-const OWN_TAB = ['plyo', ...GYM];
+const OWN_TAB = ['plyo', ...GYM, ...PIL];
 
 /* ---- pose helpers ---- */
 const FT = 107, G = 181;
@@ -2156,7 +2201,194 @@ const EX = [
  cues:['Schulterbreit stehen, das Ende der Stange mit beiden Händen und fast gestreckten Armen vor dem Kopf halten.',
    'Die Stange im Bogen neben eine Hüfte führen. Rumpf und Hüfte drehen mit, der hintere Fuß darf mitdrehen.',
    'Dort abbremsen und mit Kraft aus Hüfte und Rumpf über die Mitte zur anderen Seite.'],
- warn:'Beginn mit der leeren Stange oder sehr wenig Gewicht. Die Kraft kommt aus Hüfte und Rumpf, nicht aus den Armen, und der untere Rücken verdreht sich nicht allein.'}
+ warn:'Beginn mit der leeren Stange oder sehr wenig Gewicht. Die Kraft kommt aus Hüfte und Rumpf, nicht aus den Armen, und der untere Rücken verdreht sich nicht allein.'},
+/* ---------------- Pilates ---------------- */
+{id:'pihundred', name:'The Hundred', group:'pilates', equip:'mat', focus:'Bauch, Atmung, Aufwärmen', bells:[], dose:'1 × 100 Armschläge',
+ prim:['abs'], sec:['quads','delts'],
+ cues:['Rückenlage, Kopf und Schultern aufrollen, der Blick geht zum Bauch. Die Beine schräg nach oben strecken.',
+   'Die gestreckten Arme neben dem Körper klein und kräftig auf und ab pumpen.',
+   'Fünf Schläge lang einatmen, fünf Schläge lang ausatmen. Zehn Atemzüge ergeben hundert Schläge.'],
+ warn:'Der untere Rücken bleibt auf der Matte. Hebt er ab, streck die Beine höher oder beug die Knie im rechten Winkel. Wird der Nacken müde, leg den Kopf ab und pump weiter.'},
+{id:'pirollup', name:'Roll Up', group:'pilates', equip:'mat', focus:'Bauch, bewegliche Wirbelsäule', bells:[], dose:'1–2 × 5',
+ prim:['abs'], sec:['obliques','hamstrings'],
+ cues:['Lang auf dem Rücken liegen, die Arme über dem Kopf, die Rippen bleiben unten.',
+   'Ausatmen, die Arme zur Decke führen, das Kinn zur Brust nehmen und Wirbel für Wirbel aufrollen.',
+   'Mit rundem Rücken über die Beine nach vorn strecken und genauso langsam wieder abrollen.'],
+ warn:'Kein Schwung mit den Armen, und die Fersen bleiben liegen. Kommst du nicht hoch, beug die Knie leicht oder üb erst den Roll Down mit Band.'},
+{id:'picircle', name:'Leg Circles (Beinkreise)', group:'pilates', equip:'mat', focus:'Hüfte, ruhiges Becken', bells:[], dose:'1 × 5 pro Seite und Richtung',
+ prim:['abs','quads'], sec:['adductors','glutes'],
+ cues:['Rückenlage, ein Bein liegt lang, das andere zeigt zur Decke. Die Arme liegen neben dem Körper.',
+   'Das Bein über die Mitte, nach unten und außen herum wieder nach oben kreisen.',
+   'Oben kurz anhalten. Nach fünf Kreisen die Richtung wechseln, dann die Seite.'],
+ warn:'Der Kreis ist nur so groß, wie das Becken still liegen bleibt. Zieht es hinten im Bein, beug das Knie etwas.'},
+{id:'pirolling', name:'Rolling Like a Ball (Rollen wie ein Ball)', group:'pilates', equip:'mat', focus:'Balance, runder Rücken', bells:[], dose:'1 × 6–8',
+ prim:['abs'], sec:['obliques','hamstrings'],
+ cues:['Vorn auf der Matte klein und rund sitzen, die Hände an den Schienbeinen, die Füße schweben.',
+   'Einatmen und bis auf die Schulterblätter zurückrollen.',
+   'Ausatmen, zurückrollen und auf dem Gesäß balancieren, ohne die Füße abzusetzen.'],
+ warn:'Nie auf den Nacken rollen. Die Form bleibt die ganze Zeit gleich, der Schwung kommt aus dem Bauch und nicht aus dem Kopf.'},
+{id:'pisls', name:'Single Leg Stretch', group:'pilates', equip:'mat', focus:'Bauch, Koordination', bells:[], dose:'1–2 × 8 pro Seite',
+ prim:['abs'], sec:['obliques','quads'],
+ cues:['Rückenlage, Kopf und Schultern aufgerollt. Ein Knie zur Brust ziehen, das andere Bein schräg nach vorn strecken.',
+   'Die äußere Hand liegt am Knöchel, die innere am Knie.',
+   'Fließend wechseln, bei jedem Bein ausatmen.'],
+ warn:'Der Oberkörper bleibt ruhig oben und schaukelt nicht. Je tiefer das gestreckte Bein, desto schwerer: nur so tief, wie der Rücken liegen bleibt.'},
+{id:'pidls', name:'Double Leg Stretch', group:'pilates', equip:'mat', focus:'Bauch, Körperspannung', bells:[], dose:'1–2 × 6–8',
+ prim:['abs'], sec:['quads','delts'],
+ cues:['Klein werden: Kopf und Schultern aufgerollt, beide Knie zur Brust, die Hände an den Schienbeinen.',
+   'Einatmen und Arme und Beine gleichzeitig in entgegengesetzte Richtungen strecken.',
+   'Ausatmen, die Arme außen herum kreisen und die Knie wieder heranziehen.'],
+ warn:'Wenn die Arme nach hinten gehen, bleibt der Kopf auf derselben Höhe. Kommt der Rücken ins Hohlkreuz, streck die Beine höher.'},
+{id:'picriss', name:'Criss-Cross', group:'pilates', equip:'mat', focus:'Seitlicher Bauch', bells:[], dose:'1–2 × 6–8 pro Seite',
+ prim:['obliques','abs'], sec:['quads'],
+ cues:['Rückenlage, die Fingerspitzen neben den Kopf, die Ellbogen weit, Kopf und Schultern aufrollen.',
+   'Eine Schulter zum gegenüberliegenden Knie drehen und das andere Bein lang strecken.',
+   'Zwei Sekunden halten, dann langsam über die Mitte zur anderen Seite.'],
+ warn:'Langsam arbeiten und nicht am Kopf ziehen. Es dreht der Brustkorb, nicht nur der Ellbogen.'},
+{id:'pispine', name:'Spine Stretch Forward', group:'pilates', equip:'mat', focus:'Wirbelsäule, Beinrückseite', bells:[], dose:'1 × 4–5',
+ prim:['abs','erectors'], sec:['hamstrings'],
+ cues:['Aufrecht sitzen, die Beine etwas weiter als hüftbreit, die Zehen zeigen nach oben. Die Arme nach vorn strecken.',
+   'Ausatmen und vom Kopf her Wirbel für Wirbel nach vorn abrollen, als läge ein großer Ball vor dir.',
+   'Einatmen und vom Becken her wieder aufrichten.'],
+ warn:'Das Becken bleibt senkrecht, du klappst nicht aus der Hüfte. Kannst du nicht aufrecht sitzen, beug die Knie oder setz dich auf ein Kissen.'},
+{id:'pisaw', name:'The Saw (Säge)', group:'pilates', equip:'mat', focus:'Drehung der Wirbelsäule, Beinrückseite', bells:[], dose:'1 × 4 pro Seite',
+ prim:['obliques'], sec:['abs','erectors','hamstrings'],
+ cues:['Aufrecht sitzen, die Beine weiter als schulterbreit, die Arme zur Seite.',
+   'Aus der Taille zu einer Seite drehen und die gegenüberliegende Hand am kleinen Zeh vorbeiführen, der andere Arm zeigt nach hinten.',
+   'Dreimal weich nachfedern und dabei ausatmen, aufrichten, Seite wechseln.'],
+ warn:'Beide Sitzknochen bleiben am Boden. Erst drehen, dann beugen. Reicht es nicht bis zum Fuß, ist das kein Problem: Die Drehung zählt.'},
+{id:'piswan', name:'Swan (Schwan)', group:'pilates', equip:'mat', focus:'Rücken aufrichten, Gegenbewegung', bells:[], dose:'1–2 × 5–6',
+ prim:['erectors'], sec:['upperback','glutes','triceps'],
+ cues:['Auf dem Bauch liegen, die Hände neben den Schultern, die Beine lang, das Schambein auf der Matte.',
+   'Einatmen, den Scheitel nach vorn und oben ziehen und die Brust heben. Die Hände helfen nur wenig.',
+   'Ausatmen und von unten nach oben langsam wieder ablegen.'],
+ warn:'Der Bauch bleibt fest, und du kommst nur so hoch, wie es im unteren Rücken angenehm ist. Schultern weg von den Ohren, der Nacken bleibt lang.'},
+{id:'pibridge', name:'Shoulder Bridge (Schulterbrücke mit Kick)', group:'pilates', equip:'mat', focus:'Gesäß, Beinrückseite, stabiles Becken', bells:[], dose:'1–2 × 4–5 pro Seite',
+ prim:['glutes','hamstrings'], sec:['abs','quads','erectors'],
+ cues:['Rückenlage, die Füße hüftbreit aufgestellt. Das Becken Wirbel für Wirbel hochrollen, bis Schulter, Hüfte und Knie eine Linie bilden.',
+   'Ein Bein auf Höhe des anderen Knies strecken und gestreckt zur Decke kicken.',
+   'Langsam bis auf Kniehöhe senken. Nach allen Wiederholungen absetzen und die Seite wechseln.'],
+ warn:'Das Becken bleibt oben und kippt nicht zur Seite. Ist das zu schwer, bleib bei der Brücke mit beiden Füßen am Boden.'},
+{id:'pisidekick', name:'Side Kick (Beinschwung in Seitlage)', group:'pilates', equip:'mat', focus:'Hüfte, Gesäß, Rumpf', bells:[], dose:'1–2 × 8–10 pro Seite',
+ prim:['glutes'], sec:['obliques','quads','hamstrings'],
+ cues:['Auf der Seite liegen, der Kopf ruht auf dem unteren Arm, die obere Hand stützt vor dem Bauch. Die Beine liegen etwas vor dem Körper.',
+   'Das obere Bein auf Hüfthöhe heben und nach vorn schwingen, zweimal nachfedern.',
+   'Lang nach hinten ziehen, bis das Gesäß arbeitet.'],
+ warn:'Becken und Schultern stehen senkrecht übereinander und bewegen sich nicht mit. Wird es wackelig, mach den Weg kleiner.'},
+{id:'piteaser', name:'Teaser', group:'pilates', equip:'mat', focus:'Bauch, Balance, ganze Mitte', bells:[], dose:'1 × 3–5',
+ prim:['abs'], sec:['quads','obliques','erectors'],
+ cues:['Rückenlage, die Beine schräg nach oben, die Arme über dem Kopf.',
+   'Ausatmen und mit den Armen voran Wirbel für Wirbel aufrollen, bis du auf dem Gesäß balancierst.',
+   'Kurz halten, der Rücken wird lang. Dann langsam abrollen, die Beine bleiben stehen.'],
+ warn:'Das ist eine schwere Übung. Beginn mit gebeugten Knien oder lass einen Fuß am Boden. Ohne Schwung arbeiten: Klappt es nur mit Schwung, übe erst Roll Up und Hundred.'},
+{id:'piswim', name:'Swimming (Paddeln in Bauchlage)', group:'pilates', equip:'mat', focus:'Rücken, Gesäß, Koordination', bells:[], dose:'2 × 20 s',
+ prim:['erectors','glutes'], sec:['upperback','delts','hamstrings'],
+ cues:['Auf dem Bauch lang werden, Arme und Beine gestreckt vom Boden heben, der Blick geht zur Matte.',
+   'Rechten Arm und linkes Bein höher heben, dann schnell und klein wechseln.',
+   'Fünf Wechsel lang einatmen, fünf Wechsel lang ausatmen.'],
+ warn:'Lang werden statt hoch: Der Bauch bleibt fest, damit der untere Rücken nicht einknickt. Der Nacken bleibt in Verlängerung der Wirbelsäule.'},
+{id:'pilegpull', name:'Leg Pull Front (Beinheben im Stütz)', group:'pilates', equip:'mat', focus:'Schultern, Rumpf, Gesäß', bells:[], dose:'1–2 × 5 pro Seite',
+ prim:['abs','glutes'], sec:['delts','triceps','quads'],
+ cues:['In den gestreckten Stütz gehen, die Hände unter den Schultern, der Körper bildet eine Linie.',
+   'Ein gestrecktes Bein eine Fußlänge heben, das Becken bleibt auf derselben Höhe.',
+   'Leise absetzen und die Seite wechseln.'],
+ warn:'Nicht ins Hohlkreuz sinken und das Becken nicht drehen. Leichter wird es auf den Unterarmen oder mit kleinerer Bewegung.'},
+{id:'piballbridge', name:'Brücke mit Ball zwischen den Knien', group:'piball', equip:'rball', focus:'Gesäß, Innenschenkel, Beckenboden', bells:[], dose:'2 × 8–10',
+ prim:['glutes','adductors'], sec:['hamstrings','abs'],
+ cues:['Rückenlage, die Füße hüftbreit aufgestellt, den Ball zwischen die Knie klemmen.',
+   'Ausatmen, den Ball leicht drücken und das Becken Wirbel für Wirbel hochrollen.',
+   'Oben zwei Sekunden kräftiger drücken, dann von oben nach unten abrollen.'],
+ warn:'Der Druck auf den Ball bleibt die ganze Zeit. Schultern und Nacken bleiben locker, und du drückst nicht ins Hohlkreuz.'},
+{id:'piballcurl', name:'Zurücklehnen mit Ball im Rücken', group:'piball', equip:'rball', focus:'Bauch, runder Rücken', bells:[], dose:'2 × 8–10',
+ prim:['abs'], sec:['obliques','quads'],
+ cues:['Sitzen, die Füße aufgestellt. Der Ball liegt hinter dem unteren Rücken auf der Matte.',
+   'Ausatmen, den Bauch einziehen und rund in den Ball lehnen.',
+   'So weit nach hinten, wie du den Bauch fest halten kannst, dann wieder aufrollen.'],
+ warn:'Der Ball stützt, er trägt dich nicht. Je mehr Luft du ablässt, desto stabiler liegt er. Die Schultern bleiben weg von den Ohren.'},
+{id:'piballtap', name:'Toe Taps mit Ball unter dem Becken', group:'piball', equip:'rball', focus:'Unterer Bauch, ruhiges Becken', bells:[], dose:'2 × 8 pro Seite',
+ prim:['abs'], sec:['quads','obliques'],
+ cues:['Rückenlage, den Ball unter das Kreuzbein legen, beide Knie über die Hüfte heben. Die Arme liegen seitlich.',
+   'Ausatmen und einen Fuß Richtung Matte senken, der Kniewinkel bleibt gleich.',
+   'Zurück nach oben und die Seite wechseln.'],
+ warn:'Der Ball liegt unter dem Becken, nicht in der Taille. Senk den Fuß nur so weit, wie der Ball ruhig bleibt und der Rücken nicht ins Hohlkreuz zieht.'},
+{id:'piballside', name:'Beinheben seitlich mit Ball', group:'piball', equip:'rball', focus:'Taille, Innenschenkel', bells:[], dose:'2 × 8–10 pro Seite',
+ prim:['obliques','adductors'], sec:['glutes','abs'],
+ cues:['Auf der Seite lang liegen, den Ball zwischen die Unterschenkel klemmen, die obere Hand stützt vor dem Bauch.',
+   'Ausatmen, den Ball drücken und beide Beine zusammen heben.',
+   'Kurz halten und langsam senken, ohne die Spannung zu verlieren.'],
+ warn:'Schultern, Hüfte und Füße bleiben in einer Linie, das Becken kippt nicht nach hinten. Lieber niedriger heben als mit Schwung.'},
+{id:'pibandroll', name:'Roll Down mit Band', group:'piband', equip:'pband', focus:'Bauch, Vorbereitung für den Roll Up', bells:[], dose:'2 × 6–8',
+ prim:['abs'], sec:['obliques','biceps'],
+ cues:['Mit gestreckten Beinen sitzen, das Band um die Fußsohlen legen und beide Enden halten.',
+   'Ausatmen, das Becken kippen und Wirbel für Wirbel nach hinten abrollen. Das Band trägt mit.',
+   'So weit, wie der Rücken rund bleibt, dann genauso wieder aufrollen.'],
+ warn:'Nicht mit den Armen hochziehen: Das Band hilft nur, die Arbeit macht der Bauch. Prüf vorher, dass es sicher an den Sohlen liegt und keine Risse hat.'},
+{id:'pibandpress', name:'Beinstrecken gegen das Band', group:'piband', equip:'pband', focus:'Beine, Bauch', bells:[], dose:'2 × 10–12',
+ prim:['quads','glutes'], sec:['abs','hamstrings'],
+ cues:['Rückenlage, das Band um beide Fußsohlen, die Knie über dem Bauch, die Ellbogen auf der Matte.',
+   'Ausatmen und die Beine schräg nach oben ins Band strecken.',
+   'Drei Sekunden lang zurückbeugen und dabei gegen den Zug bremsen.'],
+ warn:'Der untere Rücken bleibt liegen. Wickel das Band einmal um jeden Fuß, damit es nicht abrutscht, und halt das Gesicht aus der Zugrichtung.'},
+{id:'pibandrow', name:'Rudern im Langsitz mit Band', group:'piband', equip:'pband', focus:'Oberer Rücken, aufrechter Sitz', bells:[], dose:'2 × 10–12',
+ prim:['upperback','lats'], sec:['biceps','erectors'],
+ cues:['Aufrecht mit gestreckten Beinen sitzen, das Band um die Fußsohlen, die Arme lang.',
+   'Ausatmen und die Ellbogen eng am Körper nach hinten ziehen, die Schulterblätter zusammen.',
+   'Kurz halten und langsam wieder nach vorn strecken.'],
+ warn:'Der Oberkörper bleibt senkrecht und lehnt sich nicht zurück. Fällt der aufrechte Sitz schwer, beug die Knie leicht oder setz dich auf ein Kissen.'},
+{id:'pibandclam', name:'Muschel mit Band', group:'piband', equip:'pband', focus:'Seitliches Gesäß, stabile Hüfte', bells:[], dose:'2 × 12–15 pro Seite',
+ prim:['glutes'], sec:['obliques'],
+ cues:['Auf der Seite liegen, Hüfte und Knie gebeugt, das Band knapp über den Knien um beide Oberschenkel binden.',
+   'Die Fersen bleiben zusammen. Das obere Knie öffnen wie eine Muschel.',
+   'Oben zwei Sekunden halten und langsam schließen.'],
+ warn:'Das Becken rollt nicht nach hinten, die Bewegung kommt nur aus der Hüfte. Ein kleiner, sauberer Weg reicht.'},
+{id:'piringchest', name:'Ringdrücken im Kniestand', group:'piring', equip:'pring', focus:'Brust, Arme, aufrechte Haltung', bells:[], dose:'2 × 10–12',
+ prim:['chest'], sec:['delts','biceps','abs'],
+ cues:['Aufrecht knien, den Ring mit beiden Handflächen vor der Brust halten, die Finger lang.',
+   'Ausatmen und den Ring gleichmäßig zusammendrücken.',
+   'Zwei Sekunden halten und langsam lösen.'],
+ warn:'Die Schultern bleiben tief und die Ellbogen leicht gebeugt. Rippen und Becken bleiben übereinander, du gehst nicht ins Hohlkreuz.'},
+{id:'piringinner', name:'Ringdrücken mit den Knien', group:'piring', equip:'pring', focus:'Innenschenkel, Beckenboden', bells:[], dose:'2 × 10, 3 s halten',
+ prim:['adductors'], sec:['abs','glutes'],
+ cues:['Rückenlage, die Füße aufgestellt, den Ring innen zwischen die Knie klemmen.',
+   'Ausatmen und den Ring mit beiden Beinen gleichmäßig zusammendrücken.',
+   'Drei Sekunden halten und langsam lösen, ohne den Ring zu verlieren.'],
+ warn:'Das Becken bleibt ruhig liegen, das Gesäß verkrampft nicht. Atme beim Halten weiter.'},
+{id:'piringlower', name:'Beine senken mit Ring', group:'piring', equip:'pring', focus:'Unterer Bauch, Innenschenkel', bells:[], dose:'2 × 6–8',
+ prim:['abs','adductors'], sec:['quads','obliques'],
+ cues:['Rückenlage, die Beine zur Decke, den Ring zwischen die Knöchel klemmen. Kopf und Schultern aufrollen.',
+   'Einatmen, den Ring drücken und die Beine langsam senken.',
+   'Ausatmen und wieder nach oben, der Druck auf den Ring bleibt.'],
+ warn:'Senk die Beine nur so tief, wie der untere Rücken liegen bleibt. Leichter wird es mit gebeugten Knien und abgelegtem Kopf.'},
+{id:'pihug', name:'Hug a Tree (Baum umarmen)', group:'pihantel', equip:'phantel', focus:'Brust, Schultern, Haltung', bells:[], mach:{kg:1, step:.5, n:2, per:'pro Hantel'}, dose:'2 × 8–10',
+ prim:['chest'], sec:['delts','biceps'],
+ cues:['Aufrecht knien, die Arme auf Schulterhöhe weit und leicht rund öffnen.',
+   'Ausatmen und die Arme vor der Brust schließen, als würdest du einen dicken Baum umarmen.',
+   'Einatmen und langsam wieder öffnen.'],
+ warn:'Nimm höchstens 1 kg pro Hand, hier zählt die Kontrolle. Die Rundung der Arme bleibt gleich, die Schultern bleiben tief.'},
+{id:'piarcs', name:'Armbögen in Rückenlage', group:'pihantel', equip:'phantel', focus:'Rumpf, Schultern', bells:[], mach:{kg:1, step:.5, n:2, per:'pro Hantel'}, dose:'2 × 8–10',
+ prim:['abs','lats'], sec:['delts','chest'],
+ cues:['Rückenlage, die Knie im rechten Winkel über der Hüfte, die Arme senkrecht über den Schultern.',
+   'Einatmen und die gestreckten Arme hinter den Kopf senken, die Rippen bleiben unten.',
+   'Ausatmen und die Arme zurück zur Decke führen.'],
+ warn:'Nur so weit, wie der Rücken liegen bleibt und die Rippen nicht aufspringen. Werden die Beine müde, stell die Füße auf.'},
+{id:'piserve', name:'Serve a Tray (Tablett reichen)', group:'pihantel', equip:'phantel', focus:'Schultern, Arme, Haltung', bells:[], mach:{kg:1, step:.5, n:2, per:'pro Hantel'}, dose:'2 × 6–8',
+ prim:['delts','biceps'], sec:['upperback','abs'],
+ cues:['Aufrecht knien, die Ellbogen an den Rippen, die Unterarme waagerecht, die Handflächen nach oben.',
+   'Die Arme nach vorn strecken, als würdest du ein Tablett reichen, dann auf Schulterhöhe zur Seite öffnen.',
+   'Auf demselben Weg zurück.'],
+ warn:'Der Oberkörper bleibt still und lehnt sich nicht zurück. Lieber leichter und langsam als mit Schwung.'},
+{id:'picuffside', name:'Seitliches Beinheben mit Manschette', group:'picuff', equip:'pcuff', focus:'Seitliches Gesäß', bells:[], mach:{kg:1, step:.5, n:1, per:'pro Bein'}, dose:'2 × 10–12 pro Seite',
+ prim:['glutes'], sec:['obliques'],
+ cues:['Auf der Seite lang liegen, die Manschette über dem Knöchel des oberen Beins, die obere Hand stützt vor dem Bauch.',
+   'Ausatmen und das lange Bein heben, die Fußspitze zeigt nach vorn.',
+   'Drei Sekunden lang senken, ohne es abzulegen.'],
+ warn:'Das Becken bleibt senkrecht und kippt nicht nach hinten. Dreht sich die Fußspitze zur Decke, übernimmt die Hüftvorderseite.'},
+{id:'picuffkick', name:'Beinstrecken im Vierfüßlerstand mit Manschette', group:'picuff', equip:'pcuff', focus:'Gesäß, Beinrückseite, Rumpf', bells:[], mach:{kg:1, step:.5, n:1, per:'pro Bein'}, dose:'2 × 10–12 pro Seite',
+ prim:['glutes'], sec:['hamstrings','erectors','abs'],
+ cues:['Vierfüßlerstand, die Hände unter den Schultern, die Knie unter der Hüfte, die Manschette am Knöchel.',
+   'Ausatmen und ein Bein nach hinten bis auf Hüfthöhe strecken.',
+   'Kurz halten und das Knie langsam wieder unter die Hüfte ziehen.'],
+ warn:'Nicht höher als die Hüfte, sonst knickt der untere Rücken ein. Das Becken bleibt gerade, als läge ein Glas Wasser darauf.'}
 ];
 
 
@@ -2171,12 +2403,17 @@ const el = (tag, attrs = {}, parent) => {
 function kbIcon(w, size = 16){
   return `<svg width="${size}" height="${Math.round(size*1.08)}" viewBox="0 0 24 26" aria-hidden="true"><path d="M6.5 11 C5 5 8 2.2 12 2.2 C16 2.2 19 5 17.5 11" fill="none" stroke="#3A3F47" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="16" r="8.6" fill="${KBHEX[w]}"/><rect x="7" y="23" width="10" height="2.4" rx="1" fill="${KBHEX[w]}"/></svg>`;
 }
-const EQ = {mat:'Matte', band:'Band', box:'Kiste', plate:'Flache Erhöhung', bench:'Bank oder Stuhl', step:'Stufe'};
+const EQ = {mat:'Matte', band:'Band', box:'Kiste', plate:'Flache Erhöhung', bench:'Bank oder Stuhl', step:'Stufe', rball:'Redondo-Ball', pband:'Pilatesband', pring:'Pilates-Ring', phantel:'Kleine Hanteln', pcuff:'Gewichtsmanschetten'};
 function eqIcon(t, size = 16){
   if (t === 'mat') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="10" width="15" height="7" rx="1.5" fill="#9AA79E"/><circle cx="18" cy="13.5" r="5" fill="#7C897F"/><circle cx="18" cy="13.5" r="1.8" fill="#C3CCC5"/></svg>`;
   if (t === 'box') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v14H3z" fill="#D8C3A0"/><path d="M15 6l6-2v13l-6 3z" fill="#B89F78"/><path d="M3 6l6-2h12l-6 2z" fill="#E8D9BE"/></svg>`;
   if (t === 'bench') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12v7.5M19 12v7.5" stroke="#9AA39D" stroke-width="2.4" stroke-linecap="round"/><rect x="1.5" y="7.5" width="21" height="5" rx="1.8" fill="#7C95BF"/></svg>`;
   if (t === 'step') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20V14.5h7V9h7V3.5h6V20z" fill="#C9B28C"/><path d="M2 14.5h7M9 9h7M16 3.5h6" stroke="#8F7850" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+  if (t === 'rball') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#3E9BB5"/><circle cx="8.8" cy="8.6" r="3" fill="#8CCBDC"/></svg>`;
+  if (t === 'pband') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5c4-4 7 4 10 .8s6-4.6 10-.8v7c-4-3.8-7-2.4-10 .8s-6-4.8-10-.8z" fill="#D9622B"/></svg>`;
+  if (t === 'pring') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="#D9622B" stroke-width="2.6"/><path d="M3.4 8.8v6.4M20.6 8.8v6.4" stroke="#22262C" stroke-width="4" stroke-linecap="round"/></svg>`;
+  if (t === 'phantel') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8" stroke="#D9622B" stroke-width="2.6" stroke-linecap="round"/><path d="M6 7.5v9M18 7.5v9" stroke="#5C646D" stroke-width="5" stroke-linecap="round"/></svg>`;
+  if (t === 'pcuff') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="4" fill="#D9622B"/><path d="M8 7v10M14 7v10" stroke="#fff" stroke-opacity=".7" stroke-width="1.6"/><rect x="17" y="9.5" width="5" height="5" rx="1" fill="#22262C"/></svg>`;
   if (t === 'plate') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12.5v3c0 2.2 4.5 4 10 4s10-1.8 10-4v-3z" fill="#4A515B"/><ellipse cx="12" cy="12.5" rx="10" ry="4" fill="#7A828D"/></svg>`;
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.5" ry="6" fill="none" stroke="#D9622B" stroke-width="3.2"/></svg>`;
 }
@@ -2654,7 +2891,8 @@ let FIGN = 0;
 class Fig3 {
   constructor(svg, opts = {}){
     this.id = 'f' + (FIGN++);
-    svg.setAttribute('viewBox', '0 -42 240 234');
+    // top: where the picture starts; figures that lie on the floor all the time leave out the empty space above them
+    const top = opts.top ?? -42; svg.setAttribute('viewBox', `0 ${top} 240 ${192 - top}`);
     this.defs = el('defs', {}, svg);
     const g = el('g', {}, svg);
     // a mat on the floor: X range and half width; seen from the side it is a thin strip whose length follows the rotation
@@ -2692,16 +2930,20 @@ class Fig3 {
     this.nose = el('circle', {r:2.6, class:'nearf'}, hg);
     this.it.head = {grp:hg, z:0}; this.items.push(this.it.head);
     this.bells = []; this.order = '';
-    // bands: each end is a fixed point [x, y, z] or a joint name such as 'haR'
+    // bands: each end is a fixed point [x, y, z], a joint name such as 'haR' or a function of the joints; a third entry moves it forward
     // fixed objects such as an anchor, a door frame or a padded bar: capsules between two 3D points;
     // with fade they turn see-through while they stand between you and the figure
     // box:[x0, x1, y0, y1, z0, z1] is a crate with shaded sides, disc:{c:[x, z], r, y0, y1} a flat plate on the floor
-    const build = it => { const p = it, grp = el('g', {}), ol = el('path', {class:p.bar ? 'p3-ol p3-olb' : 'p3-ol'}, grp), body = el('path', {class:p.cls || (p.box ? 'box3' : p.disc ? 'pad3' : 'anchor')}, grp);
+    const build = it => { const p = it, grp = el('g', {}), ol = el('path', {class:p.bar ? 'p3-ol p3-olb' : 'p3-ol'}, grp), body = el('path', {class:p.cls || (p.box ? 'box3' : p.ball ? 'ball3' : p.disc ? 'pad3' : 'anchor')}, grp);
       Object.assign(it, {grp, ol, body, z:0}); if (p.box) it.side = el('path', {class:'box3s'}, grp);
       // prism: a convex outline [[x, y], …] seen from the side, w:[z0, z1] wide; its sides and its top get their own shade
       if (p.prism){ it.side = el('path', {class:(p.cls || 'm-fr') + ' m-side'}, grp); it.topf = el('path', {class:(p.cls || 'm-fr') + ' m-top'}, grp); }
       // num(kg): a number on it, as an item of its own in front of the posts at z = ±rail (or x = ±railX) from its middle
       if (p.num && !p.cyl){ it.txt = el('text', {class:'m-num'}); it.lab = {grp:it.txt, z:0}; this.items.push(it.lab); }
+      // ball: {ball:middle, r, sq:[across, high]} a soft ball, pressed flat by sq; ring: {ring:J => ({c, u, v}), half:±1} one half of a hoop
+      // around c, with the half-axes u (to the pad) and v; two halves, so that a limb can pass through it
+      if (p.ball) it.shine = el('path', {class:'ball3s'}, grp);
+      if (p.ring){ body.setAttribute('class', p.cls || 'ring3'); it.pads = el('path', {class:'ring3p'}, grp); it.ol.setAttribute('class', 'ring3o'); }
       // cyl: a flat round plate between the two points of its axis, with a hub on the side facing you
       if (p.cyl){ if (p.tint) body.removeAttribute('class');
         it.side = el('path', p.tint ? {} : {class:(p.cls || 'm-fr') + ' m-side'}); grp.insertBefore(it.side, body); it.hub = el('path', p.tint ? {} : {class:'m-hub'}, grp); if (p.num) it.txt = el('text', {class:'d-num'}, grp); }
@@ -2849,6 +3091,14 @@ class Fig3 {
     const veil = p => SA(p.grp, 'opacity', p.fade && (p.ref ? dp0(p.ref) : p.z) > (p.fade === true ? 45 : p.fade) ? '.22' : '1');   // ref: one point that decides for all parts of a group
     for (const p of this.props){
       if (p.on){ const v = p.on(load); if (v && !p.grp) this.build(p); if (p.grp) SA(p.grp, 'display', v ? 'inline' : 'none'); p._on = v; if (!v) continue; }
+      if (p.ball){
+        const c3 = at(p.ball), m = pr(c3), R = typeof p.r === 'function' ? p.r(J, load) : p.r, [q0, q1] = p.sq || [1, 1], a = R*q0, h = R*Math.hypot(q1*cp, q0*sn), oval = (x, y, k) => `M${(x - a*k).toFixed(2)} ${y.toFixed(2)}a${(a*k).toFixed(2)} ${(h*k).toFixed(2)} 0 1 0 ${(2*a*k).toFixed(2)} 0a${(a*k).toFixed(2)} ${(h*k).toFixed(2)} 0 1 0 ${(-2*a*k).toFixed(2)} 0Z`;
+        SA(p.body, 'd', oval(m[0], m[1], 1)); SA(p.ol, 'd', oval(m[0], m[1], 1)); SA(p.shine, 'd', oval(m[0] - a*.3, m[1] - h*.34, .3)); p.z = dp(c3) + (p.dz || 0); continue;
+      }
+      if (p.ring){
+        const {c:c3, u, v} = p.ring(J, load), pt = q => V.add(V.add(c3, u, Math.cos(q)), v, Math.sin(q)*p.half), arc = Array.from({length:19}, (_, i) => pr(pt(i/18*Math.PI))), d = 'M' + arc.map(f2).join('L');
+        SA(p.body, 'd', d); SA(p.ol, 'd', d); SA(p.pads, 'd', [[0, .17], [Math.PI - .17, Math.PI]].map(([q0, q1]) => 'M' + [0, .5, 1].map(k => f2(pr(pt(lerp(q0, q1, k))))).join('L')).join('')); p.z = dp(pt(Math.PI/2)) + (p.dz || 0); continue;
+      }
       if (p.cyl){
         const a = at(p.cyl[0]), b = at(p.cyl[1]), ax = V.norm(V.sub(b, a)), u = V.norm(V.cross(ax, Math.abs(ax[1]) < .9 ? [0, 1, 0] : [1, 0, 0])), v = V.cross(ax, u), face = dv(ax);
         const ring = (c3, r) => Array.from({length:24}, (_, i) => { const q = i/12*Math.PI; return pr(V.add(V.add(c3, u, r*Math.cos(q)), v, r*Math.sin(q))); });
@@ -2899,16 +3149,16 @@ class Fig3 {
         p.z = dp([D.c[0], D.y0, D.c[1]]) + (p.dz || 0);
         continue;
       }
-      const a3 = at(p.a), b3 = at(p.b), A = pr(a3), Bq = pr(b3), dpath = capsule(A, Bq, p.r, p.r);
-      SA(p.body, 'd', dpath); SA(p.ol, 'd', p.bar ? edges(A, Bq, p.r) : sides(A, Bq, p.r, p.r));
+      const a3 = at(p.a), b3 = at(p.b), A = pr(a3), Bq = pr(b3), pR = of(p.r), dpath = capsule(A, Bq, pR, pR);
+      SA(p.body, 'd', dpath); SA(p.ol, 'd', p.bar ? edges(A, Bq, pR) : sides(A, Bq, pR, pR));
       p.z = (dp(a3) + dp(b3))/2 + (p.dz || 0); veil(p); if (p.bar) p.seg = [A, Bq, dp(a3), dp(b3), a3, b3];
     }
     this.weave(J);
     for (const b of this.bands){
-      const [A, Bq] = b.ends.map(e => typeof e === 'string' ? J[e] : e), a = pr(A), q = pr(Bq);
+      const [A, Bq] = b.ends.slice(0, 2).map(e => typeof e === 'function' ? e(J) : typeof e === 'string' ? J[e] : e), a = pr(A), q = pr(Bq);
       SA(b.ln, 'x1', a[0].toFixed(2)); SA(b.ln, 'y1', a[1].toFixed(2)); SA(b.ln, 'x2', q[0].toFixed(2)); SA(b.ln, 'y2', q[1].toFixed(2));
       SA(b.ln, 'stroke-width', clamp(6 - Math.hypot(q[0] - a[0], q[1] - a[1])/30, 2.4, 5).toFixed(2));
-      b.z = (dp(A) + dp(Bq))/2 + .3;
+      b.z = (dp(A) + dp(Bq))/2 + .3 + (b.ends[2] || 0);
     }
     if (this.mat && this.pitch){
       const m = this.matR, q = [[m.x0, -m.w], [m.x1, -m.w], [m.x1, m.w], [m.x0, m.w]].map(([x, z]) => pr([x, 182.5, z]));
@@ -4132,6 +4382,231 @@ A3.sllegpress = {theta:35, props:pressProps(oneSled), note:A3.legpress.note, fra
   {...slpF(63), hold:.3, dur:1, label:'Langsam absenken, bis das Knie etwa 90 Grad gebeugt ist'}
 ]};
 
+/* ---------- Pilates on the mat ---------- */
+// Lying and sitting figures: the spine rests on the mat with the hip joint 9.5 above it (y 173). A rounded back is written with
+// curl(low, up): direction of the lower and of the upper spine, 270 lying, 360 upright, larger numbers bent forward.
+const MATY = 182.5, PH = [128, 173, 0], curl = (low, up) => ({t:(low + up)/2, bend:up - low}), flat = (k = 0) => ({a:[90 - k, 90 - k], b:[1, 1], ft:22 - k}), bothL = l => ({lR:l, lL:l});
+const legsAt = (a, b = 1) => bothL({a:[a, a], b:[b, b], ft:a - 42}), armsAt = (a, b = 5, a2 = a, b2 = b) => ({aR:{a:[a, a2], b:[b, b2]}, aL:{a:[a, a2], b:[b, b2]}});
+const joint = (hip, side, a1, b1, a2, b2) => { const hp = V.add(hip, [0, 0, 1], 8*side), kn = V.add(hp, sdir(a1, b1, side), LEN.th), an = V.add(kn, sdir(a2, b2, side), LEN.sh); return {kn, an}; };
+// both hands on the shin(s) that are drawn to the chest
+const shinAt = (hip, side, u, off, a1 = -26, a2 = 108) => { const j = joint(hip, side, a1, 0, a2, 0); return V.add(V.lerp(j.kn, j.an, u), off); };
+// a foot on the mat, given by directions, so that it can be mixed with a leg in the air; the foot is written relative to the shin
+const planted = (hip, side, x = 172, z = 9) => { const hp = V.add(hip, [0, 0, 1], 8*side), q = ik3(hp, [x, GM, z*side], LEN.th, LEN.sh, [0, -1, .1*side], ROM.knee), D1 = V.norm(V.sub(q.mid, hp)), D2 = V.norm(V.sub(q.end, q.mid));
+  return {D1, D2, fa:Math.asin(clamp(V.dot(sdir(FT), D2), -1, 1))/D2R}; };
+const TUCK = {a:[-26, 108], b:[0, 0], fa:38}, UPC = {...curl(270, 312), h:336};
+// fingers beside the head, elbows wide
+const headHold = (hip, low, up, h, roll = 0, open = 1) => { const f = frameAt(hip, (low + up)/2, roll, 0, 0, 0, up - low), hd = V.add(f.sc, sdir(h), LEN.neck), turn = v => rotAxis(v, sdir(h), -roll*.5*D2R), back = V.scale(turn(sdir(h + 90)), -1), lat = turn([0, 0, 1]);
+  const at = s => ({ik:V.add(V.add(hd, back, 7.5), lat, 13.5*s), k:V.add(V.add(V.scale(f.Ls, s*open), f.dT, .35), f.Fw, .25)}); return {aR:at(1), aL:at(-1)}; };
+
+A3.pihundred = {theta:30, mat:true, angles:true, note:'Der Kopf bleibt oben, der untere Rücken liegt auf. Zieht es im Rücken, stell die Beine höher oder beug die Knie im rechten Winkel.', frames:[
+  {hip:PH, ...UPC, ...legsAt(52), ...armsAt(99, 4), bells:[], hold:0, dur:.3, label:'Oberkörper aufgerollt, Beine lang: Die Arme pumpen in kleinen, schnellen Schlägen'},
+  {hip:PH, ...UPC, ...legsAt(52), ...armsAt(87, 4), bells:[], hold:0, dur:.3, label:'Fünf Schläge lang einatmen, fünf Schläge lang ausatmen'}
+]};
+A3.pirollup = {theta:25, mat:true, angles:true, pingpong:true, note:'Dreh auf „Seite“: Dann siehst du, wie sich der Rücken Wirbel für Wirbel von der Matte löst.', frames:[
+  {hip:PH, ...curl(270, 270), h:270, ...bothL(flat()), ...armsAt(-83, 5), bells:[], hold:.35, dur:.9, label:'Lang liegen, die Arme über dem Kopf, die Rippen bleiben unten'},
+  {hip:PH, ...curl(270, 306), h:332, ...bothL(flat()), ...armsAt(30, 3), bells:[], hold:0, dur:.7, label:'Arme zur Decke, Kinn zur Brust, den Oberkörper aufrollen'},
+  {hip:PH, ...curl(302, 362), h:396, ...bothL(flat()), ...armsAt(84, 2), bells:[], hold:0, dur:.7, label:'Langsam weiterrollen, die Beine bleiben liegen'},
+  {hip:PH, ...curl(368, 432), h:462, ...bothL(flat()), ...armsAt(101, 2), bells:[], hold:.35, dur:.9, label:'Über die Beine nach vorn strecken, der Rücken bleibt rund, dann genauso zurück'}
+]};
+const CIR = {hip:PH, t:270, h:270, lL:flat(), ...armsAt(93, 14), bells:[]}, cir = (a, b) => ({a:[a, a], b:[b, b], ft:a - 42});
+A3.picircle = {theta:50, pitch:24, mat:{x0:14, x1:232, w:42}, note:'Diese Figur ist leicht von oben gezeigt, damit du den Kreis siehst.', frames:[
+  {...CIR, lR:cir(2, 2), hold:.1, dur:.55, label:'Ein Bein zeigt zur Decke, das andere liegt lang'},
+  {...CIR, lR:cir(14, -17), hold:0, dur:.55, label:'Das Bein über die Mitte führen'},
+  {...CIR, lR:cir(40, 3), hold:0, dur:.55, label:'Nach unten kreisen, nur so tief, wie das Becken still bleibt'},
+  {...CIR, lR:cir(16, 27), hold:0, dur:.55, label:'Außen herum wieder nach oben'}
+]};
+// rolling like a ball: one rigid, round shape turns by q degrees about the point that touches the mat, so it neither slips nor sinks in
+const ballLow = q => { const S = [[0, 0, 0]]; let best = 0; for (const [a, l] of [[-36 - q, LEN.lum], [34 - q, LEN.tho1], [34 - q, LEN.tho2]]) S.push(V.add(S[S.length - 1], sdir(a), l));
+  const R = [9.5, 8.5, 10.5, 9.5]; for (let i = 0; i < 3; i++) for (let k = 0; k <= 10; k++) best = Math.max(best, V.lerp(S[i], S[i + 1], k/10)[1] + lerp(R[i], R[i + 1], k/10)); return best; };
+const ballWay = [0]; for (let q = 0; q < 110; q++) ballWay.push(ballWay[q] + (ballLow(q) + ballLow(q + 1))/2*D2R);
+const ballPose = q => {
+  const low = -36 - q, up = 34 - q, n = Math.floor(q), hip = [142 - lerp(ballWay[n], ballWay[n + 1], q - n), MATY - ballLow(q), 0], th = 22 - q, sh = 160 - q;
+  const on = s => { const j = joint(hip, s, th, 0, sh, 0); return {ik:V.add(V.add(V.lerp(j.kn, j.an, .52), sdir(sh - 90), 6.5), [0, 0, 1], 5*s), k:V.add(V.scale(sdir(up - 90), .4), [0, 0, 1], s)}; };
+  return makePose({hip, ...curl(low, up), h:up + 40, ...bothL({a:[th, sh], b:[0, 0], fa:32}), aR:on(1), aL:on(-1), bells:[]});
+};
+A3.pirolling = {theta:20, mat:true, note:'Die Form bleibt die ganze Zeit gleich, nur der Körper rollt. Dreh auf „Seite“.', proc:{period:3.2, steps:[0, .25, .5, .75],
+  pose:ph => ballPose(9 + 43*(1 - Math.cos(ph*2*Math.PI))), label:ph => ph < .12 || ph >= .88 ? 'Klein und rund auf dem Gesäß balancieren, die Füße schweben' : ph < .4 ? 'Einatmen und über den runden Rücken zurückrollen' : ph < .62 ? 'Nur bis auf die Schulterblätter, nie auf den Nacken' : 'Ausatmen und zurück ins Gleichgewicht rollen'}};
+const SLS = {hip:PH, ...UPC, bells:[]}, OUT = {a:[60, 64], b:[1, 1], fa:48, ft:20};      // hardly bent, so that the foot follows the shin on the whole way
+const slsArms = s => ({['a' + (s > 0 ? 'R' : 'L')]:{ik:shinAt(PH, s, .74, [1, -6.5, 4*s]), k:[-.2, 0, s]}, ['a' + (s > 0 ? 'L' : 'R')]:{ik:shinAt(PH, s, .16, [1, -8, -5*s]), k:[-.3, .2, -s]}});
+A3.pisls = {theta:30, mat:true, frames:[
+  {...SLS, lR:TUCK, lL:OUT, ...slsArms(1), hold:.25, dur:.6, label:'Ein Knie zur Brust ziehen, das andere Bein lang strecken'},
+  {...SLS, lL:TUCK, lR:OUT, ...slsArms(-1), hold:.25, dur:.6, label:'Fließend wechseln, Kopf und Schultern bleiben oben'}
+]};
+A3.pidls = {theta:30, mat:true, note:'Dreh auf „Vorn“ oder „Schräg“: Dann siehst du, wie die Arme außen herum zurück zu den Schienbeinen kreisen.', frames:[
+  {hip:PH, ...UPC, ...bothL(TUCK), aR:{ik:shinAt(PH, 1, .5, [1, -6.5, 4]), k:[-.2, 0, 1]}, aL:{ik:shinAt(PH, -1, .5, [1, -6.5, -4]), k:[-.2, 0, -1]}, bells:[], hold:.3, dur:.8, label:'Klein: Knie zur Brust, die Hände an den Schienbeinen'},
+  {hip:PH, ...UPC, ...bothL({a:[52, 56], b:[1, 1], fa:48, ft:12}), ...armsAt(-46, 4), bells:[], hold:.3, dur:.55, label:'Lang: Arme und Beine in entgegengesetzte Richtungen strecken'},
+  {hip:PH, ...UPC, ...bothL({a:[24, 92], b:[1, 1], fa:38}), ...armsAt(40, 76), bells:[], hold:0, dur:.55, label:'Die Arme außen herum kreisen und wieder klein werden'}
+]};
+const CRI = (s, r) => ({hip:PH, ...curl(270, 314), h:336, roll:r, ...headHold(PH, 270, 314, 336, r), bells:[]});
+const CRM = {...CRI(1, 0), ...bothL({a:[12, 88], b:[0, 0], fa:40})};
+A3.picriss = {theta:40, pitch:14, mat:{x0:14, x1:232, w:36}, note:'Die Drehung kommt aus den Rippen: Die Schulter wandert zum Knie, der Ellbogen bleibt weit.', frames:[
+  {...CRI(1, 38), lL:TUCK, lR:OUT, hold:.35, dur:.5, label:'Eine Schulter dreht zum gegenüberliegenden Knie, das andere Bein ist lang'},
+  {...CRM, hold:0, dur:.5, label:'Über die Mitte, der Oberkörper bleibt oben'},
+  {...CRI(-1, -38), lR:TUCK, lL:OUT, hold:.35, dur:.5, label:'Zur anderen Seite drehen, ohne am Kopf zu ziehen'},
+  {...CRM, hold:0, dur:.5, label:'Über die Mitte, der Oberkörper bleibt oben'}
+]};
+const SITL = (b = 14) => bothL({a:[90, 90], b:[b, b], ft:8}), SH0 = [98, 173, 0];
+A3.pispine = {theta:35, mat:true, frames:[
+  {hip:SH0, ...curl(361, 363), h:363, ...SITL(), ...armsAt(89, 3), bells:[], hold:.35, dur:1.3, label:'Aufrecht sitzen, die Beine etwas weiter als hüftbreit, die Arme nach vorn'},
+  {hip:SH0, ...curl(368, 440), h:476, ...SITL(), ...armsAt(97, 3), bells:[], hold:.5, dur:1.2, label:'Ausatmen und Wirbel für Wirbel nach vorn abrollen, wie über einen großen Ball'}
+]};
+const SAWH = [100, 173, 0], SAWL = {hip:SAWH, ...SITL(27), bells:[]}, long = d => ({D1:V.norm(d), D2:V.norm(d)}), SAWM = {...SAWL, t:2, h:2, aR:long([0, -.04, 1]), aL:long([0, -.04, -1]), hold:.25, dur:.9};
+// one arm passes the little toe, the other one points away from it, both in one line
+const sawS = s => { const p = {t:28, bend:34, lean:9*s, llean:13*s, tw:52*s, h:66, hl:10*s, hy:22*s}, R = s > 0, f = frameAt(SAWH, p.t, 0, p.lean, p.llean, p.tw, p.bend);
+  return {...SAWL, ...p, [R ? 'aL' : 'aR']:long(V.sub([178, 168, 49*s], R ? f.shL : f.shR)), [R ? 'aR' : 'aL']:long(V.add(V.scale(f.Ls, s), [0, -1, 0], .3)), hold:.4, dur:1, label:R ? 'Drehen, dann mit der Hand am kleinen Zeh vorbei „sägen“' : 'Aufrichten und zur anderen Seite'}; };
+A3.pisaw = {theta:55, pitch:26, mat:{x0:60, x1:215, w:60}, note:'Diese Figur ist leicht von oben gezeigt. Beide Sitzknochen bleiben am Boden.', frames:[
+  {...SAWM, label:'Aufrecht sitzen, die Beine weit, die Arme zur Seite'}, sawS(1), {...SAWM, label:'Über die Mitte aufrichten'}, sawS(-1)
+]};
+const PRN = {hip:[112, 172, 0], lR:{a:[270, 270], b:[3, 3], ft:229, fs:.8}, lL:{a:[270, 270], b:[3, 3], ft:229, fs:.8}, bells:[]}, swH = z => ({ik:[164, 178, z], k:[-1, -.5, z/60]});
+A3.piswan = {theta:25, mat:{x0:8, x1:226, w:36}, frames:[
+  {...PRN, ...curl(90, 90), h:92, aR:swH(25), aL:swH(-25), hold:.35, dur:1.3, label:'Auf dem Bauch, die Hände neben den Schultern, das Schambein liegt auf der Matte'},
+  {...PRN, ...curl(79, 50), h:40, aR:swH(25), aL:swH(-25), hold:.5, dur:1.3, label:'Lang werden und die Brust heben, die Ellbogen bleiben leicht gebeugt'}
+]};
+const SWI = {hip:[112, 172, 0], ...curl(86, 72), h:78, bells:[]}, swA = a => ({a:[a, a], b:[5, 5]}), swL = a => ({a:[a, a], b:[3, 3], ft:a - 41});
+A3.piswim = {theta:30, mat:{x0:8, x1:232, w:36}, angles:true, frames:[
+  {...SWI, aR:swA(65), aL:swA(80), lL:swL(285), lR:swL(273), hold:0, dur:.32, label:'Arme und Beine schweben: rechter Arm und linkes Bein höher'},
+  {...SWI, aR:swA(80), aL:swA(65), lL:swL(273), lR:swL(285), hold:0, dur:.32, label:'Schnell und klein wechseln wie beim Kraulen, der Bauch bleibt fest'}
+]};
+const bridgeA = {aR:{a:[93, 93], b:[8, 8]}, aL:{a:[93, 93], b:[8, 8]}}, UPB = {hip:[133, 151, 0], t:246, h:274}, brArm = {aR:{ik:[139, 179, 25], k:[0, -1, .4]}, aL:{ik:[139, 179, -25], k:[0, -1, -.4]}};
+const brL = z => ({ik:[172, GM, z], k:[0, -1, .1*Math.sign(z)], ft:FT});
+const BRL = [137, 173, 0], BRM = [135.2, 162, 0], air = (a, k = 4) => ({a:[a, a + k], b:[0, 0], fa:36});
+A3.pibridge = {theta:30, mat:true, pingpong:true, note:'Dreh auf „Seite“: Das Becken bleibt oben und gerade, während sich das Bein bewegt.', frames:[
+  {hip:BRL, t:270, h:272, lR:planted(BRL, 1), lL:brL(-9), ...brArm, bells:[], hold:.3, dur:.55, label:'Rückenlage, die Füße hüftbreit aufgestellt'},
+  {hip:BRM, t:258, h:273, lR:planted(BRM, 1), lL:brL(-9), ...brArm, bells:[], hold:0, dur:.55, label:'Das Becken Wirbel für Wirbel nach oben rollen'},
+  {...UPB, lR:planted(UPB.hip, 1), lL:brL(-9), ...brArm, bells:[], hold:.2, dur:.7, label:'Schulter, Hüfte und Knie bilden eine Linie'},
+  {...UPB, lR:air(60), lL:brL(-9), ...brArm, bells:[], hold:.2, dur:.8, label:'Ein Bein auf Höhe des anderen Knies strecken'},
+  {...UPB, lR:air(2), lL:brL(-9), ...brArm, bells:[], hold:.25, dur:.8, label:'Gestreckt zur Decke kicken und wieder senken, das Becken bleibt oben'}
+]};
+// lying on the left side, head to the right, the chest faces you in the side view
+const SD = {hip:[108, 170, 0], t:85, roll:-90, proll:-90, h:78, hl:0, aL:{ik:[214, 178, 2], k:[0, 0, 1]}, bells:[]}, sdA = {ik:[146, 178, 26], k:[0, -1, .5]}, sdL = {a:[271, 271], b:[-8, -8], ft:90, fy:-98};
+const sideLeg = (b, up = 0) => ({a:[270 + up, 270 + up], b:[b, b], ft:90, fy:90 - b});
+A3.pisidekick = {theta:35, pitch:26, mat:{x0:10, x1:226, w:46}, note:'Diese Figur ist leicht von oben gezeigt. Dreh sie, dann siehst du, dass Becken und Oberkörper still bleiben.', frames:[
+  {...SD, aR:sdA, lL:sdL, lR:sideLeg(50, 3), hold:.25, dur:.9, label:'Seitlage: das obere Bein auf Hüfthöhe nach vorn schwingen, zweimal nachfedern'},
+  {...SD, aR:sdA, lL:sdL, lR:sideLeg(-16, 3), hold:.25, dur:.9, label:'Lang nach hinten ziehen, ohne dass das Becken kippt'}
+]};
+A3.piteaser = {theta:25, mat:true, angles:true, pingpong:true, note:'Leichter wird es mit gebeugten Knien oder wenn du nur ein Bein streckst.', frames:[
+  {hip:PH, ...curl(270, 270), h:270, ...legsAt(56), ...armsAt(-80, 5), bells:[], hold:.35, dur:.9, label:'Rückenlage, die Beine schräg nach oben, die Arme über dem Kopf'},
+  {hip:PH, ...curl(276, 322), h:346, ...legsAt(52), ...armsAt(48, 3), bells:[], hold:0, dur:.7, label:'Mit den Armen aufrollen, die Beine bleiben ruhig'},
+  {hip:PH, ...curl(312, 324), h:330, ...legsAt(48), ...armsAt(62, 3), bells:[], hold:.6, dur:.9, label:'Zum V: Der Rücken wird lang, die Arme zeigen zu den Füßen, dann langsam abrollen'}
+]};
+const PLK = {hip:[112.3, 142.5, 0], t:70, h:75, aR:{ik:[158, 179, 22], k:[-1, 0, .3]}, aL:{ik:[158, 179, -22], k:[-1, 0, -.3]}, bells:[]}, plD = {a:[254, 254], b:[1, 1], ft:165}, plU = {a:[270, 270], b:[1, 1], ft:228};
+A3.pilegpull = {theta:25, mat:{x0:14, x1:200, w:32}, pingpong:true, frames:[
+  {...PLK, lR:plU, lL:plD, hold:.35, dur:.7, label:'Ein gestrecktes Bein eine Fußlänge heben, das Becken bleibt still'},
+  {...PLK, lR:plD, lL:plD, hold:.25, dur:.7, label:'Gestreckter Stütz: Der Körper bildet eine Linie'},
+  {...PLK, lR:plD, lL:plU, hold:.35, dur:.7, label:'Absetzen und die Seite wechseln'}
+]};
+
+/* ---------- Pilates with small equipment ---------- */
+// Redondo ball: about 22 cm across; between the knees or ankles it is as wide as the room that is left
+const between = (a, b, off = [0, 0, 0]) => J => V.add(V.lerp(J[a], J[b], .5), off), room = (a, b, ra) => J => V.len(V.sub(J[a], J[b]))/2 - ra;
+const atThigh = (s, u) => J => V.lerp(J['hp' + s], J['kn' + s], u), kneeBall = {ball:J => V.lerp(atThigh('R', .9)(J), atThigh('L', .9)(J), .5), r:J => V.len(V.sub(atThigh('R', .9)(J), atThigh('L', .9)(J)))/2 - 5.2};
+const brZ = (hip, z) => ({hip, lR:brL(z), lL:brL(-z)});
+A3.piballbridge = {theta:40, mat:true, props:[kneeBall], pingpong:true, note:'Dreh auf „Vorn“: Der Ball bleibt die ganze Zeit fest zwischen den Knien.', frames:[
+  {...brZ([137, 173, 0], 17), t:270, h:272, ...brArm, bells:[], hold:.35, dur:.6, label:'Rückenlage, der Ball zwischen den Knien, leicht zusammendrücken'},
+  {...brZ([135.2, 162, 0], 16.5), t:258, h:273, ...brArm, bells:[], hold:0, dur:.6, label:'Das Becken kippen und Wirbel für Wirbel hochrollen'},
+  {...brZ([133, 151, 0], 15.5), t:246, h:274, ...brArm, bells:[], hold:.6, dur:.8, label:'Oben den Ball kräftiger drücken, dann von oben nach unten abrollen'}
+]};
+// the ball lies on the mat and supports the lower back
+const BKH = [122, 173, 0], bkLegs = {lR:{ik:[170, GM, 11], k:[0, -1, .1], ft:FT}, lL:{ik:[170, GM, -11], k:[0, -1, -.1], ft:FT}};
+A3.piballcurl = {theta:25, mat:{x0:40, x1:200, w:32}, angles:true, props:[{ball:[100, 173.2, 0], r:10.4, sq:[1.06, .9], dz:-14}], note:'Dreh auf „Seite“: Der Ball stützt den unteren Rücken, der Rücken bleibt rund.', frames:[
+  {hip:BKH, ...curl(343, 366), h:372, ...bkLegs, ...armsAt(84, 3), bells:[], hold:.35, dur:1.2, label:'Sitzen, die Füße aufgestellt, der Ball liegt hinter dem unteren Rücken'},
+  {hip:BKH, ...curl(312, 338), h:358, ...bkLegs, ...armsAt(66, 3), bells:[], hold:.5, dur:1.1, label:'Rund in den Ball lehnen, der Bauch bleibt fest, dann wieder aufrollen'}
+]};
+// the ball under the sacrum tilts the trunk: the shoulders stay on the mat
+const TPH = [133, 156.8, 0], tpArm = {aR:{a:[98, 98], b:[52, 52]}, aL:{a:[98, 98], b:[52, 52]}}, tpL = q => ({a:[lerp(-4, 34, q), lerp(92, 136, q)], b:[0, 0], fa:34});
+A3.piballtap = {theta:30, mat:true, props:[{ball:[129, 173.6, 0], r:11, sq:[1.12, .81], dz:-6}], pingpong:true, frames:[
+  {hip:TPH, t:253.5, h:274, lR:tpL(1), lL:tpL(0), ...tpArm, bells:[], hold:.2, dur:.8, label:'Der Ball liegt unter dem Kreuzbein. Einen Fuß Richtung Matte senken'},
+  {hip:TPH, t:253.5, h:274, lR:tpL(0), lL:tpL(0), ...tpArm, bells:[], hold:.25, dur:.8, label:'Beide Knie über der Hüfte, das Becken bleibt ruhig auf dem Ball'},
+  {hip:TPH, t:253.5, h:274, lR:tpL(0), lL:tpL(1), ...tpArm, bells:[], hold:.2, dur:.8, label:'Mit der anderen Seite wechseln'}
+]};
+const ankleBall = {ball:J => V.lerp(V.lerp(J.knR, J.anR, .88), V.lerp(J.knL, J.anL, .88), .5), r:J => V.len(V.sub(V.lerp(J.knR, J.anR, .88), V.lerp(J.knL, J.anL, .88)))/2 - 4};
+const sbL = (up, dn) => ({lR:{a:[270 + up, 270 + up], b:[-6, -6], ft:90, fy:96}, lL:{a:[270 + dn, 270 + dn], b:[6, 6], ft:90, fy:-96}});
+A3.piballside = {theta:25, pitch:14, mat:{x0:10, x1:226, w:42}, props:[ankleBall], note:'Dreh die Figur: Schultern, Hüfte und Füße bleiben in einer Linie.', frames:[
+  {...SD, aR:sdA, ...sbL(9.5, 1), hold:.35, dur:1, label:'Seitlage, der Ball zwischen den Unterschenkeln, der Körper lang'},
+  {...SD, aR:sdA, ...sbL(24, 15.5), hold:.45, dur:1.1, label:'Beide Beine zusammen heben, den Ball drücken, langsam senken'}
+]};
+
+/* the band runs from the hands around the soles */
+const sole = (s, u = .62) => J => V.add(V.lerp(J['an' + s], J['to' + s], u), V.norm(V.sub(J['an' + s], J['kn' + s])), 3.4), soles = [[sole('R'), 'haR'], [sole('L'), 'haL'], [sole('R'), sole('L')]];
+const BDH = [104, 173, 0], bdL = bothL({a:[90, 90], b:[2, 2], ft:4}), bdPull = (hip, low, up, a, l) => { const f = frameAt(hip, (low + up)/2, 0, 0, 0, 0, up - low), at = s => ({ik:V.add(V.add(s > 0 ? f.shR : f.shL, sdir(a), l), [0, 0, 1], -7*s), k:[0, 1, .5*s]}); return {aR:at(1), aL:at(-1)}; };
+A3.pibandroll = {theta:25, mat:true, band:soles, pingpong:true, note:'Das Band hilft dir beim Auf- und Abrollen. Je kürzer du es fasst, desto leichter wird es.', frames:[
+  {hip:BDH, ...curl(360, 363), h:364, ...bdL, ...bdPull(BDH, 360, 363, 106, 57.5), bells:[], hold:.35, dur:.9, label:'Aufrecht sitzen, das Band um die Fußsohlen, die Arme lang'},
+  {hip:BDH, ...curl(318, 364), h:396, ...bdL, ...bdPull(BDH, 318, 364, 101, 58), bells:[], hold:.2, dur:.9, label:'Das Becken kippen und Wirbel für Wirbel nach hinten abrollen'},
+  {hip:BDH, ...curl(274, 306), h:336, ...bdL, ...bdPull(BDH, 274, 306, 88, 58.5), bells:[], hold:.25, dur:1, label:'So weit, wie der Rücken rund bleibt, dann mit dem Band wieder aufrollen'}
+]};
+const LPR = [122, 173, 0], lpA = {aR:{ik:[96, 156, 19], k:[-.2, 1, .6]}, aL:{ik:[96, 156, -19], k:[-.2, 1, -.6]}};
+A3.pibandpress = {theta:30, mat:true, band:soles, frames:[
+  {hip:LPR, t:270, h:274, ...bothL({a:[-14, 112], b:[2, 2], fa:4}), ...lpA, bells:[], hold:.3, dur:1.2, label:'Rückenlage, das Band um die Fußsohlen, die Knie gebeugt über dem Bauch'},
+  {hip:LPR, t:270, h:274, ...bothL({a:[46, 51], b:[2, 2], fa:4}), ...lpA, bells:[], hold:.35, dur:1.4, label:'Die Beine schräg nach oben ins Band strecken, langsam zurück'}
+]};
+const rwA = (x, y, z, k) => ({aR:{ik:[x, y, z], k:[k, .5, .35]}, aL:{ik:[x, y, -z], k:[k, .5, -.35]}});
+A3.pibandrow = {theta:30, mat:true, band:soles, frames:[
+  {hip:BDH, t:0, h:0, ...bdL, ...rwA(160, 134, 13, 0), bells:[], hold:.3, dur:1, label:'Aufrecht sitzen, das Band um die Fußsohlen, die Arme lang'},
+  {hip:BDH, t:0, h:0, ...bdL, ...rwA(119, 141, 21, -1), bells:[], hold:.45, dur:1.3, label:'Die Ellbogen eng nach hinten ziehen, die Schulterblätter zusammen'}
+]};
+// side lying with bent knees: the heels stay together, the upper knee opens; the band is tied around the thighs
+const CLH = [112, 170, 0], CLB = {...SD, hip:CLH, aL:{ik:[218, 178, 2], k:[0, 0, 1]}, aR:{ik:[149, 178, 26], k:[0, -1, .5]}};
+const clamAt = open => { const hpL = [112, 178, 0], d = (a, y) => [-Math.cos(a*D2R)*Math.cos(y*D2R), -Math.sin(y*D2R), Math.sin(a*D2R)*Math.cos(y*D2R)], knL = V.add(hpL, d(42, 0), LEN.th), anL = V.add(knL, d(-46, 0), LEN.sh); return {lL:{ik:anL, k:d(42, 0), fa:22, fs:.9}, lR:{ik:V.add(anL, [0, -8.5, 0]), k:V.norm(V.add(d(42, 0), [0, -1, 0], open)), fa:22, fs:.9}}; };
+const loopAt = u => [[J => V.add(atThigh('R', u)(J), [0, 0, 6]), J => V.add(atThigh('L', u)(J), [0, 0, 6]), 9], [J => V.add(atThigh('R', u)(J), [-5, 0, -5]), J => V.add(atThigh('L', u)(J), [-5, 0, -5]), -6]];
+A3.pibandclam = {theta:30, pitch:22, mat:{x0:28, x1:228, w:48}, band:loopAt(.8), note:'Diese Figur ist leicht von oben gezeigt. Das Band liegt knapp über den Knien.', frames:[
+  {...CLB, ...clamAt(0), hold:.3, dur:1, label:'Seitlage, die Knie gebeugt, das Band um die Oberschenkel, die Fersen zusammen'},
+  {...CLB, ...clamAt(1.1), hold:.45, dur:1.2, label:'Das obere Knie öffnen wie eine Muschel, das Becken bleibt still'}
+]};
+
+/* Pilates ring: about 36 cm across. It gets narrower between the pads and longer the other way when it is pressed. */
+const hoop = f => [1, -1].map(half => ({half, ring:J => { const {a, b, v, in:n = 3} = f(J), w = V.sub(b, a), l = V.len(w)/2 - n, u = V.scale(V.norm(w), l); return {c:V.lerp(a, b, .5), u, v:V.scale(V.norm(ortho(v, V.norm(w))), 18 + (18 - l)*.75)}; }}));
+const KNH = [112, 133, 0], KNL = {hip:KNH, t:0, h:0, ...kneel(180), bells:[]}, rgA = z => ({aR:{ik:[152, 92, z], k:[-.2, .5, 1]}, aL:{ik:[152, 92, -z], k:[-.2, .5, -1]}});
+A3.piringchest = {theta:55, mat:{x0:44, x1:200, w:32}, props:hoop(J => ({a:J.haL, b:J.haR, v:[.35, -1, 0], in:3.5})), note:'Von vorn siehst du, wie sich der Ring verformt.', frames:[
+  {...KNL, ...rgA(21), hold:.25, dur:.7, label:'Aufrecht knien, den Ring mit den Handflächen vor der Brust halten'},
+  {...KNL, ...rgA(16.5), hold:.4, dur:.8, label:'Ausatmen und drücken, die Schultern bleiben tief und die Ellbogen weich'}
+]};
+const thighIn = s => J => V.add(V.lerp(J['hp' + s], J['kn' + s], .86), [0, 0, s === 'R' ? -5.6 : 5.6]);
+const rgK = z => ({lR:{ik:[176, GM, 15], k:[0, -1, z], ft:FT}, lL:{ik:[176, GM, -15], k:[0, -1, -z], ft:FT}});
+A3.piringinner = {theta:65, mat:true, props:hoop(J => ({a:thighIn('L')(J), b:thighIn('R')(J), v:[0, 1, 0], in:-.5})), note:'Dreh auf „Vorn“: Beide Knie drücken gleichmäßig von außen gegen den Ring.', frames:[
+  {hip:[137, 173, 0], t:270, h:272, ...rgK(.42), ...brArm, bells:[], hold:.25, dur:.7, label:'Rückenlage, die Füße stehen, der Ring klemmt zwischen den Knien'},
+  {hip:[137, 173, 0], t:270, h:272, ...rgK(.24), ...brArm, bells:[], hold:.5, dur:.9, label:'Ausatmen und den Ring zusammendrücken, drei Sekunden halten, langsam lösen'}
+]};
+const shinIn = s => J => V.add(V.lerp(J['kn' + s], J['an' + s], .86), [0, 0, s === 'R' ? -3.6 : 3.6]);
+A3.piringlower = {theta:45, mat:true, props:hoop(J => ({a:shinIn('L')(J), b:shinIn('R')(J), v:V.sub(J.anR, J.knR), in:-.5})), frames:[
+  {hip:PH, ...UPC, lR:{a:[4, 4], b:[8, 8], ft:-38}, lL:{a:[4, 4], b:[8, 8], ft:-38}, ...headHold(PH, 270, 312, 336), bells:[], hold:.3, dur:1.3, label:'Rückenlage, die Beine zur Decke, der Ring zwischen den Knöcheln'},
+  {hip:PH, ...UPC, lR:{a:[46, 46], b:[6.5, 6.5], ft:4}, lL:{a:[46, 46], b:[6.5, 6.5], ft:4}, ...headHold(PH, 270, 312, 336), bells:[], hold:.25, dur:1.1, label:'Den Ring drücken und die Beine senken, nur so tief, wie der Rücken liegen bleibt'}
+]};
+
+/* small dumbbells: the same as in the gym section, only light */
+const upright = () => [0, -1, 0];
+A3.pihug = {theta:60, angles:true, mat:{x0:44, x1:200, w:32}, props:pairDB(upright), note:'Von vorn oder schräg siehst du den Bogen am besten.', frames:[
+  {...KNL, ...armsAt(86, 74, 88, 56), hold:.3, dur:1.2, label:'Aufrecht knien, die Arme weit und rund geöffnet, die Schultern tief'},
+  {...KNL, ...armsAt(86, 24, 88, -24), hold:.35, dur:1.3, label:'Die Arme vor der Brust schließen, als würdest du einen Baum umarmen'}
+]};
+A3.piarcs = {theta:30, angles:true, mat:true, props:pairDB(neutral), frames:[
+  {hip:PH, t:270, h:274, ...bothL({a:[0, 92], b:[1, 1], fa:34}), ...armsAt(2, 2), bells:[], hold:.25, dur:1.2, label:'Rückenlage, die Knie über der Hüfte, die Arme senkrecht über den Schultern'},
+  {hip:PH, t:270, h:274, ...bothL({a:[0, 92], b:[1, 1], fa:34}), ...armsAt(-62, 4), bells:[], hold:.35, dur:1.2, label:'Die Arme hinter den Kopf senken, die Rippen bleiben unten, dann zurück'}
+]};
+A3.piserve = {theta:50, angles:true, mat:{x0:44, x1:200, w:32}, props:pairDB(alongZ), pingpong:true, frames:[
+  {...KNL, ...armsAt(182, 6, 92, 0), hold:.3, dur:1, label:'Aufrecht knien, die Ellbogen an den Rippen, die Handflächen nach oben'},
+  {...KNL, ...armsAt(106, 3, 88, 1), hold:.2, dur:.9, label:'Die Arme nach vorn strecken, als würdest du ein Tablett reichen'},
+  {...KNL, ...armsAt(98, 62, 90, 58), hold:.3, dur:1, label:'Auf Schulterhöhe zur Seite öffnen, dann denselben Weg zurück'}
+]};
+
+/* ankle weights */
+const cuff = s => rod(J => V.lerp(J['kn' + s], J['an' + s], .8), J => V.lerp(J['kn' + s], J['an' + s], .95), kg => Math.min(8, 5.6 + kg*.5), 'm-mv', {over:'sh' + s});
+A3.picuffside = {theta:25, pitch:14, mat:{x0:10, x1:226, w:42}, props:[cuff('R')], frames:[
+  {...SD, aR:sdA, lL:sdL, lR:{a:[272, 272], b:[-6, -6], ft:90, fy:96}, hold:.3, dur:1, label:'Seitlage, die Manschette am oberen Bein, das Becken steht senkrecht'},
+  {...SD, aR:sdA, lL:sdL, lR:{a:[304, 304], b:[-6, -6], ft:90, fy:96}, hold:.35, dur:1.2, label:'Das lange Bein heben, die Fußspitze zeigt nach vorn, langsam senken'}
+]};
+const QP = {...QUAD3, hip:[112, 133, 0], aR:{ik:[168, 179, 18], k:[-1, 0, .2]}, aL:{ik:[168, 179, -18], k:[-1, 0, -.2]}};
+A3.picuffkick = {theta:25, mat:{x0:18, x1:220, w:32}, props:[cuff('R')], frames:[
+  {...QP, h:92, hold:.3, dur:1, label:'Vierfüßlerstand, die Manschette am Knöchel, der Bauch ist fest'},
+  {...QP, h:92, lR:{a:[266, 271], b:[0, 0], ft:230}, hold:.4, dur:1.2, label:'Das Bein nach hinten bis auf Hüfthöhe strecken, der Rücken bleibt gerade'}
+]};
+
+// the picture starts just above the highest point the figure reaches, from whatever side you look at it
+for (const id in A3) if (/^pi(hundred|rollup|circle|rolling|sls|dls|criss|spine|saw|swan|bridge|sidekick|teaser|swim|legpull|ball|band|ring|hug|arcs|serve|cuff)/.test(id)){
+  const def = A3[id], ph = (def.pitch || 0)*D2R, cp = Math.cos(ph), sn = Math.sin(ph); let hi = 60;
+  for (const f of def.proc ? def.proc.steps.map(def.proc.pose) : prepare(def).frames){ const J = joints3(f, null); for (const k of ['head', 'knR', 'knL', 'toR', 'toL', 'fiR', 'fiL', 'elR', 'elL', 'shR', 'shL']) if (J[k]) hi = Math.min(hi, 188 - 70*sn + (J[k][1] - 188)*cp - Math.hypot(J[k][0] - 120, J[k][2])*sn - (k === 'head' ? 14 : 8)); }
+  def.top = Math.max(-42, Math.floor(hi) - 6);
+}
+
 /* ================= player for the app's cards ================= */
 const VIEWS3 = [['Seite', 0], ['Schräg', 35], ['Vorn', 90], ['Hinten', 180]];
 const ease3 = t => .5 - .5*Math.cos(Math.PI*t);
@@ -4139,7 +4614,7 @@ class Player3D {
   constructor(ex, root){
     const def = A3[ex.id]; this.ex = ex; this.def = def; this.root = root;
     const svg = root.querySelector('svg.fig'); svg.classList.add('f3');
-    this.fig3 = new Fig3(svg, {mat:def.mat, band:def.band, props:def.props, walk:def.walk, pitch:def.pitch}); this.tick = 0; this.tickT = 0;
+    this.fig3 = new Fig3(svg, {mat:def.mat, band:def.band, props:def.props, walk:def.walk, pitch:def.pitch, top:def.top}); this.tick = 0; this.tickT = 0;
     this.theta = def.theta ?? 35; this.tween = null;
     if (def.proc){
       this.total = def.proc.period;
@@ -4402,7 +4877,7 @@ const chipsEl = document.getElementById('chips');
 chipsEl.innerHTML = GROUPS.filter(g => !OWN_TAB.includes(g.id)).map((g, i) => `<button class="chip" type="button" data-g="${g.id}" aria-pressed="${i === 0}">${g.name}</button>`).join('');
 
 // exercise list
-const GROUP_ORDER = ['ganz','beine','brust','schulter','ruecken','arme','rumpf','mobil','plyo',...GYM];
+const GROUP_ORDER = ['ganz','beine','brust','schulter','ruecken','arme','rumpf','mobil','plyo',...PIL,...GYM];
 const listEl = document.getElementById('exlist');
 const cardsFor = (gids, titles) => {
 let html = '';
@@ -4440,13 +4915,14 @@ return html;
 listEl.innerHTML = cardsFor(GROUP_ORDER.filter(g => !OWN_TAB.includes(g)), true);
 document.getElementById('plyolist').innerHTML = cardsFor(['plyo'], false);
 document.getElementById('machlist').innerHTML = cardsFor(GYM, true);
+document.getElementById('pillist').innerHTML = cardsFor(PIL, true);
 
 // players
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 // The figures of the tab you see are built right away, the others a few at a time once the page stands still: with a hundred
 // exercises that keeps the start short. figsOn is set when plan and weights are loaded.
 const waiting = new Map(EX.map(e => [e.id, e])); let figsOn = false;
-const tabOf = e => e.group === 'plyo' ? 'sprung' : GYM.includes(e.group) ? 'geraete' : 'uebungen';
+const tabOf = e => e.group === 'plyo' ? 'sprung' : GYM.includes(e.group) ? 'geraete' : PIL.includes(e.group) ? 'pilates' : 'uebungen';
 function makeFig(id){
   const e = waiting.get(id), root = document.getElementById('ex-' + id); waiting.delete(id);
   const p = P3D.has(e.id) ? new P3D.Player(e, root) : new Player(e, root);
@@ -4488,6 +4964,10 @@ chipsEl.addEventListener('click', ev => {
   const top = document.getElementById('uebungen').getBoundingClientRect().top + window.scrollY;
   if (window.scrollY > top) window.scrollTo({top, behavior: reduce ? 'auto' : 'smooth'});
 });
+
+// filter of the tab Pilates: one of its sections, or all; sections whose equipment is switched off never show
+let pilOnly = 'all';
+document.getElementById('pilchips').addEventListener('click', ev => { const bt = ev.target.closest('.chip'); if (bt){ pilOnly = bt.dataset.g; renderPil(); focusSel(`#pilchips [data-g="${pilOnly}"]`); } });
 
 // filter of the tab Geräte: one of its three sections, or all
 const gymChips = document.getElementById('gymchips');
@@ -4560,6 +5040,14 @@ const nearest = w => BELLS.reduce((b, x) => { const dx = Math.abs(x - w), db = M
 const toBells = list => [...new Set(list.map(w => BELLS.includes(w) ? w : nearest(w)))].sort((a, c) => a - c);
 const defaultW = e => e.mach ? [e.mach.kg] : e.bells.length ? toBells(e.pair ? e.bells.map(x => x.w) : [e.bells[0].w]) : [];
 
+/* ---------- my small equipment for Pilates ---------- */
+// stored are only the things that are switched off, so something new in a later version is there from the start; pil: the Pilates workout
+// was added to the plan once, which my other devices have to know, or a deleted one would come back from there
+const AIDS_KEY = 'mytraining-aids-v1', aidStore = dataStore(AIDS_KEY);
+const cleanAids = o => ({off:AIDS.map(a => a.id).filter(id => o && Array.isArray(o.off) && o.off.includes(id)), pil:o && o.pil ? 1 : 0});
+let MYAIDS = cleanAids(aidStore.get());
+const hasAid = gid => !MYAIDS.off.includes(gid);
+
 /* ---------- plan data ---------- */
 function cleanPlan(p){
   if (!p || typeof p !== 'object' || !Array.isArray(p.workouts)) return null;
@@ -4604,21 +5092,28 @@ let plan = cleanPlan(planStore.get()) || clone(DEFAULT_PLAN);
 let editing = false, saveOK = true, toolMsg = '';
 const isCustom = () => canon(plan) !== DEFAULT_CANON;
 if (!isCustom()) planStore.del();
-{
-  const ADDONS = [{flag:'mytraining-mobility-v1', key:'D', group:'mobil'}, {flag:'mytraining-plyo-v1', key:'E', group:'plyo'}];
+// New ready-made workouts are added once to a plan of your own. With the sync on this waits until the plan of your other devices is
+// here: one of them may have added the workout already.
+// DATA_VER goes up whenever exercises are added. An older version drops what it does not know, so after an update everything is fetched again.
+const DATA_VER = 2;
+function addWorkouts(){
+  let added = false; const ADDONS = [{flag:'mytraining-mobility-v1', key:'D', group:'mobil'}, {flag:'mytraining-plyo-v1', key:'E', group:'plyo'}, {flag:'mytraining-pilates-v1', key:'F', group:'pilates'}];
   for (const a of RO ? [] : ADDONS){
     let seen = null; try { seen = localStorage.getItem(pKey(a.flag)); } catch(e){}
     if (seen) continue;
     try { localStorage.setItem(pKey(a.flag), '1'); } catch(e){}
+    if (a.group === 'pilates'){ if (MYAIDS.pil) continue; MYAIDS = {...MYAIDS, pil:1}; aidStore.set(MYAIDS); }
     const inGroup = id => byId[id] && byId[id].group === a.group;
     const src = DEFAULT_PLAN.workouts.find(w => w.key === a.key);
     const key = [...LETTERS].find(l => !plan.workouts.some(w => w.key === l));
     if (isCustom() && src && key && !plan.workouts.some(w => w.items.some(x => inGroup(x.id)))){
       plan.workouts.push(Object.assign(clone(src), {key}));
-      saveOK = planStore.set(plan);
+      saveOK = planStore.set(plan); added = true;
     }
   }
+  return added;
 }
+if (!keyStore(pKey('mytraining-sync-v1')).get()) addWorkouts();
 /* ---------- the figures show the weight you chose ---------- */
 // single-bell exercises can have several bells selected: the figure shows the one you tapped last, else the heaviest
 const lastPick = {};
@@ -4698,13 +5193,13 @@ function dropSession(d, k){
 }
 
 /* ---------- weights per exercise ---------- */
-const showW = id => { const e = byId[id]; return !!e.mach || e.bells.length > 0 || (e.equip !== 'band' && !e.noW && e.group !== 'mobil' && e.group !== 'plyo'); };
+const showW = id => { const e = byId[id]; return !!e.mach || e.bells.length > 0 || (!PIL.includes(e.group) && e.equip !== 'band' && !e.noW && e.group !== 'mobil' && e.group !== 'plyo'); };
 const wOf = id => { const w = plan.weights[id]; return w && (w.length || !isMach(id)) ? w : defaultW(byId[id]); };
 const stackIcon = size => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18M19 3v18M5 3h14" fill="none" stroke="#9AA39D" stroke-width="2" stroke-linecap="round"/><path d="M12 3v5" stroke="#3A3F47" stroke-width="1.6"/><rect x="7" y="8" width="10" height="3.4" rx="1" fill="#D9622B"/><rect x="7" y="13" width="10" height="3.4" rx="1" fill="#5C646D"/><rect x="7" y="17.4" width="10" height="3.4" rx="1" fill="#5C646D"/></svg>`;
 const barIcon = size => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12h21" stroke="#D9622B" stroke-width="2" stroke-linecap="round"/><path d="M6 5.5v13M18 5.5v13" stroke="#5C646D" stroke-width="3.4" stroke-linecap="round"/><path d="M3.4 8.5v7M20.6 8.5v7" stroke="#8B939B" stroke-width="2.2" stroke-linecap="round"/></svg>`;
 const dbIcon = size => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8" stroke="#D9622B" stroke-width="2.4" stroke-linecap="round"/><path d="M6.4 6.5v11M17.6 6.5v11" stroke="#5C646D" stroke-width="3.8" stroke-linecap="round"/><path d="M2.9 9v6M21.1 9v6" stroke="#8B939C" stroke-width="2.6" stroke-linecap="round"/></svg>`;
 const cableIcon = size => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18M2 21h7M4 4h11" fill="none" stroke="#9AA39D" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="5" r="2.4" fill="#5C646D"/><path d="M18.2 6v9" stroke="#3A3F47" stroke-width="1.6"/><path d="M14.4 17.6h7.6" stroke="#D9622B" stroke-width="3" stroke-linecap="round"/></svg>`;
-const machIcon = id => hasBar(id) ? barIcon : byId[id].group === 'kurzhantel' ? dbIcon : byId[id].group === 'kabel' ? cableIcon : stackIcon;
+const machIcon = id => hasBar(id) ? barIcon : byId[id].group === 'kurzhantel' || byId[id].group === 'pihantel' ? dbIcon : byId[id].group === 'picuff' ? size => eqIcon('pcuff', size) : byId[id].group === 'kabel' ? cableIcon : stackIcon;
 // two dumbbells or two cable stacks: the weight is entered for one of them and shown as 2 × 10 kg
 const timesW = id => isMach(id) && byId[id].mach.n > 1 ? `${byId[id].mach.n}\u00a0×\u00a0` : '';
 const wExtra = id => hasBar(id) ? ' mit Stange' : isMach(id) && byId[id].mach.per ? ' ' + byId[id].mach.per : '';
@@ -4813,7 +5308,7 @@ function refreshDose(id){
 }
 function renderCardWeights(){
   syncFigs();
-  document.querySelectorAll('#exlist .ex, #plyolist .ex, #machlist .ex').forEach(card => {
+  document.querySelectorAll('#exlist .ex, #plyolist .ex, #machlist .ex, #pillist .ex').forEach(card => {
     const id = card.id.replace(/^ex-/, ''), meta = card.querySelector('.meta');
     if (!byId[id] || !meta) return;
     card.querySelectorAll('.ex-text > .wsel').forEach(o => o.remove());
@@ -4860,7 +5355,24 @@ function toggleBell(kg){
   persist(); renderBells(); renderRack(); renderPlan(); renderCardWeights();
   const b = bellSetEl.querySelector(`[data-kg="${kg}"]`); if (b) b.focus();
 }
-renderBells(); renderRack();
+const aidSetEl = document.getElementById('aidSet');
+function renderAids(){
+  aidSetEl.innerHTML = `<h3>Meine Hilfsmittel für Pilates</h3><p class="muted">Tipp an, was du zu Hause hast. Übungen mit den anderen Hilfsmitteln blendet die App im Reiter Pilates und in den Auswahllisten aus. In deinem Plan und Kalender bleiben sie stehen.</p>
+    <div class="bs-chips" role="group" aria-label="Meine Hilfsmittel">${AIDS.map(a => `<button type="button" class="wbtn" data-act="aid" data-id="${a.id}" aria-pressed="${hasAid(a.id)}">${eqIcon(a.eq, 15)}${a.name}</button>`).join('')}</div><p class="bs-msg"></p>`;
+  renderPil();
+}
+function toggleAid(id){
+  const off = hasAid(id) ? [...MYAIDS.off, id] : MYAIDS.off.filter(x => x !== id); MYAIDS = cleanAids({...MYAIDS, off}); aidStore.set(MYAIDS);
+  renderAids(); if (editing) renderPlan(); focusSel(`#aidSet [data-id="${id}"]`);
+}
+function renderPil(){
+  if (pilOnly !== 'all' && !hasAid(pilOnly)) pilOnly = 'all';
+  const mine = AIDS.filter(a => hasAid(a.id)), gone = AIDS.filter(a => !hasAid(a.id)), n = gone.reduce((k, a) => k + EX.filter(e => e.group === a.id).length, 0);
+  document.getElementById('pilchips').innerHTML = [['all', 'Alle'], ['pilates', 'Nur Matte'], ...mine.map(a => [a.id, a.chip])].map(([id, t]) => `<button class="chip" type="button" data-g="${id}" aria-pressed="${id === pilOnly}">${t}</button>`).join('');
+  document.querySelectorAll('#pillist .grp').forEach(gr => { const g = gr.dataset.grp; gr.hidden = !hasAid(g) || (pilOnly !== 'all' && pilOnly !== g); });
+  document.getElementById('pilhint').innerHTML = (n ? `${n} Übungen sind ausgeblendet, weil du ${gone.map(a => esc(a.name)).join(', ').replace(/, ([^,]*)$/, ' und $1')} abgewählt hast.` : 'Du hast nicht alle Hilfsmittel?') + ` <button type="button" class="tlink" data-act="aid-go">Hilfsmittel auswählen</button>`;
+}
+renderBells(); renderRack(); renderAids();
 
 /* ---------- plan rendering ---------- */
 function labels(items){
@@ -4878,7 +5390,7 @@ const ICON = {
   left:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 L4 6 L7.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   right:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 L8 6 L4.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
-const exOptions = sel => GROUP_ORDER.map(gid => `<optgroup label="${escA(GROUPS.find(g => g.id === gid).name)}">${
+const exOptions = sel => GROUP_ORDER.filter(gid => hasAid(gid) || (sel && byId[sel].group === gid)).map(gid => `<optgroup label="${escA(GROUPS.find(g => g.id === gid).name)}">${
   EX.filter(e => e.group === gid).map(e => `<option value="${e.id}"${e.id === sel ? ' selected' : ''}>${esc(e.name)}${e.equip ? ' (' + EQ[e.equip] + ')' : ''}</option>`).join('')}</optgroup>`).join('');
 
 function viewItem(x, lab){
@@ -5012,7 +5524,7 @@ function exportData(kind){
       'mytraining: Trainingsplan', 'Plan geteilt, ohne Kalender.');
   } else {
     const who = PROF.list.length > 1 && ME.name ? '-' + ME.name.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : '';
-    sendFile(`mytraining-sicherung${who === '-' ? '' : who}.json`, JSON.stringify({app:'mytraining', v:4, kind:'backup', exported, profile:ME.name, plan, log, sessions:sessData, bells:BELLS}, null, 1),
+    sendFile(`mytraining-sicherung${who === '-' ? '' : who}.json`, JSON.stringify({app:'mytraining', v:4, kind:'backup', exported, profile:ME.name, plan, log, sessions:sessData, bells:BELLS, aids:MYAIDS}, null, 1),
       'mytraining: Sicherung', 'Plan, Gewichte, Glocken und Kalender mit allen Trainingsdetails gesichert.');
   }
 }
@@ -5030,6 +5542,7 @@ function importData(f){
     const q = (PROF.list.length > 1 ? `In das Profil „${ME.name || 'Ohne Namen'}“: ` : '') + `${list[0].toUpperCase() + list.slice(1)} aus der Datei übernehmen?` + (p ? ' Dein Plan auf diesem Gerät wird ersetzt.' : '') + (l ? ' Kalendereinträge werden ergänzt.' : '');
     if (!confirm(q)) return;
     if (b){ BELLS = b; bellStore.set(BELLS); DEFAULT_PLAN = buildDefault(); DEFAULT_CANON = canon(DEFAULT_PLAN); }
+    if (j.kind === 'backup' && j.aids){ MYAIDS = cleanAids({...j.aids, pil:1}); aidStore.set(MYAIDS); renderAids(); }
     if (p){ plan = p; for (const id of Object.keys(plan.weights)) if (!isMach(id)) plan.weights[id] = toBells(plan.weights[id]); persist(); }
     if (l){
       log = Object.assign({}, log, l); saveLog();
@@ -5593,7 +6106,8 @@ return {
 
 /* ---------- statistics ---------- */
 { // the numbers in the introduction of the tab Übungen follow the list
-  const home = EX.filter(e => !e.mach && e.group !== 'plyo'), mob = home.filter(e => e.group === 'mobil').length, put = (id, n) => { const el = document.getElementById(id); if (el) el.textContent = n; };
+  const home = EX.filter(e => !e.mach && e.group !== 'plyo' && !PIL.includes(e.group)), mob = home.filter(e => e.group === 'mobil').length, put = (id, n) => { const el = document.getElementById(id); if (el) el.textContent = n; };
+  put('pilMat', EX.filter(e => e.group === 'pilates').length); put('pilAid', EX.filter(e => AIDS.some(a => a.id === e.group)).length);
   put('exTotal', home.length); put('exStrength', home.length - mob); put('exMob', mob);
 }
 const stBox = document.getElementById('statistik-body');
@@ -5900,7 +6414,7 @@ let stW = innerWidth;
 window.addEventListener('resize', () => { clearTimeout(stResize); stResize = setTimeout(() => { if (innerWidth === stW) return; stW = innerWidth; if (curTab === 'statistik') renderStatsTab(); }, 160); });
 
 /* ---------- tabs ---------- */
-const TABS = ['plan', 'kalender', 'statistik', 'uebungen', 'geraete', 'sprung', 'infos'];
+const TABS = ['plan', 'kalender', 'statistik', 'uebungen', 'geraete', 'sprung', 'pilates', 'infos'];
 const panels = Object.fromEntries(TABS.map(t => [t, document.getElementById('tab-' + t)]));
 const scrollPos = {};
 let curTab = null;
@@ -5921,6 +6435,7 @@ function showTab(t, keepScroll){
 function goTo(id){
   const el = document.getElementById(id); if (!el) return false;
   const panel = el.closest('.tabpanel'); if (!panel) return false;
+  if (el.closest('#pillist .grp[hidden]')){ pilOnly = 'all'; renderPil(); }
   const grp = el.closest('#machlist .grp'); if (grp && grp.hidden) gymChips.querySelector('[data-g=all]').click();
   showTab(panel.dataset.tab, true);
   if (panels[panel.dataset.tab] === el.closest('.tabpanel') && el.matches('.tabpanel > section:first-child, .tabpanel > header:first-child')) window.scrollTo(0, 0);
@@ -5933,13 +6448,13 @@ function goTo(id){
 // It only looks: nothing is entered or changed. Whatever it opens on the way is closed again.
 const Tour = (() => {
 const SEEN = 'mytraining-tour-v1', q = x => document.querySelector(x), nav = q('.tabbar'), has = () => sessionList().length > 0;
-const PARTS = {start:'Überblick', plan:'Plan', kalender:'Kalender', statistik:'Statistik', uebungen:'Übungen', geraete:'Geräte', sprung:'Sprung', infos:'Infos'}, friends = () => Friends.list().length > 0;
+const PARTS = {start:'Überblick', plan:'Plan', kalender:'Kalender', statistik:'Statistik', uebungen:'Übungen', geraete:'Geräte', sprung:'Sprung', pilates:'Pilates', infos:'Infos'}, friends = () => Friends.list().length > 0;
 const firstEx = () => [...document.querySelectorAll('#planTables details.pi')].find(d => !d.closest('#warm')), card1 = (list, part) => { const e = [...document.querySelectorAll(list + ' .ex')].find(x => x.offsetHeight); return e ? part.map(p => e.querySelector(p)) : []; };
 // p: tab, el: what to show (selector or function), t: title, x: text, use: may be tried out, when: only then, open: opens the first exercise of the plan,
 // f: also part of the short tour about friends, in this order
 const ALL = [
   {p:'start', t:'Willkommen bei mytraining', x:'Dieser Rundgang führt dich einmal durch die App und zeigt dir, wo du was findest. Du kannst jederzeit aufhören. An deinen Daten ändert sich nichts.'},
-  {p:'start', el:'.tabbar', t:'Sieben Bereiche', x:'Über diese Leiste wechselst du den Bereich. Der Rundgang geht sie jetzt der Reihe nach durch.'},
+  {p:'start', el:'.tabbar', t:'Acht Bereiche', x:'Über diese Leiste wechselst du den Bereich. Der Rundgang geht sie jetzt der Reihe nach durch.'},
   {p:'plan', el:'#week', t:'Deine Woche', x:'Hier siehst du, an welchem Tag welches Workout dran ist. Jedes Workout hat einen Buchstaben und eine eigene Farbe.'},
   {p:'plan', el:() => { const d = firstEx(); return d ? [d.querySelector('summary')] : []; }, t:'Übung aufklappen', x:'Unter der Woche stehen die Workouts mit ihren Übungen. Tipp auf eine Übung, dann klappt sie auf und zeigt Animation, Muskeln und Hinweise.'},
   {p:'plan', open:true, el:() => { const d = firstEx(); return d ? [...d.querySelectorAll('.xp-text .wsel')] : []; }, t:'Gewicht, Sätze, Wiederholungen', x:'In der aufgeklappten Übung stellst du dein Gewicht und deine Vorgabe ein. Das gilt überall in der App, auch die Figur zeigt dein Gewicht.'},
@@ -5960,9 +6475,11 @@ const ALL = [
   {p:'geraete', el:'#gymchips', t:'Übungen fürs Studio', x:'Maschinen, Kabelturm, Kurzhantel, Langhantel und Landmine. Hier filterst du nach Gerät.'},
   {p:'geraete', el:() => card1('#machlist', ['.wsel']), t:'Gewicht als Zahl', x:'Bei den Geräten trägst du dein Gewicht in Kilogramm ein, mit Plus und Minus oder direkt als Zahl.'},
   {p:'sprung', el:'#sprung .plyo-rules', t:'Sprungkraft', x:'Erst die Regeln, wie oft und wie viel du springst, darunter die Sprungübungen. Im Standardplan sind sie Workout E.'},
+  {p:'pilates', el:'#pilchips', t:'Pilates', x:'Klassische Übungen auf der Matte und Übungen mit Ball, Band, Ring oder kleinen Gewichten. Hier filterst du nach Hilfsmittel. Im Standardplan ist Pilates Workout F.'},
   {p:'infos', f:1, when:() => Friends.on, el:() => [q('[data-act=fr-inv]'), q('[data-act=fr-join]')], t:'Mit Freunden verbinden', x:'„Freund einladen“ gibt dir einen Code für genau eine Person. Hat dich jemand eingeladen, fügst du seine Nachricht unter „Einladung annehmen“ ein.'},
   {p:'infos', f:2, when:() => Friends.on, el:() => [q(friends() ? '#frCard .pr-list' : '#frCard')], t:'Was Freunde sehen', x:() => 'Du entscheidest für jeden Freund: Statistik mit Gewichten, ohne Gewichte oder nichts. ' + (friends() ? 'Unter „Mehr“ änderst du das oder beendest die Verbindung.' : 'Das wählst du beim Verbinden und kannst es später ändern.')},
   {p:'infos', el:'#bellSet', t:'Meine Glocken', x:'Tipp an, welche Kettlebells du hast. Die App schlägt dann nur Gewichte vor, die bei dir stehen.'},
+  {p:'infos', el:'#aidSet', t:'Hilfsmittel für Pilates', x:'Wähl ab, was du nicht hast. Übungen damit blendet die App dann aus.'},
   {p:'infos', el:'#profCard', t:'Profile für mehrere Personen', x:'Nutzt ihr das Gerät zu mehreren, legst du hier für jede Person ein Profil an. Jedes hat seinen eigenen Plan und Kalender.'},
   {p:'infos', when:() => Sync.on, el:'#syncCard', t:'Auf mehreren Geräten', x:'Mit einem Code hältst du dein Training auf deinen eigenen Geräten gleich, zum Beispiel auf iPhone und iPad.'},
   {p:'infos', el:'#tourCard', t:'Geschafft', x:'Den Rundgang findest du jederzeit hier, auch für einzelne Bereiche. Viel Spaß beim Training!'}
@@ -6049,7 +6566,7 @@ return {start, seen, get on(){ return !!box; }, steps: ALL.length};
 })();
 
 /* ---------- profiles: choose, add, change ---------- */
-const DATA_KEYS = [PLAN_KEY, LOG_KEY, SESS_KEY, BELLS_KEY, 'mytraining-mobility-v1', 'mytraining-plyo-v1', 'mytraining-sync-v1', 'mytraining-friends-v1', 'mytraining-friends-cache-v1', 'mytraining-planbak-v1'];
+const DATA_KEYS = [PLAN_KEY, LOG_KEY, SESS_KEY, BELLS_KEY, AIDS_KEY, 'mytraining-mobility-v1', 'mytraining-plyo-v1', 'mytraining-pilates-v1', 'mytraining-sync-v1', 'mytraining-friends-v1', 'mytraining-friends-cache-v1', 'mytraining-planbak-v1'];
 const Prof = (() => {
 const $ = x => document.querySelector(x), dlg = $('#profSheet'), fileIn = $('#profFile'), many = () => PROF.list.length > 1;
 const label = p => p.name || (many() ? 'Ohne Namen' : 'Mein Profil');
@@ -6090,7 +6607,7 @@ function add(file){
 // writes the data of a new profile; nothing is left behind if the storage is full
 function create(name, c, data, view){
   let id; do id = 'p' + Math.random().toString(36).slice(2, 9); while (PROF.list.some(p => p.id === id));
-  const all = {[PLAN_KEY]:data.plan, [LOG_KEY]:data.log, [SESS_KEY]:data.sessions, [BELLS_KEY]:data.bells, 'mytraining-mobility-v1':1, 'mytraining-plyo-v1':1, 'mytraining-sync-v1':data.sync};
+  const all = {[PLAN_KEY]:data.plan, [LOG_KEY]:data.log, [SESS_KEY]:data.sessions, [BELLS_KEY]:data.bells, [AIDS_KEY]:data.aids, 'mytraining-mobility-v1':1, 'mytraining-plyo-v1':1, 'mytraining-pilates-v1':1, 'mytraining-sync-v1':data.sync};
   const ok = Object.entries(all).every(([k, v]) => v == null || keyStore(pKey(k, id)).set(v));
   if (ok){ PROF.list.push({id, name, c, view:!!view}); if (saveList()) return id; PROF.list.pop(); }
   for (const k of DATA_KEYS) keyStore(pKey(k, id)).del();
@@ -6106,7 +6623,7 @@ function doCreate(){
   if (!name){ fail('Gib dem Profil einen Namen.'); dlg.querySelector('#pfName').focus(); return; }
   if (PROF.list.some(p => p.name && p.name.toLowerCase() === name.toLowerCase()) || own.toLowerCase() === name.toLowerCase()){ fail('Diesen Namen gibt es schon.'); return; }
   const copy = (dlg.querySelector('[name=pfPlan]:checked') || {}).value === 'copy';
-  const id = create(name, col, incoming ? incoming.data : {bells:BELLS, plan:copy ? {...plan, weights:{}, doses:{}} : null});
+  const id = create(name, col, incoming ? incoming.data : {bells:BELLS, aids:MYAIDS, plan:copy ? {...plan, weights:{}, doses:{}} : null});
   if (!id){ fail('Der Speicher auf diesem Gerät ist voll. Das Profil wurde nicht angelegt.'); return; }
   if (own){ ME.name = own; saveList(); }
   go(id);
@@ -6137,7 +6654,7 @@ fileIn.addEventListener('change', () => {
     let j = null; try { j = JSON.parse(t); } catch(e){}
     const p = j && cleanPlan(j.plan ? j.plan : j), l = j && j.log ? cleanLog(j.log) : null;
     if (!p && !l){ note = 'Die Datei enthält keinen Plan und keinen Kalender von mytraining.'; render(); return; }
-    add({name:cleanName(j.profile), data:{plan:p, log:l, sessions:j.sessions ? cleanSessions(j.sessions) : null, bells:cleanBells(j.bells)}});
+    add({name:cleanName(j.profile), data:{plan:p, log:l, sessions:j.sessions ? cleanSessions(j.sessions) : null, bells:cleanBells(j.bells), aids:j.aids ? cleanAids(j.aids) : null}});
   }).catch(() => { note = 'Die Datei konnte nicht gelesen werden.'; render(); });
 });
 dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
@@ -6226,13 +6743,13 @@ async function call(k, method, opt = {}){
 /* parts of the profile and when they were changed: S.t time, S.h fingerprint of what was last seen */
 const stable = v => v && typeof v === 'object' ? Array.isArray(v) ? `[${v.map(stable)}]` : `{${Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + stable(v[k]))}}` : JSON.stringify(v === undefined ? null : v);
 function print(v){ const s = stable(v); let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < s.length; i++){ const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); }
-function parts(){ const u = {plan:isCustom() ? plan : null, bells:BELLS, meta:{n:ME.name, c:ME.c}}; for (const d of Object.keys(log)) if (log[d]) u['d:' + d] = {k:log[d], s:sessData[d] || null}; return Object.assign(u, Friends.units()); }
+function parts(){ const u = {plan:isCustom() ? plan : null, bells:BELLS, aids:MYAIDS, meta:{n:ME.name, c:ME.c}}; for (const d of Object.keys(log)) if (log[d]) u['d:' + d] = {k:log[d], s:sessData[d] || null}; return Object.assign(u, Friends.units()); }
 const keep = () => box.set(S);
 // notices what was changed since the last look; at the start of the app only by a hair, because a real change elsewhere should win
 function touch(start){
   if (!S || RO) return false;
   const u = parts(), now = Date.now(); let any = false;
-  const mark = (k, h) => { if (S.h[k] === h) return; S.h[k] = h; S.t[k] = S.fresh ? S.t[k] || 1 : start && S.t[k] ? S.t[k] + 1 : Math.max(now, (S.t[k] || 0) + 1); any = true; };
+  const mark = (k, h) => { if (S.h[k] === h) return; S.h[k] = h; S.t[k] = S.fresh ? S.t[k] || 1 : start && (S.t[k] || !k.startsWith('d:')) ? (S.t[k] || 0) + 1 : Math.max(now, (S.t[k] || 0) + 1); any = true; };
   for (const k in u) mark(k, print(u[k]));
   for (const k in S.h) if (k.startsWith('d:') && !(k in u)) mark(k, '-');
   if (any){ S.dirty = true; keep(); } return any;
@@ -6245,6 +6762,7 @@ function take(list){
   if (days.length){ pruneSessions(); put(LOG_KEY, log); put(SESS_KEY, sessData); }
   if (list.meta && list.meta.v){ ME.name = cleanName(list.meta.v.n); ME.c = PCOL[list.meta.v.c] ? list.meta.v.c : 0; profStore.set(PROF); }
   if (list.bells){ const std = !isCustom(); BELLS = cleanBells(list.bells.v) || STD_BELLS.slice(); put(BELLS_KEY, BELLS); DEFAULT_PLAN = buildDefault(); DEFAULT_CANON = canon(DEFAULT_PLAN); if (std) plan = clone(DEFAULT_PLAN); }
+  if (list.aids){ MYAIDS = cleanAids(list.aids.v); put(AIDS_KEY, MYAIDS); renderAids(); }
   if (list.plan){ plan = list.plan.v && cleanPlan(list.plan.v) || clone(DEFAULT_PLAN); put(PLAN_KEY, isCustom() ? plan : null); }
   const fr = Object.keys(list).filter(k => k.startsWith('f:')); if (fr.length) Friends.take(fr.map(k => [k.slice(2), list[k].v]));
   const u = parts(); for (const k in list){ S.t[k] = list[k].t; S.h[k] = k in u ? print(u[k]) : '-'; }
@@ -6258,20 +6776,22 @@ async function cycle(force){
   for (let n = 0; n < 5; n++){
     let doc = null;
     if (S.rev || S.fresh || RO){
-      const res = await call(K, 'GET', {q:'?rev=' + S.rev});
+      const res = await call(K, 'GET', {q:'?rev=' + (S.ver === DATA_VER ? S.rev : 0)});
       if (res.status === 200){
         doc = await open(K, await res.text()); const rev = +res.headers.get('x-rev') || S.rev;
         for (const k of Object.keys(doc.u)) if (k.startsWith('f:')){ const r = doc.u[k], v = K.fk && r && typeof r.v === 'string' ? await open({id:K.id, key:K.fk}, r.v).then(d => d.u, () => null) : null; if (v) doc.u[k] = {t:r.t, v}; else delete doc.u[k]; }
         touch();
-        const list = {}, ok = r => r && Number.isFinite(r.t); let ahead = false;
+        // the same time but different content: a device with an older version dropped exercises it does not know, so the fuller one stays
+        const list = {}, ok = r => r && Number.isFinite(r.t), own = parts(), full = v => (JSON.stringify(v || 0).match(/"id":/g) || []).length; let ahead = false;
         for (const k of new Set([...Object.keys(doc.u), ...Object.keys(S.t)])){
           const r = doc.u[k], mine = S.t[k] || 0;
-          if (!/^(plan|bells|meta)$|^[df]:/.test(k)){ if (ok(r)) (S.x = S.x || {})[k] = r; continue; }      // from a newer version of the app: pass it on untouched
+          if (!/^(plan|bells|aids|meta)$|^[df]:/.test(k)){ if (ok(r)) (S.x = S.x || {})[k] = r; continue; }      // from a newer version of the app: pass it on untouched
           if (!ok(r)){ if (mine) ahead = true; continue; }
-          if (r.t > mine || (r.t === mine && S.h[k] !== (r.v === null && k !== 'plan' ? '-' : print(r.v)))) list[k] = r; else if (r.t < mine) ahead = true;
+          if (r.t === mine && full(own[k]) > full(r.v)) ahead = true;
+          else if (r.t > mine || (r.t === mine && S.h[k] !== (r.v === null && k !== 'plan' ? '-' : print(r.v)))) list[k] = r; else if (r.t < mine) ahead = true;
         }
         if (Object.keys(list).length){ if (!force && engaged()) throw {kind:'later'}; take(list); }
-        S.rev = rev; S.dirty = ahead && !RO; delete S.fresh; keep();
+        S.rev = rev; S.ver = DATA_VER; S.dirty = ahead && !RO; delete S.fresh; keep();
       }
     }
     touch(); if (RO || !S.dirty) return;
@@ -6288,7 +6808,7 @@ function run(force){
   clearTimeout(timer); state = 'run'; line();
   return busy = (async () => {
     let err = null; try { await cycle(force); state = 'ok'; tries = 0; if (S){ S.last = Date.now(); keep(); } } catch(e){ err = e; }
-    busy = null; if (!err) Friends.synced();
+    busy = null; if (!err){ if (!RO && addWorkouts()){ if (!engaged()) renderPlan(); changed(); } Friends.synced(); }
     if (err && S){ const kind = err.kind || (console.error(err), 'server');
       if (kind === 'gone'){ halt(); box.del(); Friends.forget(); note = RO ? 'Dieses Profil wird nicht mehr geteilt. Du siehst den letzten Stand.' : 'Der Abgleich wurde auf einem anderen Gerät beendet. Deine Daten auf diesem Gerät sind unverändert.'; }
       else { state = kind; soon(kind === 'later' ? 4000 : Math.min(300000, 4000 * 2 ** tries++)); } }
@@ -6325,7 +6845,7 @@ const showCode = (title, sub, code) => Prof.sheet(`<h3 id="profTitle">${title}</
 const full = () => showCode('Dein Sync-Code', 'Öffne mytraining auf dem anderen Gerät, geh zu Infos, „Auf mehreren Geräten“, „Code eingeben“. Wer diesen Code hat, kann alles sehen und ändern. Gib ihn deshalb nur auf deinen eigenen Geräten ein.', S.code);
 const why = e => ({net:'Keine Verbindung zum Server. Prüf dein Internet und versuch es noch einmal.', gone:'Zu diesem Code gibt es keine Daten mehr. Vielleicht wurde der Abgleich beendet.', bad:'Die Daten zu diesem Code lassen sich nicht öffnen.', full:'Der Speicher auf dem Server ist voll.'}[e && e.kind] || 'Der Server antwortet gerade nicht. Versuch es später noch einmal.');
 async function make(bt){
-  bt.disabled = true; note = ''; S = {code:await toCode(1, crypto.getRandomValues(new Uint8Array(13))), rev:0, t:{}, h:{}, dirty:true, last:0}; K = null; touch();
+  bt.disabled = true; note = ''; S = {code:await toCode(1, crypto.getRandomValues(new Uint8Array(13))), rev:0, t:{}, h:{}, dirty:true, last:0, ver:DATA_VER}; K = null; touch();
   try { await run(true); listen(); Prof.render(); full(); } catch(e){ halt(); box.del(); note = why(e); render(); }
 }
 function joinSheet(){
@@ -6361,13 +6881,13 @@ async function act(a, bt){
     if (a === 'sync-share') navigator.share({text:code}).catch(() => {}); else try { await navigator.clipboard.writeText(code); m.textContent = 'Kopiert.'; } catch(e){ getSelection().selectAllChildren(document.querySelector('.scode')); m.textContent = 'Markiert. Kopier ihn über das Menü.'; }
   }
   else if (a === 'sync-stop') stopSheet();
-  else if (a === 'sync-off'){ await flush(); halt(); box.del(); Friends.forget(); note = 'Der Abgleich ist auf diesem Gerät beendet.'; Prof.close(); Prof.render(); }
+  else if (a === 'sync-off'){ await flush(); halt(); box.del(); Friends.forget(); addWorkouts(); note = 'Der Abgleich ist auf diesem Gerät beendet.'; Prof.close(); Prof.render(); }
   else if (a === 'sync-wipe'){ bt.disabled = true; try { K = K || await keysOfCode(S.code); await call(K, 'DELETE', {headers:{'x-write':K.write}}); } catch(e){ if (e.kind !== 'gone'){ bt.disabled = false; Prof.fail(why(e)); return; } } halt(); box.del(); note = 'Der Abgleich ist beendet, die Daten auf dem Server sind gelöscht.'; Prof.close(); Prof.render(); }
 }
 function listen(){ onSave = changed; }
 function start(){
   if (!on) return; const s = box.get(); if (!s || typeof s.code !== 'string') return;
-  S = {code:s.code, rev:+s.rev || 0, t:s.t || {}, h:s.h || {}, dirty:!!s.dirty, last:+s.last || 0, ...(s.fresh ? {fresh:true} : {}), ...(s.x ? {x:s.x} : {})}; touch(true); listen(); quiet(run(!!S.fresh));
+  S = {code:s.code, rev:+s.rev || 0, t:s.t || {}, h:s.h || {}, dirty:!!s.dirty, last:+s.last || 0, ver:s.ver, ...(s.fresh ? {fresh:true} : {}), ...(s.x ? {x:s.x} : {})}; touch(true); listen(); quiet(run(!!S.fresh));
 }
 if (on){
   document.addEventListener('visibilitychange', () => { if (!S) return; if (document.hidden){ if (touch() || S.dirty) quiet(run()); } else quiet(run()); });
@@ -6399,8 +6919,9 @@ function cleanEntry(o){
 const cleanDoc = d => ({n:cleanName(d.n), c:PCOL[d.c] ? d.c : 0, sh:[0, 1, 2].includes(d.sh) ? d.sh : 0, st:d.st && typeof d.st === 'object' ? {log:cleanLog(d.st.log), sess:cleanSessions(d.st.sess), plan:cleanPlan(d.st.plan) || clone(DEFAULT_PLAN)} : null, out:cleanPlans(d.out), got:cleanGot(d.got)});
 const load = o => Object.fromEntries(Object.entries(o && o.l && typeof o.l === 'object' ? o.l : {}).filter(([k]) => is(k, 12)).map(([k, v]) => [k, cleanEntry(v)]).filter(([, v]) => v));
 const FR = {l:on ? load(raw.get()) : {}}, C = on && cacheBox.get() || {}, news = [], later = new Set(), lost = new Set();
+if (C._v !== DATA_VER) for (const id in C) if (C[id] && C[id].rev) C[id].rev = 0; delete C._v;
 for (const id in C) if (!FR.l[id] || FR.l[id].gone) delete C[id]; else if (C[id].doc) C[id].doc = cleanDoc(C[id].doc);
-const cache = id => C[id] || (C[id] = {rev:0}), keepCache = () => cacheBox.set(C), show = e => e.n || 'Ohne Namen';
+const cache = id => C[id] || (C[id] = {rev:0}), keepCache = () => cacheBox.set({...C, _v:DATA_VER}), show = e => e.n || 'Ohne Namen';
 const hue = e => e.c === ME.c ? (e.c + 2) % PCOL.length : e.c;      // a friend with my colour is shown in another one, so the two can be told apart
 let busy = null, again = false, timer = 0, last = 0, state = '', want = false, note = '', offer = null;
 const put = (id, e) => { FR.l[id] = cleanEntry(e); const ok = box.set(FR); if (FR.l[id].gone){ delete C[id]; keepCache(); } return ok; };
@@ -6565,7 +7086,7 @@ function planSheet(id, oid){
   const x = inbox().find(y => y.id === id && y.o.id === oid); if (!x) return; const p = x.o.plan;
   const dose = it => { const d = p.doses[it.id]; return d ? doseText({...doseOf0(it.id), ...d}) : it.dose; }, days = p.week.map((k, i) => k ? `${DAYS[i]} ${k}` : '').filter(Boolean).join(', ');
   Prof.sheet(`<h3 id="profTitle">Plan von ${esc(x.name)}</h3><p class="sh-sub">${workouts(p.workouts.length)}${days ? `, Woche: ${esc(days)}` : ''}</p><div class="fr-plan">${p.workouts.map(w => `<details><summary><span class="key" style="--wc:${wc(w.key)}">${esc(w.key)}</span><span>${esc(w.title || 'Workout ' + w.key)}<small>${w.items.length} ${w.items.length === 1 ? 'Übung' : 'Übungen'}</small></span></summary><ul>${w.items.map(it => `<li>${esc(byId[it.id].name)}<span>${esc(dose(it))}</span></li>`).join('')}</ul></details>`).join('')}</div>
-    <p class="txt">Übernimmst du ihn, ersetzt er deinen jetzigen Plan. Deine Gewichte und dein Kalender bleiben, und den bisherigen Plan kannst du im Reiter Plan zurückholen.</p><p class="pr-err" role="alert"></p><div class="sh-foot"><button type="button" class="tlink" data-act="fr-no" data-id="${id}" data-o="${oid}">Ablehnen</button><button type="button" class="tlink" data-act="prof-close">Später</button><button type="button" class="tbtn solid" data-act="fr-ok" data-id="${id}" data-o="${oid}">Plan übernehmen</button></div>`);
+    ${(need => need.length ? `<p class="txt">Für Pilates brauchst du dabei: ${need.map(a => esc(a.name)).join(', ')}.</p>` : '')(AIDS.filter(a => p.workouts.some(w => w.items.some(i => byId[i.id].group === a.id))))}<p class="txt">Übernimmst du ihn, ersetzt er deinen jetzigen Plan. Deine Gewichte und dein Kalender bleiben, und den bisherigen Plan kannst du im Reiter Plan zurückholen.</p><p class="pr-err" role="alert"></p><div class="sh-foot"><button type="button" class="tlink" data-act="fr-no" data-id="${id}" data-o="${oid}">Ablehnen</button><button type="button" class="tlink" data-act="prof-close">Später</button><button type="button" class="tbtn solid" data-act="fr-ok" data-id="${id}" data-o="${oid}">Plan übernehmen</button></div>`);
 }
 const answer = (id, oid, r) => { const e = FR.l[id]; put(id, {...e, got:{...e.got, [oid]:r}}); render(); soon(100); };
 function redraw(msg){ editing = false; persist(); renderPlan(); renderWeek(); renderCardWeights(); renderRack(); renderCal(); if (curTab === 'statistik') renderStatsTab(); toolMsg = msg; renderTools(); }
@@ -6643,6 +7164,8 @@ document.addEventListener('click', ev => {
   else if (act === 'export'){ exportData('backup'); }
   else if (act === 'share'){ if (Friends.list().length) Friends.shareSheet(); else exportData('plan'); }
   else if (act === 'bell'){ toggleBell(+bt.dataset.kg); }
+  else if (act === 'aid'){ toggleAid(bt.dataset.id); }
+  else if (act === 'aid-go'){ showTab('infos', true); aidSetEl.scrollIntoView({block:'center', behavior:'instant'}); }
   else if (act === 'import'){ dataFile.click(); }
   else if (act === 'reload'){ location.reload(); }
   else if (act === 'move-undo'){ undoMove(); }

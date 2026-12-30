@@ -52,7 +52,7 @@ async def main():
         pg = await b.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto(URL); await pg.wait_for_timeout(500)
-        ids = args or await pg.evaluate("[...document.querySelectorAll('[data-group=langhantel], [data-group=landmine], [data-group=kabel], [data-group=kurzhantel], #ex-butterfly')].map(e => e.id.slice(3)).filter(Boolean)")
+        ids = args or await pg.evaluate("[...document.querySelectorAll('[data-group=langhantel], [data-group=landmine], [data-group=kabel], [data-group=kurzhantel], [data-group=pihantel], #ex-butterfly')].map(e => e.id.slice(3)).filter(Boolean)")
         r = await pg.evaluate(JS, ids); bad = 0
         for k, v in r.items():
             over = {m: x for m, x in v.items() if x[0] < -ALLOW}
