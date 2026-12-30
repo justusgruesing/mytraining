@@ -53,8 +53,9 @@ function normLimb(x){
   return Object.assign(base, {a:x.a.slice(), b:x.b ? x.b.slice() : [0,0]});
 }
 // llean: extra sideways bend of the upper body against the pelvis (lean tilts both)
-const SCAL = ['t', 'lean', 'llean', 'tw', 'ptw', 'roll', 'proll', 'h', 'hy', 'hl', 'bend'];
-const DEF = {t:0, lean:0, llean:0, tw:0, ptw:0, roll:0, proll:0, h:0, hy:0, hl:0, bend:0};
+// car: where the carriage of the reformer is
+const SCAL = ['t', 'lean', 'llean', 'tw', 'ptw', 'roll', 'proll', 'h', 'hy', 'hl', 'bend', 'car'];
+const DEF = {t:0, lean:0, llean:0, tw:0, ptw:0, roll:0, proll:0, h:0, hy:0, hl:0, bend:0, car:0};
 const torsoDir = (t, lean) => V.norm([Math.sin(t*D2R)*Math.cos(lean*D2R), -Math.cos(t*D2R)*Math.cos(lean*D2R), Math.sin(lean*D2R)]);
 const ortho = (v, d) => V.norm(V.sub(v, V.scale(d, V.dot(v, d))));
 
@@ -117,7 +118,7 @@ function joints3(P, state){
   let Ls = ortho(yaw([0, 0, 1], P.tw), dT); if (P.roll) Ls = rotAxis(Ls, dT, -P.roll*D2R);
   const B = {d:dT, Ls, Lp, Fw:V.norm(V.cross(Ls, dT)), Fp:V.norm(V.cross(Lp, dL))};
   const S0 = P.hip, S1 = V.add(S0, dL, LEN.lum), S2 = V.add(S1, dT, LEN.tho1), S3 = V.add(S2, dT, LEN.tho2);
-  const J = {B, hip:S0, spine:[S0, S1, S2, S3], sc:S3};
+  const J = {B, hip:S0, spine:[S0, S1, S2, S3], sc:S3, car:P.car};
   J.head = V.add(S3, V.norm(yaw(sdir(P.h, P.lean + P.llean + P.hl), P.tw*.5 + P.hy)), LEN.neck);
   J.noseDir = V.norm(yaw(sdir(P.h + 90, 0), P.tw*.6 + P.hy));
   for (const [s, side] of [['R', 1], ['L', -1]]){
@@ -249,7 +250,7 @@ class Fig3 {
     if (opts.walk) this.ticks = el('line', {x1:6, y1:191, x2:234, y2:191, class:'tick'}, g);
     this.shadow = el('ellipse', {cx:120, cy:187, rx:30, ry:3.2, class:'shadow'}, g);
     // pitch: the camera looks down at the floor by this many degrees (for exercises on the floor); then the floor is shown by the mat alone
-    this.pitch = opts.pitch || 0;
+    this.pitch = opts.pitch || 0; this.wide = opts.wide;
     if (!this.pitch) el('line', {x1:6, y1:188.2, x2:234, y2:188.2, class:'ground'}, g);
     this.layer = el('g', {}, g);
     this.items = []; this.it = {}; this.state = {};
@@ -282,7 +283,7 @@ class Fig3 {
     // fixed objects such as an anchor, a door frame or a padded bar: capsules between two 3D points;
     // with fade they turn see-through while they stand between you and the figure
     // box:[x0, x1, y0, y1, z0, z1] is a crate with shaded sides, disc:{c:[x, z], r, y0, y1} a flat plate on the floor
-    const build = it => { const p = it, grp = el('g', {class:'pr'}), ol = el('path', {class:p.bar ? 'p3-ol p3-olb' : 'p3-ol'}, grp), body = el('path', {class:p.cls || (p.box ? 'box3' : p.ball ? 'ball3' : p.disc ? 'pad3' : 'anchor')}, grp);
+    const build = it => { const p = it, grp = el('g', {class:p.keep ? 'base' : 'pr'}), ol = el('path', {class:p.bar ? 'p3-ol p3-olb' : 'p3-ol'}, grp), body = el('path', {class:p.cls || (p.box ? 'box3' : p.ball ? 'ball3' : p.disc ? 'pad3' : 'anchor')}, grp);
       Object.assign(it, {grp, ol, body, z:0}); if (p.box) it.side = el('path', {class:'box3s'}, grp);
       // prism: a convex outline [[x, y], …] seen from the side, w:[z0, z1] wide; its sides and its top get their own shade
       if (p.prism){ it.side = el('path', {class:(p.cls || 'm-fr') + ' m-side'}, grp); it.topf = el('path', {class:(p.cls || 'm-fr') + ' m-top'}, grp); }
@@ -447,6 +448,11 @@ class Fig3 {
         const {c:c3, u, v} = p.ring(J, load), pt = q => V.add(V.add(c3, u, Math.cos(q)), v, Math.sin(q)*p.half), arc = Array.from({length:19}, (_, i) => pr(pt(i/18*Math.PI))), d = 'M' + arc.map(f2).join('L');
         SA(p.body, 'd', d); SA(p.ol, 'd', d); SA(p.pads, 'd', [[0, .17], [Math.PI - .17, Math.PI]].map(([q0, q1]) => 'M' + [0, .5, 1].map(k => f2(pr(pt(lerp(q0, q1, k))))).join('L')).join('')); p.z = dp(pt(Math.PI/2)) + (p.dz || 0); continue;
       }
+      if (p.zig){
+        // a coil spring between two points: a zigzag line whose turns move apart when it is stretched
+        const a = at(p.zig[0]), b = at(p.zig[1]), n = 22, d = 'M' + Array.from({length:n + 1}, (_, i) => f2(pr(V.add(V.lerp(a, b, i/n), [0, 0, 1], i === 0 || i === n ? 0 : (i % 2 ? 2 : -2))))).join('L');
+        SA(p.body, 'd', d); p.z = dp(V.lerp(a, b, .5)) + (p.dz || 0); continue;
+      }
       if (p.cyl){
         const a = at(p.cyl[0]), b = at(p.cyl[1]), ax = V.norm(V.sub(b, a)), u = V.norm(V.cross(ax, Math.abs(ax[1]) < .9 ? [0, 1, 0] : [1, 0, 0])), v = V.cross(ax, u), face = dv(ax);
         const ring = (c3, r) => Array.from({length:24}, (_, i) => { const q = i/12*Math.PI; return pr(V.add(V.add(c3, u, r*Math.cos(q)), v, r*Math.sin(q))); });
@@ -501,6 +507,8 @@ class Fig3 {
       SA(p.body, 'd', dpath); SA(p.ol, 'd', p.bar ? edges(A, Bq, pR) : sides(A, Bq, pR, pR));
       p.z = (dp(a3) + dp(b3))/2 + (p.dz || 0); veil(p); if (p.bar) p.seg = [A, Bq, dp(a3), dp(b3), a3, b3];
     }
+    // zf: a part that says itself how near it is, for example a carriage that has to stay under everything that lies on it
+    for (const p of this.props) if (p.zf && p.grp) p.z = p.zf(J, dp);
     this.weave(J);
     for (const b of this.bands){
       const [A, Bq] = b.ends.slice(0, 2).map(e => typeof e === 'function' ? e(J) : typeof e === 'string' ? J[e] : e), a = pr(A), q = pr(Bq);
@@ -516,10 +524,11 @@ class Fig3 {
       const lo2 = Math.min(...xs2), hi2 = Math.max(...xs2);
       SA(this.mat, 'x', lo2.toFixed(1)); SA(this.mat, 'width', (hi2 - lo2).toFixed(1));
     }
-    const xs = ['hip', 'anR', 'anL', 'toR', 'toL', 'heR', 'heL', 'head'].map(k => pr(J[k])[0]);
+    // wide: [x0, x1, half width] of something big that throws the shadow instead of the body
+    const xs = this.wide ? [0, 1].flatMap(i => [-1, 1].map(k => pr([this.wide[i], 187, k*this.wide[2]])[0])) : ['hip', 'anR', 'anL', 'toR', 'toL', 'heR', 'heL', 'head'].map(k => pr(J[k])[0]);
     const lo = Math.min(...xs), hi = Math.max(...xs);
     SA(this.shadow, 'cx', ((lo + hi)/2).toFixed(1)); SA(this.shadow, 'rx', Math.max(26, (hi - lo)/2 + 8).toFixed(1));
-    if (this.pitch){ const sc0 = pr([J.hip[0], 187, J.hip[2]]); SA(this.shadow, 'cy', sc0[1].toFixed(1)); SA(this.shadow, 'ry', (3.2 + 30*sn).toFixed(1)); }
+    if (this.pitch){ const sc0 = pr(this.wide ? [120, 187, 0] : [J.hip[0], 187, J.hip[2]]); SA(this.shadow, 'cy', sc0[1].toFixed(1)); SA(this.shadow, 'ry', (3.2 + 30*sn).toFixed(1)); }
     const sorted = this.items.slice().sort((a, b) => a.z - b.z);
     const key = sorted.map(x => this.items.indexOf(x)).join(',');
     if (key !== this.order){ this.order = key; sorted.forEach(x => this.layer.appendChild(x.grp)); }

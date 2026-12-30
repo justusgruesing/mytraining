@@ -215,10 +215,3 @@ A3.picuffkick = {theta:25, mat:{x0:18, x1:220, w:32}, props:[cuff('R')], frames:
   {...QP, h:92, hold:.3, dur:1, label:'Vierfüßlerstand, die Manschette am Knöchel, der Bauch ist fest'},
   {...QP, h:92, lR:{a:[266, 271], b:[0, 0], ft:230}, hold:.4, dur:1.2, label:'Das Bein nach hinten bis auf Hüfthöhe strecken, der Rücken bleibt gerade'}
 ]};
-
-// the picture starts just above the highest point the figure reaches, from whatever side you look at it
-for (const id in A3) if (/^pi(hundred|rollup|circle|rolling|sls|dls|criss|spine|saw|swan|bridge|sidekick|teaser|swim|legpull|ball|band|ring|hug|arcs|serve|cuff)/.test(id)){
-  const def = A3[id], ph = (def.pitch || 0)*D2R, cp = Math.cos(ph), sn = Math.sin(ph); let hi = 60;
-  for (const f of def.proc ? def.proc.steps.map(def.proc.pose) : prepare(def).frames){ const J = joints3(f, null); for (const k of ['head', 'knR', 'knL', 'toR', 'toL', 'fiR', 'fiL', 'elR', 'elL', 'shR', 'shL']) if (J[k]) hi = Math.min(hi, 188 - 70*sn + (J[k][1] - 188)*cp - Math.hypot(J[k][0] - 120, J[k][2])*sn - (k === 'head' ? 14 : 8)); }
-  def.top = Math.max(-42, Math.floor(hi) - 6);
-}

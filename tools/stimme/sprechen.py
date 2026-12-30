@@ -186,6 +186,8 @@ def main():
             row.update(side=at['side'], a=u['a'], b=u['b'])
         if 'rev' in u:
             row['rev'] = u['rev']
+        if 'sp' in u:
+            row['sp'] = u['sp']
         table[id] = row
     (HERE / 'tabelle.json').write_text(json.dumps(table, ensure_ascii=False, indent=1), encoding='utf-8')
     for f in OUT.glob('*.mp3'):

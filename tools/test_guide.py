@@ -40,19 +40,19 @@ with sync_playwright() as p:
     now = lambda q: q.evaluate("(() => { const R = __GD.run; if (!R) return null; const s = R.C.segs[R.i]; return {i:R.i, k:s.k, id:s.id, t:R.t, on:R.on, done:[...R.done], how:R.how}; })()")
 
     # 1) sound files and table
-    q = page(); V = q.evaluate('__GD.voice'); files = {f.stem:f for f in (ROOT / 'stimme').glob('*.mp3')}; ok('a sound file for every exercise and one for the rest', set(files) == set(V) and len(files) == 32, set(files) ^ set(V))
+    q = page(); V = q.evaluate('__GD.voice'); files = {f.stem:f for f in (ROOT / 'stimme').glob('*.mp3')}; ok('a sound file for every exercise and one for the rest', set(files) == set(V) and len(files) == 48, set(files) ^ set(V))
     ok('files are the ones the table was made for', all(hashlib.sha1(files[k].read_bytes()).hexdigest()[:8] == V[k]['v'] for k in V if k in files)); wrong = []
     for k, v in V.items():
         clips = list(v['c'].values()) if k == 'allgemein' else [v['at'], *v['h'], *([v['side']] if 'side' in v else [])]; L = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', files[k]], capture_output=True, text=True).stdout)
         clips.sort(); 
         if clips[-1][0] + clips[-1][1] > L or any(a[0] + a[1] > c[0] - .3 for a, c in itertools.pairwise(clips)): wrong.append(k)
-    ok('times lie inside the files and do not overlap', not wrong, wrong); ok('all files together stay small', sum(f.stat().st_size for f in files.values()) < 12e6, sum(f.stat().st_size for f in files.values()))
-    ids = q.evaluate('__GD.ORDER'); ok('every Pilates exercise is part of the order', set(ids) == set(q.evaluate("[...document.querySelectorAll('#pillist .ex')].map(e => e.id.slice(3))")) and len(ids) == 31)
+    ok('times lie inside the files and do not overlap', not wrong, wrong); ok('all files together stay small', sum(f.stat().st_size for f in files.values()) < 18e6, sum(f.stat().st_size for f in files.values()))
+    all_ = q.evaluate('__GD.ORDER'); ok('every Pilates exercise is part of the order', set(all_) == set(q.evaluate("[...document.querySelectorAll('#pillist .ex')].map(e => e.id.slice(3))")) and len(all_) == 47); ids = [i for i in all_ if not i.startswith('pirf')]; rf = [i for i in all_ if i.startswith('pirf')]
 
     # 2) the timetable, for each length: all exercises, and each one alone
     for len_, one, side in (('kurz', 30, 20), ('mittel', 45, 30), ('lang', 60, 40)):
         bad = []; few = []; counts = []
-        for sel in [ids] + [[i] for i in ids] + [ids[a::3] for a in range(3)]:
+        for sel in [ids, rf] + [[i] for i in all_] + [l[a::3] for l in (ids, rf) for a in range(3)]:
             c = q.evaluate(PLAN, [sel, len_]); S = c['segs']
             if abs(c['total'] - sum(s['dur'] for s in S)) > .01 or S[0]['k'] != 'in' or S[-1]['k'] != 'out': bad.append(('total', sel[:2]))
             for s in S:
@@ -63,7 +63,7 @@ with sync_playwright() as p:
                     own = [x for x in C if x[2] == s['id']]; counts.append(len(own))
                     if len(own) < 2: few.append((s['id'], len(own)))
                     if len_ != 'kurz' and not s['side'] and C[-1][3] != 'Noch zehn Sekunden.': bad.append((s['id'], 'ten'))
-                if s['k'] == 'prep' and (s['dur'] < 12 or s['dur'] > 45): bad.append((s['id'], 'prep', s['dur']))
+                if s['k'] == 'prep' and (s['dur'] < 12 or s['dur'] > (60 if s['id'].startswith('pirf') else 45)): bad.append((s['id'], 'prep', s['dur']))
         ok(f'{len_}: nothing overlaps, every phase is long enough', not bad, bad[:8]); ok(f'{len_}: at least two hints in every round', not few, few); print('     hints per round', min(counts), 'to', max(counts))
     c = q.evaluate(PLAN, [ids, 'mittel']); txt = [' '.join(x[3] for x in s['cues']) for s in c['segs']]; preps = [i for i, s in enumerate(c['segs']) if s['k'] == 'prep']
     pos = [V[c['segs'][i]['id']]['pos'] for i in preps]; ok('few changes of position', sum(a != d for a, d in itertools.pairwise(pos)) == 5, pos)
@@ -72,18 +72,30 @@ with sync_playwright() as p:
     ok('both sides are trained', all(sum(s['k'] == 'work' and s['id'] == i for s in c['segs']) == (2 if 'side' in V[i] else 1) for i in ids))
     side = [(s['id'], s['fig'][-1][3]) for s in c['segs'] if s['k'] == 'work' and V[s['id']]['pos'] == 'side']; ok('no needless turning over between two side exercises', all(a[1] == d[1] for a, d in itertools.pairwise(side) if a[0] != d[0]), side)
 
+    # … and on the reformer
+    c = q.evaluate(PLAN, [rf, 'mittel']); txt = [' '.join(x[3] for x in s['cues']) for s in c['segs']]; preps = [i for i, s in enumerate(c['segs']) if s['k'] == 'prep']; pos = [V[c['segs'][i]['id']]['pos'] for i in preps]; sp = [V[c['segs'][i]['id']]['sp'] for i in preps]
+    ok('reformer: safety first', 'Federn eingehängt' in txt[0] and 'Socken' in txt[0] and 'steig langsam ab' in txt[-1], txt[0]); ok('reformer: springs are announced whenever they change, and only then', all(('Stell die Federn' in txt[i]) == (j > 0 and sp[j] != sp[j - 1]) for j, i in enumerate(preps)) and 'Stell die Federn' in txt[0] and sum(a != d for a, d in itertools.pairwise(sp)) == 3, sp)
+    ok('reformer: every position in one go', len(pos) - sum(a == d for a, d in itertools.pairwise(pos)) == len(set(pos)) == 8, pos); ok('reformer: box and foot bar are put back', 'Box wieder zur Seite' in txt[preps[pos.index('rb') + 1]] and 'Fußstange wieder auf' in txt[preps[pos.index('rx') + 1]]); ok('reformer: scooter and lunge on the same side', 'gleich auf dieser Seite' in txt[preps[rf.index('pirflunge')]])
+
     # 3) the figure on its way
     two = {i:'side' in V[i] for i in ids}; pairs = [[a, two[a], d, False if V[d]['pos'] != 'side' or V[a]['pos'] != 'side' else True] for a, d in itertools.pairwise(ids)] + [[i, False, i, True] for i in ids if two[i]]
     rest = 'STLPQK'; pairs += [[a, False, d, False] for a in rest for d in rest if a != d] + [[a, False, d, False] for k, a in enumerate(ids) for d in ids[(k * 7) % 5::5] if a != d] + [['pibandclam', True, d, False] for d in rest]
     r = q.evaluate(WAY, pairs); ok(f'{r["n"]} ways between positions without a jump and without sinking in', not r['bad'], r['bad']); print('     largest step per picture', round(r['most'], 1), 'px of 240, longest way', round(r['longest'], 1), 's')
 
+    lying = [i for i in rf if V[i]['pos'] == 'rl'] + ['RL']; bar = [i for i in rf if V[i]['pos'] == 'rh'] + ['RH']; r = q.evaluate(WAY.replace('MATY', '0'), [[a, False, d, False] for l in (lying, bar, ['pirfhug', 'RK'], ['pirfchest', 'RP'], ['pirfpull', 'RB'], ['pirfsplits', 'RX'], ['pirfmermaid', 'RS']) for a in l for d in l if a != d]); r['bad'] = [x for x in r['bad'] if float(x.split(': ')[1].split(' px')[0]) > 8 or 'NaN' in x]; ok(f'{r["n"]} ways on the reformer without a jump', not r['bad'], r['bad']); print('     largest step per picture', round(r['most'], 1))
+    r = q.evaluate("""ids => { const {Stage3} = __P3D, V = __GD.voice, h = document.createElement('div'); document.body.append(h); const st = new Stage3(h), bad = []; st.go('RL', 'rl', false, null, {jump:true}); for (const i of ids) for (const f of V[i].side ? [false, true] : [false]){ st.go(i, V[i].pos, f, null); let n = 0; while (st.moving && n++ < 400) st.tick(1/60); const o = st.shown.svg.style.opacity; if (st.moving || st.at.g.id !== i || st.at.flip !== f || (o && o !== '1') || h.querySelectorAll('.gfig:not(.off)').length !== 1 || /NaN/.test(st.shown.svg.innerHTML)) bad.push([i, f, o]); } h.remove(); return bad; }""", rf); ok('all of them one after the other, both sides: always one figure, never see-through', not r, r)
+
     # 4) choosing
-    q = page(); pick(q, 'kurz'); n = q.locator('#guideSel .g-ex input:checked').count(); s1 = q.inner_text('#gSum'); ok('short choice', n == 6 and '6 Übungen' in s1, s1); q.click('#guideSel .g-seg label:nth-child(3)'); s2 = q.inner_text('#gSum'); ok('more time per exercise, longer workout', int(s2.split('etwa ')[1].split()[0]) > int(s1.split('etwa ')[1].split()[0]), (s1, s2)); q.click('#guideSel .g-seg label:nth-child(2)')
+    q = page(); pick(q, 'kurz'); n = q.locator('#guideSel .g-ex input:checked').count(); s1 = q.inner_text('#gSum'); ok('short choice', n == 6 and '6 Übungen' in s1, s1); q.click('#guideSel .g-len label:nth-child(3)'); s2 = q.inner_text('#gSum'); ok('more time per exercise, longer workout', int(s2.split('etwa ')[1].split()[0]) > int(s1.split('etwa ')[1].split()[0]), (s1, s2)); q.click('#guideSel .g-len label:nth-child(2)')
     q.click('#guideSel .g-quick [data-k=none]'); ok('nothing chosen: no start', q.locator('[data-act=gd-go]').is_disabled()); q.click('#guideSel .g-ex:has([data-id=piballtap])'); ok('names what is needed', 'Redondo-Ball' in q.inner_text('#gNeed'), q.inner_text('#gNeed')); q.click('.g-close'); ok('closes', not q.evaluate("document.querySelector('#guideSel').open"))
     q2 = page(data={'mytraining-aids-v1':{'off':['piring', 'picuff'], 'pil':'all'}}); pick(q2, 'all'); ok('equipment you do not have is left out', q2.locator('#guideSel .g-ex').count() == 31 - 5 and 'fehlen hier' in q2.inner_text('#guideSel'), q2.locator('#guideSel .g-ex').count())
 
+    q2 = page(); pick(q2, 'kurz'); q2.click('#guideSel .g-place label:nth-child(2)'); ok('reformer: its own exercises and choices', q2.locator('#guideSel .g-ex').count() == 16 and q2.locator('#guideSel .g-ex input:checked').count() == 12 and 'Reformer' in q2.inner_text('#gNeed'), q2.inner_text('#gNeed')); q2.click('#guideSel .g-quick [data-k=rkurz]'); begin(q2); q2.wait_for_timeout(1500); ok('reformer: starts with the voice', now(q2)['how'] == 'datei'); until(q2, "s.k === 'work' && s.id === 'pirfelephant' && R.t > 5"); ok('reformer: the springs are shown', 'Federn: mittel' in q2.inner_text('.gd-kick'), q2.inner_text('.gd-kick')); until(q2, 'false'); q2.click('[data-act=gd-book]'); ok('reformer: entered', [i['id'] for i in ls(q2, 'mytraining-sessions-v1')[today]['+']['items']] == ['pirffoot', 'pirfbridge', 'pirffrog', 'pirfelephant', 'pirfchest', 'pirfmermaid'])
+    q2.click('[data-act=gd-shut]'); q2.click('#guideCard [data-act=gd-open]'); ok('remembers place and choice for both', q2.locator('#guideSel .g-ex input:checked').count() == 6 and q2.is_checked('[name=gPlace][value=reformer]') and q2.evaluate("(document.querySelector('[name=gPlace][value=matte]').click(), document.querySelectorAll('#guideSel .g-ex input:checked').length)") > 0)
+    q2 = page(data={'mytraining-aids-v1':{'off':['pireformer'], 'pil':'all'}, 'mytraining-guide-v1':{'place':'reformer'}}); pick(q2, 'all'); ok('no reformer: only the mat', q2.locator('.g-place').count() == 0 and q2.locator('#guideSel .g-ex').count() == 31)
+
     # 5) running, with the real sound files
-    q = page(); pick(q, 'plan'); q.click('#guideSel .g-seg label:nth-child(1)'); begin(q); q.wait_for_timeout(1700); ok('full screen, the voice comes from the files', q.evaluate("document.querySelector('#guide').open") and now(q)['how'] == 'datei' and q.evaluate('__GD.Snd.ctx.state') == 'running', now(q))
+    q = page(); pick(q, 'plan'); q.click('#guideSel .g-len label:nth-child(1)'); begin(q); q.wait_for_timeout(1700); ok('full screen, the voice comes from the files', q.evaluate("document.querySelector('#guide').open") and now(q)['how'] == 'datei' and q.evaluate('__GD.Snd.ctx.state') == 'running', now(q))
     a = q.evaluate('__GD.Snd.ctx.currentTime'); q.click('.gd-play'); q.wait_for_timeout(300); t = now(q); q.wait_for_timeout(500); ok('pause stops time and sound', now(q)['t'] == t['t'] and not t['on'] and q.evaluate('__GD.Snd.ctx.state') == 'suspended' and 'Pause' in q.inner_text('.gd-kick'), (t, now(q))); q.click('.gd-play'); q.wait_for_timeout(400); ok('goes on', now(q)['t'] > t['t'] and q.evaluate('__GD.Snd.ctx.state') == 'running')
     until(q, "s.k === 'work' && R.t > 3"); q.wait_for_timeout(700); t = now(q); ok('exercise runs with its own voice', t['id'] == 'pihundred' and t['how'] == 'datei', t)
     T = lambda q: [sum(int(x) * m for x, m in zip(q.evaluate(f"document.querySelector('.gd-t{k} b').textContent").split(':'), (60, 1))) for k in (1, 2)]; x = T(q); q.wait_for_timeout(2100); y = T(q); ok('both timers count down together', 1 <= x[0] - y[0] <= 3 and abs((x[0] - y[0]) - (x[1] - y[1])) <= 1 and x[1] > x[0], (x, y))
@@ -112,12 +124,12 @@ with sync_playwright() as p:
       for (const s of ['.gd-top', '.gd-fig', '.gd-name', '.gd-cap', '.gd-time', '.gd-ctl', '.gd-play']){ const q = r(s); if (q.left < -9 || q.top < -1 || q.right > W + 9 || q.bottom > H + 1) bad.push(s + ' outside'); }
       if (r('.gd-cap').bottom > r('.gd-t1 b').top + 1) bad.push('text over timer: ' + c.textContent.slice(0, 40)); if (r('.gd-time').bottom > r('.gd-ctl').top + 1) bad.push('timer over buttons'); if (r('.gd-fig').height < 120) bad.push('figure small ' + r('.gd-fig').height); if (r('.gd-t1 b').right > r('.gd-t2 b').left) bad.push('timers touch');
       if (n.scrollWidth > n.clientWidth + 1) bad.push('name ' + n.textContent); if (document.querySelector('.gd').scrollHeight > H + 1) bad.push('scrolls'); return bad; }"""
-    for w, h in ((390, 844), (340, 620), (375, 667), (820, 1180), (1180, 820), (844, 390), (667, 375), (1366, 1024), (1500, 900)):
-        q = page(w, h); pick(q, 'all'); begin(q); bad = set(); y0 = set()
+    for w, h, *more in ((390, 844), (340, 620), (375, 667), (820, 1180), (1180, 820), (844, 390), (667, 375), (1366, 1024), (1500, 900), (390, 844, 1), (340, 620, 1), (1180, 820, 1), (667, 375, 1)):
+        rfm = len(more) > 0; q = page(w, h); pick(q, 'all'); [q.click(x) for x in (['#guideSel .g-place label:nth-child(2)', '#guideSel [data-k=all]'] if rfm else [])]; begin(q); bad = set(); y0 = set()
         while q.evaluate("(() => { const R = __GD.run; if (!R) return false; const i = R.i; let g = 0; while (__GD.run && R.i === i && R.cue < R.C.segs[i].cues.length && g++ < 5000) __GD.tick(.1); return !!__GD.run; })()"):
             bad |= set(q.evaluate(LAY)); y0.add(round(q.evaluate("document.querySelector('.gd-time').getBoundingClientRect().top")))
             q.evaluate("(() => { const R = __GD.run, i = R.i; let g = 0; while (__GD.run && __GD.run.i === i && g++ < 5000) __GD.tick(.1); })()")
-        ok(f'{w} × {h}: everything fits, the timers stay in place', not bad and len(y0) == 1, (sorted(bad)[:6], y0)); f = q.locator('.gd-fin'); ok(f'{w} × {h}: end', f.count() == 1 and q.evaluate("document.querySelector('.gd').scrollWidth <= innerWidth"))
+        ok(f'{w} × {h}{", reformer" if rfm else ""}: everything fits, the timers stay in place', not bad and len(y0) == 1, (sorted(bad)[:6], y0)); f = q.locator('.gd-fin'); ok(f'{w} × {h}: end', f.count() == 1 and q.evaluate("document.querySelector('.gd').scrollWidth <= innerWidth"))
         q.context.close()
     ok('no script errors', not er, er[:4]); b.close()
 print(f'{len(done) - len(errors)} of {len(done)} checks passed'); sys.exit(1 if errors else 0)

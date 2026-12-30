@@ -13,6 +13,7 @@ Für die App selbst ist dieser Ordner nicht nötig: Sie läuft allein aus `index
 | `3d/dumbbell3d.js` | Kurzhantel (`dumbbell`: Größe und Zahl nach Gewicht, Ausrichtung nach Griff) und die Übungen dazu |
 | `3d/single3d.js` | Übungen auf einem Bein: Step-up, Step-down, einbeinige Kniebeuge, seitlicher Ausfallschritt, Hüftbrücke, Wadenheben, Copenhagen Plank und einbeinige Beinpresse |
 | `3d/pilates3d.js` | die 31 Pilates-Übungen samt Redondo-Ball (`ball`), Ring (`ring`), Band und Manschette. `curl(unten, oben)` beschreibt den runden Rücken, `top` lässt den leeren Raum über liegenden Figuren weg |
+| `3d/reformer3d.js` | der Reformer (`reformer`: Rahmen, Schlitten, Federn, Fußstange, Schulterstützen, Seile, Box) und die 16 Übungen dazu. `car` in einer Position ist der Ort des Schlittens; bei Übungen mit Schlaufen rechnet `tied` ihn so aus, dass die Seile gleich lang bleiben |
 | `3d/guide3d.js` | die große Figur im geführten Workout: zerlegt jede Haltung in Richtungen und bewegt sie von einer Übung zur nächsten, über Liegen, Sitzen, Seitlage, Bauchlage, Vierfüßler- und Kniestand (`REST`) |
 | `3d/machines3d.js` | die Trainingsgeräte: Positionen der Figur und die Teile der Geräte (Sitz, Lehne, Hebel, Gewichtsblock) |
 | `3d/player3d.js` | Abspielen in den Übungskarten: Positionsknöpfe, Blickwinkel, Ziehen zum Drehen |
@@ -24,6 +25,7 @@ Für die App selbst ist dieser Ordner nicht nötig: Sie läuft allein aus `index
 | `check_joints.py` | Gelenkcheck aller 3D-Übungen, Bild für Bild |
 | `check_clearance.py` | misst bei Langhantel, Landmine, Kabelturm, Kurzhantel, Butterfly und den kleinen Hanteln für Pilates den Abstand von Stangen, Kabeln, Scheiben und Hanteln zum Körper (Exit-Code 1, wenn etwas darin steckt) |
 | `check_mat.py` | prüft die Pilates-Figuren: Nichts sinkt in die Matte, der Ball steckt nicht im Körper, der Ring liegt an Händen, Knien oder Knöcheln an |
+| `check_reformer.py` | prüft die Figuren auf dem Reformer: Der Körper steckt nicht in Schlitten, Box oder Schulterstützen, Hände und Füße bleiben an der Stange, die Seile behalten ihre Länge |
 | `check_smooth.py` | findet ruckelnde Stellen in einer Animation |
 | `test_machines.py` | prüft den Reiter Geräte: die fünf Abschnitte und den Filter, Gewichtseingabe in kg, Plan, Kalender, Statistik, Sicherung und die Breite der acht Reiter (Exit-Code 1 bei Fehlern) |
 | `test_pilates.py` | prüft den Reiter Pilates: Abschnitte und Filter, Hilfsmittel ab- und anwählen, Workout F in einem eigenen Plan, Gewichte in halben Kilogramm, Sicherung, Profile, Statistik |
@@ -68,7 +70,7 @@ Eine andere Adresse gibst du über `MYTRAINING_URL` an, einen anderen Browser ü
 
 ## So änderst du eine 3D-Figur
 
-1. Die Positionen in `tools/3d/exercises3d.js` anpassen, bei Maschinen in `tools/3d/machines3d.js`, bei Langhantel und Landmine in `tools/3d/barbell3d.js`, beim Kabelturm in `tools/3d/cable3d.js`, bei Kurzhanteln in `tools/3d/dumbbell3d.js`, bei Pilates in `tools/3d/pilates3d.js`. Eine neue Übung bekommt einen Eintrag `A3.<id>` mit derselben `id` wie in der Übungsliste `EX` in `index.html`. Die App zeigt dann automatisch die 3D-Figur statt der 2D-Figur.
+1. Die Positionen in `tools/3d/exercises3d.js` anpassen, bei Maschinen in `tools/3d/machines3d.js`, bei Langhantel und Landmine in `tools/3d/barbell3d.js`, beim Kabelturm in `tools/3d/cable3d.js`, bei Kurzhanteln in `tools/3d/dumbbell3d.js`, bei Pilates in `tools/3d/pilates3d.js` oder `tools/3d/reformer3d.js`. Eine neue Übung bekommt einen Eintrag `A3.<id>` mit derselben `id` wie in der Übungsliste `EX` in `index.html`. Die App zeigt dann automatisch die 3D-Figur statt der 2D-Figur.
 2. Mit `node tools/poses.js <id>` die Gelenkwinkel jeder Position ansehen.
 3. Mit `python3 tools/build3d.py` die Quellen in `index.html` einsetzen.
 4. Mit `python3 tools/check_joints.py` prüfen, ob alle Übungen innerhalb der Gelenkgrenzen bleiben. Bei einer Überschreitung endet das Programm mit einem Fehler. Mit `-v` zeigt es alle Messwerte.

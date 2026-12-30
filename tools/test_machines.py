@@ -47,7 +47,7 @@ async def main():
         check('Fünf Abschnitte in der richtigen Reihenfolge', list(grp) == ['geraet', 'kabel', 'kurzhantel', 'langhantel', 'landmine'] and grp == {'geraet': IDS, 'kabel': CABLE, 'kurzhantel': DB, 'langhantel': BAR, 'landmine': LM}, {k: len(v) for k, v in grp.items()})
         n = len(IDS + CABLE + DB + BAR + LM)
         dup = await pg.evaluate("(l => l.filter((x, i) => l.indexOf(x) !== i))(__KB.EX.map(e => e.id))")
-        check('Jede Kennung nur einmal, 139 Übungen', not dup and await pg.evaluate('__KB.EX.length') == 139, dup or '')
+        check('Jede Kennung nur einmal, 155 Übungen', not dup and await pg.evaluate('__KB.EX.length') == 155, dup or '')
         check('Zu jeder Übung gehört genau eine 3D-Figur', await pg.evaluate("__KB.EX.every(e => __P3D.A3[e.id]) && Object.keys(__P3D.A3).length === __KB.EX.length"))
         check('Alle mit 3D-Figur', await pg.locator('#machlist svg.f3').count() == n, n)
         check('Nicht in der Übungsliste', await pg.locator('#exlist [data-group=geraet], #exlist [data-group=langhantel], #exlist [data-group=landmine]').count() == 0)

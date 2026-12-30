@@ -680,6 +680,8 @@ main.tour-run{padding-bottom:75vh}
 
 /* guided workout: choosing */
 .card .gd-plan{margin:14px 0 4px}
+.xp-text .spr{margin:2px 0 8px;font-weight:600}
+.xp-text .spr .lab{font-weight:400;color:var(--iron-2)}
 .gcard .tbtn{min-height:44px;padding:0 20px}
 .gcard .g-last{margin:10px 0 0;font-size:14.5px;color:var(--iron-2)}
 .plyo-lede + .gcard{margin:18px 0 26px}
@@ -695,6 +697,7 @@ main.tour-run{padding-bottom:75vh}
 .g-seg input:checked + span{background:var(--iron);color:var(--paper)}
 .g-seg input:focus-visible + span{outline:3px solid var(--muscle);outline-offset:-4px;border-radius:999px}
 .g-len{margin-top:16px}
+.g-place{margin-top:14px;max-width:none}
 .g-note{margin:8px 0 0;font-size:14px;line-height:1.4;color:var(--iron-2)}
 .g-grp{border:0;padding:0;margin:18px 0 0;min-width:0}
 .g-grp legend{padding:0;font:600 14px/1.2 var(--text);color:var(--iron-2)}
@@ -800,6 +803,7 @@ main.tour-run{padding-bottom:75vh}
 .fig .m-cab{fill:#3A3F47}
 .fig .box3{fill:#D8C3A0;stroke:#B89F78;stroke-width:1;stroke-linejoin:round}
 .fig .box3s{fill:#C6AC82;stroke:#B89F78;stroke-width:1;stroke-linejoin:round}
+.fig .spring3{fill:none;stroke:#D9622B;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
 .fig .ball3{fill:#3E9BB5}
 .fig .ball3s{fill:#8CCBDC}
 .fig .ring3,.fig .ring3o,.fig .ring3p{fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -932,7 +936,7 @@ svg.fig.gfig{position:absolute;inset:0;width:100%;height:100%;overflow:visible;c
 <div class="tabpanel" id="tab-pilates" data-tab="pilates" hidden>
 <section class="wrap" id="pilates">
   <h2>Pilates</h2>
-  <p class="plyo-lede">Pilates kräftigt die Körpermitte und hält die Wirbelsäule beweglich: wenige Wiederholungen, dafür langsam und genau. Du findest hier <span id="pilMat">15</span> klassische Übungen auf der Matte und <span id="pilAid">16</span> mit Hilfsmitteln wie Redondo-Ball, Band oder Ring. Workout F im Plan macht aus den Mattenübungen eine Einheit von etwa 25 Minuten.</p>
+  <p class="plyo-lede">Pilates kräftigt die Körpermitte und hält die Wirbelsäule beweglich: wenige Wiederholungen, dafür langsam und genau. Du findest hier <span id="pilMat">15</span> klassische Übungen auf der Matte und <span id="pilAid">16</span> mit Hilfsmitteln wie Redondo-Ball, Band oder Ring und <span id="pilRf">16</span> auf dem Reformer. Workout F im Plan macht aus den Mattenübungen eine Einheit von etwa 25 Minuten.</p>
   <div class="pcard gcard" id="guideCard"></div>
   <div class="plyo-rules">
     <div><h3>Atmen</h3><p>Durch die Nase seitlich in die Rippen einatmen, durch den Mund ausatmen. Bei der Anstrengung atmest du aus. Halt die Luft nie an.</p></div>
@@ -1068,16 +1072,19 @@ const GROUPS = [
   {id:'piband', name:'Pilates mit Band', muscles:[]},
   {id:'piring', name:'Pilates mit Ring', muscles:[]},
   {id:'pihantel', name:'Pilates mit kleinen Hanteln', muscles:[]},
-  {id:'picuff', name:'Pilates mit Gewichtsmanschetten', muscles:[]}
+  {id:'picuff', name:'Pilates mit Gewichtsmanschetten', muscles:[]},
+  {id:'pireformer', name:'Pilates auf dem Reformer', muscles:[]}
 ];
 // The sections of the tab Pilates. All but the first need something small; what you don't own is switched off in Infos and then left out.
-const PIL = ['pilates', 'piball', 'piband', 'piring', 'pihantel', 'picuff'];
+const PIL = ['pilates', 'piball', 'piband', 'piring', 'pihantel', 'picuff', 'pireformer'];
 const AIDS = [
   {id:'piball', eq:'rball', name:'Redondo-Ball', chip:'Redondo-Ball'}, {id:'piband', eq:'pband', name:'Pilatesband', chip:'Band'}, {id:'piring', eq:'pring', name:'Pilates-Ring', chip:'Ring'},
-  {id:'pihantel', eq:'phantel', name:'Kleine Hanteln', chip:'Kleine Hanteln'}, {id:'picuff', eq:'pcuff', name:'Gewichtsmanschetten', chip:'Manschetten'}];
+  {id:'pihantel', eq:'phantel', name:'Kleine Hanteln', chip:'Kleine Hanteln'}, {id:'picuff', eq:'pcuff', name:'Gewichtsmanschetten', chip:'Manschetten'},
+  {id:'pireformer', eq:'reformer', name:'Reformer', chip:'Reformer'}];
 // the sections of the tab Geräte
 const GYM = ['geraet', 'kabel', 'kurzhantel', 'langhantel', 'landmine'];
 const GROUP_NOTE = {
+  pireformer:'Der Schlitten läuft auf Rollen und wird von Federn gehalten. Mehr Federn bedeuten mehr Widerstand, nur im Stütz und im Stand wird es mit weniger Federn schwerer. Die Angaben sind Richtwerte, weil Federn je nach Gerät verschieden stark sind. <strong>Vor dem Aufsteigen:</strong> Mindestens eine Feder ist eingehängt, die Fußstange sitzt fest, und du trägst rutschfeste Socken. Steig erst ab, wenn der Schlitten geschlossen ist. Am Anfang lernst du das Gerät am besten mit einer Trainerin kennen.',
   kabel:'Am Kabel zieht das Gewicht über den ganzen Weg gleichmäßig, und du stellst die Rolle für jede Übung auf eine andere Höhe. Die Gewichte sind von Turm zu Turm verschieden, vergleich deine Werte deshalb nur am selben Gerät.',
   kurzhantel:'Jede Seite arbeitet für sich, das gleicht Unterschiede aus und lässt den Schultern mehr Freiheit. Das Gewicht gilt pro Hantel. In der Figur werden die Hanteln mit dem Gewicht größer.',
   langhantel:'Die Grundübungen mit der freien Stange. Dein Gewicht zählt die Stange immer mit, sie wiegt meist 20 kg. Sichere die Scheiben mit Verschlüssen, und stell bei Kniebeuge und Bankdrücken die Sicherungsstangen im Rack ein.',
@@ -2490,7 +2497,103 @@ const EX = [
  cues:['Vierfüßlerstand, die Hände unter den Schultern, die Knie unter der Hüfte, die Manschette am Knöchel.',
    'Ausatmen und ein Bein nach hinten bis auf Hüfthöhe strecken.',
    'Kurz halten und das Knie langsam wieder unter die Hüfte ziehen.'],
- warn:'Nicht höher als die Hüfte, sonst knickt der untere Rücken ein. Das Becken bleibt gerade, als läge ein Glas Wasser darauf.'}
+ warn:'Nicht höher als die Hüfte, sonst knickt der untere Rücken ein. Das Becken bleibt gerade, als läge ein Glas Wasser darauf.'},
+{id:'pirffoot', name:'Footwork (Fußarbeit)', group:'pireformer', equip:'reformer', spring:'schwer, 3–4', focus:'Beine, Gesäß, Aufwärmen', bells:[], dose:'1–2 × 10',
+ prim:['quads','glutes'], sec:['hamstrings','calves','abs'],
+ cues:['Rückenlage, die Schultern an den Schulterstützen, die Fußballen hüftbreit auf der Fußstange. Das Becken liegt gerade.',
+   'Ausatmen und die Beine strecken, bis der Schlitten ganz hinausgefahren ist.',
+   'Einatmen und die Knie beugen. Den Schlitten dabei bremsen, er kommt leise an.'],
+ warn:'Knie und zweiter Zeh bleiben in einer Linie. Streck die Knie, ohne sie durchzudrücken. Üblich sind danach je zehn Wiederholungen auf den Fersen und mit den Fersen zusammen, die Zehen auseinander.'},
+{id:'pirfrun', name:'Running (Laufen auf der Stelle)', group:'pireformer', equip:'reformer', spring:'schwer, 3–4', focus:'Waden, Sprunggelenke, ruhiges Becken', bells:[], dose:'1–2 × 10 pro Seite',
+ prim:['calves'], sec:['quads','hamstrings','abs'],
+ cues:['Aus der Fußarbeit den Schlitten hinausschieben, bis beide Beine lang sind. Die Fußballen bleiben auf der Stange.',
+   'Eine Ferse unter die Stange senken und das andere Knie beugen.',
+   'Fließend wechseln, als würdest du auf der Stelle laufen.'],
+ warn:'Der Schlitten bleibt fast stehen und das Becken schaukelt nicht mit. Die Ferse sinkt nur so tief, wie es in der Wade angenehm zieht.'},
+{id:'pirfbridge', name:'Pelvic Lift (Brücke auf dem Reformer)', group:'pireformer', equip:'reformer', spring:'schwer, 3–4', focus:'Gesäß, Beinrückseite', bells:[], dose:'1–2 × 8–10',
+ prim:['glutes','hamstrings'], sec:['quads','abs','erectors'],
+ cues:['Rückenlage, die Füße hüftbreit auf der Fußstange, die Arme drücken neben dir in den Schlitten.',
+   'Ausatmen und das Becken Wirbel für Wirbel hochrollen.',
+   'Die Beine strecken und beugen, ohne dass das Becken sinkt. Am Ende Wirbel für Wirbel abrollen.'],
+ warn:'Leg eine hochgestellte Kopfstütze vorher flach. Das Gewicht liegt auf den Schulterblättern, nicht auf dem Nacken. Ist es zu schwer, lass den Schlitten stehen und roll nur hoch und ab.'},
+{id:'pirfhundred', name:'Hundred mit Schlaufen', group:'pireformer', equip:'reformer', spring:'mittel, 2', focus:'Bauch, Atmung', bells:[], dose:'1 × 100 Armschläge',
+ prim:['abs'], sec:['lats','triceps','quads'],
+ cues:['Rückenlage, die Schlaufen in den Händen. Die Arme neben den Körper strecken, Kopf und Schultern aufrollen, die Beine schräg nach oben.',
+   'Die Arme klein und kräftig gegen den Zug der Seile pumpen.',
+   'Fünf Schläge lang einatmen, fünf Schläge lang ausatmen, zehnmal.'],
+ warn:'Der untere Rücken bleibt liegen. Leichter wird es mit gebeugten Knien oder abgelegtem Kopf. Die Seile bleiben die ganze Zeit gespannt.'},
+{id:'pirffrog', name:'Frog (Frosch in den Fußschlaufen)', group:'pireformer', equip:'reformer', spring:'mittel, 2', focus:'Innenschenkel, Gesäß, ruhiges Becken', bells:[], dose:'1–2 × 10',
+ prim:['adductors','glutes'], sec:['quads','hamstrings','abs'],
+ cues:['Rückenlage, die Füße in den Schlaufen. Die Knie anziehen und nach außen öffnen, die Fersen berühren sich.',
+   'Ausatmen und die Beine schräg nach vorn strecken, bis sie geschlossen sind.',
+   'Einatmen und langsam zurückbeugen, du führst das Seil und nicht umgekehrt.'],
+ warn:'Halt die Seile fest, bis beide Füße sicher in den Schlaufen sind, auch beim Aussteigen. Das Kreuzbein bleibt schwer liegen: Hebt es ab, zieh die Knie weniger weit heran.'},
+{id:'pirfcircle', name:'Leg Circles in den Fußschlaufen', group:'pireformer', equip:'reformer', spring:'mittel, 2', focus:'Hüfte, Innenschenkel, ruhiges Becken', bells:[], dose:'1 × 6–8 pro Richtung',
+ prim:['adductors','hamstrings'], sec:['glutes','abs'],
+ cues:['Rückenlage, die Füße in den Schlaufen, beide Beine lang nach oben.',
+   'Die Beine öffnen, nach unten kreisen und zusammenführen.',
+   'Geschlossen über die Mitte wieder nach oben. Nach der Hälfte die Richtung wechseln.'],
+ warn:'Der Kreis ist nur so groß, wie das Becken still liegt. Zieht es hinten im Bein, beug die Knie leicht oder bleib mit den Beinen tiefer.'},
+{id:'pirfknee', name:'Knee Stretch (Schieben im Knien)', group:'pireformer', equip:'reformer', spring:'mittel, 2', focus:'Bauch, Hüfte, stabile Schultern', bells:[], dose:'1–2 × 10',
+ prim:['abs','glutes'], sec:['quads','delts','hamstrings'],
+ cues:['Auf dem Schlitten knien, die Füße an den Schulterstützen, die Hände auf der Fußstange. Der Rücken ist rund, das Becken schwebt knapp über den Fersen.',
+   'Ausatmen und den Schlitten mit den Beinen nach hinten schieben, bis die Oberschenkel senkrecht stehen.',
+   'Einatmen und den Schlitten aus dem Bauch heraus wieder heranziehen.'],
+ warn:'Oberkörper und Arme bewegen sich nicht, nur die Hüfte öffnet und schließt sich. Der Rücken bleibt rund, auch wenn der Schlitten draußen ist.'},
+{id:'pirfelephant', name:'Elephant (Elefant)', group:'pireformer', equip:'reformer', spring:'mittel, 2', focus:'Beinrückseite, Bauch, runder Rücken', bells:[], dose:'1–2 × 8–10',
+ prim:['abs','hamstrings'], sec:['delts','glutes','calves'],
+ cues:['Auf dem Schlitten stehen, die Fersen an den Schulterstützen, die Hände auf der Fußstange. Das Becken hochschieben, der Rücken ist rund.',
+   'Ausatmen und den Schlitten mit den Fersen nach hinten schieben.',
+   'Einatmen und ihn aus dem Bauch heraus wieder heranziehen.'],
+ warn:'Die Schultern bleiben an ihrem Platz und die Knie werden nicht durchgedrückt. Steig erst ab, wenn der Schlitten geschlossen ist.'},
+{id:'pirflong', name:'Long Stretch (Stütz auf dem Reformer)', group:'pireformer', equip:'reformer', spring:'mittel, 2', focus:'Ganzer Rumpf, Schultern', bells:[], dose:'1–2 × 5–8',
+ prim:['abs','delts'], sec:['chest','triceps','glutes','quads'],
+ cues:['Die Hände auf der Fußstange, die Fußballen an den Schulterstützen. In den Stütz gehen, der Körper bildet eine Linie.',
+   'Einatmen und den Schlitten mit langen Armen ein Stück nach hinten schieben.',
+   'Ausatmen und zurückziehen, bis die Schultern wieder über den Händen stehen.'],
+ warn:'Prüf vorher, ob die Fußstange fest eingerastet ist. Das Becken sinkt nicht ab. Weniger Federn machen die Übung hier schwerer; leichter wird sie auf den Knien.'},
+{id:'pirfhug', name:'Hug a Tree mit Seilen', group:'pireformer', equip:'reformer', spring:'leicht, 1', focus:'Brust, Schultern, aufrechte Haltung', bells:[], dose:'1–2 × 8–10',
+ prim:['chest'], sec:['delts','biceps','abs'],
+ cues:['Aufrecht auf dem Schlitten knien, der Blick geht zur Fußstange, die Füße an den Schulterstützen. Die Schlaufen in den Händen, die Arme weit und rund.',
+   'Ausatmen und die Arme vor der Brust schließen, als würdest du einen Baum umarmen.',
+   'Einatmen und langsam öffnen, die Hände bleiben im Blickfeld.'],
+ warn:'Die Seile ziehen nach hinten: Rippen und Becken bleiben übereinander. Fang mit einer leichten Feder an. Wackelt es, setz dich auf die Fersen.'},
+{id:'pirfchest', name:'Chest Expansion (Brust öffnen)', group:'pireformer', equip:'reformer', spring:'leicht, 1–2', focus:'Oberer Rücken, Haltung', bells:[], dose:'1–2 × 6–8',
+ prim:['lats','upperback'], sec:['triceps','delts','abs'],
+ cues:['Auf dem Schlitten knien, der Blick geht zu den Seilrollen. Die Arme lang nach vorn, die Seile gespannt.',
+   'Einatmen und die gestreckten Arme neben das Becken ziehen, die Brust wird weit.',
+   'Kurz halten, ausatmen und langsam wieder nach vorn.'],
+ warn:'Der Oberkörper bleibt senkrecht über den Knien und lehnt sich nicht zurück. Die Schultern bleiben tief, die Handgelenke gerade.'},
+{id:'pirfpull', name:'Pulling Straps (Seile ziehen in Bauchlage)', group:'pireformer', equip:'reformer', spring:'leicht, 1', focus:'Oberer Rücken, Schultern', bells:[], dose:'1–2 × 5–8',
+ prim:['upperback','lats'], sec:['erectors','triceps','delts'],
+ cues:['Die lange Box auf den Schlitten stellen und mit dem Bauch darauf legen, der Kopf zeigt zu den Seilrollen. Das Brustbein schließt mit der Kante ab.',
+   'Einatmen und die Seile eng am Körper bis zu den Hüften ziehen, die Brust hebt sich.',
+   'Ausatmen und langsam wieder nach vorn.'],
+ warn:'Der Bauch bleibt fest und der Nacken lang, der Blick geht schräg nach unten. Heb die Brust nur so weit, wie es im unteren Rücken angenehm ist.'},
+{id:'pirfscooter', name:'Scooter (Roller)', group:'pireformer', equip:'reformer', spring:'leicht bis mittel, 1', focus:'Gesäß, Standbein, Rumpf', bells:[], dose:'1–2 × 10 pro Seite',
+ prim:['glutes','quads'], sec:['hamstrings','abs','calves'],
+ cues:['Neben dem Reformer stehen, das Standbein leicht gebeugt, der andere Fuß an der Schulterstütze. Die Hände auf der Fußstange, der Rücken lang.',
+   'Ausatmen und den Schlitten mit dem Bein nach hinten schieben, bis es fast gestreckt ist.',
+   'Einatmen und langsam zurück. Nach allen Wiederholungen die Seite wechseln.'],
+ warn:'Oberkörper und Standbein bleiben ruhig, das Gewicht bleibt auf dem Standbein. Schieb aus dem Gesäß und nicht aus dem unteren Rücken.'},
+{id:'pirflunge', name:'Lunge am Reformer (Hüftbeuger dehnen)', group:'pireformer', equip:'reformer', spring:'leicht, 1', focus:'Dehnung vorn an der Hüfte', bells:[], dose:'1 × 4–5 pro Seite',
+ prim:['quads'], sec:['glutes','hamstrings'],
+ cues:['Ein Fuß steht neben der Fußstange am Boden, das andere Knie liegt auf dem Schlitten, der Fuß an der Schulterstütze. Die Hände auf der Stange.',
+   'Den Schlitten langsam nach hinten fahren lassen, das Becken sinkt nach vorn und unten.',
+   'Zwei bis drei Atemzüge bleiben, dann den Schlitten langsam heranholen.'],
+ warn:'Das vordere Knie bleibt über dem Fuß. Geh nur so weit, wie es angenehm zieht, und halt dich gut fest, bis der Schlitten wieder geschlossen ist.'},
+{id:'pirfsplits', name:'Side Splits (Beine öffnen im Stand)', group:'pireformer', equip:'reformer', spring:'leicht bis mittel, 1', focus:'Innenschenkel, Balance', bells:[], dose:'1–2 × 6–8 pro Seite',
+ prim:['adductors'], sec:['glutes','quads','abs'],
+ cues:['Die Fußstange herunterklappen. Zuerst mit einem Fuß auf die feste Plattform steigen, dann den anderen auf den Schlitten setzen.',
+   'Aufrichten, die Hände an die Hüften. Einatmen und die Beine langsam öffnen.',
+   'Ausatmen und den Schlitten mit den Innenschenkeln heranziehen.'],
+ warn:'Übe das am Anfang mit einer Trainerin oder jemandem, der dich sichert. Geh nur so weit, wie du den Schlitten sicher zurückholen kannst, und steig immer zuerst vom Schlitten ab.'},
+{id:'pirfmermaid', name:'Mermaid (Meerjungfrau)', group:'pireformer', equip:'reformer', spring:'mittel, 2', focus:'Seitliche Dehnung, Rippen, Schultern', bells:[], dose:'1 × 4–5 pro Seite',
+ prim:['obliques'], sec:['lats','delts'],
+ cues:['Seitlich auf dem Schlitten sitzen, die Beine angewinkelt, eine Hand auf der Fußstange, der andere Arm lang zur Seite.',
+   'Einatmen und den Schlitten hinausschieben, der freie Arm geht über den Kopf, die Seite wird lang.',
+   'Ausatmen und langsam zurück. Nach allen Wiederholungen andersherum hinsetzen.'],
+ warn:'Beide Beckenseiten bleiben schwer und die Brust dreht nicht ein. Die Schulter an der Stange bleibt weg vom Ohr.'}
 ];
 
 
@@ -2505,7 +2608,7 @@ const el = (tag, attrs = {}, parent) => {
 function kbIcon(w, size = 16){
   return `<svg width="${size}" height="${Math.round(size*1.08)}" viewBox="0 0 24 26" aria-hidden="true"><path d="M6.5 11 C5 5 8 2.2 12 2.2 C16 2.2 19 5 17.5 11" fill="none" stroke="#3A3F47" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="16" r="8.6" fill="${KBHEX[w]}"/><rect x="7" y="23" width="10" height="2.4" rx="1" fill="${KBHEX[w]}"/></svg>`;
 }
-const EQ = {mat:'Matte', band:'Band', box:'Kiste', plate:'Flache Erhöhung', bench:'Bank oder Stuhl', step:'Stufe', rball:'Redondo-Ball', pband:'Pilatesband', pring:'Pilates-Ring', phantel:'Kleine Hanteln', pcuff:'Gewichtsmanschetten'};
+const EQ = {mat:'Matte', band:'Band', box:'Kiste', plate:'Flache Erhöhung', bench:'Bank oder Stuhl', step:'Stufe', rball:'Redondo-Ball', pband:'Pilatesband', pring:'Pilates-Ring', phantel:'Kleine Hanteln', pcuff:'Gewichtsmanschetten', reformer:'Reformer'};
 function eqIcon(t, size = 16){
   if (t === 'mat') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="10" width="15" height="7" rx="1.5" fill="#9AA79E"/><circle cx="18" cy="13.5" r="5" fill="#7C897F"/><circle cx="18" cy="13.5" r="1.8" fill="#C3CCC5"/></svg>`;
   if (t === 'box') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v14H3z" fill="#D8C3A0"/><path d="M15 6l6-2v13l-6 3z" fill="#B89F78"/><path d="M3 6l6-2h12l-6 2z" fill="#E8D9BE"/></svg>`;
@@ -2516,6 +2619,7 @@ function eqIcon(t, size = 16){
   if (t === 'pring') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="#D9622B" stroke-width="2.6"/><path d="M3.4 8.8v6.4M20.6 8.8v6.4" stroke="#22262C" stroke-width="4" stroke-linecap="round"/></svg>`;
   if (t === 'phantel') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8" stroke="#D9622B" stroke-width="2.6" stroke-linecap="round"/><path d="M6 7.5v9M18 7.5v9" stroke="#5C646D" stroke-width="5" stroke-linecap="round"/></svg>`;
   if (t === 'pcuff') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="4" fill="#D9622B"/><path d="M8 7v10M14 7v10" stroke="#fff" stroke-opacity=".7" stroke-width="1.6"/><rect x="17" y="9.5" width="5" height="5" rx="1" fill="#22262C"/></svg>`;
+  if (t === 'reformer') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9v11M21 5.500l-2 9M21.500 20v-4" fill="none" stroke="#5C646D" stroke-width="2" stroke-linecap="round"/><rect x="1.500" y="14.800" width="21" height="2.600" rx="1" fill="#9AA39D"/><rect x="5" y="11.200" width="10" height="3.200" rx="1.200" fill="#7C95BF"/><path d="M15.500 13l1-1.400 1 2 1-2" fill="none" stroke="#D9622B" stroke-width="1.400"/></svg>`;
   if (t === 'plate') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12.5v3c0 2.2 4.5 4 10 4s10-1.8 10-4v-3z" fill="#4A515B"/><ellipse cx="12" cy="12.5" rx="10" ry="4" fill="#7A828D"/></svg>`;
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.5" ry="6" fill="none" stroke="#D9622B" stroke-width="3.2"/></svg>`;
 }
@@ -2807,8 +2911,9 @@ function normLimb(x){
   return Object.assign(base, {a:x.a.slice(), b:x.b ? x.b.slice() : [0,0]});
 }
 // llean: extra sideways bend of the upper body against the pelvis (lean tilts both)
-const SCAL = ['t', 'lean', 'llean', 'tw', 'ptw', 'roll', 'proll', 'h', 'hy', 'hl', 'bend'];
-const DEF = {t:0, lean:0, llean:0, tw:0, ptw:0, roll:0, proll:0, h:0, hy:0, hl:0, bend:0};
+// car: where the carriage of the reformer is
+const SCAL = ['t', 'lean', 'llean', 'tw', 'ptw', 'roll', 'proll', 'h', 'hy', 'hl', 'bend', 'car'];
+const DEF = {t:0, lean:0, llean:0, tw:0, ptw:0, roll:0, proll:0, h:0, hy:0, hl:0, bend:0, car:0};
 const torsoDir = (t, lean) => V.norm([Math.sin(t*D2R)*Math.cos(lean*D2R), -Math.cos(t*D2R)*Math.cos(lean*D2R), Math.sin(lean*D2R)]);
 const ortho = (v, d) => V.norm(V.sub(v, V.scale(d, V.dot(v, d))));
 
@@ -2871,7 +2976,7 @@ function joints3(P, state){
   let Ls = ortho(yaw([0, 0, 1], P.tw), dT); if (P.roll) Ls = rotAxis(Ls, dT, -P.roll*D2R);
   const B = {d:dT, Ls, Lp, Fw:V.norm(V.cross(Ls, dT)), Fp:V.norm(V.cross(Lp, dL))};
   const S0 = P.hip, S1 = V.add(S0, dL, LEN.lum), S2 = V.add(S1, dT, LEN.tho1), S3 = V.add(S2, dT, LEN.tho2);
-  const J = {B, hip:S0, spine:[S0, S1, S2, S3], sc:S3};
+  const J = {B, hip:S0, spine:[S0, S1, S2, S3], sc:S3, car:P.car};
   J.head = V.add(S3, V.norm(yaw(sdir(P.h, P.lean + P.llean + P.hl), P.tw*.5 + P.hy)), LEN.neck);
   J.noseDir = V.norm(yaw(sdir(P.h + 90, 0), P.tw*.6 + P.hy));
   for (const [s, side] of [['R', 1], ['L', -1]]){
@@ -3003,7 +3108,7 @@ class Fig3 {
     if (opts.walk) this.ticks = el('line', {x1:6, y1:191, x2:234, y2:191, class:'tick'}, g);
     this.shadow = el('ellipse', {cx:120, cy:187, rx:30, ry:3.2, class:'shadow'}, g);
     // pitch: the camera looks down at the floor by this many degrees (for exercises on the floor); then the floor is shown by the mat alone
-    this.pitch = opts.pitch || 0;
+    this.pitch = opts.pitch || 0; this.wide = opts.wide;
     if (!this.pitch) el('line', {x1:6, y1:188.2, x2:234, y2:188.2, class:'ground'}, g);
     this.layer = el('g', {}, g);
     this.items = []; this.it = {}; this.state = {};
@@ -3036,7 +3141,7 @@ class Fig3 {
     // fixed objects such as an anchor, a door frame or a padded bar: capsules between two 3D points;
     // with fade they turn see-through while they stand between you and the figure
     // box:[x0, x1, y0, y1, z0, z1] is a crate with shaded sides, disc:{c:[x, z], r, y0, y1} a flat plate on the floor
-    const build = it => { const p = it, grp = el('g', {class:'pr'}), ol = el('path', {class:p.bar ? 'p3-ol p3-olb' : 'p3-ol'}, grp), body = el('path', {class:p.cls || (p.box ? 'box3' : p.ball ? 'ball3' : p.disc ? 'pad3' : 'anchor')}, grp);
+    const build = it => { const p = it, grp = el('g', {class:p.keep ? 'base' : 'pr'}), ol = el('path', {class:p.bar ? 'p3-ol p3-olb' : 'p3-ol'}, grp), body = el('path', {class:p.cls || (p.box ? 'box3' : p.ball ? 'ball3' : p.disc ? 'pad3' : 'anchor')}, grp);
       Object.assign(it, {grp, ol, body, z:0}); if (p.box) it.side = el('path', {class:'box3s'}, grp);
       // prism: a convex outline [[x, y], …] seen from the side, w:[z0, z1] wide; its sides and its top get their own shade
       if (p.prism){ it.side = el('path', {class:(p.cls || 'm-fr') + ' m-side'}, grp); it.topf = el('path', {class:(p.cls || 'm-fr') + ' m-top'}, grp); }
@@ -3201,6 +3306,11 @@ class Fig3 {
         const {c:c3, u, v} = p.ring(J, load), pt = q => V.add(V.add(c3, u, Math.cos(q)), v, Math.sin(q)*p.half), arc = Array.from({length:19}, (_, i) => pr(pt(i/18*Math.PI))), d = 'M' + arc.map(f2).join('L');
         SA(p.body, 'd', d); SA(p.ol, 'd', d); SA(p.pads, 'd', [[0, .17], [Math.PI - .17, Math.PI]].map(([q0, q1]) => 'M' + [0, .5, 1].map(k => f2(pr(pt(lerp(q0, q1, k))))).join('L')).join('')); p.z = dp(pt(Math.PI/2)) + (p.dz || 0); continue;
       }
+      if (p.zig){
+        // a coil spring between two points: a zigzag line whose turns move apart when it is stretched
+        const a = at(p.zig[0]), b = at(p.zig[1]), n = 22, d = 'M' + Array.from({length:n + 1}, (_, i) => f2(pr(V.add(V.lerp(a, b, i/n), [0, 0, 1], i === 0 || i === n ? 0 : (i % 2 ? 2 : -2))))).join('L');
+        SA(p.body, 'd', d); p.z = dp(V.lerp(a, b, .5)) + (p.dz || 0); continue;
+      }
       if (p.cyl){
         const a = at(p.cyl[0]), b = at(p.cyl[1]), ax = V.norm(V.sub(b, a)), u = V.norm(V.cross(ax, Math.abs(ax[1]) < .9 ? [0, 1, 0] : [1, 0, 0])), v = V.cross(ax, u), face = dv(ax);
         const ring = (c3, r) => Array.from({length:24}, (_, i) => { const q = i/12*Math.PI; return pr(V.add(V.add(c3, u, r*Math.cos(q)), v, r*Math.sin(q))); });
@@ -3255,6 +3365,8 @@ class Fig3 {
       SA(p.body, 'd', dpath); SA(p.ol, 'd', p.bar ? edges(A, Bq, pR) : sides(A, Bq, pR, pR));
       p.z = (dp(a3) + dp(b3))/2 + (p.dz || 0); veil(p); if (p.bar) p.seg = [A, Bq, dp(a3), dp(b3), a3, b3];
     }
+    // zf: a part that says itself how near it is, for example a carriage that has to stay under everything that lies on it
+    for (const p of this.props) if (p.zf && p.grp) p.z = p.zf(J, dp);
     this.weave(J);
     for (const b of this.bands){
       const [A, Bq] = b.ends.slice(0, 2).map(e => typeof e === 'function' ? e(J) : typeof e === 'string' ? J[e] : e), a = pr(A), q = pr(Bq);
@@ -3270,10 +3382,11 @@ class Fig3 {
       const lo2 = Math.min(...xs2), hi2 = Math.max(...xs2);
       SA(this.mat, 'x', lo2.toFixed(1)); SA(this.mat, 'width', (hi2 - lo2).toFixed(1));
     }
-    const xs = ['hip', 'anR', 'anL', 'toR', 'toL', 'heR', 'heL', 'head'].map(k => pr(J[k])[0]);
+    // wide: [x0, x1, half width] of something big that throws the shadow instead of the body
+    const xs = this.wide ? [0, 1].flatMap(i => [-1, 1].map(k => pr([this.wide[i], 187, k*this.wide[2]])[0])) : ['hip', 'anR', 'anL', 'toR', 'toL', 'heR', 'heL', 'head'].map(k => pr(J[k])[0]);
     const lo = Math.min(...xs), hi = Math.max(...xs);
     SA(this.shadow, 'cx', ((lo + hi)/2).toFixed(1)); SA(this.shadow, 'rx', Math.max(26, (hi - lo)/2 + 8).toFixed(1));
-    if (this.pitch){ const sc0 = pr([J.hip[0], 187, J.hip[2]]); SA(this.shadow, 'cy', sc0[1].toFixed(1)); SA(this.shadow, 'ry', (3.2 + 30*sn).toFixed(1)); }
+    if (this.pitch){ const sc0 = pr(this.wide ? [120, 187, 0] : [J.hip[0], 187, J.hip[2]]); SA(this.shadow, 'cy', sc0[1].toFixed(1)); SA(this.shadow, 'ry', (3.2 + 30*sn).toFixed(1)); }
     const sorted = this.items.slice().sort((a, b) => a.z - b.z);
     const key = sorted.map(x => this.items.indexOf(x)).join(',');
     if (key !== this.order){ this.order = key; sorted.forEach(x => this.layer.appendChild(x.grp)); }
@@ -4702,8 +4815,153 @@ A3.picuffkick = {theta:25, mat:{x0:18, x1:220, w:32}, props:[cuff('R')], frames:
   {...QP, h:92, lR:{a:[266, 271], b:[0, 0], ft:230}, hold:.4, dur:1.2, label:'Das Bein nach hinten bis auf Hüfthöhe strecken, der Rücken bleibt gerade'}
 ]};
 
+/* ---------- Pilates reformer ---------- */
+// A frame with a carriage on rails. The top of the carriage is at y 150. The foot bar is on the right, the pulleys are on the left; with
+// flip the whole machine is turned round, for exercises that face the pulleys. `car` in a pose is the head end of the carriage: 72 with
+// the springs closed, smaller the further it is pushed out. Everything on the carriage is written relative to it.
+const RFT = 150, FBAR = [214, 122], PULL = [12, 126, 22], CLOSED = 72, ALLON = ['head', 'hip', 'shR', 'shL', 'knR', 'knL', 'anR', 'anL', 'toR', 'toL'];
+const reformer = ({flip = false, bar = true, box = false, on = ALLON, held = null} = {}) => {
+  const X = flip ? x => 240 - x : x => x, rect = (x0, x1, y0, y1) => [[X(x0), y0], [X(x1), y0], [X(x1), y1], [X(x0), y1]], P = (x, y, z) => [X(x), y, z];
+  // the carriage stays under everything that lies on it; the rail on your side is in front of it, the other one behind
+  const under = (J, dp) => Math.min(...on.map(k => dp(J[k]))) - 6, lay = k => ({zf:(J, dp) => under(J, dp) + k}), rail = (z, k = 0) => ({zf:(J, dp) => under(J, dp) + (dp([120, 160, z]) > dp([120, 160, 0]) ? .6 : -2) + k});
+  const parts = [];
+  for (const z of [28, -28]) parts.push(slab(rect(5, 235, 160, 167), [z - 2.5, z + 2.5], 'm-fr', rail(z)), rod(P(18, 168, z), P(18, 186, z), 2.6, 'm-st', rail(z, -.2)), rod(P(222, 168, z), P(222, 186, z), 2.6, 'm-st', rail(z, -.2)),
+    rod(P(12, 160, z*.8), P(12, 126, z*.8), 2, 'm-fr', rail(z, .1)), rod(P(12, 126, z*.8 - 2.5), P(12, 126, z*.8 + 2.5), 3.6, 'm-st', rail(z, .2)));
+  parts.push(slab(rect(5, 11, 158, 166), 25, 'm-fr', lay(-1.6)), slab(rect(203, 235, 151, 158), 30, 'm-fr', lay(-.1)));
+  for (const z of [-15, -5, 5, 15]) parts.push({zig:[J => P(J.car + 95, 161, z), P(203, 161, z)], cls:'spring3', ...lay(-1)});
+  parts.push(slab(J => rect(J.car, J.car + 96, RFT, 158), 25, 'm-pa', lay(0)));
+  for (const k of [1, -1]) parts.push(slab(J => rect(J.car + 17, J.car + 24, 135, RFT), k > 0 ? [9, 24] : [-24, -9], 'm-st', {zf:(J, dp) => Math.max(under(J, dp) + 1, dp([X(J.car + 20), 142, 16.5*k]))}));
+  if (box) parts.push(slab(J => rect(J.car + 26, J.car + 96, 122, RFT), 18, 'm-pa', {...lay(.4), hold:0}));
+  if (bar) parts.push(...[28, -28].map(z => rod(P(207, 158, z), P(...FBAR, z), 2.4, 'm-st')), ...bars(5, () => P(...FBAR, -28), () => P(...FBAR, 28), {r:2.6, cls:'m-st'}));
+  // ropes: from the shoulder rest over the pulley to the hand or foot; without a loop in use they rest on the shoulder rest
+  for (const [s, k] of [['R', 1], ['L', -1]]){ const w = PULL[2]*k;
+    parts.push(rod(P(12, 126, w), J => P(J.car + 18, 141, 15*k), .8, 'm-cab', {zf:(J, dp) => dp([X(40), 134, w])}));
+    if (held === 'hand') parts.push(rod(P(12, 126, w), J => J['ha' + s], .8, 'm-cab', {hold:1}), rod(J => V.add(J['ha' + s], [0, 0, 1], -4), J => V.add(J['ha' + s], [0, 0, 1], 4), 2.3, 'm-mv', {hold:1}));
+    if (held === 'foot') parts.push(rod(P(12, 126, w), J => V.lerp(J['an' + s], J['to' + s], .45), .8, 'm-cab', {hold:1}), rod(J => V.lerp(J['an' + s], J['to' + s], .32), J => V.lerp(J['an' + s], J['to' + s], .58), 4.4, 'm-mv', {over:'sh' + s, hold:1})); }
+  // the machine stays in the picture while the figure moves on, only what is held in the hands comes and goes
+  return parts.map(p => p.hold ? p : {...p, keep:true});
+};
+// with the hands or feet in the loops the rope decides where the carriage is: what the hand pulls out has to come from the carriage
+const ropeAt = (f, k, flip) => { const J = joints3(makePose(f), null), X = flip ? x => 240 - x : x => x, p = [X(12), 126, PULL[2]], h = [J[k + 'R'], J[k + 'L']].map(q => V.len(V.sub([q[0], q[1], Math.abs(q[2])], p))); return f.car - 12 + (h[0] + h[1])/2; };
+const tied = (make, len, k = 'ha', flip = false) => { let a = 6, b = CLOSED; for (let i = 0; i < 30; i++){ const m = (a + b)/2; if (ropeAt(make(m), k, flip) > len) b = m; else a = m; } return make((a + b)/2); };
+
+// lying: the shoulders touch the shoulder rests
+const lie = (car, o = {}) => ({car, hip:[car + 85, 140.5, 0], t:270, h:272, bells:[], ...o});
+// the ball of the foot on the bar; a: direction of the foot, 0 = toes straight up
+const onBar = (a, s, z = 9) => { const f = sdir(a), n = sdir(a + 90); return {ik:[FBAR[0] - 12*f[0] - 5.2*n[0], FBAR[1] - 12*f[1] - 5.2*n[1], z*s], k:[0, -1, .12*s], ft:a}; };
+const feetOn = (a, z = 9) => ({lR:onBar(a, 1, z), lL:onBar(a, -1, z)}), along = {aR:{a:[94, 94], b:[7, 7]}, aL:{a:[94, 94], b:[7, 7]}};
+const RF = {pitch:17, theta:28, wide:[8, 232, 28]};
+A3.pirffoot = {...RF, props:reformer(), note:'Dreh auf „Seite“: Dann siehst du, wie weit der Schlitten fährt.', frames:[
+  {...lie(72), ...feetOn(20), ...along, hold:.3, dur:1.2, label:'Rückenlage, die Fußballen auf der Stange, die Knie gebeugt'},
+  {...lie(35.5), ...feetOn(20), ...along, hold:.35, dur:1.4, label:'Die Beine strecken und den Schlitten hinausschieben, langsam zurück'}
+]};
+A3.pirfrun = {...RF, props:reformer(), note:'Der Schlitten bleibt fast stehen, nur die Fersen wechseln sich ab.', frames:[
+  {...lie(38), lR:onBar(3, 1), lL:onBar(52, -1), ...along, hold:.2, dur:.55, label:'Eine Ferse tief unter die Stange senken, das andere Knie beugen'},
+  {...lie(34), lR:onBar(27, 1), lL:onBar(27, -1), ...along, hold:0, dur:.45, label:'Beide Beine lang, auf den Fußballen'},
+  {...lie(38), lR:onBar(52, 1), lL:onBar(3, -1), ...along, hold:.2, dur:.55, label:'Fließend wechseln, das Becken bleibt ruhig'},
+  {...lie(34), lR:onBar(27, 1), lL:onBar(27, -1), ...along, hold:0, dur:.45, label:'Beide Beine lang, auf den Fußballen'}
+]};
+// the shoulders stay where they are on the carriage, the pelvis is rolled up in front of them
+const rolled = (car, t, bend = 0) => { const lo = sdir(t - bend/2), up = sdir(t + bend/2), sc = [car + 31, 140.5, 0]; return {car, hip:V.sub(V.sub(sc, V.scale(up, LEN.tho1 + LEN.tho2)), V.scale(lo, LEN.lum)), t, bend, h:273, bells:[]}; };
+const pressArm = {aR:{a:[104, 98], b:[8, 6]}, aL:{a:[104, 98], b:[8, 6]}};
+A3.pirfbridge = {...RF, props:reformer(), pingpong:true, note:'Dreh auf „Seite“: Das Becken bleibt auf einer Höhe, während der Schlitten fährt.', frames:[
+  {...lie(70), ...feetOn(22, 10), ...along, hold:.3, dur:.9, label:'Rückenlage, die Füße auf der Stange'},
+  {...rolled(68, 248, 6), ...feetOn(24, 10), ...pressArm, hold:.3, dur:1, label:'Das Becken Wirbel für Wirbel hochrollen'},
+  {...rolled(43, 253, 2), ...feetOn(18, 10), ...pressArm, hold:.35, dur:1, label:'Die Beine strecken, das Becken bleibt oben, dann zurück'}
+]};
+const HLEN = ropeAt({...lie(70), ...legsAt(6), ...armsAt(4, 6)}, 'ha'), hundredAt = a => tied(car => ({...lie(car), ...curl(270, 312), h:336, ...legsAt(52), ...armsAt(a, 5)}), HLEN);
+A3.pirfhundred = {...RF, props:reformer({held:'hand'}), angles:true, note:'Die Schlaufen ziehen die Arme nach oben, du hältst dagegen.', frames:[
+  {...hundredAt(99), hold:0, dur:.32, label:'Kopf und Schultern aufgerollt, die Beine lang: Die Arme pumpen gegen den Zug der Seile'},
+  {...hundredAt(88), hold:0, dur:.32, label:'Fünf Schläge lang einatmen, fünf Schläge lang ausatmen'}
+]};
+// feet in the loops
+const strapFeet = (car, dx, dy, z, k, fa) => ({lR:{ik:[car + 85 + dx, 140.5 + dy, z], k:[k[0], k[1], k[2]], fa}, lL:{ik:[car + 85 + dx, 140.5 + dy, -z], k:[k[0], k[1], -k[2]], fa}});
+const frogIn = car => ({...lie(car), ...strapFeet(car, 25, -36, 5, [-.1, -.25, 1], 6), ...along}), FLEN = ropeAt(frogIn(66), 'an');
+A3.pirffrog = {...RF, theta:40, pingpong:true, props:reformer({held:'foot'}), note:'Von schräg oder vorn siehst du, wie sich die Knie öffnen und schließen.', frames:[
+  {...tied(frogIn, FLEN, 'an'), hold:.3, dur:.7, label:'Die Füße in den Schlaufen, die Fersen zusammen, die Knie offen wie ein Frosch'},
+  {...tied(car => ({...lie(car), ...strapFeet(car, 44, -48, 4, [-.1, -.35, 1], 12), ...along}), FLEN, 'an'), hold:0, dur:.7, label:'Aus der Hüfte strecken, die Fersen bleiben zusammen'},
+  {...tied(car => ({...lie(car), ...strapFeet(car, 60.5, -60.5, 3, [-.1, -.6, .8], 18), ...along}), FLEN, 'an'), hold:.35, dur:.8, label:'Die Beine schräg nach vorn strecken und schließen, langsam zurück'}
+]};
+const circ = (a, b) => tied(car => ({...lie(car), ...bothL({a:[a - 2, a + 2], b:[b, b], fa:20}), ...along}), FLEN + 14, 'an');
+A3.pirfcircle = {...RF, theta:45, pitch:22, props:reformer({held:'foot'}), note:'Diese Figur ist etwas mehr von oben gezeigt, damit du die Kreise siehst.', frames:[
+  {...circ(12, 2), hold:.15, dur:.6, label:'Beide Beine lang nach oben, die Füße in den Schlaufen'},
+  {...circ(28, 24), hold:0, dur:.6, label:'Die Beine öffnen und nach unten kreisen'},
+  {...circ(50, 8), hold:0, dur:.6, label:'Unten zusammenführen, das Becken bleibt schwer liegen'},
+  {...circ(34, 1), hold:0, dur:.6, label:'Geschlossen über die Mitte wieder nach oben'}
+]};
+// kneeling: facing the pulleys (the machine is turned round) or the foot bar
+const knB = (car, o) => ({car, hip:[240 - car - 48, 100.5, 0], t:0, h:0, ...kneel(180), bells:[], ...o}), knA = (car, o) => ({car, hip:[car + 72, 100.5, 0], t:0, h:0, ...kneel(180), bells:[], ...o});
+const CLEN = ropeAt(knB(66, armsAt(112, 3)), 'ha', true), chestAt = (a, b = 4) => tied(car => knB(car, armsAt(a, b)), CLEN, 'ha', true);
+A3.pirfchest = {...RF, theta:30, pingpong:true, props:reformer({flip:true, held:'hand'}), angles:true, note:'Hier schaust du zu den Seilrollen. Dreh auf „Seite“: Dann siehst du, wie der Schlitten den Armen folgt.', frames:[
+  {...chestAt(112, 3), hold:.3, dur:.7, label:'Aufrecht knien mit Blick zu den Seilen, die Arme lang nach vorn'},
+  {...chestAt(156, 5), hold:0, dur:.7, label:'Die gestreckten Arme nach unten und hinten ziehen'},
+  {...chestAt(196, 4), hold:.5, dur:.8, label:'Die Hände neben dem Becken, die Brust wird weit, dann langsam nach vorn'}
+]};
+const GLEN = ropeAt(knA(70, armsAt(86, 74, 88, 56)), 'ha');
+A3.pirfhug = {...RF, theta:52, props:reformer({held:'hand'}), angles:true, note:'Hier schaust du zur Fußstange, die Seile kommen von hinten.', frames:[
+  {...tied(car => knA(car, armsAt(86, 74, 88, 56)), GLEN), hold:.3, dur:1.2, label:'Aufrecht knien, die Schlaufen in den Händen, die Arme weit und rund'},
+  {...tied(car => knA(car, armsAt(86, 24, 88, -22)), GLEN), hold:.35, dur:1.4, label:'Die Arme vor der Brust schließen, als würdest du einen Baum umarmen'}
+]};
+// hands on the foot bar, shoulder width
+const grip = (z = 17, k = [-.3, 1, .4]) => ({aR:{ik:[FBAR[0] - 2, FBAR[1] - 4.5, z], k}, aL:{ik:[FBAR[0] - 2, FBAR[1] - 4.5, -z], k:[k[0], k[1], -k[2]]}});
+const kneeLegs = (car, hip) => { const kn = [car + 74, 144.1], an = [car + 32.4, 138], d1 = V.norm([kn[0] - hip[0], kn[1] - hip[1], 0]), d2 = V.norm([an[0] - kn[0], an[1] - kn[1], 0]); return bothL({D1:d1, D2:d2, ft:196, fs:.7}); };
+const kst = (car, dx, low, up, h) => { const kn = [car + 74, 144.1], hip = [kn[0] + dx, kn[1] - Math.sqrt(LEN.th*LEN.th - dx*dx), 0]; return {car, hip, ...curl(low, up), h, ...kneeLegs(car, hip), ...grip(), bells:[]}; };
+A3.pirfknee = {...RF, props:reformer(), note:'Dreh auf „Seite“: Oberkörper und Arme bleiben still, nur die Hüfte öffnet sich.', frames:[
+  {...kst(70, -33, 34, 84, 112), hold:.25, dur:.8, label:'Knien, die Hände auf der Stange, der Rücken rund, die Füße an den Schulterstützen'},
+  {...kst(47, -5, 32, 80, 108), hold:.3, dur:.9, label:'Den Schlitten mit den Beinen nach hinten schieben, der Rücken bleibt rund'}
+]};
+// standing on the carriage: heels at the shoulder rests, straight legs, the hips high
+const eleph = (car, hx, hy, low, up, h) => ({car, hip:[car + hx, hy, 0], ...curl(low, up), h, ...bothL({ik:[car + 33, 145.6, 9], k:[1, 0, 0], ft:97}), ...grip(16, [-.2, 1, .3]), bells:[]});
+A3.pirfelephant = {...RF, props:reformer(), note:'Dreh auf „Seite“: Die Schultern bleiben über den Händen fast an einem Fleck, die Beine schieben.', frames:[
+  {...eleph(72, 55, 61.5, 74, 140, 166), hold:.3, dur:1, label:'Auf dem Schlitten stehen, die Fersen an den Schulterstützen, das Becken hoch, der Rücken rund'},
+  {...eleph(47, 60, 63.2, 78, 126, 152), hold:.35, dur:1.2, label:'Mit den Beinen nach hinten schieben, mit dem Bauch zurückziehen'}
+]};
+// plank between foot bar and shoulder rests: d is how far the shoulders are behind the hands
+const longS = (car, sx, sy) => { const sc = [sx, sy, 0], an = [car + 36, 137, 0], u = V.norm(V.sub(sc, an)), t = Math.atan2(u[0], -u[1])/D2R, hip = V.sub(sc, V.scale(u, 54)), a = 180 + t; return {car, hip, t, h:t + 6, ...bothL({a:[a, a], b:[1, 1], ft:141}), ...grip(18, [-1, .2, .3]), bells:[]}; };
+const longAt = (car, sx) => { const x = car + 36, sy = 137 - Math.sqrt(Math.max(0, 141*141 - (sx - x)*(sx - x))); return longS(car, sx, sy); };
+A3.pirflong = {...RF, props:reformer(), note:'Der ganze Körper bewegt sich als eine Linie, nur der Schulterwinkel ändert sich.', frames:[
+  {...longAt(58, 205), hold:.35, dur:1.1, label:'Stütz auf der Fußstange, die Füße an den Schulterstützen, eine Linie von Kopf bis Ferse'},
+  {...longAt(38, 187), hold:.35, dur:1.2, label:'Den Schlitten mit den Armen nach hinten schieben und wieder über die Hände kommen'}
+]};
+// beside the machine: the right foot on the floor, the left one on the carriage
+const beside = {on:['knL', 'anL', 'toL', 'heL']}, floorR = x => ({ik:[x, G, 43], k:[1, 0, .05], ft:FT, fy:0}), gripS = (k = [-.3, 1, .3]) => ({aR:{ik:[FBAR[0] - 2, FBAR[1] - 4.5, 27], k}, aL:{ik:[FBAR[0] - 2, FBAR[1] - 4.5, -1], k:[k[0], k[1], -k[2]]}});
+const scoot = (car, x, y, t) => ({car, hip:[x, y, 31], t, h:t + 8, lR:floorR(157), lL:{ik:[car + 33, 135.8, 17], k:[1, .7, -.1], ft:155}, ...gripS(), bells:[]});
+A3.pirfscooter = {...RF, theta:30, props:reformer(beside), note:'Das Standbein und der Oberkörper bleiben still, nur das Bein auf dem Schlitten arbeitet.', frames:[
+  {...scoot(70, 146, 102.5, 55), hold:.3, dur:.9, label:'Ein Fuß am Boden, der andere an der Schulterstütze, der Rücken lang'},
+  {...scoot(41, 146, 102.5, 55), hold:.35, dur:1.1, label:'Den Schlitten mit dem Bein nach hinten schieben und langsam zurückholen'}
+]};
+const lung = (car, x, y, t, kx) => { const kn = [kx, 144.1, 19], an = [car + 32.5, 140, 18], hp = [x, y, 23]; return {car, hip:[x, y, 31], t, h:t - 8, lR:floorR(178), lL:{D1:V.norm(V.sub(kn, hp)), D2:V.norm(V.sub(an, kn)), ft:212, fs:.6}, ...gripS([-.6, 1, .3]), bells:[]}; };
+A3.pirflunge = {...RF, theta:30, props:reformer(beside), note:'Du spürst die Dehnung vorn an der Hüfte des hinteren Beins.', frames:[
+  {...lung(62, 150, 102, 53, 137.5), hold:.4, dur:1.4, label:'Ein Fuß neben dem Reformer, das andere Knie auf dem Schlitten, die Hände auf der Stange'},
+  {...lung(33, 141, 122, 39, 107.5), hold:.8, dur:1.5, label:'Das Becken sinkt nach vorn und unten, der Schlitten fährt zurück'}
+]};
+// sitting sideways: chest to the viewer, the left hand on the foot bar
+// the head turns with the shoulders by half, hy adds the rest; hl then tilts it to the foot bar
+const SIDEW = {tw:90, ptw:90}, toV = (a, b) => V.norm(V.sub(b, a));
+const merm = (car, t, bend, hx, arm, hl = 0) => { const hip = [car + hx, 140, 0], hR = V.add(hip, [-1, 0, 0], 8), hL = V.add(hip, [1, 0, 0], 8), kR = [hip[0] - 34, 144, 34], kL = [hip[0] + 22, 144, 38];
+  return {car, hip, ...SIDEW, t, bend, h:0, hl:-(t + bend*.6) + hl, hy:36, lR:{D1:toV(hR, kR), D2:V.norm([-.35, 0, -1]), fa:35, fs:.8}, lL:{D1:toV(hL, kL), D2:V.norm([-1, 0, -.12]), fa:35, fs:.8}, aL:{ik:[FBAR[0] - 2, FBAR[1] - 4.5, 4], k:[.3, 1, .6]}, aR:arm, bells:[]}; };
+A3.pirfmermaid = {...RF, theta:12, props:reformer(), note:'Auf dieser Seite schaut dich die Figur an. Danach setzt du dich andersherum hin.', frames:[
+  {...merm(68, 2, 2, 78, {D1:V.norm([-.93, .3, .15]), D2:V.norm([-.95, .22, .2])}), hold:.35, dur:1.3, label:'Seitlich sitzen, eine Hand auf der Stange, der andere Arm lang zur Seite'},
+  {...merm(40, 16, 34, 78, {D1:V.norm([-.1, -1, .15]), D2:V.norm([.78, -.62, .12])}), hold:.6, dur:1.5, label:'Den Schlitten hinausschieben, den freien Arm über den Kopf führen und die Seite lang machen'}
+]};
+// one foot on the platform, the other on the carriage, without the foot bar
+const splitS = (car) => { const a = [car + 84, 145.6, 0], b = [213, 145.6, 0], w = 85.6, hl = Math.hypot((b[0] - a[0])/2 - 8, 0), y = 145.6 - Math.sqrt(w*w - hl*hl), m = (a[0] + b[0])/2; return {car, hip:[m, y, 0], ...SIDEW, t:0, h:0, hy:36, lR:{ik:a, k:[-.1, 0, 1], ft:FT, fy:90}, lL:{ik:b, k:[.1, 0, 1], ft:FT, fy:-90}, aR:{ik:[m - 17, y - 9, 2], k:[-1, .1, -.35]}, aL:{ik:[m + 17, y - 9, 2], k:[1, .1, -.35]}, bells:[]}; };
+A3.pirfsplits = {...RF, theta:15, props:reformer({bar:false, on:['anR', 'toR', 'heR']}), note:'Die Fußstange ist abgesenkt und hier nicht gezeichnet. Dreh die Figur, um sie von vorn zu sehen.', frames:[
+  {...splitS(68), hold:.35, dur:1.2, label:'Ein Fuß auf der festen Plattform, der andere auf dem Schlitten, die Hände an den Hüften'},
+  {...splitS(36), hold:.4, dur:1.5, label:'Beide Beine öffnen, dann mit den Innenschenkeln langsam zurückziehen'}
+]};
+// face down on the long box, head to the pulleys
+const pullB = (car, low, up, h, arm) => ({car, hip:[240 - car - 78, 111.5, 0], ...curl(low, up), h, ...bothL({a:[270, 270], b:[3, 3], ft:229, fs:.8}), ...arm, bells:[]});
+const PLEN = ropeAt(pullB(66, 90, 88, 86, armsAt(118, 8)), 'ha', true), pullAt = (low, up, h, a, b) => tied(car => pullB(car, low, up, h, armsAt(a, b)), PLEN, 'ha', true);
+A3.pirfpull = {...RF, pingpong:true, props:reformer({flip:true, box:true, held:'hand'}), angles:true, note:'Hier liegst du auf der Box und schaust zu den Seilrollen.', frames:[
+  {...pullAt(90, 88, 86, 118, 8), hold:.35, dur:.6, label:'Bauchlage auf der Box, die Hände an den Seilen, die Arme lang nach vorn unten'},
+  {...pullAt(89, 80, 77, 170, 17), hold:0, dur:.6, label:'Die Arme an den Seiten der Box vorbei nach hinten ziehen'},
+  {...pullAt(87, 72, 68, 220, 13), hold:0, dur:.6, label:'Weiter eng am Körper, die Brust hebt sich'},
+  {...pullAt(86, 66, 62, 258, 6), hold:.5, dur:.7, label:'Die Hände an den Hüften, der Nacken bleibt lang, dann langsam zurück'}
+]};
+
 // the picture starts just above the highest point the figure reaches, from whatever side you look at it
-for (const id in A3) if (/^pi(hundred|rollup|circle|rolling|sls|dls|criss|spine|saw|swan|bridge|sidekick|teaser|swim|legpull|ball|band|ring|hug|arcs|serve|cuff)/.test(id)){
+for (const id in A3) if (/^pi(?!stol)/.test(id)){
   const def = A3[id], ph = (def.pitch || 0)*D2R, cp = Math.cos(ph), sn = Math.sin(ph); let hi = 60;
   for (const f of def.proc ? def.proc.steps.map(def.proc.pose) : prepare(def).frames){ const J = joints3(f, null); for (const k of ['head', 'knR', 'knL', 'toR', 'toL', 'fiR', 'fiL', 'elR', 'elL', 'shR', 'shL']) if (J[k]) hi = Math.min(hi, 188 - 70*sn + (J[k][1] - 188)*cp - Math.hypot(J[k][0] - 120, J[k][2])*sn - (k === 'head' ? 14 : 8)); }
   def.top = Math.max(-42, Math.floor(hi) - 6);
@@ -4732,7 +4990,7 @@ const arc = (a, b, u, via) => { const d = clamp(V.dot(a, b), -1, 1);
 const into = (M, v) => M.map(a => V.dot(a, v)), out = (M, v) => V.add(V.add(V.scale(M[0], v[0]), M[1], v[1]), M[2], v[2]);
 const SIDES = ['R', 'L'], JOINTS = ['head', 'sc', 'hip', ...['sh', 'el', 'ha', 'fi', 'hp', 'kn', 'an', 'to', 'he'].flatMap(k => SIDES.map(s => k + s))];
 // the same joints seen in another way: map(point) for places, dir(vector) for directions
-const mapJ = (J, map, dir) => { const o = {spine:J.spine.map(map), noseDir:dir(J.noseDir), B:{}}; for (const k of JOINTS) o[k] = map(J[k]); for (const k in J.B) o.B[k] = dir(J.B[k]); return o; };
+const mapJ = (J, map, dir) => { const o = {spine:J.spine.map(map), noseDir:dir(J.noseDir), B:{}, car:J.car}; for (const k of JOINTS) o[k] = map(J[k]); for (const k in J.B) o.B[k] = dir(J.B[k]); return o; };
 const mirrorJ = J => mapJ(J, p => [p[0], p[1], -p[2]], v => [v[0], v[1], -v[2]]);                      // the other side of the body works
 const turnJ = J => mapJ(J, p => [240 - p[0], p[1], -p[2]], v => [-v[0], v[1], -v[2]]);                  // half a turn on the floor
 // a mirrored figure calls its left arm "R"; for moving on the names are put right again
@@ -4741,7 +4999,7 @@ const RADJ = {head:11, kn:5.9, an:3.9, to:2.6, he:3.8}, ARMR = {el:4.2, ha:3.2, 
 const lowest = (J, trunk) => { let m = -1e9; for (const k of trunk ? ['head'] : JOINTS){ const r = RADJ[k] ?? RADJ[k.slice(0, -1)]; if (r) m = Math.max(m, J[k][1] + r); } [9.5, 8.5, 9.5, 9].forEach((r, i) => m = Math.max(m, J.spine[i][1] + r)); return m; };
 function rigOf(J){
   const dir = (a, b) => V.norm(V.sub(b, a)), Mp = [J.B.Lp, dir(J.spine[0], J.spine[1]), J.B.Fp], Mt = [J.B.Ls, dir(J.spine[1], J.spine[2]), J.B.Fw];
-  const r = {hip:J.hip, qp:Q4.of(Mp), qt:Q4.of(Mt), hd:into(Mt, dir(J.sc, J.head)), nd:into(Mt, J.noseDir), low:lowest(J), lowT:lowest(J, true)}; for (const k in ARMR) for (const s of SIDES) r['y' + k + s] = J[k + s][1];
+  const r = {car:J.car, hip:J.hip, qp:Q4.of(Mp), qt:Q4.of(Mt), hd:into(Mt, dir(J.sc, J.head)), nd:into(Mt, J.noseDir), low:lowest(J), lowT:lowest(J, true)}; for (const k in ARMR) for (const s of SIDES) r['y' + k + s] = J[k + s][1];
   for (const s of SIDES){
     r['a' + s] = {o:into(Mt, V.sub(J['sh' + s], J.sc)), u:into(Mt, dir(J['sh' + s], J['el' + s])), f:into(Mt, dir(J['el' + s], J['ha' + s])), lu:V.len(V.sub(J['el' + s], J['sh' + s])), lf:V.len(V.sub(J['ha' + s], J['el' + s]))};
     r['l' + s] = {u:into(Mp, dir(J['hp' + s], J['kn' + s])), f:into(Mp, dir(J['kn' + s], J['an' + s])), t:into(Mp, dir(J['an' + s], J['to' + s])), lt:V.len(V.sub(J['to' + s], J['an' + s])), lu:V.len(V.sub(J['kn' + s], J['hp' + s])), lf:V.len(V.sub(J['an' + s], J['kn' + s]))};
@@ -4750,7 +5008,7 @@ function rigOf(J){
 }
 function mixRig(a, b, u){
   const Mp = Q4.axes(Q4.mix(a.qp, b.qp, u)), Mt = Q4.axes(Q4.mix(a.qt, b.qt, u)), hip = V.lerp(a.hip, b.hip, u), dL = Mp[1], dT = Mt[1], FWD = [0, 0, 1], num = (k, m) => lerp(a[k][m], b[k][m], u);
-  const J = {hip, spine:[hip], B:{d:dT, Ls:Mt[0], Lp:Mp[0], Fw:Mt[2], Fp:Mp[2]}}, S = J.spine; S.push(V.add(hip, dL, LEN.lum)); S.push(V.add(S[1], dT, LEN.tho1)); S.push(V.add(S[2], dT, LEN.tho2)); J.sc = S[3];
+  const J = {car:lerp(a.car, b.car, u), hip, spine:[hip], B:{d:dT, Ls:Mt[0], Lp:Mp[0], Fw:Mt[2], Fp:Mp[2]}}, S = J.spine; S.push(V.add(hip, dL, LEN.lum)); S.push(V.add(S[1], dT, LEN.tho1)); S.push(V.add(S[2], dT, LEN.tho2)); J.sc = S[3];
   J.head = V.add(J.sc, out(Mt, arc(a.hd, b.hd, u, FWD)), LEN.neck); J.noseDir = out(Mt, arc(a.nd, b.nd, u, [0, 1, 0]));
   for (const s of SIDES){
     const A = 'a' + s, L = 'l' + s, side = s === 'R' ? 1 : -1;
@@ -4782,9 +5040,18 @@ const REST = {
   L:{theta:30, frames:breath({...CLB, ...clamAt(0)}, {bend:-2})},
   P:{theta:28, frames:breath({...PRN, ...curl(90, 90), h:92, aR:swH(25), aL:swH(-25)}, {...curl(89.5, 88), h:91})},
   Q:{theta:28, frames:breath({...QP, h:92}, {bend:3, h:95})},
-  K:{theta:35, frames:breath({...KNL, ...armsAt(178, 8, 170, 6)}, {bend:-3, h:-2})}
+  K:{theta:35, frames:breath({...KNL, ...armsAt(178, 8, 170, 6)}, {bend:-3, h:-2})},
+  // on the reformer: lying, hands on the foot bar, kneeling to the bar and to the pulleys, on the box, beside it, standing on it, sitting sideways
+  RL:{...RF, props:reformer(), frames:breath({...lie(72), ...feetOn(20), ...along}, {bend:-3})},
+  RH:{...RF, props:reformer(), frames:breath({...kst(71, -30, 50, 72, 92)}, {h:96})},
+  RK:{...RF, theta:40, props:reformer(), frames:breath(knA(72, armsAt(178, 8, 170, 6)), {bend:-3, h:-2})},
+  RP:{...RF, theta:30, props:reformer({flip:true}), frames:breath(knB(72, armsAt(178, 8, 170, 6)), {bend:-3, h:-2})},
+  RB:{...RF, props:reformer({flip:true, box:true}), frames:breath(pullB(72, 90, 90, 92, armsAt(150, 10, 175, 5)), {h:90})},
+  RF:{...RF, theta:30, props:reformer(beside), frames:breath(scoot(71, 146, 102.5, 40), {h:52})},
+  RX:{...RF, theta:15, props:reformer({bar:false, on:['anR', 'toR', 'heR']}), frames:breath(splitS(72), {bend:-2})},
+  RS:{...RF, theta:12, props:reformer(), frames:breath(merm(72, 1, 0, 78, {D1:V.norm([-.35, 1, .1]), D2:V.norm([.1, 1, .5])}), {bend:3})}
 };
-const REST_TOP = {S:110, T:80, L:95, P:115, Q:100, K:34}, FAM = {sup:'S', sit:'T', side:'L', prone:'P', quad:'Q', kneel:'K'}, NEXT = {T:['S'], S:['T', 'L'], L:['Q', 'P', 'S'], P:['Q', 'L'], Q:['K', 'P', 'L'], K:['Q']}, HEADL = 'TS';
+const REST_TOP = {S:110, T:80, L:95, P:115, Q:100, K:34, RL:60, RH:55, RK:-2, RP:-2, RB:50, RF:15, RX:-40, RS:15}, FAM = {sup:'S', sit:'T', side:'L', prone:'P', quad:'Q', kneel:'K', rl:'RL', rh:'RH', rk:'RK', rp:'RP', rb:'RB', rf:'RF', rx:'RX', rs:'RS'}, onRf = f => f[0] === 'R', NEXT = {T:['S'], S:['T', 'L'], L:['Q', 'P', 'S'], P:['Q', 'L'], Q:['K', 'P', 'L'], K:['Q']}, HEADL = 'TS';
 const wayTo = (a, b) => { const q = [[a]]; while (q.length){ const w = q.shift(), n = w[w.length - 1]; if (n === b) return w; for (const m of NEXT[n]) if (!w.includes(m)) q.push([...w, m]); } return [a, b]; };
 
 class Stage3 {
@@ -4792,20 +5059,23 @@ class Stage3 {
   constructor(host){ this.host = host; this.figs = {}; this.cur = null; this.trip = null; this.time = 0; this.theta = 30; this.pitch = 14; this.dir = 1; }
   fig(id){
     if (this.figs[id]) return this.figs[id];
-    const rest = id.length === 1, def = rest ? REST[id] : A3[id], svg = el('svg', {class:'fig f3 gfig off', 'aria-hidden':'true'}, this.host);
-    const f = new Fig3(svg, {mat:{x0:8, x1:232, w:44}, band:def.band, props:def.props, pitch:14});  f.mat.classList.add('gmat');
-    f.w0 = []; return this.figs[id] = {id, svg, f, def, move:new Move3(def), theta:def.theta ?? 30, pitch:Math.max(12, def.pitch || 0), y0:((def.top ?? REST_TOP[id]) + 196)/2 - 85};
+    const def = REST[id] || A3[id], rf = !!def.wide, svg = el('svg', {class:'fig f3 gfig off', 'aria-hidden':'true'}, this.host);
+    const f = new Fig3(svg, {mat:rf ? null : {x0:8, x1:232, w:44}, band:def.band, props:def.props, pitch:14, wide:def.wide}); if (f.mat) f.mat.classList.add('gmat');
+    const top = def.top ?? REST_TOP[id], zm = Math.max(1, (200 - top)/170);
+    f.w0 = []; return this.figs[id] = {zm, id, svg, f, def, move:new Move3(def), theta:def.theta ?? 30, pitch:Math.max(12, def.pitch || 0), y0:(top + (rf ? 200 : 196))/2 - 85*zm};
   }
   // drop pictures that are no longer needed
   keep(ids){ for (const k in this.figs) if (!ids.includes(k) && this.figs[k] !== this.cur){ this.figs[k].svg.remove(); delete this.figs[k]; } }
   poseJ(g, t, flip, state){ const J = joints3(g.move.poseAt(t).P, state); return flip ? mirrorJ(J) : J; }
-  draw(g, J){ g.f.pitch = this.pitch; SA(g.svg, 'viewBox', `0 ${this.y0.toFixed(1)} 240 170`); g.f.draw({J, bells:[]}, this.theta); this.J = J; }
+  draw(g, J){ g.f.pitch = this.pitch; SA(g.svg, 'viewBox', `${(120 - 120*this.zm).toFixed(1)} ${this.y0.toFixed(1)} ${(240*this.zm).toFixed(1)} ${(170*this.zm).toFixed(1)}`); g.f.draw({J, bells:[]}, this.theta); this.J = J; }
   reveal(g, bare){ if (this.shown !== g){ if (this.shown) this.shown.svg.classList.add('off'); g.svg.classList.remove('off'); this.shown = g; } g.svg.classList.toggle('bare', bare); }
   // id: an exercise or a resting pose (S, T, L, P, Q, K); pos: its starting position; flip: the other side works
   go(id, pos, flip, kg, {jump = false, wait = 0} = {}){
     const g = this.fig(id), fam = FAM[pos] || pos; if (kg) g.f.kg = kg;
     const end = {g, fam, flip:!!flip}, th = flip ? 180 - g.theta : g.theta;
-    if (jump || !this.cur){ this.cur = g; this.at = end; this.trip = null; this.time = 0; this.theta = th; this.pitch = g.pitch; this.y0 = g.y0; g.f.state = {}; this.reveal(g, false); this.draw(g, this.poseJ(g, 0, end.flip, g.f.state)); return; }
+    if (jump || !this.cur){ this.cur = g; this.at = end; this.trip = null; this.time = 0; this.theta = th; this.pitch = g.pitch; this.y0 = g.y0; this.zm = g.zm; g.f.state = {}; this.reveal(g, false); this.draw(g, this.poseJ(g, 0, end.flip, g.f.state)); return; }
+    // on and around the reformer the figure cannot move through the machine: between two positions the picture fades over instead
+    if ((onRf(fam) || onRf(this.at.fam)) && (this.at.fam !== fam || this.at.flip !== end.flip || this.trip)){ this.trip = {g, fade:true, t:-wait, dur:.9, end, legs:[{to:fam}], i:0, old:this.shown}; this.shown.svg.classList.add('bare'); return; }
     // on the way every pose has its arms and legs named properly; the leg of a trip that is cut short says where the figure is
     const T = this.trip, J = !T && this.at.flip ? renameJ(this.J) : this.J, from = T ? T.legs[T.i].to : this.at.fam, side = T ? T.end.flip : this.at.flip, goal = this.poseJ(g, 0, end.flip, null);
     // from one side to the other over the back; a second exercise on the same side goes there directly
@@ -4822,7 +5092,7 @@ class Stage3 {
     let th1 = th - 180*turns; const th0 = this.theta; while (th1 - th0 > 180) th1 -= 360; while (th1 - th0 < -180) th1 += 360;
     // … and does not swing faster than 80 degrees a second
     const need = Math.abs(th1 - th0)/80, sum = legs.reduce((s, l) => s + l.dur, 0); if (sum < need) for (const l of legs) l.dur *= need/sum;
-    this.trip = {g, legs, i:0, t:-wait, dur:Math.max(sum, need), th0, th1, p0:this.pitch, y0:this.y0, end};
+    this.trip = {g, legs, i:0, t:-wait, dur:Math.max(sum, need), th0, th1, p0:this.pitch, y0:this.y0, zm:this.zm, end};
     this.shown.svg.classList.add('bare');
   }
   get moving(){ return !!this.trip; }
@@ -4830,11 +5100,16 @@ class Stage3 {
     const T = this.trip;
     if (!T){ this.time += dt*this.dir; const g = this.cur; this.draw(g, this.poseJ(g, this.time, this.at.flip, g.f.state)); return; }
     T.t += dt; if (T.t < 0) return;                         // the equipment fades out before the figure sets off
+    if (T.fade){
+      const h = T.dur/2, g = T.g; if (T.t < h){ T.old.svg.style.opacity = (1 - T.t/h).toFixed(2); return; }
+      if (this.shown !== g || !T.set){ T.set = true; T.old.svg.style.opacity = ''; this.cur = g; this.at = T.end; this.time = 0; this.theta = T.end.flip ? 180 - g.theta : g.theta; this.pitch = g.pitch; this.y0 = g.y0; this.zm = g.zm; g.f.state = {}; this.reveal(g, false); this.draw(g, this.poseJ(g, 0, T.end.flip, g.f.state)); }
+      g.svg.style.opacity = T.t < T.dur ? ((T.t - h)/h).toFixed(2) : ''; if (T.t >= T.dur) this.trip = null; return;
+    }
     this.cur = T.g; this.reveal(T.g, true);
     const k = clamp(T.t/T.dur, 0, 1), e = k*k*(3 - 2*k); let t = T.t; T.i = 0; while (T.i < T.legs.length - 1 && t >= T.legs[T.i].dur) t -= T.legs[T.i++].dur;
-    const l = T.legs[T.i], u = clamp(t/l.dur, 0, 1); this.pitch = lerp(T.p0, T.g.pitch, e); this.y0 = lerp(T.y0, T.g.y0, e); this.theta = lerp(T.th0, T.th1, e) + l.th;
+    const l = T.legs[T.i], u = clamp(t/l.dur, 0, 1); this.pitch = lerp(T.p0, T.g.pitch, e); this.y0 = lerp(T.y0, T.g.y0, e); this.zm = lerp(T.zm, T.g.zm, e); this.theta = lerp(T.th0, T.th1, e) + l.th;
     if (T.t >= T.dur){
-      this.trip = null; this.at = T.end; this.time = 0; this.theta = ((T.end.flip ? 180 - T.g.theta : T.g.theta) % 360 + 360) % 360; this.pitch = T.g.pitch; this.y0 = T.g.y0; T.g.f.state = {};
+      this.trip = null; this.at = T.end; this.time = 0; this.theta = ((T.end.flip ? 180 - T.g.theta : T.g.theta) % 360 + 360) % 360; this.pitch = T.g.pitch; this.y0 = T.g.y0; this.zm = T.g.zm; T.g.f.state = {};
       this.reveal(T.g, false); this.draw(T.g, this.poseJ(T.g, 0, this.at.flip, T.g.f.state)); return;
     }
     this.draw(T.g, mixRig(l.a, l.b, u*u*(3 - 2*u)));
@@ -4887,7 +5162,7 @@ class Player3D extends Move3 {
   constructor(ex, root){
     const def = A3[ex.id]; super(def); this.ex = ex; this.root = root;
     const svg = root.querySelector('svg.fig'); svg.classList.add('f3');
-    this.fig3 = new Fig3(svg, {mat:def.mat, band:def.band, props:def.props, walk:def.walk, pitch:def.pitch, top:def.top}); this.tick = 0; this.tickT = 0;
+    this.fig3 = new Fig3(svg, {mat:def.mat, band:def.band, props:def.props, walk:def.walk, pitch:def.pitch, top:def.top, wide:def.wide}); this.tick = 0; this.tickT = 0;
     this.theta = def.theta ?? 35; this.tween = null;
     this.fig3.w0 = [...new Set(this.frames.flatMap(f => (f.bells || []).map(b => b.w)))].sort((a, b) => a - b);
     // the app draws a still frame through fig.draw; a jump resets the elbow memory so the pose is shown exactly
@@ -5138,7 +5413,7 @@ for (const gid of gids){
       </div>
       <h3 class="ex-name">${esc(e.name)}</h3>
       <div class="ex-text">
-        <div class="meta">${bells}${e.equip ? gearTag(e.equip, 16) : ''}<span class="dose"><span class="lab">Sätze × Wdh.</span> ${e.dose}</span>${e.focus ? `<span class="dose"><span class="lab">Fokus</span> ${esc(e.focus)}</span>` : ''}</div>
+        <div class="meta">${bells}${e.equip ? gearTag(e.equip, 16) : ''}<span class="dose"><span class="lab">Sätze × Wdh.</span> ${e.dose}</span>${e.spring ? `<span class="dose"><span class="lab">Federn</span> ${esc(e.spring)}</span>` : ''}${e.focus ? `<span class="dose"><span class="lab">Fokus</span> ${esc(e.focus)}</span>` : ''}</div>
         <ol class="cues">${e.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ol>
         <p class="warn"><strong>Achte auf:</strong> ${esc(e.warn)}</p>
         ${viewNote(e) ? `<p class="note-view">${esc(viewNote(e))}</p>` : ''}
@@ -5336,7 +5611,7 @@ if (!isCustom()) planStore.del();
 // New ready-made workouts are added once to a plan of your own. With the sync on this waits until the plan of your other devices is
 // here: one of them may have added the workout already.
 // DATA_VER goes up whenever exercises are added. An older version drops what it does not know, so after an update everything is fetched again.
-const DATA_VER = 2;
+const DATA_VER = 3;
 function addWorkouts(){
   let added = false; const ADDONS = [{flag:'mytraining-mobility-v1', key:'D', group:'mobil'}, {flag:'mytraining-plyo-v1', key:'E', group:'plyo'}, {flag:'mytraining-pilates-v1', key:'F', group:'pilates'}];
   for (const a of RO ? [] : ADDONS){
@@ -5598,7 +5873,7 @@ function toggleBell(kg){
 }
 const aidSetEl = document.getElementById('aidSet');
 function renderAids(){
-  aidSetEl.innerHTML = `<h3>Meine Hilfsmittel für Pilates</h3><p class="muted">Tipp an, was du zu Hause hast. Übungen mit den anderen Hilfsmitteln blendet die App im Reiter Pilates und in den Auswahllisten aus. In deinem Plan und Kalender bleiben sie stehen.</p>
+  aidSetEl.innerHTML = `<h3>Meine Hilfsmittel für Pilates</h3><p class="muted">Tipp an, was du zu Hause hast oder im Studio nutzt. Übungen mit den anderen Hilfsmitteln blendet die App im Reiter Pilates und in den Auswahllisten aus. In deinem Plan und Kalender bleiben sie stehen.</p>
     <div class="bs-chips" role="group" aria-label="Meine Hilfsmittel">${AIDS.map(a => `<button type="button" class="wbtn" data-act="aid" data-id="${a.id}" aria-pressed="${hasAid(a.id)}">${eqIcon(a.eq, 15)}${a.name}</button>`).join('')}</div><p class="bs-msg"></p>`;
   renderPil();
 }
@@ -5644,7 +5919,7 @@ function panelHTML(e){
     <div class="xp-fig"><svg class="fig" role="img" aria-label="${figWord(e)} Figur: ${escA(e.name)}"></svg>
       <div class="ctrl"><button class="play" type="button"></button>${stepsHTML(e)}</div><p class="phase" aria-live="off"></p>${P3D.has(e.id) ? P3D.views() : ''}</div>
     <div class="xp-body">${bodyMap(e.prim, e.sec, (e.group === 'mobil' ? 'Muskelkarte: gedehnt werden ' : 'Muskelkarte: Hauptmuskeln ') + primN)}<p class="musc">${e.group === 'mobil' ? '<span class="mlab">Dehnt und mobilisiert</span><br>' : ''}<span class="p">${primN}</span>${secN ? `<br><span class="muted">dazu ${secN}</span>` : ''}</p></div>
-    <div class="xp-text">${wRow(e.id, 'Gewicht')}${dRow(e.id, 'Vorgabe')}<ol class="cues">${e.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ol>
+    <div class="xp-text">${wRow(e.id, 'Gewicht')}${dRow(e.id, 'Vorgabe')}${e.spring ? `<p class="spr"><span class="lab">Federn</span> ${esc(e.spring)}</p>` : ''}<ol class="cues">${e.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ol>
       <p class="warn"><strong>Achte auf:</strong> ${esc(e.warn)}</p>${viewNote(e) ? `<p class="note-view">${esc(viewNote(e))}</p>` : ''}</div>
   </div>`;
 }
@@ -6349,7 +6624,7 @@ return {
 /* ---------- statistics ---------- */
 { // the numbers in the introduction of the tab Übungen follow the list
   const home = EX.filter(e => !e.mach && e.group !== 'plyo' && !PIL.includes(e.group)), mob = home.filter(e => e.group === 'mobil').length, put = (id, n) => { const el = document.getElementById(id); if (el) el.textContent = n; };
-  put('pilMat', EX.filter(e => e.group === 'pilates').length); put('pilAid', EX.filter(e => AIDS.some(a => a.id === e.group)).length);
+  put('pilMat', EX.filter(e => e.group === 'pilates').length); put('pilAid', EX.filter(e => e.group !== 'pireformer' && AIDS.some(a => a.id === e.group)).length); put('pilRf', EX.filter(e => e.group === 'pireformer').length);
   put('exTotal', home.length); put('exStrength', home.length - mob); put('exMob', mob);
 }
 const stBox = document.getElementById('statistik-body');
@@ -6718,7 +6993,7 @@ const ALL = [
   {p:'geraete', el:() => card1('#machlist', ['.wsel']), t:'Gewicht als Zahl', x:'Bei den Geräten trägst du dein Gewicht in Kilogramm ein, mit Plus und Minus oder direkt als Zahl.'},
   {p:'sprung', el:'#sprung .plyo-rules', t:'Sprungkraft', x:'Erst die Regeln, wie oft und wie viel du springst, darunter die Sprungübungen. Im Standardplan sind sie Workout E.'},
   {p:'pilates', el:'#guideCard', t:'Geführtes Workout', x:'Such dir Übungen aus und starte: Die App zeigt jede Übung groß, zählt die Zeit herunter, und eine Trainerin führt dich mit ruhiger Stimme von Übung zu Übung.'},
-  {p:'pilates', el:'#pilchips', t:'Pilates', x:'Klassische Übungen auf der Matte und Übungen mit Ball, Band, Ring oder kleinen Gewichten. Hier filterst du nach Hilfsmittel. Im Standardplan ist Pilates Workout F.'},
+  {p:'pilates', el:'#pilchips', t:'Pilates', x:'Klassische Übungen auf der Matte und Übungen mit Ball, Band, Ring, kleinen Gewichten oder auf dem Reformer. Hier filterst du danach. Im Standardplan ist Pilates Workout F.'},
   {p:'infos', f:1, when:() => Friends.on, el:() => [q('[data-act=fr-inv]'), q('[data-act=fr-join]')], t:'Mit Freunden verbinden', x:'„Freund einladen“ gibt dir einen Code für genau eine Person. Hat dich jemand eingeladen, fügst du seine Nachricht unter „Einladung annehmen“ ein.'},
   {p:'infos', f:2, when:() => Friends.on, el:() => [q(friends() ? '#frCard .pr-list' : '#frCard')], t:'Was Freunde sehen', x:() => 'Du entscheidest für jeden Freund: Statistik mit Gewichten, ohne Gewichte oder nichts. ' + (friends() ? 'Unter „Mehr“ änderst du das oder beendest die Verbindung.' : 'Das wählst du beim Verbinden und kannst es später ändern.')},
   {p:'infos', el:'#bellSet', t:'Meine Glocken', x:'Tipp an, welche Kettlebells du hast. Die App schlägt dann nur Gewichte vor, die bei dir stehen.'},
@@ -7393,21 +7668,27 @@ if (RO){
 /* ---------- global clicks ---------- */
 /* ================= guided Pilates workout ================= */
 // VOICE: what the trainer says and where it is found in stimme/*.mp3, as [start, length, text]; written by tools/stimme/sprechen.py
-const VOICE = {"allgemein":{"v":"abcad887","c":{"hello":[0.4,6.89,"Schön, dass du da bist. Leg dir die Matte zurecht und alles, was du gleich brauchst."],"breathe":[7.69,8.26,"Atme tief durch die Nase ein und langsam durch den Mund wieder aus. Lass dabei die Schultern sinken."],"first":[16.35,0.8,"Wir beginnen."],"next1":[17.55,1.06,"Als Nächstes:"],"next2":[19.01,1.08,"Weiter geht es:"],"next3":[20.49,0.82,"Und jetzt:"],"last":[21.71,1.76,"Und jetzt die letzte Übung:"],"rest1":[23.87,3.69,"Lass kurz locker und atme einmal tief durch."],"rest2":[27.96,3.46,"Sehr schön. Nimm dir einen Atemzug Pause."],"rest3":[31.82,2.27,"Gut gemacht. Kurz lösen."],"ten":[34.49,1.34,"Noch zehn Sekunden."],"end":[36.23,6.46,"Das war die letzte Übung. Bleib noch einen Moment ganz ruhig und spür nach."],"end2":[43.09,6.97,"Atme noch einmal tief ein und lang wieder aus. Schön, dass du dir die Zeit genommen hast."],"off_piball":[50.46,1.52,"Leg den Ball zur Seite."],"off_piband":[52.38,1.56,"Leg das Band zur Seite."],"off_piring":[54.34,1.56,"Leg den Ring zur Seite."],"off_pihantel":[56.3,1.72,"Leg die Hanteln zur Seite."],"off_picuff":[58.42,1.68,"Leg die Manschette wieder ab."],"move_sup":[60.5,1.38,"Leg dich auf den Rücken."],"move_sit_sup":[62.28,3.82,"Roll dich langsam auf den Rücken ab, Wirbel für Wirbel."],"move_sit":[66.5,1.68,"Komm in den aufrechten Sitz."],"move_sup_sit":[68.58,3.88,"Roll dich über die Seite auf und komm in den Sitz."],"move_prone":[72.86,1.84,"Leg dich in Ruhe auf den Bauch."],"move_sup_prone":[75.1,2.44,"Dreh dich über die Seite auf den Bauch."],"move_quad":[77.94,1.86,"Komm in den Vierfüßlerstand."],"move_prone_quad":[80.2,3.92,"Drück dich aus der Bauchlage hoch in den Vierfüßlerstand."],"move_side":[84.52,1.92,"Leg dich lang auf die linke Seite."],"move_sup_side":[86.84,2.04,"Roll dich weich auf die linke Seite."],"stay":[89.28,1.66,"Bleib gleich auf dieser Seite."],"move_kneel":[91.34,2.4,"Komm hoch in den aufrechten Kniestand."],"move_quad_kneel":[94.14,4.07,"Richte dich auf und komm in den aufrechten Kniestand."]}},"pihundred":{"v":"b086d7ba","pos":"sup","name":"Die Hundert","at":[0.4,11.43,"Die Hundert. Streck die Beine schräg nach oben und roll Kopf und Schultern auf. Der Blick geht zum Bauch, die Arme schweben lang neben dir."],"h":[[12.23,7.01,"Pump die Arme klein und kräftig auf und ab. Fünf Schläge einatmen, fünf Schläge ausatmen."],[19.64,5.66,"Dein unterer Rücken bleibt auf der Matte. Hebt er ab, streck die Beine höher."],[25.7,6.2,"Zieh den Bauchnabel sanft nach innen. Die Schultern bleiben weit weg von den Ohren."],[32.3,4.93,"Wird der Nacken müde, leg den Kopf ab und pump einfach weiter."],[37.63,6.65,"Atme ruhig weiter. Der Oberkörper bleibt ganz still, nur die Arme bewegen sich."]]},"pirollup":{"v":"ac289f31","pos":"sup","name":"Aufrollen","at":[0.4,7.13,"Aufrollen. Leg dich ganz lang hin, die Arme über dem Kopf. Die Rippen sinken in die Matte."],"h":[[7.93,4.96,"Ausatmen, die Arme zur Decke führen und Wirbel für Wirbel aufrollen."],[13.29,6.12,"Streck dich mit rundem Rücken über die Beine und roll genauso langsam wieder ab."],[19.81,4.03,"Arbeite ohne Schwung. Die Fersen bleiben am Boden."],[24.24,2.98,"Kommst du nicht ganz hoch, beug die Knie ein wenig."],[27.62,5.2,"Leg beim Abrollen jeden Wirbel einzeln ab, vom Becken bis zum Kopf."]]},"picircle":{"v":"4abac21a","pos":"sup","name":"Beinkreise","at":[0.4,9.23,"Beinkreise. Ein Bein liegt lang auf der Matte, das andere streckst du zur Decke. Die Arme liegen ruhig neben dir."],"h":[[10.03,6.35,"Kreis das Bein über die Mitte, nach unten und außen herum wieder nach oben."],[16.78,4.69,"Mach den Kreis nur so groß, dass dein Becken ganz still liegt."],[21.87,2.66,"Und jetzt kreist du in die andere Richtung."],[24.93,3.12,"Zieht es hinten im Bein, beug das Knie ein wenig."],[28.45,3.49,"Atme gleichmäßig. Ein Kreis, ein Atemzug."]],"side":[32.34,7.05,"Zieh das Bein sanft heran und leg es ab. Jetzt streckst du das andere Bein zur Decke."],"a":[0,2,1],"b":[3,2,4],"rev":2},"piarcs":{"v":"f3886809","pos":"sup","name":"Armbögen","at":[0.4,8.4,"Armbögen. Heb die Knie im rechten Winkel über die Hüfte. Die Hanteln hältst du senkrecht über den Schultern."],"h":[[9.2,8.21,"Einatmen und die Arme langsam hinter den Kopf senken. Ausatmen und zurück zur Decke führen."],[17.81,3.22,"Die Rippen bleiben unten, der Rücken bleibt liegen."],[21.43,3.36,"Geh nur so weit, wie du die Mitte fest halten kannst."],[25.19,2.74,"Werden die Beine müde, stell die Füße auf."],[28.33,3.67,"Die Arme bleiben lang, die Schultern bleiben tief."]]},"pisls":{"v":"3604117e","pos":"sup","name":"Beinstrecken im Wechsel","at":[0.4,10.67,"Beinstrecken im Wechsel. Roll Kopf und Schultern auf. Zieh ein Knie zur Brust und streck das andere Bein schräg nach vorn."],"h":[[11.47,4.87,"Wechsle fließend die Beine. Bei jedem Strecken atmest du aus."],[16.74,3.78,"Dein Oberkörper bleibt ruhig oben und schaukelt nicht."],[20.92,4.86,"Streck das Bein nur so tief, dass der untere Rücken liegen bleibt."],[26.18,2.86,"Die Ellbogen sind weit, der Nacken ist lang."],[29.44,4.64,"Wird es zu viel, leg den Kopf ab und mach mit den Beinen weiter."]]},"pidls":{"v":"e1f3b01c","pos":"sup","name":"Arme und Beine strecken","at":[0.4,10.43,"Arme und Beine strecken. Zieh beide Knie zur Brust und roll Kopf und Schultern auf. Die Hände liegen an den Schienbeinen."],"h":[[11.23,4.28,"Einatmen und Arme und Beine lang voneinander wegstrecken."],[15.91,4.58,"Ausatmen, die Arme außen herum kreisen und wieder klein werden."],[20.89,5.53,"Dein Kopf bleibt immer auf derselben Höhe, auch wenn die Arme nach hinten gehen."],[26.82,3.51,"Kommst du ins Hohlkreuz, streck die Beine höher."],[30.73,4.61,"Spür, wie deine Mitte dich hält, wenn du ganz lang wirst."]]},"picriss":{"v":"a565a9b7","pos":"sup","name":"Drehen im Wechsel","at":[0.4,11.01,"Drehen im Wechsel. Leg die Fingerspitzen neben den Kopf, die Ellbogen sind weit. Roll Kopf und Schultern auf und heb beide Knie an."],"h":[[11.81,5.99,"Dreh eine Schulter zum gegenüberliegenden Knie und streck das andere Bein lang."],[18.2,4.96,"Halt kurz und wechsle langsam über die Mitte zur anderen Seite."],[23.56,4.41,"Es dreht sich der ganze Brustkorb, nicht nur der Ellbogen."],[28.37,4.49,"Zieh nicht am Kopf. Er liegt ganz leicht in deinen Händen."],[33.26,3.1,"Atme bei jeder Drehung aus und lass dir Zeit."]]},"pibandpress":{"v":"30890c94","pos":"sup","name":"Beine strecken gegen das Band","at":[0.4,13.54,"Beine strecken gegen das Band. Zieh die Knie über den Bauch und leg das Band um beide Fußsohlen. Wickel es einmal um jeden Fuß, damit es nicht abrutscht."],"h":[[14.34,4.57,"Ausatmen und die Beine schräg nach oben ins Band strecken."],[19.31,4.15,"Komm langsam zurück und brems den Zug mit den Beinen."],[23.86,3.04,"Dein unterer Rücken bleibt die ganze Zeit liegen."],[27.3,4.63,"Die Ellbogen liegen auf der Matte, die Schultern bleiben schwer."],[32.33,2.8,"Zieht es im Rücken, streck die Beine höher."]]},"piballtap":{"v":"5964e48a","pos":"sup","name":"Zehen tippen mit Ball","at":[0.4,10.37,"Zehen tippen mit Ball. Leg den Ball unter dein Kreuzbein und heb beide Knie über die Hüfte. Die Arme liegen seitlich neben dir."],"h":[[11.17,7.14,"Ausatmen und einen Fuß langsam Richtung Matte senken. Einatmen, wieder hoch und wechseln."],[18.71,2.6,"Dein Becken bleibt ganz ruhig auf dem Ball."],[21.71,4.71,"Senk den Fuß nur so weit, dass du nicht ins Hohlkreuz kommst."],[26.82,2.3,"Der Winkel im Knie bleibt immer gleich."],[29.52,3.94,"Die Arme geben dir Halt, die Schultern bleiben locker."]]},"piringlower":{"v":"8249c11e","pos":"sup","name":"Beine senken mit Ring","at":[0.4,13.33,"Beine senken mit Ring. Streck die Beine zur Decke und klemm den Ring zwischen die Knöchel. Dann roll Kopf und Schultern auf, die Fingerspitzen liegen neben dem Kopf."],"h":[[14.13,7.52,"Einatmen, den Ring drücken und die Beine langsam senken. Ausatmen und wieder nach oben."],[22.05,3.9,"Geh nur so tief, wie dein unterer Rücken liegen bleibt."],[26.35,2.62,"Der Druck auf den Ring bleibt die ganze Zeit."],[29.37,4.56,"Leichter wird es mit gebeugten Knien und abgelegtem Kopf."],[34.33,2.9,"Halt den Nacken lang und zieh nicht am Kopf."]]},"piringinner":{"v":"18461d21","pos":"sup","name":"Ring drücken mit den Knien","at":[0.4,9.12,"Ring drücken mit den Knien. Stell die Füße auf und klemm den Ring zwischen die Knie. Die Arme liegen neben dir."],"h":[[9.92,5.82,"Ausatmen und mit beiden Beinen gleichmäßig drücken. Drei Sekunden halten."],[16.14,2.68,"Löse langsam, ohne den Ring zu verlieren."],[19.22,3.86,"Dein Becken bleibt ruhig liegen, das Gesäß bleibt locker."],[23.48,1.66,"Atme beim Halten weiter."],[25.54,4.31,"Spür, wie die Innenseiten deiner Oberschenkel arbeiten."]]},"piballbridge":{"v":"a6884f8a","pos":"sup","name":"Brücke mit Ball","at":[0.4,9.1,"Brücke mit Ball. Stell die Füße hüftbreit auf und klemm den Ball zwischen die Knie. Die Arme liegen neben dir."],"h":[[9.9,6.43,"Ausatmen, den Ball leicht drücken und das Becken Wirbel für Wirbel hochrollen."],[16.73,5.49,"Drück oben zwei Sekunden etwas kräftiger und roll dann langsam ab."],[22.62,2.76,"Der Druck auf den Ball bleibt die ganze Zeit."],[25.78,2.22,"Schultern und Nacken bleiben locker."],[28.4,4.78,"Heb das Becken nur so hoch, dass du nicht ins Hohlkreuz kommst."]]},"pibridge":{"v":"96129fd5","pos":"sup","name":"Die Schulterbrücke","at":[0.4,7.91,"Die Schulterbrücke. Stell die Füße hüftbreit auf. Die Arme liegen neben dir, der Nacken ist lang."],"h":[[8.71,6.6,"Roll das Becken Wirbel für Wirbel hoch, bis Schultern, Hüfte und Knie eine Linie bilden."],[15.71,5.18,"Streck ein Bein, kick es zur Decke und senk es langsam wieder."],[21.29,3.87,"Dein Becken bleibt oben und kippt nicht zur Seite."],[25.56,3.4,"Drück dich fest in den Fuß, der auf dem Boden steht."],[29.36,5.49,"Ist das zu schwer, bleib in der Brücke, mit beiden Füßen am Boden."],[35.25,3.1,"Roll von oben nach unten ab, Wirbel für Wirbel."]],"side":[38.75,6.74,"Roll langsam ab und lass kurz locker. Gleich kickst du mit dem anderen Bein."],"a":[0,1,2],"b":[3,4,5]},"piteaser":{"v":"8f90aca1","pos":"sup","name":"Der Teaser","at":[0.4,6.62,"Der Teaser. Streck die Beine schräg nach oben, die Arme liegen lang über dem Kopf."],"h":[[7.42,6.0,"Ausatmen und mit den Armen voran aufrollen, bis du auf dem Gesäß balancierst."],[13.82,4.71,"Halt kurz, mach den Rücken lang und roll langsam wieder ab."],[18.93,4.84,"Die Beine bleiben ruhig in der Luft. Arbeite ganz ohne Schwung."],[24.17,5.23,"Das ist eine schwere Übung. Mit gebeugten Knien wird sie leichter."],[29.8,4.26,"Lass dir Zeit. Wenige, saubere Wiederholungen reichen."]]},"pirolling":{"v":"09b7aab1","pos":"sit","name":"Rollen wie ein Ball","at":[0.4,11.38,"Rollen wie ein Ball. Setz dich vorn auf die Matte und mach dich klein und rund. Die Hände liegen an den Schienbeinen, die Füße schweben."],"h":[[12.18,6.39,"Einatmen und zurückrollen. Ausatmen und wieder hoch ins Gleichgewicht."],[18.97,4.29,"Roll nur bis auf die Schulterblätter, nie auf den Nacken."],[23.66,5.82,"Deine runde Form bleibt die ganze Zeit gleich. Der Schwung kommt aus dem Bauch."],[29.88,3.34,"Halt oben kurz inne, ohne die Füße abzusetzen."],[33.62,4.45,"Das Kinn bleibt nah an der Brust, die Schultern sind locker."]]},"pispine":{"v":"944d5063","pos":"sit","name":"Die Wirbelsäule dehnen","at":[0.4,9.08,"Die Wirbelsäule dehnen. Sitz ganz aufrecht, die Beine etwas weiter als hüftbreit. Streck die Arme nach vorn."],"h":[[9.88,4.67,"Ausatmen und vom Kopf her Wirbel für Wirbel nach vorn rollen."],[14.95,3.08,"Einatmen und vom Becken her wieder aufrichten."],[18.43,4.0,"Stell dir vor, du beugst dich über einen großen Ball."],[22.83,4.35,"Das Becken bleibt senkrecht. Du klappst nicht aus der Hüfte."],[27.58,3.48,"Fällt dir das Sitzen schwer, beug die Knie ein wenig."]]},"pisaw":{"v":"0cc7c8ce","pos":"sit","name":"Die Säge","at":[0.4,6.76,"Die Säge. Öffne die Beine weiter als schulterbreit und streck die Arme zur Seite."],"h":[[7.56,5.91,"Dreh dich aus der Taille zur Seite und führ die Hand am kleinen Zeh vorbei."],[13.87,7.65,"Dreimal weich nachfedern und dabei ausatmen. Dann aufrichten und zur anderen Seite."],[21.92,2.62,"Beide Sitzknochen bleiben schwer am Boden."],[24.94,5.0,"Erst drehen, dann beugen. Wie weit du kommst, ist nicht wichtig."],[30.34,3.02,"Richte dich nach jeder Seite wieder ganz lang auf."]]},"pibandroll":{"v":"b8e96d75","pos":"sit","name":"Abrollen mit Band","at":[0.4,8.24,"Abrollen mit Band. Streck die Beine aus, leg das Band um die Fußsohlen und halt beide Enden fest."],"h":[[9.04,5.54,"Ausatmen, das Becken kippen und Wirbel für Wirbel nach hinten abrollen."],[14.98,5.82,"Roll so weit, wie dein Rücken rund bleibt. Dann komm genauso wieder hoch."],[21.2,4.06,"Das Band hilft dir nur. Die Arbeit macht dein Bauch."],[25.66,2.0,"Zieh dich nicht mit den Armen hoch."],[28.06,3.28,"Die Schultern bleiben tief, der Nacken bleibt lang."]]},"pibandrow":{"v":"3badfe05","pos":"sit","name":"Rudern mit Band","at":[0.4,9.03,"Rudern mit Band. Sitz aufrecht mit langen Beinen und leg das Band um die Fußsohlen. Die Arme sind lang."],"h":[[9.83,4.64,"Ausatmen und die Ellbogen eng am Körper nach hinten ziehen."],[14.87,6.12,"Zieh die Schulterblätter sanft zusammen und streck die Arme langsam wieder aus."],[21.39,4.75,"Dein Oberkörper bleibt senkrecht und lehnt sich nicht zurück."],[26.54,5.43,"Werde mit jedem Zug ein Stück länger, als zöge dich ein Faden nach oben."],[32.37,3.48,"Fällt dir das Sitzen schwer, beug die Knie ein wenig."]]},"piballcurl":{"v":"9d345c0f","pos":"sit","name":"Zurücklehnen mit Ball","at":[0.4,9.62,"Zurücklehnen mit Ball. Stell die Füße auf und leg den Ball hinter deinen unteren Rücken. Die Arme zeigen nach vorn."],"h":[[10.42,4.2,"Ausatmen, den Bauch einziehen und rund in den Ball lehnen."],[15.02,5.62,"Geh nur so weit zurück, wie dein Bauch fest bleibt. Dann roll wieder auf."],[21.04,4.17,"Der Ball stützt dich nur. Halten musst du dich selbst."],[25.61,2.68,"Die Schultern bleiben weit weg von den Ohren."],[28.69,4.04,"Je langsamer du wirst, desto mehr arbeitet dein Bauch."]]},"piswan":{"v":"0f6a26d0","pos":"prone","name":"Der Schwan","at":[0.4,8.66,"Der Schwan. Leg die Hände neben die Schultern. Die Beine sind lang, das Schambein bleibt auf der Matte."],"h":[[9.46,5.44,"Einatmen, den Scheitel nach vorn und oben ziehen und die Brust heben."],[15.3,5.08,"Ausatmen und langsam wieder ablegen, vom Bauch bis zur Stirn."],[20.78,4.04,"Komm nur so hoch, wie es im unteren Rücken angenehm ist."],[25.22,4.25,"Die Hände helfen nur wenig. Die Arbeit macht dein Rücken."],[29.87,4.67,"Die Schultern sinken weg von den Ohren, der Nacken bleibt lang."]]},"piswim":{"v":"ed2f0363","pos":"prone","name":"Schwimmen","at":[0.4,9.46,"Schwimmen. Streck Arme und Beine lang aus und heb sie ein kleines Stück vom Boden. Der Blick geht zur Matte."],"h":[[10.26,5.55,"Wechsle klein und schnell. Rechter Arm und linkes Bein, dann umgekehrt."],[16.21,3.48,"Werde lang, nicht hoch. Der Bauch bleibt fest."],[20.09,2.94,"Fünf Wechsel einatmen, fünf Wechsel ausatmen."],[23.43,4.2,"Dein Nacken bleibt lang, das Gesicht schaut zum Boden."],[28.03,4.95,"Brauchst du eine Pause, leg kurz ab und steig dann wieder ein."]]},"pilegpull":{"v":"87548b43","pos":"quad","name":"Beinheben im Stütz","at":[0.4,10.07,"Beinheben im Stütz. Die Hände stehen unter den Schultern. Streck beide Beine nach hinten, bis dein Körper eine Linie bildet."],"h":[[10.87,5.44,"Heb ein gestrecktes Bein eine Fußlänge an, setz es leise ab und wechsle."],[16.71,4.01,"Dein Becken bleibt auf einer Höhe und dreht sich nicht."],[21.12,3.78,"Sinkst du ins Hohlkreuz, setz die Knie kurz ab."],[25.3,4.16,"Schieb den Boden kräftig von dir weg, der Nacken bleibt lang."],[29.86,2.84,"Beim Heben ausatmen, beim Absetzen einatmen."]]},"picuffkick":{"v":"2ecbf29a","pos":"quad","name":"Beinstrecken im Vierfüßlerstand","at":[0.4,10.52,"Beinstrecken im Vierfüßlerstand. Die Manschette sitzt über dem Knöchel. Die Hände stehen unter den Schultern, die Knie unter der Hüfte."],"h":[[11.32,4.36,"Ausatmen und das Bein nach hinten strecken, bis auf Hüfthöhe."],[16.08,3.66,"Kurz halten und das Knie langsam wieder heranziehen."],[20.14,4.87,"Heb das Bein nicht höher als die Hüfte, sonst knickt der Rücken ein."],[25.41,3.92,"Stell dir vor, auf deinem Becken steht ein Glas Wasser."],[29.73,2.7,"Der Bauch bleibt fest, der Nacken ist lang."],[32.83,3.12,"Atme ruhig weiter und arbeite ohne Schwung."]],"side":[36.35,8.82,"Setz das Knie ab und leg die Manschette um das andere Bein. Dann komm zurück in den Vierfüßlerstand."],"a":[0,1,2],"b":[3,4,5]},"pisidekick":{"v":"94202f13","pos":"side","name":"Beinschwung in Seitlage","at":[0.4,9.72,"Beinschwung in Seitlage. Der Kopf ruht auf dem unteren Arm, die obere Hand stützt vor dem Bauch. Heb das obere Bein auf Hüfthöhe."],"h":[[10.52,5.97,"Schwing das Bein nach vorn, feder zweimal nach und zieh es lang nach hinten."],[16.89,4.04,"Dein Becken bleibt still. Nur das Bein bewegt sich."],[21.33,4.2,"Nach hinten gehst du nur so weit, bis dein Gesäß arbeitet."],[25.93,2.28,"Wird es wackelig, mach den Weg kleiner."],[28.61,4.76,"Beim Schwung nach vorn einatmen, auf dem Weg zurück ausatmen."],[33.77,2.6,"Die Schultern bleiben ruhig übereinander."]],"side":[36.77,4.58,"Leg das Bein ab und roll dich in Ruhe auf die andere Seite."],"a":[0,1,2],"b":[3,4,5]},"piballside":{"v":"43753980","pos":"side","name":"Seitliches Beinheben mit Ball","at":[0.4,10.67,"Seitliches Beinheben mit Ball. Leg dich ganz lang hin und klemm den Ball zwischen die Unterschenkel. Die obere Hand stützt vor dem Bauch."],"h":[[11.47,4.84,"Ausatmen, den Ball drücken und beide Beine zusammen anheben."],[16.71,5.57,"Kurz halten und langsam senken, ohne die Spannung zu verlieren."],[22.68,3.48,"Schultern, Hüfte und Füße bleiben in einer Linie."],[26.56,3.12,"Lieber etwas niedriger heben, aber ohne Schwung."],[30.08,1.98,"Dein Becken kippt nicht nach hinten."],[32.46,2.56,"Mach dich lang, vom Kopf bis in die Füße."]],"side":[35.42,8.24,"Leg die Beine ab und roll dich auf die andere Seite. Der Ball kommt wieder zwischen die Unterschenkel."],"a":[0,1,2],"b":[3,4,5]},"pibandclam":{"v":"0228f1d3","pos":"side","name":"Die Muschel","at":[0.4,9.76,"Die Muschel. Das Band liegt knapp über den Knien um beide Oberschenkel. Beug Hüfte und Knie, die Fersen liegen aufeinander."],"h":[[10.56,5.58,"Öffne das obere Knie wie eine Muschel, halt kurz und schließ es langsam."],[16.54,5.28,"Dein Becken rollt nicht nach hinten. Die Bewegung kommt nur aus der Hüfte."],[22.22,2.76,"Die Fersen bleiben die ganze Zeit zusammen."],[25.38,2.5,"Ein kleiner, sauberer Weg reicht völlig."],[28.28,3.0,"Beim Öffnen ausatmen, beim Schließen einatmen."],[31.68,3.08,"Der Kopf liegt schwer, die Schultern sind locker."]],"side":[35.16,4.5,"Schließ die Knie und roll dich in Ruhe auf die andere Seite."],"a":[0,1,2],"b":[3,4,5]},"picuffside":{"v":"85c6d862","pos":"side","name":"Seitliches Beinheben","at":[0.4,10.79,"Seitliches Beinheben. Die Manschette sitzt über dem Knöchel am oberen Bein. Mach dich lang, die obere Hand stützt vor dem Bauch."],"h":[[11.59,5.65,"Ausatmen und das lange Bein heben. Die Fußspitze zeigt nach vorn."],[17.64,3.42,"Senk es in drei Sekunden wieder, ohne es abzulegen."],[21.46,3.76,"Dein Becken bleibt senkrecht und kippt nicht nach hinten."],[25.62,2.46,"Zieh das Bein lang aus der Hüfte heraus."],[28.48,2.8,"Arbeite ohne Schwung und atme ruhig weiter."],[31.68,4.08,"Das Bein geht nur so hoch, wie dein Becken still bleibt."]],"side":[36.16,8.14,"Setz dich kurz auf und leg die Manschette um das andere Bein. Dann leg dich auf die andere Seite."],"a":[0,1,2],"b":[3,4,5]},"pihug":{"v":"3893e478","pos":"kneel","name":"Den Baum umarmen","at":[0.4,7.95,"Den Baum umarmen. Nimm die Hanteln und öffne die Arme auf Schulterhöhe, weit und leicht rund."],"h":[[8.75,6.95,"Ausatmen und die Arme vor der Brust schließen, als würdest du einen dicken Baum umarmen."],[16.1,2.32,"Einatmen und langsam wieder öffnen."],[18.82,2.64,"Die Rundung deiner Arme bleibt immer gleich."],[21.86,3.28,"Die Schultern bleiben tief, der Nacken bleibt lang."],[25.54,2.74,"Dein Oberkörper bleibt aufrecht und ruhig."]]},"piserve":{"v":"e81e08a2","pos":"kneel","name":"Das Tablett reichen","at":[0.4,8.61,"Das Tablett reichen. Nimm die Hanteln. Die Ellbogen liegen an den Rippen, die Handflächen zeigen nach oben."],"h":[[9.41,7.46,"Streck die Arme nach vorn, als würdest du ein Tablett reichen und öffne sie dann zur Seite."],[17.27,2.72,"Auf demselben Weg kommst du langsam zurück."],[20.39,4.54,"Dein Oberkörper bleibt still und lehnt sich nicht zurück."],[25.33,2.88,"Lieber leicht und langsam als mit Schwung."],[28.61,3.36,"Beim Strecken ausatmen, beim Zurückkommen einatmen."]]},"piringchest":{"v":"a5d0bd8d","pos":"kneel","name":"Ring drücken im Kniestand","at":[0.4,7.87,"Ring drücken im Kniestand. Halt den Ring mit beiden Handflächen vor der Brust. Die Finger sind lang."],"h":[[8.67,3.42,"Ausatmen und den Ring gleichmäßig zusammendrücken."],[12.49,3.28,"Zwei Sekunden halten und langsam wieder lösen."],[16.17,4.35,"Die Schultern bleiben tief, die Ellbogen sind leicht gebeugt."],[20.92,5.21,"Rippen und Becken bleiben übereinander. Geh nicht ins Hohlkreuz."],[26.53,1.6,"Atme beim Lösen ruhig ein."]]}};
+const VOICE = {"allgemein":{"v":"665116a5","c":{"hello":[0.4,6.89,"Schön, dass du da bist. Leg dir die Matte zurecht und alles, was du gleich brauchst."],"breathe":[7.69,8.26,"Atme tief durch die Nase ein und langsam durch den Mund wieder aus. Lass dabei die Schultern sinken."],"first":[16.35,0.8,"Wir beginnen."],"next1":[17.55,1.06,"Als Nächstes:"],"next2":[19.01,1.08,"Weiter geht es:"],"next3":[20.49,0.82,"Und jetzt:"],"last":[21.71,1.76,"Und jetzt die letzte Übung:"],"rest1":[23.87,3.69,"Lass kurz locker und atme einmal tief durch."],"rest2":[27.96,3.46,"Sehr schön. Nimm dir einen Atemzug Pause."],"rest3":[31.82,2.27,"Gut gemacht. Kurz lösen."],"ten":[34.49,1.34,"Noch zehn Sekunden."],"end":[36.23,6.46,"Das war die letzte Übung. Bleib noch einen Moment ganz ruhig und spür nach."],"end2":[43.09,6.97,"Atme noch einmal tief ein und lang wieder aus. Schön, dass du dir die Zeit genommen hast."],"off_piball":[50.46,1.52,"Leg den Ball zur Seite."],"off_piband":[52.38,1.56,"Leg das Band zur Seite."],"off_piring":[54.34,1.56,"Leg den Ring zur Seite."],"off_pihantel":[56.3,1.72,"Leg die Hanteln zur Seite."],"off_picuff":[58.42,1.68,"Leg die Manschette wieder ab."],"move_sup":[60.5,1.38,"Leg dich auf den Rücken."],"move_sit_sup":[62.28,3.82,"Roll dich langsam auf den Rücken ab, Wirbel für Wirbel."],"move_sit":[66.5,1.68,"Komm in den aufrechten Sitz."],"move_sup_sit":[68.58,3.88,"Roll dich über die Seite auf und komm in den Sitz."],"move_prone":[72.86,1.84,"Leg dich in Ruhe auf den Bauch."],"move_sup_prone":[75.1,2.44,"Dreh dich über die Seite auf den Bauch."],"move_quad":[77.94,1.86,"Komm in den Vierfüßlerstand."],"move_prone_quad":[80.2,3.92,"Drück dich aus der Bauchlage hoch in den Vierfüßlerstand."],"move_side":[84.52,1.92,"Leg dich lang auf die linke Seite."],"move_sup_side":[86.84,2.04,"Roll dich weich auf die linke Seite."],"stay":[89.28,1.66,"Bleib gleich auf dieser Seite."],"move_kneel":[91.34,2.4,"Komm hoch in den aufrechten Kniestand."],"move_quad_kneel":[94.14,4.07,"Richte dich auf und komm in den aufrechten Kniestand."],"rf_hello":[98.61,7.84,"Schön, dass du da bist. Schau zuerst, ob die Federn eingehängt sind und die Fußstange fest sitzt."],"rf_safe":[106.85,5.68,"Trag rutschfeste Socken und halt Haare und Kleidung von den Federn fern."],"rf_end":[112.93,7.63,"Hol den Schlitten ganz heran und steig langsam ab. Schön, dass du dir die Zeit genommen hast."],"rf_sp3":[120.96,3.88,"Stell die Federn auf schwer, drei bis vier Stück."],"rf_sp2":[125.24,3.16,"Stell die Federn auf mittel, etwa zwei Stück."],"rf_sp1":[128.8,3.08,"Stell die Federn auf leicht, eine Feder reicht."],"rf_box":[132.28,2.08,"Stell die Box wieder zur Seite."],"rf_bar":[134.76,1.84,"Stell die Fußstange wieder auf."],"move_rl":[137.0,4.75,"Leg dich auf den Schlitten, die Schultern an den Schulterstützen."],"move_rh":[142.15,3.88,"Knie dich auf den Schlitten und fass die Fußstange."],"move_rk":[146.43,7.49,"Knie dich aufrecht auf den Schlitten, mit Blick zur Fußstange. Nimm die Schlaufen in die Hände."],"move_rp":[154.32,3.81,"Knie dich auf den Schlitten, mit Blick zu den Seilen."],"move_rb":[158.53,7.9,"Stell die Box längs auf den Schlitten und leg dich mit dem Bauch darauf, den Kopf zu den Seilen."],"move_rf":[166.83,4.09,"Stell dich neben den Reformer, auf Höhe der Fußstange."],"move_rx":[171.32,7.5,"Klapp die Fußstange herunter. Steig zuerst auf die feste Plattform, dann auf den Schlitten."],"move_rs":[179.22,4.8,"Setz dich seitlich auf den Schlitten, die Beine angewinkelt neben dir."]}},"pihundred":{"v":"b086d7ba","pos":"sup","name":"Die Hundert","at":[0.4,11.43,"Die Hundert. Streck die Beine schräg nach oben und roll Kopf und Schultern auf. Der Blick geht zum Bauch, die Arme schweben lang neben dir."],"h":[[12.23,7.01,"Pump die Arme klein und kräftig auf und ab. Fünf Schläge einatmen, fünf Schläge ausatmen."],[19.64,5.66,"Dein unterer Rücken bleibt auf der Matte. Hebt er ab, streck die Beine höher."],[25.7,6.2,"Zieh den Bauchnabel sanft nach innen. Die Schultern bleiben weit weg von den Ohren."],[32.3,4.93,"Wird der Nacken müde, leg den Kopf ab und pump einfach weiter."],[37.63,6.65,"Atme ruhig weiter. Der Oberkörper bleibt ganz still, nur die Arme bewegen sich."]]},"pirollup":{"v":"ac289f31","pos":"sup","name":"Aufrollen","at":[0.4,7.13,"Aufrollen. Leg dich ganz lang hin, die Arme über dem Kopf. Die Rippen sinken in die Matte."],"h":[[7.93,4.96,"Ausatmen, die Arme zur Decke führen und Wirbel für Wirbel aufrollen."],[13.29,6.12,"Streck dich mit rundem Rücken über die Beine und roll genauso langsam wieder ab."],[19.81,4.03,"Arbeite ohne Schwung. Die Fersen bleiben am Boden."],[24.24,2.98,"Kommst du nicht ganz hoch, beug die Knie ein wenig."],[27.62,5.2,"Leg beim Abrollen jeden Wirbel einzeln ab, vom Becken bis zum Kopf."]]},"picircle":{"v":"4abac21a","pos":"sup","name":"Beinkreise","at":[0.4,9.23,"Beinkreise. Ein Bein liegt lang auf der Matte, das andere streckst du zur Decke. Die Arme liegen ruhig neben dir."],"h":[[10.03,6.35,"Kreis das Bein über die Mitte, nach unten und außen herum wieder nach oben."],[16.78,4.69,"Mach den Kreis nur so groß, dass dein Becken ganz still liegt."],[21.87,2.66,"Und jetzt kreist du in die andere Richtung."],[24.93,3.12,"Zieht es hinten im Bein, beug das Knie ein wenig."],[28.45,3.49,"Atme gleichmäßig. Ein Kreis, ein Atemzug."]],"side":[32.34,7.05,"Zieh das Bein sanft heran und leg es ab. Jetzt streckst du das andere Bein zur Decke."],"a":[0,2,1],"b":[3,2,4],"rev":2},"piarcs":{"v":"f3886809","pos":"sup","name":"Armbögen","at":[0.4,8.4,"Armbögen. Heb die Knie im rechten Winkel über die Hüfte. Die Hanteln hältst du senkrecht über den Schultern."],"h":[[9.2,8.21,"Einatmen und die Arme langsam hinter den Kopf senken. Ausatmen und zurück zur Decke führen."],[17.81,3.22,"Die Rippen bleiben unten, der Rücken bleibt liegen."],[21.43,3.36,"Geh nur so weit, wie du die Mitte fest halten kannst."],[25.19,2.74,"Werden die Beine müde, stell die Füße auf."],[28.33,3.67,"Die Arme bleiben lang, die Schultern bleiben tief."]]},"pisls":{"v":"3604117e","pos":"sup","name":"Beinstrecken im Wechsel","at":[0.4,10.67,"Beinstrecken im Wechsel. Roll Kopf und Schultern auf. Zieh ein Knie zur Brust und streck das andere Bein schräg nach vorn."],"h":[[11.47,4.87,"Wechsle fließend die Beine. Bei jedem Strecken atmest du aus."],[16.74,3.78,"Dein Oberkörper bleibt ruhig oben und schaukelt nicht."],[20.92,4.86,"Streck das Bein nur so tief, dass der untere Rücken liegen bleibt."],[26.18,2.86,"Die Ellbogen sind weit, der Nacken ist lang."],[29.44,4.64,"Wird es zu viel, leg den Kopf ab und mach mit den Beinen weiter."]]},"pidls":{"v":"e1f3b01c","pos":"sup","name":"Arme und Beine strecken","at":[0.4,10.43,"Arme und Beine strecken. Zieh beide Knie zur Brust und roll Kopf und Schultern auf. Die Hände liegen an den Schienbeinen."],"h":[[11.23,4.28,"Einatmen und Arme und Beine lang voneinander wegstrecken."],[15.91,4.58,"Ausatmen, die Arme außen herum kreisen und wieder klein werden."],[20.89,5.53,"Dein Kopf bleibt immer auf derselben Höhe, auch wenn die Arme nach hinten gehen."],[26.82,3.51,"Kommst du ins Hohlkreuz, streck die Beine höher."],[30.73,4.61,"Spür, wie deine Mitte dich hält, wenn du ganz lang wirst."]]},"picriss":{"v":"a565a9b7","pos":"sup","name":"Drehen im Wechsel","at":[0.4,11.01,"Drehen im Wechsel. Leg die Fingerspitzen neben den Kopf, die Ellbogen sind weit. Roll Kopf und Schultern auf und heb beide Knie an."],"h":[[11.81,5.99,"Dreh eine Schulter zum gegenüberliegenden Knie und streck das andere Bein lang."],[18.2,4.96,"Halt kurz und wechsle langsam über die Mitte zur anderen Seite."],[23.56,4.41,"Es dreht sich der ganze Brustkorb, nicht nur der Ellbogen."],[28.37,4.49,"Zieh nicht am Kopf. Er liegt ganz leicht in deinen Händen."],[33.26,3.1,"Atme bei jeder Drehung aus und lass dir Zeit."]]},"pibandpress":{"v":"30890c94","pos":"sup","name":"Beine strecken gegen das Band","at":[0.4,13.54,"Beine strecken gegen das Band. Zieh die Knie über den Bauch und leg das Band um beide Fußsohlen. Wickel es einmal um jeden Fuß, damit es nicht abrutscht."],"h":[[14.34,4.57,"Ausatmen und die Beine schräg nach oben ins Band strecken."],[19.31,4.15,"Komm langsam zurück und brems den Zug mit den Beinen."],[23.86,3.04,"Dein unterer Rücken bleibt die ganze Zeit liegen."],[27.3,4.63,"Die Ellbogen liegen auf der Matte, die Schultern bleiben schwer."],[32.33,2.8,"Zieht es im Rücken, streck die Beine höher."]]},"piballtap":{"v":"5964e48a","pos":"sup","name":"Zehen tippen mit Ball","at":[0.4,10.37,"Zehen tippen mit Ball. Leg den Ball unter dein Kreuzbein und heb beide Knie über die Hüfte. Die Arme liegen seitlich neben dir."],"h":[[11.17,7.14,"Ausatmen und einen Fuß langsam Richtung Matte senken. Einatmen, wieder hoch und wechseln."],[18.71,2.6,"Dein Becken bleibt ganz ruhig auf dem Ball."],[21.71,4.71,"Senk den Fuß nur so weit, dass du nicht ins Hohlkreuz kommst."],[26.82,2.3,"Der Winkel im Knie bleibt immer gleich."],[29.52,3.94,"Die Arme geben dir Halt, die Schultern bleiben locker."]]},"piringlower":{"v":"8249c11e","pos":"sup","name":"Beine senken mit Ring","at":[0.4,13.33,"Beine senken mit Ring. Streck die Beine zur Decke und klemm den Ring zwischen die Knöchel. Dann roll Kopf und Schultern auf, die Fingerspitzen liegen neben dem Kopf."],"h":[[14.13,7.52,"Einatmen, den Ring drücken und die Beine langsam senken. Ausatmen und wieder nach oben."],[22.05,3.9,"Geh nur so tief, wie dein unterer Rücken liegen bleibt."],[26.35,2.62,"Der Druck auf den Ring bleibt die ganze Zeit."],[29.37,4.56,"Leichter wird es mit gebeugten Knien und abgelegtem Kopf."],[34.33,2.9,"Halt den Nacken lang und zieh nicht am Kopf."]]},"piringinner":{"v":"18461d21","pos":"sup","name":"Ring drücken mit den Knien","at":[0.4,9.12,"Ring drücken mit den Knien. Stell die Füße auf und klemm den Ring zwischen die Knie. Die Arme liegen neben dir."],"h":[[9.92,5.82,"Ausatmen und mit beiden Beinen gleichmäßig drücken. Drei Sekunden halten."],[16.14,2.68,"Löse langsam, ohne den Ring zu verlieren."],[19.22,3.86,"Dein Becken bleibt ruhig liegen, das Gesäß bleibt locker."],[23.48,1.66,"Atme beim Halten weiter."],[25.54,4.31,"Spür, wie die Innenseiten deiner Oberschenkel arbeiten."]]},"piballbridge":{"v":"a6884f8a","pos":"sup","name":"Brücke mit Ball","at":[0.4,9.1,"Brücke mit Ball. Stell die Füße hüftbreit auf und klemm den Ball zwischen die Knie. Die Arme liegen neben dir."],"h":[[9.9,6.43,"Ausatmen, den Ball leicht drücken und das Becken Wirbel für Wirbel hochrollen."],[16.73,5.49,"Drück oben zwei Sekunden etwas kräftiger und roll dann langsam ab."],[22.62,2.76,"Der Druck auf den Ball bleibt die ganze Zeit."],[25.78,2.22,"Schultern und Nacken bleiben locker."],[28.4,4.78,"Heb das Becken nur so hoch, dass du nicht ins Hohlkreuz kommst."]]},"pibridge":{"v":"96129fd5","pos":"sup","name":"Die Schulterbrücke","at":[0.4,7.91,"Die Schulterbrücke. Stell die Füße hüftbreit auf. Die Arme liegen neben dir, der Nacken ist lang."],"h":[[8.71,6.6,"Roll das Becken Wirbel für Wirbel hoch, bis Schultern, Hüfte und Knie eine Linie bilden."],[15.71,5.18,"Streck ein Bein, kick es zur Decke und senk es langsam wieder."],[21.29,3.87,"Dein Becken bleibt oben und kippt nicht zur Seite."],[25.56,3.4,"Drück dich fest in den Fuß, der auf dem Boden steht."],[29.36,5.49,"Ist das zu schwer, bleib in der Brücke, mit beiden Füßen am Boden."],[35.25,3.1,"Roll von oben nach unten ab, Wirbel für Wirbel."]],"side":[38.75,6.74,"Roll langsam ab und lass kurz locker. Gleich kickst du mit dem anderen Bein."],"a":[0,1,2],"b":[3,4,5]},"piteaser":{"v":"8f90aca1","pos":"sup","name":"Der Teaser","at":[0.4,6.62,"Der Teaser. Streck die Beine schräg nach oben, die Arme liegen lang über dem Kopf."],"h":[[7.42,6.0,"Ausatmen und mit den Armen voran aufrollen, bis du auf dem Gesäß balancierst."],[13.82,4.71,"Halt kurz, mach den Rücken lang und roll langsam wieder ab."],[18.93,4.84,"Die Beine bleiben ruhig in der Luft. Arbeite ganz ohne Schwung."],[24.17,5.23,"Das ist eine schwere Übung. Mit gebeugten Knien wird sie leichter."],[29.8,4.26,"Lass dir Zeit. Wenige, saubere Wiederholungen reichen."]]},"pirolling":{"v":"09b7aab1","pos":"sit","name":"Rollen wie ein Ball","at":[0.4,11.38,"Rollen wie ein Ball. Setz dich vorn auf die Matte und mach dich klein und rund. Die Hände liegen an den Schienbeinen, die Füße schweben."],"h":[[12.18,6.39,"Einatmen und zurückrollen. Ausatmen und wieder hoch ins Gleichgewicht."],[18.97,4.29,"Roll nur bis auf die Schulterblätter, nie auf den Nacken."],[23.66,5.82,"Deine runde Form bleibt die ganze Zeit gleich. Der Schwung kommt aus dem Bauch."],[29.88,3.34,"Halt oben kurz inne, ohne die Füße abzusetzen."],[33.62,4.45,"Das Kinn bleibt nah an der Brust, die Schultern sind locker."]]},"pispine":{"v":"944d5063","pos":"sit","name":"Die Wirbelsäule dehnen","at":[0.4,9.08,"Die Wirbelsäule dehnen. Sitz ganz aufrecht, die Beine etwas weiter als hüftbreit. Streck die Arme nach vorn."],"h":[[9.88,4.67,"Ausatmen und vom Kopf her Wirbel für Wirbel nach vorn rollen."],[14.95,3.08,"Einatmen und vom Becken her wieder aufrichten."],[18.43,4.0,"Stell dir vor, du beugst dich über einen großen Ball."],[22.83,4.35,"Das Becken bleibt senkrecht. Du klappst nicht aus der Hüfte."],[27.58,3.48,"Fällt dir das Sitzen schwer, beug die Knie ein wenig."]]},"pisaw":{"v":"0cc7c8ce","pos":"sit","name":"Die Säge","at":[0.4,6.76,"Die Säge. Öffne die Beine weiter als schulterbreit und streck die Arme zur Seite."],"h":[[7.56,5.91,"Dreh dich aus der Taille zur Seite und führ die Hand am kleinen Zeh vorbei."],[13.87,7.65,"Dreimal weich nachfedern und dabei ausatmen. Dann aufrichten und zur anderen Seite."],[21.92,2.62,"Beide Sitzknochen bleiben schwer am Boden."],[24.94,5.0,"Erst drehen, dann beugen. Wie weit du kommst, ist nicht wichtig."],[30.34,3.02,"Richte dich nach jeder Seite wieder ganz lang auf."]]},"pibandroll":{"v":"b8e96d75","pos":"sit","name":"Abrollen mit Band","at":[0.4,8.24,"Abrollen mit Band. Streck die Beine aus, leg das Band um die Fußsohlen und halt beide Enden fest."],"h":[[9.04,5.54,"Ausatmen, das Becken kippen und Wirbel für Wirbel nach hinten abrollen."],[14.98,5.82,"Roll so weit, wie dein Rücken rund bleibt. Dann komm genauso wieder hoch."],[21.2,4.06,"Das Band hilft dir nur. Die Arbeit macht dein Bauch."],[25.66,2.0,"Zieh dich nicht mit den Armen hoch."],[28.06,3.28,"Die Schultern bleiben tief, der Nacken bleibt lang."]]},"pibandrow":{"v":"3badfe05","pos":"sit","name":"Rudern mit Band","at":[0.4,9.03,"Rudern mit Band. Sitz aufrecht mit langen Beinen und leg das Band um die Fußsohlen. Die Arme sind lang."],"h":[[9.83,4.64,"Ausatmen und die Ellbogen eng am Körper nach hinten ziehen."],[14.87,6.12,"Zieh die Schulterblätter sanft zusammen und streck die Arme langsam wieder aus."],[21.39,4.75,"Dein Oberkörper bleibt senkrecht und lehnt sich nicht zurück."],[26.54,5.43,"Werde mit jedem Zug ein Stück länger, als zöge dich ein Faden nach oben."],[32.37,3.48,"Fällt dir das Sitzen schwer, beug die Knie ein wenig."]]},"piballcurl":{"v":"9d345c0f","pos":"sit","name":"Zurücklehnen mit Ball","at":[0.4,9.62,"Zurücklehnen mit Ball. Stell die Füße auf und leg den Ball hinter deinen unteren Rücken. Die Arme zeigen nach vorn."],"h":[[10.42,4.2,"Ausatmen, den Bauch einziehen und rund in den Ball lehnen."],[15.02,5.62,"Geh nur so weit zurück, wie dein Bauch fest bleibt. Dann roll wieder auf."],[21.04,4.17,"Der Ball stützt dich nur. Halten musst du dich selbst."],[25.61,2.68,"Die Schultern bleiben weit weg von den Ohren."],[28.69,4.04,"Je langsamer du wirst, desto mehr arbeitet dein Bauch."]]},"piswan":{"v":"0f6a26d0","pos":"prone","name":"Der Schwan","at":[0.4,8.66,"Der Schwan. Leg die Hände neben die Schultern. Die Beine sind lang, das Schambein bleibt auf der Matte."],"h":[[9.46,5.44,"Einatmen, den Scheitel nach vorn und oben ziehen und die Brust heben."],[15.3,5.08,"Ausatmen und langsam wieder ablegen, vom Bauch bis zur Stirn."],[20.78,4.04,"Komm nur so hoch, wie es im unteren Rücken angenehm ist."],[25.22,4.25,"Die Hände helfen nur wenig. Die Arbeit macht dein Rücken."],[29.87,4.67,"Die Schultern sinken weg von den Ohren, der Nacken bleibt lang."]]},"piswim":{"v":"ed2f0363","pos":"prone","name":"Schwimmen","at":[0.4,9.46,"Schwimmen. Streck Arme und Beine lang aus und heb sie ein kleines Stück vom Boden. Der Blick geht zur Matte."],"h":[[10.26,5.55,"Wechsle klein und schnell. Rechter Arm und linkes Bein, dann umgekehrt."],[16.21,3.48,"Werde lang, nicht hoch. Der Bauch bleibt fest."],[20.09,2.94,"Fünf Wechsel einatmen, fünf Wechsel ausatmen."],[23.43,4.2,"Dein Nacken bleibt lang, das Gesicht schaut zum Boden."],[28.03,4.95,"Brauchst du eine Pause, leg kurz ab und steig dann wieder ein."]]},"pilegpull":{"v":"87548b43","pos":"quad","name":"Beinheben im Stütz","at":[0.4,10.07,"Beinheben im Stütz. Die Hände stehen unter den Schultern. Streck beide Beine nach hinten, bis dein Körper eine Linie bildet."],"h":[[10.87,5.44,"Heb ein gestrecktes Bein eine Fußlänge an, setz es leise ab und wechsle."],[16.71,4.01,"Dein Becken bleibt auf einer Höhe und dreht sich nicht."],[21.12,3.78,"Sinkst du ins Hohlkreuz, setz die Knie kurz ab."],[25.3,4.16,"Schieb den Boden kräftig von dir weg, der Nacken bleibt lang."],[29.86,2.84,"Beim Heben ausatmen, beim Absetzen einatmen."]]},"picuffkick":{"v":"2ecbf29a","pos":"quad","name":"Beinstrecken im Vierfüßlerstand","at":[0.4,10.52,"Beinstrecken im Vierfüßlerstand. Die Manschette sitzt über dem Knöchel. Die Hände stehen unter den Schultern, die Knie unter der Hüfte."],"h":[[11.32,4.36,"Ausatmen und das Bein nach hinten strecken, bis auf Hüfthöhe."],[16.08,3.66,"Kurz halten und das Knie langsam wieder heranziehen."],[20.14,4.87,"Heb das Bein nicht höher als die Hüfte, sonst knickt der Rücken ein."],[25.41,3.92,"Stell dir vor, auf deinem Becken steht ein Glas Wasser."],[29.73,2.7,"Der Bauch bleibt fest, der Nacken ist lang."],[32.83,3.12,"Atme ruhig weiter und arbeite ohne Schwung."]],"side":[36.35,8.82,"Setz das Knie ab und leg die Manschette um das andere Bein. Dann komm zurück in den Vierfüßlerstand."],"a":[0,1,2],"b":[3,4,5]},"pisidekick":{"v":"94202f13","pos":"side","name":"Beinschwung in Seitlage","at":[0.4,9.72,"Beinschwung in Seitlage. Der Kopf ruht auf dem unteren Arm, die obere Hand stützt vor dem Bauch. Heb das obere Bein auf Hüfthöhe."],"h":[[10.52,5.97,"Schwing das Bein nach vorn, feder zweimal nach und zieh es lang nach hinten."],[16.89,4.04,"Dein Becken bleibt still. Nur das Bein bewegt sich."],[21.33,4.2,"Nach hinten gehst du nur so weit, bis dein Gesäß arbeitet."],[25.93,2.28,"Wird es wackelig, mach den Weg kleiner."],[28.61,4.76,"Beim Schwung nach vorn einatmen, auf dem Weg zurück ausatmen."],[33.77,2.6,"Die Schultern bleiben ruhig übereinander."]],"side":[36.77,4.58,"Leg das Bein ab und roll dich in Ruhe auf die andere Seite."],"a":[0,1,2],"b":[3,4,5]},"piballside":{"v":"43753980","pos":"side","name":"Seitliches Beinheben mit Ball","at":[0.4,10.67,"Seitliches Beinheben mit Ball. Leg dich ganz lang hin und klemm den Ball zwischen die Unterschenkel. Die obere Hand stützt vor dem Bauch."],"h":[[11.47,4.84,"Ausatmen, den Ball drücken und beide Beine zusammen anheben."],[16.71,5.57,"Kurz halten und langsam senken, ohne die Spannung zu verlieren."],[22.68,3.48,"Schultern, Hüfte und Füße bleiben in einer Linie."],[26.56,3.12,"Lieber etwas niedriger heben, aber ohne Schwung."],[30.08,1.98,"Dein Becken kippt nicht nach hinten."],[32.46,2.56,"Mach dich lang, vom Kopf bis in die Füße."]],"side":[35.42,8.24,"Leg die Beine ab und roll dich auf die andere Seite. Der Ball kommt wieder zwischen die Unterschenkel."],"a":[0,1,2],"b":[3,4,5]},"pibandclam":{"v":"0228f1d3","pos":"side","name":"Die Muschel","at":[0.4,9.76,"Die Muschel. Das Band liegt knapp über den Knien um beide Oberschenkel. Beug Hüfte und Knie, die Fersen liegen aufeinander."],"h":[[10.56,5.58,"Öffne das obere Knie wie eine Muschel, halt kurz und schließ es langsam."],[16.54,5.28,"Dein Becken rollt nicht nach hinten. Die Bewegung kommt nur aus der Hüfte."],[22.22,2.76,"Die Fersen bleiben die ganze Zeit zusammen."],[25.38,2.5,"Ein kleiner, sauberer Weg reicht völlig."],[28.28,3.0,"Beim Öffnen ausatmen, beim Schließen einatmen."],[31.68,3.08,"Der Kopf liegt schwer, die Schultern sind locker."]],"side":[35.16,4.5,"Schließ die Knie und roll dich in Ruhe auf die andere Seite."],"a":[0,1,2],"b":[3,4,5]},"picuffside":{"v":"85c6d862","pos":"side","name":"Seitliches Beinheben","at":[0.4,10.79,"Seitliches Beinheben. Die Manschette sitzt über dem Knöchel am oberen Bein. Mach dich lang, die obere Hand stützt vor dem Bauch."],"h":[[11.59,5.65,"Ausatmen und das lange Bein heben. Die Fußspitze zeigt nach vorn."],[17.64,3.42,"Senk es in drei Sekunden wieder, ohne es abzulegen."],[21.46,3.76,"Dein Becken bleibt senkrecht und kippt nicht nach hinten."],[25.62,2.46,"Zieh das Bein lang aus der Hüfte heraus."],[28.48,2.8,"Arbeite ohne Schwung und atme ruhig weiter."],[31.68,4.08,"Das Bein geht nur so hoch, wie dein Becken still bleibt."]],"side":[36.16,8.14,"Setz dich kurz auf und leg die Manschette um das andere Bein. Dann leg dich auf die andere Seite."],"a":[0,1,2],"b":[3,4,5]},"pihug":{"v":"3893e478","pos":"kneel","name":"Den Baum umarmen","at":[0.4,7.95,"Den Baum umarmen. Nimm die Hanteln und öffne die Arme auf Schulterhöhe, weit und leicht rund."],"h":[[8.75,6.95,"Ausatmen und die Arme vor der Brust schließen, als würdest du einen dicken Baum umarmen."],[16.1,2.32,"Einatmen und langsam wieder öffnen."],[18.82,2.64,"Die Rundung deiner Arme bleibt immer gleich."],[21.86,3.28,"Die Schultern bleiben tief, der Nacken bleibt lang."],[25.54,2.74,"Dein Oberkörper bleibt aufrecht und ruhig."]]},"piserve":{"v":"e81e08a2","pos":"kneel","name":"Das Tablett reichen","at":[0.4,8.61,"Das Tablett reichen. Nimm die Hanteln. Die Ellbogen liegen an den Rippen, die Handflächen zeigen nach oben."],"h":[[9.41,7.46,"Streck die Arme nach vorn, als würdest du ein Tablett reichen und öffne sie dann zur Seite."],[17.27,2.72,"Auf demselben Weg kommst du langsam zurück."],[20.39,4.54,"Dein Oberkörper bleibt still und lehnt sich nicht zurück."],[25.33,2.88,"Lieber leicht und langsam als mit Schwung."],[28.61,3.36,"Beim Strecken ausatmen, beim Zurückkommen einatmen."]]},"piringchest":{"v":"a5d0bd8d","pos":"kneel","name":"Ring drücken im Kniestand","at":[0.4,7.87,"Ring drücken im Kniestand. Halt den Ring mit beiden Handflächen vor der Brust. Die Finger sind lang."],"h":[[8.67,3.42,"Ausatmen und den Ring gleichmäßig zusammendrücken."],[12.49,3.28,"Zwei Sekunden halten und langsam wieder lösen."],[16.17,4.35,"Die Schultern bleiben tief, die Ellbogen sind leicht gebeugt."],[20.92,5.21,"Rippen und Becken bleiben übereinander. Geh nicht ins Hohlkreuz."],[26.53,1.6,"Atme beim Lösen ruhig ein."]]},"pirffoot":{"v":"f2fe2b34","pos":"rl","name":"Fußarbeit","at":[0.4,8.63,"Fußarbeit. Stell die Fußballen hüftbreit auf die Fußstange. Die Arme liegen neben dir, der Nacken ist lang."],"h":[[9.43,8.13,"Ausatmen und die Beine strecken, bis der Schlitten hinausfährt. Einatmen und langsam zurück."],[17.96,2.8,"Knie und zweiter Zeh bleiben in einer Linie."],[21.16,4.8,"Brems den Schlitten auf dem Rückweg. Er soll leise ankommen."],[26.36,4.64,"Dein Becken bleibt schwer liegen, auch wenn sich die Knie beugen."],[31.4,3.4,"Streck die Beine lang, ohne die Knie durchzudrücken."]],"sp":3},"pirfrun":{"v":"5c8c1d90","pos":"rl","name":"Laufen auf der Stelle","at":[0.4,9.54,"Laufen auf der Stelle. Schieb den Schlitten hinaus, bis beide Beine lang sind. Die Fußballen bleiben auf der Stange."],"h":[[10.34,6.3,"Senk eine Ferse unter die Stange und beug das andere Knie. Dann wechsle fließend."],[17.04,2.24,"Der Schlitten bleibt dabei fast stehen."],[19.68,3.56,"Dein Becken bleibt ruhig und schaukelt nicht mit."],[23.64,4.44,"Spür die Dehnung in der Wade und atme gleichmäßig weiter."],[28.48,2.34,"Die Schultern bleiben breit und locker."]],"sp":3},"pirfbridge":{"v":"037c1a44","pos":"rl","name":"Brücke auf dem Reformer","at":[0.4,9.15,"Brücke auf dem Reformer. Stell die Füße hüftbreit auf die Fußstange. Drück die Arme neben dir in den Schlitten."],"h":[[9.95,3.7,"Ausatmen und das Becken Wirbel für Wirbel hochrollen."],[14.05,6.99,"Streck die Beine, ohne dass das Becken sinkt. Dann hol den Schlitten langsam zurück."],[21.44,4.82,"Das Gewicht liegt auf den Schulterblättern, nicht auf dem Nacken."],[26.66,5.91,"Ist das zu schwer, lass den Schlitten stehen und roll nur hoch und ab."],[32.97,4.43,"Die Rippen bleiben geschlossen. Geh nicht ins Hohlkreuz."]],"sp":3},"pirfhundred":{"v":"8f4c3acd","pos":"rl","name":"Die Hundert mit Schlaufen","at":[0.4,13.48,"Die Hundert mit Schlaufen. Nimm die Schlaufen in die Hände und streck die Arme neben den Körper. Roll Kopf und Schultern auf, die Beine zeigen schräg nach oben."],"h":[[14.28,6.25,"Pump die Arme klein und kräftig. Fünf Schläge einatmen, fünf Schläge ausatmen."],[20.93,4.48,"Dein unterer Rücken bleibt liegen. Hebt er ab, beug die Knie."],[25.81,2.78,"Halt die Seile die ganze Zeit auf Spannung."],[28.99,4.36,"Wird der Nacken müde, leg den Kopf ab und pump weiter."],[33.75,2.4,"Der Schlitten bleibt so ruhig wie möglich."]],"sp":2},"pirffrog":{"v":"8ca6ab92","pos":"rl","name":"Der Frosch","at":[0.4,12.55,"Der Frosch. Leg die Füße in die Schlaufen und halt die Seile fest, bis sie sicher sitzen. Zieh die Knie an, sie zeigen nach außen, die Fersen berühren sich."],"h":[[13.35,7.54,"Ausatmen und die Beine schräg nach vorn strecken. Einatmen und langsam zurückbeugen."],[21.29,2.98,"Dein Kreuzbein bleibt schwer auf dem Schlitten."],[24.67,2.76,"Die Fersen bleiben die ganze Zeit zusammen."],[27.83,4.58,"Drück die Innenschenkel aneinander, wenn die Beine lang werden."],[32.81,5.41,"Lass dich vom Seil nicht zurückziehen. Du führst die Bewegung."]],"sp":2},"pirfcircle":{"v":"c52d5437","pos":"rl","name":"Beinkreise in den Schlaufen","at":[0.4,9.92,"Beinkreise in den Schlaufen. Die Füße sind in den Schlaufen. Streck beide Beine lang nach oben, die Arme liegen neben dir."],"h":[[10.72,6.52,"Öffne die Beine, kreis sie nach unten und führ sie geschlossen wieder nach oben."],[17.64,2.66,"Und jetzt kreist du in die andere Richtung."],[20.7,3.54,"Mach den Kreis nur so groß, wie dein Becken ruhig liegt."],[24.64,4.1,"Die Beine bleiben lang, der Zug im Seil bleibt gleichmäßig."],[29.14,2.64,"Atme aus, wenn die Beine nach unten gehen."]],"rev":1,"sp":2},"pirfknee":{"v":"4e805238","pos":"rh","name":"Schieben im Knien","at":[0.4,9.45,"Schieben im Knien. Stell die Füße an die Schulterstützen. Das Becken schwebt knapp über den Fersen, der Rücken ist rund."],"h":[[10.25,7.47,"Ausatmen und den Schlitten mit den Beinen nach hinten schieben. Einatmen und zurück."],[18.12,5.49,"Oberkörper und Arme bleiben ganz still. Nur die Hüfte öffnet sich."],[24.01,4.53,"Zieh den Schlitten aus dem Bauch zurück, nicht aus den Armen."],[28.94,3.38,"Der Bauch bleibt eingezogen, der Rücken bleibt rund."],[32.72,2.68,"Die Schultern bleiben weit weg von den Ohren."]],"sp":2},"pirfelephant":{"v":"5c53752b","pos":"rh","name":"Der Elefant","at":[0.4,13.0,"Der Elefant. Stell dich auf den Schlitten, die Fersen an den Schulterstützen, die Hände an der Fußstange. Schieb das Becken hoch und mach den Rücken rund."],"h":[[13.8,8.88,"Ausatmen und den Schlitten mit den Fersen nach hinten schieben. Einatmen und mit dem Bauch heranziehen."],[23.08,4.43,"Deine Schultern bleiben an ihrem Platz, die Arme sind lang."],[27.91,3.48,"Zieht es hinten in den Beinen, beug die Knie ein wenig."],[31.79,4.01,"Das Gewicht liegt auf den Fersen, die Zehen sind leicht."],[36.2,2.32,"Der Kopf hängt locker zwischen den Armen."]],"sp":2},"pirflong":{"v":"f24f021e","pos":"rh","name":"Der lange Stütz","at":[0.4,11.86,"Der lange Stütz. Stell die Fußballen an die Schulterstützen und streck dich in den Stütz. Kopf, Becken und Fersen bilden eine Linie."],"h":[[12.66,8.83,"Einatmen und den Schlitten mit langen Armen nach hinten schieben. Ausatmen und wieder über die Hände kommen."],[21.89,4.14,"Dein Becken sinkt nicht ab und schiebt sich nicht hoch."],[26.43,4.21,"Wird es zu schwer, setz die Knie auf dem Schlitten ab."],[31.04,4.32,"Schieb die Stange kräftig von dir weg, der Nacken bleibt lang."],[35.76,3.92,"Kleine Wege reichen, solange dein Körper eine Linie bleibt."]],"sp":2},"pirfhug":{"v":"43e9fde3","pos":"rk","name":"Den Baum umarmen mit Seilen","at":[0.4,10.34,"Den Baum umarmen mit Seilen. Stell die Füße an die Schulterstützen. Öffne die Arme auf Schulterhöhe, weit und leicht rund."],"h":[[11.14,6.71,"Ausatmen und die Arme vor der Brust schließen. Einatmen und langsam öffnen."],[18.25,3.83,"Die Seile ziehen dich nach hinten. Bleib aufrecht."],[22.48,4.61,"Die Rundung der Arme bleibt gleich, die Schultern bleiben tief."],[27.49,2.5,"Rippen und Becken bleiben übereinander."],[30.39,2.64,"Wackelt es, setz dich auf die Fersen."]],"sp":1},"pirfchest":{"v":"41ab8a0f","pos":"rp","name":"Die Brust öffnen","at":[0.4,9.78,"Die Brust öffnen. Nimm die Schlaufen in die Hände und streck die Arme lang nach vorn. Das Becken ist aufgerichtet."],"h":[[10.58,7.84,"Einatmen und die gestreckten Arme neben das Becken ziehen. Ausatmen und langsam nach vorn."],[18.82,4.33,"Die Brust wird weit, die Schulterblätter gleiten nach unten."],[23.55,4.75,"Dein Oberkörper bleibt senkrecht und lehnt sich nicht zurück."],[28.7,2.38,"Halt hinten kurz, bevor du nachgibst."],[31.48,1.78,"Die Handgelenke bleiben gerade."]],"sp":1},"pirfpull":{"v":"6e25b8db","pos":"rb","name":"Seile ziehen in Bauchlage","at":[0.4,11.91,"Seile ziehen in Bauchlage. Das Brustbein schließt mit der Kante der Box ab. Fass die Seile über den Schlaufen und streck die Arme nach vorn unten."],"h":[[12.71,9.0,"Einatmen, die Arme eng am Körper nach hinten ziehen und die Brust heben. Ausatmen und langsam zurück."],[22.11,4.19,"Der Bauch bleibt fest, damit der untere Rücken lang bleibt."],[26.7,3.64,"Zieh die Schulterblätter nach unten, weg von den Ohren."],[30.74,3.84,"Dein Blick geht schräg nach unten, der Nacken bleibt lang."],[34.98,2.54,"Die Beine bleiben lang und nah beieinander."]],"sp":1},"pirfscooter":{"v":"78273657","pos":"rf","name":"Der Roller","at":[0.4,12.27,"Der Roller. Ein Fuß steht am Boden, der andere an der Schulterstütze. Fass die Fußstange und beug das Standbein leicht. Der Rücken ist lang."],"h":[[13.07,7.95,"Ausatmen und den Schlitten mit dem Bein nach hinten schieben. Einatmen und langsam zurück."],[21.42,2.92,"Das Standbein bleibt gebeugt und ganz ruhig."],[24.74,2.82,"Schieb aus dem Gesäß, nicht aus dem Rücken."],[27.96,2.32,"Dein Oberkörper bewegt sich nicht mit."],[30.68,2.3,"Beide Hüften zeigen gerade nach vorn."],[33.38,2.24,"Das Gewicht bleibt auf dem Standbein."]],"side":[36.02,7.45,"Hol den Schlitten heran und nimm den Fuß herunter. Geh auf die andere Seite des Reformers."],"a":[0,1,2],"b":[3,4,5],"sp":1},"pirflunge":{"v":"29115ea6","pos":"rf","name":"Hüftbeuger dehnen","at":[0.4,11.34,"Hüftbeuger dehnen. Ein Fuß steht am Boden neben der Fußstange. Das andere Knie liegt auf dem Schlitten, der Fuß an der Schulterstütze."],"h":[[12.14,6.49,"Lass den Schlitten langsam nach hinten fahren. Das Becken sinkt nach vorn und unten."],[19.03,2.74,"Atme ruhig in die Dehnung, vorn an der Hüfte."],[22.17,2.5,"Geh nur so weit, wie es angenehm zieht."],[25.07,2.28,"Das vordere Knie bleibt über dem Fuß."],[27.75,3.91,"Stütz dich auf die Stange und halt den Rücken lang."],[32.06,3.58,"Hol den Schlitten mit Kraft wieder heran, ohne Schwung."]],"side":[36.04,5.93,"Hol den Schlitten langsam heran. Wechsle auf die andere Seite des Reformers."],"a":[0,1,2],"b":[3,4,5],"sp":1},"pirfsplits":{"v":"d5e3b2eb","pos":"rx","name":"Beine öffnen im Stand","at":[0.4,12.43,"Beine öffnen im Stand. Ein Fuß steht auf der festen Plattform, der andere vorn auf dem Schlitten. Richte dich auf und leg die Hände an die Hüften."],"h":[[13.23,8.01,"Einatmen und die Beine langsam öffnen. Ausatmen und mit den Innenschenkeln zurückziehen."],[21.64,4.59,"Öffne nur so weit, dass der Schlitten unter Kontrolle bleibt."],[26.63,2.42,"Beide Füße tragen gleich viel Gewicht."],[29.45,2.42,"Dein Becken bleibt aufrecht in der Mitte."],[32.27,2.94,"Zieh den Bauch sanft nach innen und werde lang."],[35.61,1.76,"Der Blick geht ruhig nach vorn."]],"side":[37.77,8.66,"Hol den Schlitten ganz heran. Steig zuerst vom Schlitten, dann von der Plattform und dreh dich um."],"a":[0,1,2],"b":[3,4,5],"sp":1},"pirfmermaid":{"v":"0d4fcbac","pos":"rs","name":"Die Meerjungfrau","at":[0.4,8.0,"Die Meerjungfrau. Eine Hand liegt auf der Fußstange. Der andere Arm ist lang zur Seite gestreckt."],"h":[[8.8,7.1,"Schieb den Schlitten hinaus und führ den freien Arm über den Kopf. Mach die Seite lang."],[16.3,4.59,"Atme in die gedehnten Rippen und komm beim Ausatmen zurück."],[21.29,2.62,"Dein Becken bleibt schwer auf dem Schlitten."],[24.31,2.28,"Die Schulter an der Stange bleibt tief."],[26.99,2.96,"Die Brust zeigt nach vorn, dreh dich nicht ein."],[30.35,1.88,"Lass den Nacken lang und weich."]],"side":[32.63,7.31,"Komm langsam zurück. Setz dich andersherum hin, die andere Hand liegt jetzt auf der Stange."],"a":[0,1,2],"b":[3,4,5],"sp":2}};
 let guideOn = false;                      // while the big figure moves, the figures on the page behind it stand still
 const Guide = (() => {
 const dlg = document.getElementById('guide'), pick = document.getElementById('guideSel'), card = document.getElementById('guideCard'), $ = s => dlg.querySelector(s);
 // a sensible order: from lying over sitting, prone, all fours and the side up to kneeling, with few changes of position and equipment
 const ORDER = ['pihundred', 'pirollup', 'picircle', 'piarcs', 'pisls', 'pidls', 'picriss', 'pibandpress', 'piringlower', 'piringinner', 'piballtap', 'piballbridge', 'pibridge', 'piteaser',
-  'piballcurl', 'pibandroll', 'pibandrow', 'pirolling', 'pispine', 'pisaw', 'piswan', 'piswim', 'pilegpull', 'picuffkick', 'picuffside', 'pisidekick', 'piballside', 'pibandclam', 'piringchest', 'pihug', 'piserve'];
-const POS = {sup:'In Rückenlage', sit:'Im Sitzen', prone:'Auf dem Bauch', quad:'Auf Händen und Knien', side:'In Seitlage', kneel:'Im Kniestand'};
+  'piballcurl', 'pibandroll', 'pibandrow', 'pirolling', 'pispine', 'pisaw', 'piswan', 'piswim', 'pilegpull', 'picuffkick', 'picuffside', 'pisidekick', 'piballside', 'pibandclam', 'piringchest', 'pihug', 'piserve',
+  // on the reformer: few changes of the springs, a stretch at the end
+  'pirffoot', 'pirfrun', 'pirfbridge', 'pirfhundred', 'pirffrog', 'pirfcircle', 'pirfknee', 'pirfelephant', 'pirflong', 'pirfhug', 'pirfchest', 'pirfpull', 'pirfscooter', 'pirflunge', 'pirfsplits', 'pirfmermaid'];
+const onRf = id => byId[id].group === 'pireformer', here = id => onRf(id) === (set.place === 'reformer');
+const POS = {sup:'In Rückenlage', sit:'Im Sitzen', prone:'Auf dem Bauch', quad:'Auf Händen und Knien', side:'In Seitlage', kneel:'Im Kniestand',
+  rl:'Im Liegen', rh:'Mit den Händen an der Fußstange', rk:'Kniend mit Blick zur Fußstange', rp:'Kniend mit Blick zu den Seilen', rb:'Auf der Box', rf:'Neben dem Reformer', rx:'Im Stand', rs:'Im Sitzen'};
 const LEN = {kurz:{t:'30 s', one:30, side:20}, mittel:{t:'45 s', one:45, side:30}, lang:{t:'60 s', one:60, side:40}};
 const SETS1 = {kurz:['Kurz', ['pihundred', 'picircle', 'pibridge', 'pispine', 'piswan', 'pisidekick']],
-  rund:['Ganzer Körper', ['pihundred', 'pirollup', 'picircle', 'pisls', 'pibridge', 'pirolling', 'pispine', 'piswan', 'piswim', 'pilegpull', 'pisidekick']]};
+  rund:['Ganzer Körper', ['pihundred', 'pirollup', 'picircle', 'pisls', 'pibridge', 'pirolling', 'pispine', 'piswan', 'piswim', 'pilegpull', 'pisidekick']],
+  rkurz:['Kurz', ['pirffoot', 'pirfbridge', 'pirffrog', 'pirfelephant', 'pirfchest', 'pirfmermaid']],
+  rrund:['Ganzer Körper', ['pirffoot', 'pirfrun', 'pirfbridge', 'pirfhundred', 'pirffrog', 'pirfcircle', 'pirfknee', 'pirfelephant', 'pirfhug', 'pirfchest', 'pirfscooter', 'pirfmermaid']]};
 const KEY = 'mytraining-guide-v1', store = {get(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }, set(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }};
-const clean = o => ({ids:Array.isArray(o.ids) ? ORDER.filter(i => o.ids.includes(i)) : null, len:LEN[o.len] ? o.len : 'mittel', voice:o.voice !== false, tone:o.tone !== false, music:o.music === true});
+const clean = o => ({ids:Array.isArray(o.ids) ? ORDER.filter(i => o.ids.includes(i)) : null, len:LEN[o.len] ? o.len : 'mittel', place:o.place === 'reformer' && hasAid('pireformer') ? 'reformer' : 'matte', voice:o.voice !== false, tone:o.tone !== false, music:o.music === true});
 let set = clean(store.get()), chosen = new Set();
-const keep = () => store.set(set), mine = id => byId[id] && (byId[id].group === 'pilates' || hasAid(byId[id].group)), inPlan = () => ORDER.filter(id => plan.workouts.some(w => w.items.some(x => x.id === id)) && mine(id));
+const keep = () => store.set(set), mine = id => byId[id] && (byId[id].group === 'pilates' || hasAid(byId[id].group)) && here(id), inPlan = () => ORDER.filter(id => plan.workouts.some(w => w.items.some(x => x.id === id)) && mine(id));
 const mmss = s => { s = Math.max(0, Math.ceil(s - 1e-6)); return `${Math.floor(s/60)}:${pad(s % 60)}`; }, nice = id => byId[id].name.replace(/ \(.*/, '');
 const countOf = n => n === 1 ? '1 Übung' : n + ' Übungen', about = s => { const m = Math.max(1, Math.round(s/60)); return m === 1 ? 'etwa 1 Minute' : `etwa ${m} Minuten`; };
 
@@ -7426,27 +7707,30 @@ function hintsOf(id, order, T){
 }
 function course(ids, len){
   ids = ORDER.filter(i => ids.includes(i)); const L = LEN[len], segs = []; if (!ids.length) return {segs, ids, total:0};
-  const p0 = VOICE[ids[0]].pos, hi = inRow([gen('hello'), moveClip(null, p0), gen('breathe')], 1, 1); let pos = p0, eq = null, flip = false, rest = 0;
+  const p0 = VOICE[ids[0]].pos, rf = onRf(ids[0]), stay = p => p === 'side' || p === 'rf'; let pos = p0, eq = null, flip = false, rest = 0, sp = VOICE[ids[0]].sp;
+  const hi = inRow(rf ? [gen('rf_hello'), gen('rf_safe'), gen('rf_sp' + sp), moveClip(null, p0)] : [gen('hello'), moveClip(null, p0), gen('breathe')], 1, 1);
   segs.push({k:'in', dur:Math.ceil(hi.end + 3), cues:hi.cues, fig:[{on:0, id:FAM[p0], pos:p0, flip:false}]});
   ids.forEach((id, n) => {
-    const v = VOICE[id], g = byId[id].group === 'pilates' ? null : byId[id].group, say = [], change = v.pos !== pos;
-    if (n && !change && v.pos !== 'side') say.push(gen('rest' + (rest++ % 3 + 1)));
+    const v = VOICE[id], g = rf || byId[id].group === 'pilates' ? null : byId[id].group, say = [], change = v.pos !== pos, was = pos; let more = 0;
+    if (n && !change && !stay(v.pos)) say.push(gen('rest' + (rest++ % 3 + 1)));
+    // on the reformer: the box, the foot bar and the springs are set before you take the next position
+    if (change && was === 'rb'){ say.push(gen('rf_box')); more += 5; } if (change && was === 'rx'){ say.push(gen('rf_bar')); more += 3; } if (v.sp !== sp){ say.push(gen('rf_sp' + v.sp)); sp = v.sp; more += 5; } if (change && rf) more += 3;
     if (eq && g !== eq){ say.push(gen('off_' + eq)); eq = null; }
-    const mv = say.length; if (change) say.push(moveClip(pos, v.pos)); else if (n && v.pos === 'side') say.push(gen('stay'));
-    if (change || v.pos !== 'side') flip = false;
+    const mv = say.length; if (change) say.push(moveClip(pos, v.pos)); else if (n && stay(v.pos)) say.push(gen('stay'));
+    if (change || !stay(v.pos)) flip = false;
     say.push(gen(!n ? 'first' : n === ids.length - 1 && n > 1 ? 'last' : 'next' + ((n - 1) % 3 + 1)), clip(id, v.at, v.at[2].slice(v.name.length + 2)));
     const r = inRow(say, .8, .5), fig = [{on:change ? r.cues[mv].on : .2, id:FAM[v.pos], pos:v.pos, flip}, {on:r.cues[say.length - 1].on, id, pos:v.pos, flip}];
     // time to get the equipment ready
-    segs.push({k:'prep', id, n, dur:Math.max(12, Math.ceil(r.end + (g && g !== eq ? 6 : 3))), cues:r.cues, fig:n ? fig : fig.slice(1)});
+    segs.push({k:'prep', id, n, dur:Math.max(12, Math.ceil(r.end + more + (g && g !== eq ? 6 : 3))), cues:r.cues, fig:n ? fig : fig.slice(1)});
     const at = {id, pos:v.pos}, work = (T, order, side, f) => segs.push({k:'work', id, n, side, dur:T, cues:hintsOf(id, order, T), fig:[{on:0, ...at, flip:f}]});
     if (v.side){
       work(L.side, v.a, 1, flip); flip = !flip;
-      const s = inRow([clip(id, v.side)], .9, 0); segs.push({k:'side', id, n, dur:Math.max(8, Math.ceil(s.end + (g === 'picuff' ? 6 : 3))), cues:s.cues, fig:[{on:.4, ...at, flip}]});
+      const s = inRow([clip(id, v.side)], .9, 0); segs.push({k:'side', id, n, dur:Math.max(8, Math.ceil(s.end + (g === 'picuff' || rf ? 6 : 3))), cues:s.cues, fig:[{on:.4, ...at, flip}]});
       work(L.side, v.b, 2, flip);
     } else work(L.one, v.h.map((_, i) => i), 0, flip);
     pos = v.pos; if (g) eq = g;
   });
-  const bye = inRow([gen('end'), gen('end2')], 2.2, 2.6); segs.push({k:'out', dur:Math.ceil(bye.end + 3), cues:bye.cues, fig:[{on:.6, id:FAM[pos], pos, flip:pos === 'side' && flip}]});
+  const bye = inRow([gen('end'), gen(rf ? 'rf_end' : 'end2')], 2.2, 2.6); segs.push({k:'out', dur:Math.ceil(bye.end + 3), cues:bye.cues, fig:[{on:.6, id:FAM[pos], pos, flip:stay(pos) && flip}]});
   return {segs, ids, total:segs.reduce((a, s) => a + s.dur, 0)};
 }
 const FAM = P3D.test.FAM;
@@ -7491,23 +7775,27 @@ let lock = null; const awake = async on => { try { if (on && navigator.wakeLock 
 
 /* ---------- choosing the exercises ---------- */
 function drawCard(){
-  const n = set.ids ? set.ids.filter(mine).length : 0;
-  card.innerHTML = `<h3>Geführtes Workout</h3><p>Such dir Übungen aus und starte. Die App zeigt jede Übung groß auf dem Bildschirm und zählt die Zeit herunter. Eine Trainerin sagt dir, worauf du achten musst und wie du in die nächste Übung kommst.</p><button type="button" class="tbtn solid" data-act="gd-open">Workout zusammenstellen</button>${n ? `<p class="g-last">Beim letzten Mal: ${countOf(n)}, ${about(course(set.ids.filter(mine), set.len).total)}</p>` : ''}`;
+  const l = (set.ids || []).filter(mine), n = l.length;
+  card.innerHTML = `<h3>Geführtes Workout</h3><p>Such dir Übungen aus und starte. Die App zeigt jede Übung groß auf dem Bildschirm und zählt die Zeit herunter. Eine Trainerin sagt dir, worauf du achten musst und wie du in die nächste Übung kommst.</p><button type="button" class="tbtn solid" data-act="gd-open">Workout zusammenstellen</button>${n ? `<p class="g-last">Beim letzten Mal: ${countOf(n)}${set.place === 'reformer' ? ' auf dem Reformer' : ''}, ${about(course(l, set.len).total)}</p>` : ''}`;
 }
+// what is chosen when nothing was chosen here before: the exercises of your plan or a mixed set
+const preset = () => { const l = (set.ids || []).filter(mine), p = inPlan(); return l.length ? l : p.length > 2 ? p : SETS1[set.place === 'reformer' ? 'rrund' : 'rund'][1].filter(mine); };
 function open(ids){
-  const p = inPlan(); chosen = new Set((ids || set.ids || (p.length > 2 ? p : SETS1.rund[1])).filter(mine)); drawPick(); if (!pick.open) pick.showModal(); pick.scrollTop = 0;
+  if (ids && ids.length) set.place = ids.filter(onRf).length*2 > ids.length ? 'reformer' : 'matte'; else if (!hasAid('pireformer')) set.place = 'matte';
+  chosen = new Set(ids ? ids.filter(mine) : preset()); drawPick(); if (!pick.open) pick.showModal(); pick.scrollTop = 0;
 }
 // the English names get the German ones that the trainer uses
-const sub = i => (/^(pilates|pihantel)$/.test(byId[i].group) && i !== 'piarcs' ? VOICE[i].name + ': ' : '') + byId[i].focus;
+const sub = i => (/^(pilates|pihantel|pireformer)$/.test(byId[i].group) && i !== 'piarcs' ? VOICE[i].name + ': ' : '') + byId[i].focus;
 const same = l => l.length === chosen.size && l.every(i => chosen.has(i));
 function drawPick(){
-  const p = inPlan(), all = ORDER.filter(mine), quick = [...(p.length ? [['plan', 'Aus meinem Plan', p]] : []), ...Object.entries(SETS1).map(([k, [t, l]]) => [k, t, l.filter(mine)]), ['all', 'Alle', all], ['none', 'Keine', []]];
+  const rf = set.place === 'reformer', p = inPlan(), all = ORDER.filter(mine), quick = [...(p.length ? [['plan', 'Aus meinem Plan', p]] : []), ...Object.entries(SETS1).filter(([k]) => (k[0] === 'r' && k !== 'rund') === rf).map(([k, [t, l]]) => [k, t, l.filter(mine)]), ['all', 'Alle', all], ['none', 'Keine', []]];
   const sw = (k, t, s) => `<label class="opt g-sw"><input type="checkbox" data-gd="${k}"${set[k] ? ' checked' : ''}><span>${t}<small>${s}</small></span></label>`;
-  const hidden = AIDS.filter(a => !hasAid(a.id));
+  const hidden = rf ? [] : AIDS.filter(a => !hasAid(a.id) && a.id !== 'pireformer');
   pick.innerHTML = `<div class="sh-in"><h3 id="gSelT">Geführtes Workout</h3><p class="sh-sub">Wähl die Übungen aus. Die Reihenfolge legt die App so fest, dass du selten die Position wechseln musst.</p>
+    ${hasAid('pireformer') ? `<div class="g-seg g-place" role="group" aria-label="Wo trainierst du?">${[['matte', 'Matte'], ['reformer', 'Reformer']].map(([k, t]) => `<label><input type="radio" name="gPlace" value="${k}"${k === set.place ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>` : ''}
     <div class="g-quick" role="group" aria-label="Schnellauswahl">${quick.map(([k, t, l]) => `<button type="button" class="chip" data-act="gd-quick" data-k="${k}" data-l="${l.join()}" aria-pressed="${same(l)}">${t}</button>`).join('')}</div>
     <fieldset class="pf g-len"><legend>Zeit pro Übung</legend><div class="g-seg">${Object.entries(LEN).map(([k, l]) => `<label><input type="radio" name="gLen" value="${k}"${k === set.len ? ' checked' : ''}><span>${l.t}</span></label>`).join('')}</div><p class="g-note">Übungen mit zwei Seiten: <span id="gSide"></span> pro Seite.</p></fieldset>
-    ${Object.entries(POS).map(([k, t]) => { const l = all.filter(i => VOICE[i].pos === k); return l.length ? `<fieldset class="g-grp"><legend>${t}</legend>${l.map(i => `<label class="g-ex"><input type="checkbox" data-id="${i}"${chosen.has(i) ? ' checked' : ''}><span>${esc(nice(i))}<small>${esc(sub(i))}</small></span>${byId[i].equip !== 'mat' ? eqIcon(byId[i].equip, 20) : ''}</label>`).join('')}</fieldset>` : ''; }).join('')}
+    ${Object.entries(POS).map(([k, t]) => { const l = all.filter(i => VOICE[i].pos === k); return l.length ? `<fieldset class="g-grp"><legend>${t}</legend>${l.map(i => `<label class="g-ex"><input type="checkbox" data-id="${i}"${chosen.has(i) ? ' checked' : ''}><span>${esc(nice(i))}<small>${esc(sub(i))}</small></span>${byId[i].equip !== 'mat' && !rf ? eqIcon(byId[i].equip, 20) : ''}</label>`).join('')}</fieldset>` : ''; }).join('')}
     ${hidden.length ? `<p class="g-note">Übungen mit ${esc(joinAnd(hidden.map(a => a.name)))} fehlen hier, weil du das abgewählt hast. Ändern kannst du das unter Infos.</p>` : ''}
     <fieldset class="pf g-snd"><legend>Ton</legend>${sw('voice', 'Trainerin', 'Erklärt jede Übung und die Übergänge. Die Stimme ist computererzeugt.')}${sw('tone', 'Klang zum Start und Ende', 'Eine leise Glocke, wenn eine Übung beginnt oder endet')}${sw('music', 'Eigene Musik weiterlaufen lassen', 'Auf iPhone und iPad muss dafür der Stummschalter aus sein.')}</fieldset>
     <div class="sh-foot g-foot"><p aria-live="polite"><b id="gSum"></b><span id="gNeed"></span></p><button type="button" class="tbtn solid" data-act="gd-go">Workout starten</button></div><button type="button" class="g-close" data-act="gd-close" aria-label="Schließen">${X}</button></div>`;
@@ -7516,12 +7804,12 @@ function drawPick(){
 const X = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function sum(){
   const l = [...chosen], c = course(l, set.len), need = AIDS.filter(a => l.some(i => byId[i].group === a.id)).map(a => a.name), q = s => pick.querySelector(s);
-  q('#gSum').textContent = l.length ? `${countOf(l.length)}, ${about(c.total)}` : 'Noch nichts ausgewählt'; q('#gNeed').textContent = l.length ? (need.length ? 'Du brauchst: Matte, ' + need.join(', ') : 'Du brauchst nur die Matte') : 'Tipp mindestens eine Übung an.';
+  q('#gSum').textContent = l.length ? `${countOf(l.length)}, ${about(c.total)}` : 'Noch nichts ausgewählt'; q('#gNeed').textContent = l.length ? set.place === 'reformer' ? 'Du brauchst: Reformer' + (chosen.has('pirfpull') ? ' und lange Box' : '') : (need.length ? 'Du brauchst: Matte, ' + need.join(', ') : 'Du brauchst nur die Matte') : 'Tipp mindestens eine Übung an.';
   q('#gSide').textContent = LEN[set.len].side + ' s'; q('[data-act=gd-go]').disabled = !l.length;
   pick.querySelectorAll('.g-quick .chip').forEach(b => b.setAttribute('aria-pressed', same(b.dataset.l ? b.dataset.l.split(',') : [])));
 }
 pick.addEventListener('change', ev => {
-  const t = ev.target; if (t.dataset.id){ if (t.checked) chosen.add(t.dataset.id); else chosen.delete(t.dataset.id); } else if (t.name === 'gLen') set.len = t.value; else if (t.dataset.gd) set[t.dataset.gd] = t.checked; keep(); sum();
+  const t = ev.target; if (t.dataset.id){ if (t.checked) chosen.add(t.dataset.id); else chosen.delete(t.dataset.id); } else if (t.name === 'gLen') set.len = t.value; else if (t.name === 'gPlace'){ set.place = t.value; chosen = new Set(preset()); keep(); drawPick(); pick.querySelector('[name=gPlace]:checked').focus(); return; } else if (t.dataset.gd) set[t.dataset.gd] = t.checked; keep(); sum();
 });
 pick.addEventListener('click', ev => { if (ev.target === pick) pick.close(); });
 
@@ -7534,7 +7822,7 @@ const ICON = {play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v
 const digits = s => [...mmss(s)].map(c => `<i${c === ':' ? ' class="c"' : ''}>${c}</i>`).join('');
 function start(){
   const ids = ORDER.filter(i => chosen.has(i)); if (!ids.length) return;
-  Snd.unlock(); set.ids = ids; keep(); if (pick.open) pick.close();
+  Snd.unlock(); set.ids = ORDER.filter(i => ids.includes(i) || !here(i) && (set.ids || []).includes(i)); keep(); if (pick.open) pick.close();
   dlg.innerHTML = `<div class="gd" data-k="in"><div class="gd-top"><button type="button" class="gd-ib" data-act="gd-quit" aria-label="Workout beenden">${X}</button><p class="gd-pos"></p><button type="button" class="gd-ib" data-act="gd-mute" aria-label="Ton" aria-pressed="true">${ICON.on}</button></div>
     <div class="gd-all" role="progressbar" aria-label="Fortschritt im Workout" aria-valuemin="0" aria-valuemax="100"><i></i></div><div class="gd-fig" role="img"></div>
     <div class="gd-side"><div class="gd-text"><p class="gd-kick"></p><h2 class="gd-name"></h2><p class="gd-cap"></p></div>
@@ -7552,7 +7840,7 @@ function start(){
 const seg = () => R.C.segs[R.i];
 function need(){ if (!set.voice) return; const s = seg(), k = R.C.ids.indexOf(s.id), l = ['allgemein', ...R.C.ids.slice(Math.max(0, k), Math.max(0, k) + 2)]; Snd.ready(l); }
 const kgOf = id => showW(id) ? figKg(id) : null;
-function pose(f, jump){ const S = R.stage, was = S.cur && S.cur.def; if (R.fig && R.fig.id === f.id && R.fig.flip === f.flip) return; R.fig = f; S.go(f.id, f.pos, f.flip, f.id.length > 1 ? kgOf(f.id) : null, {jump:jump || reduce, wait:was && (was.props || was.band) ? .35 : 0}); S.keep([f.id, R.stage.cur && R.stage.cur.id].filter(Boolean)); }
+function pose(f, jump){ const S = R.stage, was = S.cur && S.cur.def; if (R.fig && R.fig.id === f.id && R.fig.flip === f.flip) return; R.fig = f; S.go(f.id, f.pos, f.flip, byId[f.id] ? kgOf(f.id) : null, {jump:jump || reduce, wait:was && (was.props || was.band) ? .35 : 0}); S.keep([f.id, R.stage.cur && R.stage.cur.id].filter(Boolean)); }
 function enter(){
   const s = seg(); R.t = 0; R.cue = 0; R.fi = 0; R.stage.dir = R.dirTo = 1; R.cap = '';
   if (s.k === 'work'){ Snd.bell('start'); pose(s.fig[0]); if (navigator.vibrate) try { navigator.vibrate(60); } catch(e){} } else if (s.k === 'in') pose(s.fig[0], true);
@@ -7597,7 +7885,7 @@ function draw(all){
     const label = R.on ? 'Pause' : 'Weiter trainieren'; put('.gd-play', 'html', R.on ? ICON.pause : ICON.play); $('.gd-play').setAttribute('aria-label', label); $('.gd-fig').setAttribute('aria-label', v ? 'Figur: ' + v.name : 'Figur in Ruhe');
     if (w || s.k === 'side') $('#gdLive').textContent = w ? `${v.name}${s.side ? ', ' + (s.side === 1 ? 'erste' : 'zweite') + ' Seite' : ''}, ${s.dur} Sekunden` : 'Seite wechseln';
   }
-  put('.gd-kick', 'text', R.load ? 'Die Stimme wird geladen …' : !R.on ? 'Pause' : w ? (s.side ? (s.side === 1 ? 'Erste Seite' : 'Zweite Seite') : byId[s.id].focus) : s.k === 'prep' ? 'Gleich kommt' : s.k === 'side' ? 'Seite wechseln' : '');
+  put('.gd-kick', 'text', R.load ? 'Die Stimme wird geladen …' : !R.on ? 'Pause' : w ? (s.side ? (s.side === 1 ? 'Erste Seite' : 'Zweite Seite') : byId[s.id].spring ? 'Federn: ' + byId[s.id].spring : byId[s.id].focus) : s.k === 'prep' ? byId[s.id].spring ? `Gleich kommt, Federn ${byId[s.id].spring}` : 'Gleich kommt' : s.k === 'side' ? 'Seite wechseln' : '');
   put('.gd-cap', 'text', R.cap || (v && w ? v.h[0][2] : ''));
   put('.gd-t1 b', 'html', digits(left)); put('.gd-t2 b', 'html', digits(rest));
   $('.gd-bar i').style.transform = `scaleX(${clampN(left/s.dur, 0, 1).toFixed(4)})`; const k = 1 - rest/R.C.total; $('.gd-all i').style.transform = `scaleX(${clampN(k, 0, 1).toFixed(4)})`; put('.gd-all', 'aria-valuenow', String(Math.round(k*100)));

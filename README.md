@@ -8,8 +8,8 @@ Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Acht Reiter:
 - **Übungen:** 43 Kraft- und 10 Mobility-Übungen mit animierten Figuren und Muskelkarten, das eigene Gewicht und die eigenen Sätze × Wiederholungen pro Übung einstellbar; alle als drehbare 3D-Figuren (waagerecht ziehen oder Blickwinkel antippen)
 - **Geräte:** 44 Übungen fürs Fitnessstudio mit frei einstellbarem Gewicht in kg und einem Filter nach Gerät: 11 an Maschinen (Beinpresse mit beiden Beinen und einbeinig, Beinstrecker, Beinbeuger, Adduktoren, Abduktoren, Latzug, Rudermaschine, Brustpresse, Butterfly, Schulterpresse), 10 am Kabelturm (Trizepsdrücken, Bizepscurl, Face Pull, Fliegende, Rudern, Überzug, Seitheben, Holzhacker, Pallof Press, Kickback), 11 mit der Kurzhantel (Bankdrücken flach und schräg, Fliegende, Schulterdrücken, Seitheben, Reverse Flys, Rudern, Bizepscurl, Skull Crusher, Bulgarian Split Squat, rumänisches Kreuzheben), 7 mit der Langhantel (Kniebeuge, Kreuzheben, rumänisches Kreuzheben, Ausfallschritt, vorgebeugtes Rudern, Bankdrücken, Schulterdrücken) und 5 an der Landmine (Press, Rudern, Kniebeuge, Ausfallschritt, Rotation)
 - **Sprung:** 11 Sprungübungen für Schnell- und Sprungkraft, mit Hinweisen zu Umfang, Pausen und Steigerung
-- **Pilates:** 31 Übungen auf der Matte, 15 davon klassisch ohne Hilfsmittel, die übrigen mit Redondo-Ball, Band, Ring, kleinen Hanteln oder Gewichtsmanschetten. Was du nicht hast, wählst du unter Infos ab, dann blendet die App die Übungen dazu aus. Workout F im Standardplan ist eine Einheit von etwa 25 Minuten
-- **Geführtes Workout:** im Reiter Pilates, oder im Plan über „Geführt trainieren“. Du wählst die Übungen und die Zeit pro Übung. Danach zeigt die App jede Übung im Vollbild, mit einem Timer für die Übung und einem für das ganze Workout. Eine ruhige Stimme erklärt, worauf du achten musst, und führt dich von einer Position in die nächste; eine Glocke zeigt Anfang und Ende jeder Übung an. Am Schluss trägst du das Workout mit einem Tipp in den Kalender ein
+- **Pilates:** 31 Übungen auf der Matte, 15 davon klassisch ohne Hilfsmittel, die übrigen mit Redondo-Ball, Band, Ring, kleinen Hanteln oder Gewichtsmanschetten. Dazu 16 Übungen auf dem Reformer, mit Angaben zu den Federn; der Schlitten bewegt sich in der 3D-Figur mit. Was du nicht hast, wählst du unter Infos ab, dann blendet die App die Übungen dazu aus. Workout F im Standardplan ist eine Einheit von etwa 25 Minuten
+- **Geführtes Workout:** im Reiter Pilates, für die Matte oder den Reformer, oder im Plan über „Geführt trainieren“. Du wählst die Übungen und die Zeit pro Übung. Danach zeigt die App jede Übung im Vollbild, mit einem Timer für die Übung und einem für das ganze Workout. Eine ruhige Stimme erklärt, worauf du achten musst, und führt dich von einer Position in die nächste; eine Glocke zeigt Anfang und Ende jeder Übung an. Am Schluss trägst du das Workout mit einem Tipp in den Kalender ein
 - **Gewicht an der Figur:** Die Figur zeigt das Gewicht, das du bei der Übung wählst: Kettlebells wechseln Farbe, Größe und Zahl, auf Langhantel, Landmine und Beinpresse liegen die passenden Scheiben, Kurzhanteln werden größer und tragen die Zahl, und am Gewichtsstapel von Maschinen und Kabelturm steht sie auch. Bei Langhantel und Landmine steht darunter, welche Scheiben du brauchst
 - **Infos:** Rundgang durch die App starten (ganz oder nur für einen Bereich), Freunde, Profile für mehrere Personen, Abgleich zwischen Geräten, eigene Glocken einstellen („Meine Glocken“), Steigerung und Tipps
 
@@ -70,7 +70,7 @@ Alles, was die App ausmacht, steht in dieser einen Datei: Aussehen, Inhalte, Ani
 
 | Abschnitt | Inhalt |
 |---|---|
-| `data` | `MUSCLES` (Muskelnamen), `GROUPS` (Kategorien und Filter) und `EX`, die Liste aller 139 Übungen mit Name, Gruppe, Glocken, Sätzen, Hauptmuskeln, Ausführungshinweisen und der flachen 2D-Animation |
+| `data` | `MUSCLES` (Muskelnamen), `GROUPS` (Kategorien und Filter) und `EX`, die Liste aller 155 Übungen mit Name, Gruppe, Glocken, Sätzen, Hauptmuskeln, Ausführungshinweisen und der flachen 2D-Animation |
 | `kinematics`, `figure renderer`, `animation controller` | Motor der flachen 2D-Figuren: Gelenke berechnen, Figur zeichnen, abspielen. Hier entstehen auch alle Figuren: die des sichtbaren Reiters sofort (`makeTab`), die übrigen kurz danach in kleinen Portionen (`makeRest`) |
 | `3D figures (drag to rotate)` | Motor der drehbaren 3D-Figuren, gekapselt in `P3D` (siehe unten) |
 | `body map` | die Muskelkarte vorn und hinten als SVG-Pfade |
@@ -96,7 +96,7 @@ Die Animationen sind **keine eigenen Dateien** und weder Videos noch GIFs. Sie s
 Jede Animation ist eine kurze Liste von **Schlüsselpositionen**. Das Programm rechnet die Bewegung dazwischen weich aus und prüft dabei die Gelenkwinkel. Pro Übung gibt es zwei Fassungen:
 
 - **2D-Figur (Rückfall):** im Eintrag der Übung in `EX`, Feld `anim.frames`. Die Gelenke sind dort als Winkel in der Bildebene angegeben, meist von der Seite gesehen. Die App zeigt sie nur noch, wenn zu einer Übung keine 3D-Figur existiert.
-- **3D-Figur:** im Objekt `A3`, im Abschnitt `3D key poses per exercise`, zum Beispiel `A3.goblet`. Inzwischen haben alle 139 Übungen einen Eintrag, die Maschinen in der Datei `machines3d.js`, Langhantel, Landmine und der Schwimmer in `barbell3d.js`, der Kabelturm in `cable3d.js`, die Kurzhanteln in `dumbbell3d.js`, Pilates in `pilates3d.js`, die neueren einbeinigen Übungen in `single3d.js`; hätte eine Übung keinen, zeigte die App die 2D-Figur. Die gut lesbare Quelle dafür ist `tools/3d/exercises3d.js`; `tools/build3d.py` setzt sie in `index.html` ein.
+- **3D-Figur:** im Objekt `A3`, im Abschnitt `3D key poses per exercise`, zum Beispiel `A3.goblet`. Inzwischen haben alle 155 Übungen einen Eintrag, die Maschinen in der Datei `machines3d.js`, Langhantel, Landmine und der Schwimmer in `barbell3d.js`, der Kabelturm in `cable3d.js`, die Kurzhanteln in `dumbbell3d.js`, Pilates in `pilates3d.js`, die neueren einbeinigen Übungen in `single3d.js`; hätte eine Übung keinen, zeigte die App die 2D-Figur. Die gut lesbare Quelle dafür ist `tools/3d/exercises3d.js`; `tools/build3d.py` setzt sie in `index.html` ein.
 
 So sieht eine 3D-Animation aus:
 
@@ -189,10 +189,10 @@ Nicht im Repository, sondern im Browser-Speicher (`localStorage`) deines Geräts
 
 ### Geführtes Workout
 
-- **Ablauf:** `Guide.course(ids, len)` rechnet aus der Auswahl einen festen Zeitplan: Ankommen, dann je Übung eine Überleitung und die Übung selbst, bei einseitigen Übungen mit Seitenwechsel, am Ende der Ausklang. Die Reihenfolge steht in `ORDER` und wechselt möglichst selten die Position und das Hilfsmittel.
+- **Ablauf:** `Guide.course(ids, len)` rechnet aus der Auswahl einen festen Zeitplan: Ankommen, dann je Übung eine Überleitung und die Übung selbst, bei einseitigen Übungen mit Seitenwechsel, am Ende der Ausklang. Die Reihenfolge steht in `ORDER` und wechselt möglichst selten die Position und das Hilfsmittel, auf dem Reformer auch die Federn. Matte und Reformer sind getrennte Workouts.
 - **Stimme:** Die Texte stehen in `tools/stimme/texte.py`, die Aufnahmen in `stimme/`, ihre Zeiten in der Zeile `const VOICE = …`. Die Stimme ist computererzeugt (Supertonic 3 von Supertone, Stimme F5, Modell unter der Lizenz OpenRAIL-M); das steht auch in der App, und die Lizenz verlangt diesen Hinweis. Fehlt eine Datei, spricht das Gerät den Text selbst.
 - **Offline:** `sw.js` legt jede Datei beim ersten Gebrauch in einen eigenen Speicher (`mytraining-stimme`), der bei Updates erhalten bleibt.
-- **Figur:** `P3D.Stage` zeigt die große Figur und bewegt sie von der letzten Position einer Übung in die erste der nächsten, wenn nötig über Zwischenpositionen.
+- **Figur:** `P3D.Stage` zeigt die große Figur und bewegt sie von der letzten Position einer Übung in die erste der nächsten, wenn nötig über Zwischenpositionen. Auf dem Reformer blendet das Bild über, wenn die Figur dafür durch das Gerät müsste.
 
 ### Statistik
 

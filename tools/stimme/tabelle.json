@@ -1,6 +1,6 @@
 {
  "allgemein": {
-  "v": "abcad887",
+  "v": "665116a5",
   "c": {
    "hello": [
     0.4,
@@ -156,6 +156,86 @@
     94.14,
     4.07,
     "Richte dich auf und komm in den aufrechten Kniestand."
+   ],
+   "rf_hello": [
+    98.61,
+    7.84,
+    "Schön, dass du da bist. Schau zuerst, ob die Federn eingehängt sind und die Fußstange fest sitzt."
+   ],
+   "rf_safe": [
+    106.85,
+    5.68,
+    "Trag rutschfeste Socken und halt Haare und Kleidung von den Federn fern."
+   ],
+   "rf_end": [
+    112.93,
+    7.63,
+    "Hol den Schlitten ganz heran und steig langsam ab. Schön, dass du dir die Zeit genommen hast."
+   ],
+   "rf_sp3": [
+    120.96,
+    3.88,
+    "Stell die Federn auf schwer, drei bis vier Stück."
+   ],
+   "rf_sp2": [
+    125.24,
+    3.16,
+    "Stell die Federn auf mittel, etwa zwei Stück."
+   ],
+   "rf_sp1": [
+    128.8,
+    3.08,
+    "Stell die Federn auf leicht, eine Feder reicht."
+   ],
+   "rf_box": [
+    132.28,
+    2.08,
+    "Stell die Box wieder zur Seite."
+   ],
+   "rf_bar": [
+    134.76,
+    1.84,
+    "Stell die Fußstange wieder auf."
+   ],
+   "move_rl": [
+    137.0,
+    4.75,
+    "Leg dich auf den Schlitten, die Schultern an den Schulterstützen."
+   ],
+   "move_rh": [
+    142.15,
+    3.88,
+    "Knie dich auf den Schlitten und fass die Fußstange."
+   ],
+   "move_rk": [
+    146.43,
+    7.49,
+    "Knie dich aufrecht auf den Schlitten, mit Blick zur Fußstange. Nimm die Schlaufen in die Hände."
+   ],
+   "move_rp": [
+    154.32,
+    3.81,
+    "Knie dich auf den Schlitten, mit Blick zu den Seilen."
+   ],
+   "move_rb": [
+    158.53,
+    7.9,
+    "Stell die Box längs auf den Schlitten und leg dich mit dem Bauch darauf, den Kopf zu den Seilen."
+   ],
+   "move_rf": [
+    166.83,
+    4.09,
+    "Stell dich neben den Reformer, auf Höhe der Fußstange."
+   ],
+   "move_rx": [
+    171.32,
+    7.5,
+    "Klapp die Fußstange herunter. Steig zuerst auf die feste Plattform, dann auf den Schlitten."
+   ],
+   "move_rs": [
+    179.22,
+    4.8,
+    "Setz dich seitlich auf den Schlitten, die Beine angewinkelt neben dir."
    ]
   }
  },
@@ -1441,5 +1521,694 @@
     "Atme beim Lösen ruhig ein."
    ]
   ]
+ },
+ "pirffoot": {
+  "v": "f2fe2b34",
+  "pos": "rl",
+  "name": "Fußarbeit",
+  "at": [
+   0.4,
+   8.63,
+   "Fußarbeit. Stell die Fußballen hüftbreit auf die Fußstange. Die Arme liegen neben dir, der Nacken ist lang."
+  ],
+  "h": [
+   [
+    9.43,
+    8.13,
+    "Ausatmen und die Beine strecken, bis der Schlitten hinausfährt. Einatmen und langsam zurück."
+   ],
+   [
+    17.96,
+    2.8,
+    "Knie und zweiter Zeh bleiben in einer Linie."
+   ],
+   [
+    21.16,
+    4.8,
+    "Brems den Schlitten auf dem Rückweg. Er soll leise ankommen."
+   ],
+   [
+    26.36,
+    4.64,
+    "Dein Becken bleibt schwer liegen, auch wenn sich die Knie beugen."
+   ],
+   [
+    31.4,
+    3.4,
+    "Streck die Beine lang, ohne die Knie durchzudrücken."
+   ]
+  ],
+  "sp": 3
+ },
+ "pirfrun": {
+  "v": "5c8c1d90",
+  "pos": "rl",
+  "name": "Laufen auf der Stelle",
+  "at": [
+   0.4,
+   9.54,
+   "Laufen auf der Stelle. Schieb den Schlitten hinaus, bis beide Beine lang sind. Die Fußballen bleiben auf der Stange."
+  ],
+  "h": [
+   [
+    10.34,
+    6.3,
+    "Senk eine Ferse unter die Stange und beug das andere Knie. Dann wechsle fließend."
+   ],
+   [
+    17.04,
+    2.24,
+    "Der Schlitten bleibt dabei fast stehen."
+   ],
+   [
+    19.68,
+    3.56,
+    "Dein Becken bleibt ruhig und schaukelt nicht mit."
+   ],
+   [
+    23.64,
+    4.44,
+    "Spür die Dehnung in der Wade und atme gleichmäßig weiter."
+   ],
+   [
+    28.48,
+    2.34,
+    "Die Schultern bleiben breit und locker."
+   ]
+  ],
+  "sp": 3
+ },
+ "pirfbridge": {
+  "v": "037c1a44",
+  "pos": "rl",
+  "name": "Brücke auf dem Reformer",
+  "at": [
+   0.4,
+   9.15,
+   "Brücke auf dem Reformer. Stell die Füße hüftbreit auf die Fußstange. Drück die Arme neben dir in den Schlitten."
+  ],
+  "h": [
+   [
+    9.95,
+    3.7,
+    "Ausatmen und das Becken Wirbel für Wirbel hochrollen."
+   ],
+   [
+    14.05,
+    6.99,
+    "Streck die Beine, ohne dass das Becken sinkt. Dann hol den Schlitten langsam zurück."
+   ],
+   [
+    21.44,
+    4.82,
+    "Das Gewicht liegt auf den Schulterblättern, nicht auf dem Nacken."
+   ],
+   [
+    26.66,
+    5.91,
+    "Ist das zu schwer, lass den Schlitten stehen und roll nur hoch und ab."
+   ],
+   [
+    32.97,
+    4.43,
+    "Die Rippen bleiben geschlossen. Geh nicht ins Hohlkreuz."
+   ]
+  ],
+  "sp": 3
+ },
+ "pirfhundred": {
+  "v": "8f4c3acd",
+  "pos": "rl",
+  "name": "Die Hundert mit Schlaufen",
+  "at": [
+   0.4,
+   13.48,
+   "Die Hundert mit Schlaufen. Nimm die Schlaufen in die Hände und streck die Arme neben den Körper. Roll Kopf und Schultern auf, die Beine zeigen schräg nach oben."
+  ],
+  "h": [
+   [
+    14.28,
+    6.25,
+    "Pump die Arme klein und kräftig. Fünf Schläge einatmen, fünf Schläge ausatmen."
+   ],
+   [
+    20.93,
+    4.48,
+    "Dein unterer Rücken bleibt liegen. Hebt er ab, beug die Knie."
+   ],
+   [
+    25.81,
+    2.78,
+    "Halt die Seile die ganze Zeit auf Spannung."
+   ],
+   [
+    28.99,
+    4.36,
+    "Wird der Nacken müde, leg den Kopf ab und pump weiter."
+   ],
+   [
+    33.75,
+    2.4,
+    "Der Schlitten bleibt so ruhig wie möglich."
+   ]
+  ],
+  "sp": 2
+ },
+ "pirffrog": {
+  "v": "8ca6ab92",
+  "pos": "rl",
+  "name": "Der Frosch",
+  "at": [
+   0.4,
+   12.55,
+   "Der Frosch. Leg die Füße in die Schlaufen und halt die Seile fest, bis sie sicher sitzen. Zieh die Knie an, sie zeigen nach außen, die Fersen berühren sich."
+  ],
+  "h": [
+   [
+    13.35,
+    7.54,
+    "Ausatmen und die Beine schräg nach vorn strecken. Einatmen und langsam zurückbeugen."
+   ],
+   [
+    21.29,
+    2.98,
+    "Dein Kreuzbein bleibt schwer auf dem Schlitten."
+   ],
+   [
+    24.67,
+    2.76,
+    "Die Fersen bleiben die ganze Zeit zusammen."
+   ],
+   [
+    27.83,
+    4.58,
+    "Drück die Innenschenkel aneinander, wenn die Beine lang werden."
+   ],
+   [
+    32.81,
+    5.41,
+    "Lass dich vom Seil nicht zurückziehen. Du führst die Bewegung."
+   ]
+  ],
+  "sp": 2
+ },
+ "pirfcircle": {
+  "v": "c52d5437",
+  "pos": "rl",
+  "name": "Beinkreise in den Schlaufen",
+  "at": [
+   0.4,
+   9.92,
+   "Beinkreise in den Schlaufen. Die Füße sind in den Schlaufen. Streck beide Beine lang nach oben, die Arme liegen neben dir."
+  ],
+  "h": [
+   [
+    10.72,
+    6.52,
+    "Öffne die Beine, kreis sie nach unten und führ sie geschlossen wieder nach oben."
+   ],
+   [
+    17.64,
+    2.66,
+    "Und jetzt kreist du in die andere Richtung."
+   ],
+   [
+    20.7,
+    3.54,
+    "Mach den Kreis nur so groß, wie dein Becken ruhig liegt."
+   ],
+   [
+    24.64,
+    4.1,
+    "Die Beine bleiben lang, der Zug im Seil bleibt gleichmäßig."
+   ],
+   [
+    29.14,
+    2.64,
+    "Atme aus, wenn die Beine nach unten gehen."
+   ]
+  ],
+  "rev": 1,
+  "sp": 2
+ },
+ "pirfknee": {
+  "v": "4e805238",
+  "pos": "rh",
+  "name": "Schieben im Knien",
+  "at": [
+   0.4,
+   9.45,
+   "Schieben im Knien. Stell die Füße an die Schulterstützen. Das Becken schwebt knapp über den Fersen, der Rücken ist rund."
+  ],
+  "h": [
+   [
+    10.25,
+    7.47,
+    "Ausatmen und den Schlitten mit den Beinen nach hinten schieben. Einatmen und zurück."
+   ],
+   [
+    18.12,
+    5.49,
+    "Oberkörper und Arme bleiben ganz still. Nur die Hüfte öffnet sich."
+   ],
+   [
+    24.01,
+    4.53,
+    "Zieh den Schlitten aus dem Bauch zurück, nicht aus den Armen."
+   ],
+   [
+    28.94,
+    3.38,
+    "Der Bauch bleibt eingezogen, der Rücken bleibt rund."
+   ],
+   [
+    32.72,
+    2.68,
+    "Die Schultern bleiben weit weg von den Ohren."
+   ]
+  ],
+  "sp": 2
+ },
+ "pirfelephant": {
+  "v": "5c53752b",
+  "pos": "rh",
+  "name": "Der Elefant",
+  "at": [
+   0.4,
+   13.0,
+   "Der Elefant. Stell dich auf den Schlitten, die Fersen an den Schulterstützen, die Hände an der Fußstange. Schieb das Becken hoch und mach den Rücken rund."
+  ],
+  "h": [
+   [
+    13.8,
+    8.88,
+    "Ausatmen und den Schlitten mit den Fersen nach hinten schieben. Einatmen und mit dem Bauch heranziehen."
+   ],
+   [
+    23.08,
+    4.43,
+    "Deine Schultern bleiben an ihrem Platz, die Arme sind lang."
+   ],
+   [
+    27.91,
+    3.48,
+    "Zieht es hinten in den Beinen, beug die Knie ein wenig."
+   ],
+   [
+    31.79,
+    4.01,
+    "Das Gewicht liegt auf den Fersen, die Zehen sind leicht."
+   ],
+   [
+    36.2,
+    2.32,
+    "Der Kopf hängt locker zwischen den Armen."
+   ]
+  ],
+  "sp": 2
+ },
+ "pirflong": {
+  "v": "f24f021e",
+  "pos": "rh",
+  "name": "Der lange Stütz",
+  "at": [
+   0.4,
+   11.86,
+   "Der lange Stütz. Stell die Fußballen an die Schulterstützen und streck dich in den Stütz. Kopf, Becken und Fersen bilden eine Linie."
+  ],
+  "h": [
+   [
+    12.66,
+    8.83,
+    "Einatmen und den Schlitten mit langen Armen nach hinten schieben. Ausatmen und wieder über die Hände kommen."
+   ],
+   [
+    21.89,
+    4.14,
+    "Dein Becken sinkt nicht ab und schiebt sich nicht hoch."
+   ],
+   [
+    26.43,
+    4.21,
+    "Wird es zu schwer, setz die Knie auf dem Schlitten ab."
+   ],
+   [
+    31.04,
+    4.32,
+    "Schieb die Stange kräftig von dir weg, der Nacken bleibt lang."
+   ],
+   [
+    35.76,
+    3.92,
+    "Kleine Wege reichen, solange dein Körper eine Linie bleibt."
+   ]
+  ],
+  "sp": 2
+ },
+ "pirfhug": {
+  "v": "43e9fde3",
+  "pos": "rk",
+  "name": "Den Baum umarmen mit Seilen",
+  "at": [
+   0.4,
+   10.34,
+   "Den Baum umarmen mit Seilen. Stell die Füße an die Schulterstützen. Öffne die Arme auf Schulterhöhe, weit und leicht rund."
+  ],
+  "h": [
+   [
+    11.14,
+    6.71,
+    "Ausatmen und die Arme vor der Brust schließen. Einatmen und langsam öffnen."
+   ],
+   [
+    18.25,
+    3.83,
+    "Die Seile ziehen dich nach hinten. Bleib aufrecht."
+   ],
+   [
+    22.48,
+    4.61,
+    "Die Rundung der Arme bleibt gleich, die Schultern bleiben tief."
+   ],
+   [
+    27.49,
+    2.5,
+    "Rippen und Becken bleiben übereinander."
+   ],
+   [
+    30.39,
+    2.64,
+    "Wackelt es, setz dich auf die Fersen."
+   ]
+  ],
+  "sp": 1
+ },
+ "pirfchest": {
+  "v": "41ab8a0f",
+  "pos": "rp",
+  "name": "Die Brust öffnen",
+  "at": [
+   0.4,
+   9.78,
+   "Die Brust öffnen. Nimm die Schlaufen in die Hände und streck die Arme lang nach vorn. Das Becken ist aufgerichtet."
+  ],
+  "h": [
+   [
+    10.58,
+    7.84,
+    "Einatmen und die gestreckten Arme neben das Becken ziehen. Ausatmen und langsam nach vorn."
+   ],
+   [
+    18.82,
+    4.33,
+    "Die Brust wird weit, die Schulterblätter gleiten nach unten."
+   ],
+   [
+    23.55,
+    4.75,
+    "Dein Oberkörper bleibt senkrecht und lehnt sich nicht zurück."
+   ],
+   [
+    28.7,
+    2.38,
+    "Halt hinten kurz, bevor du nachgibst."
+   ],
+   [
+    31.48,
+    1.78,
+    "Die Handgelenke bleiben gerade."
+   ]
+  ],
+  "sp": 1
+ },
+ "pirfpull": {
+  "v": "6e25b8db",
+  "pos": "rb",
+  "name": "Seile ziehen in Bauchlage",
+  "at": [
+   0.4,
+   11.91,
+   "Seile ziehen in Bauchlage. Das Brustbein schließt mit der Kante der Box ab. Fass die Seile über den Schlaufen und streck die Arme nach vorn unten."
+  ],
+  "h": [
+   [
+    12.71,
+    9.0,
+    "Einatmen, die Arme eng am Körper nach hinten ziehen und die Brust heben. Ausatmen und langsam zurück."
+   ],
+   [
+    22.11,
+    4.19,
+    "Der Bauch bleibt fest, damit der untere Rücken lang bleibt."
+   ],
+   [
+    26.7,
+    3.64,
+    "Zieh die Schulterblätter nach unten, weg von den Ohren."
+   ],
+   [
+    30.74,
+    3.84,
+    "Dein Blick geht schräg nach unten, der Nacken bleibt lang."
+   ],
+   [
+    34.98,
+    2.54,
+    "Die Beine bleiben lang und nah beieinander."
+   ]
+  ],
+  "sp": 1
+ },
+ "pirfscooter": {
+  "v": "78273657",
+  "pos": "rf",
+  "name": "Der Roller",
+  "at": [
+   0.4,
+   12.27,
+   "Der Roller. Ein Fuß steht am Boden, der andere an der Schulterstütze. Fass die Fußstange und beug das Standbein leicht. Der Rücken ist lang."
+  ],
+  "h": [
+   [
+    13.07,
+    7.95,
+    "Ausatmen und den Schlitten mit dem Bein nach hinten schieben. Einatmen und langsam zurück."
+   ],
+   [
+    21.42,
+    2.92,
+    "Das Standbein bleibt gebeugt und ganz ruhig."
+   ],
+   [
+    24.74,
+    2.82,
+    "Schieb aus dem Gesäß, nicht aus dem Rücken."
+   ],
+   [
+    27.96,
+    2.32,
+    "Dein Oberkörper bewegt sich nicht mit."
+   ],
+   [
+    30.68,
+    2.3,
+    "Beide Hüften zeigen gerade nach vorn."
+   ],
+   [
+    33.38,
+    2.24,
+    "Das Gewicht bleibt auf dem Standbein."
+   ]
+  ],
+  "side": [
+   36.02,
+   7.45,
+   "Hol den Schlitten heran und nimm den Fuß herunter. Geh auf die andere Seite des Reformers."
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "b": [
+   3,
+   4,
+   5
+  ],
+  "sp": 1
+ },
+ "pirflunge": {
+  "v": "29115ea6",
+  "pos": "rf",
+  "name": "Hüftbeuger dehnen",
+  "at": [
+   0.4,
+   11.34,
+   "Hüftbeuger dehnen. Ein Fuß steht am Boden neben der Fußstange. Das andere Knie liegt auf dem Schlitten, der Fuß an der Schulterstütze."
+  ],
+  "h": [
+   [
+    12.14,
+    6.49,
+    "Lass den Schlitten langsam nach hinten fahren. Das Becken sinkt nach vorn und unten."
+   ],
+   [
+    19.03,
+    2.74,
+    "Atme ruhig in die Dehnung, vorn an der Hüfte."
+   ],
+   [
+    22.17,
+    2.5,
+    "Geh nur so weit, wie es angenehm zieht."
+   ],
+   [
+    25.07,
+    2.28,
+    "Das vordere Knie bleibt über dem Fuß."
+   ],
+   [
+    27.75,
+    3.91,
+    "Stütz dich auf die Stange und halt den Rücken lang."
+   ],
+   [
+    32.06,
+    3.58,
+    "Hol den Schlitten mit Kraft wieder heran, ohne Schwung."
+   ]
+  ],
+  "side": [
+   36.04,
+   5.93,
+   "Hol den Schlitten langsam heran. Wechsle auf die andere Seite des Reformers."
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "b": [
+   3,
+   4,
+   5
+  ],
+  "sp": 1
+ },
+ "pirfsplits": {
+  "v": "d5e3b2eb",
+  "pos": "rx",
+  "name": "Beine öffnen im Stand",
+  "at": [
+   0.4,
+   12.43,
+   "Beine öffnen im Stand. Ein Fuß steht auf der festen Plattform, der andere vorn auf dem Schlitten. Richte dich auf und leg die Hände an die Hüften."
+  ],
+  "h": [
+   [
+    13.23,
+    8.01,
+    "Einatmen und die Beine langsam öffnen. Ausatmen und mit den Innenschenkeln zurückziehen."
+   ],
+   [
+    21.64,
+    4.59,
+    "Öffne nur so weit, dass der Schlitten unter Kontrolle bleibt."
+   ],
+   [
+    26.63,
+    2.42,
+    "Beide Füße tragen gleich viel Gewicht."
+   ],
+   [
+    29.45,
+    2.42,
+    "Dein Becken bleibt aufrecht in der Mitte."
+   ],
+   [
+    32.27,
+    2.94,
+    "Zieh den Bauch sanft nach innen und werde lang."
+   ],
+   [
+    35.61,
+    1.76,
+    "Der Blick geht ruhig nach vorn."
+   ]
+  ],
+  "side": [
+   37.77,
+   8.66,
+   "Hol den Schlitten ganz heran. Steig zuerst vom Schlitten, dann von der Plattform und dreh dich um."
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "b": [
+   3,
+   4,
+   5
+  ],
+  "sp": 1
+ },
+ "pirfmermaid": {
+  "v": "0d4fcbac",
+  "pos": "rs",
+  "name": "Die Meerjungfrau",
+  "at": [
+   0.4,
+   8.0,
+   "Die Meerjungfrau. Eine Hand liegt auf der Fußstange. Der andere Arm ist lang zur Seite gestreckt."
+  ],
+  "h": [
+   [
+    8.8,
+    7.1,
+    "Schieb den Schlitten hinaus und führ den freien Arm über den Kopf. Mach die Seite lang."
+   ],
+   [
+    16.3,
+    4.59,
+    "Atme in die gedehnten Rippen und komm beim Ausatmen zurück."
+   ],
+   [
+    21.29,
+    2.62,
+    "Dein Becken bleibt schwer auf dem Schlitten."
+   ],
+   [
+    24.31,
+    2.28,
+    "Die Schulter an der Stange bleibt tief."
+   ],
+   [
+    26.99,
+    2.96,
+    "Die Brust zeigt nach vorn, dreh dich nicht ein."
+   ],
+   [
+    30.35,
+    1.88,
+    "Lass den Nacken lang und weich."
+   ]
+  ],
+  "side": [
+   32.63,
+   7.31,
+   "Komm langsam zurück. Setz dich andersherum hin, die andere Hand liegt jetzt auf der Stange."
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "b": [
+   3,
+   4,
+   5
+  ],
+  "sp": 2
  }
 }
