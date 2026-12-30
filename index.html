@@ -580,6 +580,45 @@ span.lg-main{cursor:default}
 }
 @media (pointer: coarse){ .lg-f select,.st-pick select{font-size:16px;padding:10px} }
 
+/* ---------- profiles and sync ---------- */
+.av{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font:700 15px/1 var(--text)}
+.who[hidden]{display:none!important}
+.pr-del{margin:16px 0 0!important}
+.who{display:flex;align-items:center;justify-content:flex-end;gap:8px 14px;flex-wrap:wrap;padding-top:calc(12px + env(safe-area-inset-top));margin-bottom:-14px}
+.who p{margin:0;font-size:14px;color:var(--iron-2);flex:1 1 200px}
+.who button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 7px;border:1.5px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--iron);font:600 15px/1 var(--text);cursor:pointer;max-width:100%}
+.who button span:last-of-type,.pr-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who svg{width:12px;height:12px;flex:none}
+.pcard{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;margin-top:22px;max-width:780px}
+.pcard h3{margin:0 0 4px;font-size:21px}
+.pcard>p{margin:0 0 12px;font-size:15px;max-width:66ch}
+.pr-list{list-style:none;margin:0 0 14px;padding:0}
+.pr-list li{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--rule)}
+.pr-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+.pr-name{font-weight:650}
+.pr-t small{font-size:13.5px;color:var(--iron-2)}
+.pr-acts{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.pr-msg{margin:10px 0 0!important;font-size:14.5px;color:var(--iron-2)}
+.pr-msg:empty{display:none}
+.pr-err{color:#A8382C;font-size:15px;margin:12px 0 0}
+.pr-err:empty{display:none}
+.pf{display:block;margin:0 0 14px}
+.pf>span,.pf legend{display:block;font-size:14px;color:var(--iron-2);margin-bottom:5px;padding:0}
+.pf input[type=text],.pf textarea{width:100%;font:500 17px/1.35 var(--text);color:var(--iron);background:var(--chalk);border:1px solid var(--rule);border-radius:8px;padding:11px 12px}
+fieldset.pf{border:0;padding:0;min-width:0}
+.pf label.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:16px;line-height:1.35;cursor:pointer}
+.pf label.opt input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--muscle)}
+.pcols{display:flex;flex-wrap:wrap;gap:5px}
+.pcols button{width:38px;height:38px;border-radius:50%;border:3px solid var(--paper);background:var(--c);box-shadow:0 0 0 1.5px transparent;cursor:pointer}
+.pcols button[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--iron)}
+.scode{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px;padding:14px;border-radius:10px;background:var(--iron);color:#fff;font:700 22px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-align:center;-webkit-user-select:all;user-select:all}
+.tbtn.solid{background:var(--iron);color:var(--paper)}
+.sh-in p.txt{margin:0 0 14px;font-size:15.5px;line-height:1.45}
+@media (pointer: coarse){ .tbtn{min-height:44px} }
+/* a profile that is only looked at */
+.ro [data-act=edit],.ro [data-act=import],.ro [data-act=reset],.ro .cal-move,.ro .sh-opts,.ro .sh-hint,.ro .lg-acts,.ro .lg-ed,.ro [data-act=day-clear]{display:none!important}
+.ro .wsel,.ro .bs-chips,.ro .lg-chk{pointer-events:none}
+
 /* ---------- guided tour ---------- */
 .tour-shield{position:fixed;z-index:60;touch-action:none}
 .tour-hole{position:fixed;z-index:61;pointer-events:none;border-radius:12px;box-shadow:0 0 0 3px #A58EE8,0 0 0 300vmax rgba(34,38,44,.66)}
@@ -596,7 +635,7 @@ span.lg-main{cursor:default}
 .tour-nav button:last-child{background:var(--iron);color:var(--paper);margin-left:auto}
 .tour-card button:focus-visible{outline:3px solid var(--muscle);outline-offset:2px}
 .tour-move .tour-hole,.tour-move .tour-card{transition:left .28s ease,top .28s ease,width .28s ease,height .28s ease}
-.tour-start{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:18px 18px 16px;margin:0 0 22px;max-width:760px}
+.tour-start{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:18px 18px 16px;margin:0 0 22px;max-width:780px}
 .tour-start h3{margin:0 0 4px}
 .tour-start p{margin:0 0 12px;font-size:15.5px;line-height:1.5}
 .tour-start .tourgo{background:var(--iron);color:var(--paper);min-height:44px;padding:0 20px}
@@ -642,6 +681,7 @@ main.tour-run{padding-bottom:75vh}
 </head>
 <body>
 <main id="app">
+<div class="wrap who" id="who" hidden></div>
 <div class="tabpanel" id="tab-plan" data-tab="plan">
 <section class="wrap" id="plan">
   <div class="tour-start" id="tourHint" hidden><h3>Neu hier?</h3><p>Der Rundgang zeigt dir Schritt für Schritt, wo du was findest.</p><div class="tour-acts"><button type="button" class="tbtn tourgo" data-act="tour">Rundgang starten</button><button type="button" class="tlink" data-act="tour-no">Nicht jetzt</button></div></div>
@@ -755,6 +795,8 @@ main.tour-run{padding-bottom:75vh}
   <h1>mytraining</h1>
   <p class="lede">Ein paar Kettlebells, eine Matte und ein Widerstandsband: Damit trainierst du zu Hause den ganzen Körper. Hier startest du den Rundgang durch die App, stellst ein, welche Glocken du hast, und siehst, welche Glocke wofür ist.</p>
   <div class="tour-start" id="tourCard"><h3>Rundgang durch die App</h3><p>In kurzen Schritten siehst du, wo du was findest. Du kannst jederzeit aufhören, und an deinen Daten ändert sich nichts.</p><button type="button" class="tbtn tourgo" data-act="tour">Rundgang starten</button><p class="tour-part">Oder nur ein Bereich:</p><div class="chips" id="tourParts"></div></div>
+  <div class="pcard" id="profCard"></div>
+  <div class="pcard" id="syncCard" hidden></div>
   <div class="bellset" id="bellSet"></div>
 
   <div class="rack" id="rack" aria-hidden="true"></div>
@@ -818,7 +860,9 @@ main.tour-run{padding-bottom:75vh}
 </div>
 </main>
 <dialog class="sheet" id="daySheet" aria-labelledby="sheetTitle"></dialog>
+<dialog class="sheet" id="profSheet" aria-labelledby="profTitle"></dialog>
 <input type="file" id="dataFile" accept=".json,application/json" hidden>
+<input type="file" id="profFile" accept=".json,application/json" hidden>
 <div class="update" id="updateBar" role="status" hidden><span>mytraining wurde aktualisiert.</span><button type="button" class="tbtn" data-act="reload">Neu laden</button></div>
 <nav class="tabbar" aria-label="Bereiche"><a href="#plan" data-tab="plan" aria-current="page"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.2"/><path d="M9.5 4h5M8.5 10h7M8.5 14h7M8.5 18h4"/></svg></span><span>Plan</span></a><a href="#kalender" data-tab="kalender"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.5h2M14 14.5h2"/></svg></span><span>Kalender</span></a><a href="#statistik" data-tab="statistik"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16.5v-4.5M12 16.5V6.5M17 16.5v-7.5"/></svg></span><span>Statistik</span></a>
 <a href="#uebungen" data-tab="uebungen"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 10 8.1 6.8C7.9 5.3 8.7 4.2 10.2 4.2h3.6c1.5 0 2.3 1.1 2.1 2.6L15.4 10"/><circle cx="12" cy="14.6" r="5.9"/></svg></span><span>Übungen</span></a><a href="#geraete" data-tab="geraete"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5"/></svg></span><span>Geräte</span></a><a href="#sprung" data-tab="sprung"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.4" r="2.1"/><path d="M12 8.2v5.6M12 9.6 8 6.4M12 9.6l4-3.2M12 13.8l-3.3 2.9 1.4 3.6M12 13.8l3.3 2.9-1.4 3.6"/></svg></span><span>Sprung</span></a><a href="#infos" data-tab="infos"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.6M12 7.7v.1"/></svg></span><span>Infos</span></a></nav>
@@ -4456,7 +4500,25 @@ const keyStore = key => ({
   set(v){ try { localStorage.setItem(key, JSON.stringify(v)); return true; } catch(e){ return false; } },
   del(){ try { localStorage.removeItem(key); } catch(e){} }
 });
-const planStore = keyStore(PLAN_KEY), logStore = keyStore(LOG_KEY), bellStore = keyStore(BELLS_KEY);
+
+/* ---------- profiles ---------- */
+// Several people can use the app on one device, each with a plan, a calendar, weights and bells of their own.
+// The first profile keeps the keys the app always had, so nothing had to be moved; every further one has its id behind the key.
+// Changing the profile starts the app anew, so nothing of the other one can be left over.
+const PROF_KEY = 'mytraining-profiles-v1', profStore = keyStore(PROF_KEY);
+const PCOL = [['#5B34C9', 'Violett'], ['#2F6EB8', 'Blau'], ['#00897B', 'Petrol'], ['#B26E0C', 'Ocker'], ['#C93F86', 'Pink'], ['#55822A', 'Grün'], ['#CF4338', 'Rot'], ['#5A616B', 'Grau']];
+const cleanName = v => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, 30) : '';
+function cleanProfiles(p){
+  const ids = new Set(), list = (p && Array.isArray(p.list) ? p.list : []).filter(x => x && /^p[0-9a-z]{1,12}$/.test(x.id) && !ids.has(x.id) && ids.add(x.id)).map(x => ({id:x.id, name:cleanName(x.name), c:PCOL[x.c] ? x.c : 0, view:x.view === true}));
+  if (!list.length) list.push({id:'p1', name:'', c:0, view:false});
+  return {cur:list.some(x => x.id === p.cur) ? p.cur : list[0].id, list};
+}
+const PROF = cleanProfiles(profStore.get() || {}), CUR = PROF.cur, ME = PROF.list.find(x => x.id === CUR);
+const RO = ME.view;                    // a profile of somebody else that may only be looked at
+const pKey = (key, id = CUR) => id === 'p1' ? key : `${key}@${id}`;
+let onSave = () => {};                 // the sync listens here
+const dataStore = key => { const s = keyStore(pKey(key)); return {get:s.get, set(v){ if (RO) return true; const ok = s.set(v); onSave(); return ok; }, del(){ if (!RO){ s.del(); onSave(); } }}; };
+const planStore = dataStore(PLAN_KEY), logStore = dataStore(LOG_KEY), bellStore = dataStore(BELLS_KEY);
 
 /* ---------- my bells ---------- */
 const cleanBells = a => { const l = wList(a); return l.length ? l : null; };
@@ -4511,10 +4573,10 @@ const isCustom = () => canon(plan) !== DEFAULT_CANON;
 if (!isCustom()) planStore.del();
 {
   const ADDONS = [{flag:'mytraining-mobility-v1', key:'D', group:'mobil'}, {flag:'mytraining-plyo-v1', key:'E', group:'plyo'}];
-  for (const a of ADDONS){
-    let seen = null; try { seen = localStorage.getItem(a.flag); } catch(e){}
+  for (const a of RO ? [] : ADDONS){
+    let seen = null; try { seen = localStorage.getItem(pKey(a.flag)); } catch(e){}
     if (seen) continue;
-    try { localStorage.setItem(a.flag, '1'); } catch(e){}
+    try { localStorage.setItem(pKey(a.flag), '1'); } catch(e){}
     const inGroup = id => byId[id] && byId[id].group === a.group;
     const src = DEFAULT_PLAN.workouts.find(w => w.key === a.key);
     const key = [...LETTERS].find(l => !plan.workouts.some(w => w.key === l));
@@ -4553,7 +4615,7 @@ const saveLog = () => logStore.set(log);
 // sessData[date][letter] = {warm: true | false | null, items: [{id, s, r, kg:[…], done, add?, for?}]}
 // s × r are sets × reps (or seconds, metres), kg the bells used. `add` marks an exercise you added yourself,
 // `for` the planned exercise you swapped for this one. Entries made before details existed have no record here.
-const SESS_KEY = 'mytraining-sessions-v1', sessStore = keyStore(SESS_KEY);
+const SESS_KEY = 'mytraining-sessions-v1', sessStore = dataStore(SESS_KEY);
 function cleanSessions(o){
   const out = {};
   if (!o || typeof o !== 'object') return out;
@@ -4916,7 +4978,8 @@ function exportData(kind){
     sendFile('mytraining-plan.json', JSON.stringify({app:'mytraining', v:4, kind:'plan', exported, plan}, null, 1),
       'mytraining: Trainingsplan', 'Plan geteilt, ohne Kalender.');
   } else {
-    sendFile('mytraining-sicherung.json', JSON.stringify({app:'mytraining', v:4, kind:'backup', exported, plan, log, sessions:sessData, bells:BELLS}, null, 1),
+    const who = PROF.list.length > 1 && ME.name ? '-' + ME.name.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : '';
+    sendFile(`mytraining-sicherung${who === '-' ? '' : who}.json`, JSON.stringify({app:'mytraining', v:4, kind:'backup', exported, profile:ME.name, plan, log, sessions:sessData, bells:BELLS}, null, 1),
       'mytraining: Sicherung', 'Plan, Gewichte, Glocken und Kalender mit allen Trainingsdetails gesichert.');
   }
 }
@@ -4931,7 +4994,7 @@ function importData(f){
     if (!p && !l){ say('Die Datei enthält keinen Plan und keinen Kalender von mytraining.'); return; }
     const parts = [p ? 'den Plan' : '', l ? 'die Kalendereinträge' : '', b ? 'deine Glocken' : ''].filter(Boolean);
     const list = parts.length > 1 ? parts.slice(0, -1).join(', ') + ' und ' + parts[parts.length - 1] : parts[0];
-    const q = `${list[0].toUpperCase() + list.slice(1)} aus der Datei übernehmen?` + (p ? ' Dein Plan auf diesem Gerät wird ersetzt.' : '') + (l ? ' Kalendereinträge werden ergänzt.' : '');
+    const q = (PROF.list.length > 1 ? `In das Profil „${ME.name || 'Ohne Namen'}“: ` : '') + `${list[0].toUpperCase() + list.slice(1)} aus der Datei übernehmen?` + (p ? ' Dein Plan auf diesem Gerät wird ersetzt.' : '') + (l ? ' Kalendereinträge werden ergänzt.' : '');
     if (!confirm(q)) return;
     if (b){ BELLS = b; bellStore.set(BELLS); DEFAULT_PLAN = buildDefault(); DEFAULT_CANON = canon(DEFAULT_PLAN); }
     if (p){ plan = p; for (const id of Object.keys(plan.weights)) if (!isMach(id)) plan.weights[id] = toBells(plan.weights[id]); persist(); }
@@ -5251,6 +5314,7 @@ function dropDay(done){
   moveNote = {text:bad ? bad + ' Der Eintrag bleibt, wo er war.' : 'Zieh das Training auf einen anderen Tag in diesem Monat. Für einen anderen Monat tipp den Tag an und wähl „Auf anderen Tag verschieben“.'}; renderMove();
 }
 calEl.addEventListener('pointerdown', ev => {
+  if (RO) return;
   if (drag){ dropDay(false); return; }   // a second finger stops it
   const c = ev.target.closest('.cd.done'); if (!c || ev.button) return;
   drag = {el:c, from:c.dataset.date, keys:keysOf(log[c.dataset.date]), id:ev.pointerId, x:ev.clientX, y:ev.clientY, x0:ev.clientX, y0:ev.clientY, mouse:ev.pointerType === 'mouse', on:false, to:null};
@@ -5271,21 +5335,6 @@ calEl.addEventListener('touchmove', ev => { if (drag && drag.on && ev.cancelable
 calEl.addEventListener('contextmenu', ev => { if (drag && !drag.mouse) ev.preventDefault(); });
 calEl.addEventListener('click', ev => { if (dropClick && ev.target.closest('.cd')){ dropClick = false; ev.preventDefault(); ev.stopPropagation(); } }, true);
 
-/* ---------- 3D body of the statistics ---------- */
-// A body to turn, one colour per muscle group. Own small WebGL renderer, drawn only while something moves.
-// The model (muskelmodell.bin, made by tools/muscles/prepare_model.py) is loaded when the tab Statistik opens for the first time.
-// Without WebGL or without the file the flat muscle map takes its place.
-const B3 = (() => {
-'use strict';
-const el = document.createElement('div'); el.className = 'b3';
-el.innerHTML = `<div class="b3-gl"><canvas tabindex="0" role="img" aria-label="Drehbarer Körper mit Muskelgruppen. Mit den Pfeiltasten nach links und rechts drehen. Alle Werte stehen auch in der Liste."></canvas><p class="b3-tag" aria-hidden="true" hidden></p><div class="b3-alt"><p>Körper wird geladen …</p></div></div>
-  <div class="b3-bar"><div class="b3-seg" data-k="a" role="group" aria-label="Ansicht"><button type="button" data-v="0">Vorn</button><button type="button" data-v="90">Seite</button><button type="button" data-v="180">Hinten</button></div>
-  <div class="b3-seg" data-k="z" role="group" aria-label="Ausschnitt"><button type="button" data-v="all">Ganz</button><button type="button" data-v="up">Oben</button><button type="button" data-v="low">Unten</button></div></div>`;
-const cv = el.querySelector('canvas'), alt = el.querySelector('.b3-alt'), tag = el.querySelector('.b3-tag'), bar = el.querySelector('.b3-bar');
-const lin = h => [1, 3, 5].map(i => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); });
-const BODY = lin('#E9EBE7'), INK = lin('#22262C');
-let state = 'new', colors = {}, sel = null, onPick = () => {};
-
 // raw deflate, small and without a library, because older iPads lack DecompressionStream
 function inflate(src, size){
   const out = new Uint8Array(size); let o = 0, p = 0, bit = 0, nb = 0;
@@ -5305,6 +5354,22 @@ function inflate(src, size){
   }
   return out.subarray(0, o);
 }
+
+/* ---------- 3D body of the statistics ---------- */
+// A body to turn, one colour per muscle group. Own small WebGL renderer, drawn only while something moves.
+// The model (muskelmodell.bin, made by tools/muscles/prepare_model.py) is loaded when the tab Statistik opens for the first time.
+// Without WebGL or without the file the flat muscle map takes its place.
+const B3 = (() => {
+'use strict';
+const el = document.createElement('div'); el.className = 'b3';
+el.innerHTML = `<div class="b3-gl"><canvas tabindex="0" role="img" aria-label="Drehbarer Körper mit Muskelgruppen. Mit den Pfeiltasten nach links und rechts drehen. Alle Werte stehen auch in der Liste."></canvas><p class="b3-tag" aria-hidden="true" hidden></p><div class="b3-alt"><p>Körper wird geladen …</p></div></div>
+  <div class="b3-bar"><div class="b3-seg" data-k="a" role="group" aria-label="Ansicht"><button type="button" data-v="0">Vorn</button><button type="button" data-v="90">Seite</button><button type="button" data-v="180">Hinten</button></div>
+  <div class="b3-seg" data-k="z" role="group" aria-label="Ausschnitt"><button type="button" data-v="all">Ganz</button><button type="button" data-v="up">Oben</button><button type="button" data-v="low">Unten</button></div></div>`;
+const cv = el.querySelector('canvas'), alt = el.querySelector('.b3-alt'), tag = el.querySelector('.b3-tag'), bar = el.querySelector('.b3-bar');
+const lin = h => [1, 3, 5].map(i => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); });
+const BODY = lin('#E9EBE7'), INK = lin('#22262C');
+let state = 'new', colors = {}, sel = null, onPick = () => {};
+
 function unpack(buffer){
   const hl = new DataView(buffer).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 4, hl)));
   const raw = inflate(new Uint8Array(buffer, 4 + hl), H.n * 24 + H.t * 9), n = H.n; let p = 0;
@@ -5837,6 +5902,7 @@ const ALL = [
   {p:'geraete', el:() => card1('#machlist', ['.wsel']), t:'Gewicht als Zahl', x:'Bei den Geräten trägst du dein Gewicht in Kilogramm ein, mit Plus und Minus oder direkt als Zahl.'},
   {p:'sprung', el:'#sprung .plyo-rules', t:'Sprungkraft', x:'Erst die Regeln, wie oft und wie viel du springst, darunter die Sprungübungen. Im Standardplan sind sie Workout E.'},
   {p:'infos', el:'#bellSet', t:'Meine Glocken', x:'Tipp an, welche Kettlebells du hast. Die App schlägt dann nur Gewichte vor, die bei dir stehen.'},
+  {p:'infos', el:'#profCard', t:'Profile für mehrere Personen', x:'Nutzt ihr das Gerät zu mehreren, legst du hier für jede Person ein Profil an. Jedes hat seinen eigenen Plan und Kalender.'},
   {p:'infos', el:'#tourCard', t:'Geschafft', x:'Den Rundgang findest du jederzeit hier, auch für einzelne Bereiche. Viel Spaß beim Training!'}
 ];
 let list = [], i = 0, box = null, hole, card, shields, opened = null, from = null, timers = [];
@@ -5913,11 +5979,330 @@ function end(){
 function seen(){ try { localStorage.setItem(SEEN, '1'); } catch(e){} q('#tourHint').hidden = true; }
 {
   let known = true; try { known = !!localStorage.getItem(SEEN); } catch(e){}
-  q('#tourHint').hidden = known || !!planStore.get() || Object.keys(log).length > 0;
+  q('#tourHint').hidden = known || PROF.list.length > 1 || !!planStore.get() || Object.keys(log).length > 0;
   q('#tourParts').innerHTML = TABS.map(t => `<button type="button" class="chip" data-act="tour" data-p="${t}">${PARTS[t]}</button>`).join('');
 }
 return {start, seen, get on(){ return !!box; }, steps: ALL.length};
 })();
+
+/* ---------- profiles: choose, add, change ---------- */
+const DATA_KEYS = [PLAN_KEY, LOG_KEY, SESS_KEY, BELLS_KEY, 'mytraining-mobility-v1', 'mytraining-plyo-v1', 'mytraining-sync-v1'];
+const Prof = (() => {
+const $ = x => document.querySelector(x), dlg = $('#profSheet'), fileIn = $('#profFile'), many = () => PROF.list.length > 1;
+const label = p => p.name || (many() ? 'Ohne Namen' : 'Mein Profil');
+const av = p => `<span class="av" style="--c:${PCOL[p.c][0]}" aria-hidden="true">${esc((p.name[0] || 'M').toUpperCase())}</span>`;
+let edit = null, col = 0, incoming = null, note = '';
+const saveList = () => profStore.set(PROF);
+function sheetHTML(html, focus){
+  dlg.innerHTML = `<div class="sh-in">${html}</div>`; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0;
+  const f = focus && dlg.querySelector(focus); if (f) f.focus();
+}
+const close = () => { if (dlg.open) dlg.close(); };
+const fail = t => { const e = dlg.querySelector('.pr-err'); if (e) e.textContent = t; };
+const foot = (left, act, text) => `<p class="pr-err" role="alert"></p><div class="sh-foot">${left || '<button type="button" class="tlink" data-act="prof-close">Abbrechen</button>'}<button type="button" class="tbtn solid" data-act="${act}">${text}</button></div>`;
+const colours = () => `<div class="pf"><span>Farbe</span><div class="pcols" role="group" aria-label="Farbe">${PCOL.map(([h, n], i) => `<button type="button" style="--c:${h}" data-act="prof-col" data-c="${i}" aria-label="${n}" aria-pressed="${i === col}"></button>`).join('')}</div></div>`;
+const nameField = (id, text, val) => `<label class="pf"><span>${text}</span><input type="text" id="${id}" maxlength="30" autocomplete="off" autocapitalize="words" value="${escA(val || '')}"></label>`;
+
+function render(){
+  const who = $('#who'); who.hidden = !many() && !RO;
+  who.innerHTML = `${RO ? `<p>Nur zum Ansehen: Ändern kann dieses Training nur ${esc(ME.name || 'die Person selbst')}.</p>` : ''}<button type="button" data-act="prof-menu" aria-haspopup="dialog" aria-label="Profil wechseln, aktiv: ${escA(label(ME))}">${av(ME)}<span>${esc(label(ME))}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+  const sub = p => [p.id === CUR ? 'aktiv' : '', p.view ? 'nur zum Ansehen' : '', Sync.on ? (keyStore(pKey('mytraining-sync-v1', p.id)).get() ? 'mit Abgleich' : p.view ? 'nicht mehr verbunden' : 'nur auf diesem Gerät') : ''].filter(Boolean).join(', ');
+  $('#profCard').innerHTML = `<h3>Profile</h3><p>Nutzt ihr dieses Gerät zu mehreren, bekommt jede Person ein eigenes Profil mit eigenem Plan, Kalender, eigenen Gewichten und Glocken. ${many() ? 'Gewechselt wird oben auf jeder Seite.' : ''}</p>
+    <ul class="pr-list">${PROF.list.map(p => `<li>${av(p)}<span class="pr-t"><span class="pr-name">${esc(label(p))}</span><small>${sub(p)}</small></span>${p.id === CUR ? '' : `<button type="button" class="tlink" data-act="prof-go" data-id="${p.id}">Wechseln</button>`}<button type="button" class="tlink" data-act="prof-edit" data-id="${p.id}" aria-label="${escA(label(p))} bearbeiten">Bearbeiten</button></li>`).join('')}</ul>
+    <div class="pr-acts"><button type="button" class="tbtn" data-act="prof-add">Profil hinzufügen</button><button type="button" class="tlink" data-act="prof-file">Sicherung als neues Profil öffnen</button></div><p class="pr-msg" role="status">${esc(note)}</p>`;
+  Sync.render();
+}
+function menu(){
+  sheetHTML(`<h3 id="profTitle">Wer trainiert?</h3><p class="sh-sub">Jedes Profil hat seinen eigenen Plan und Kalender.</p>
+    <div class="sh-opts" style="display:flex!important">${PROF.list.map(p => `<button type="button" class="sh-opt${p.id === CUR ? ' on' : ''}" data-act="prof-go" data-id="${p.id}" aria-pressed="${p.id === CUR}">${av(p)}<span class="sh-t">${esc(label(p))}${p.view ? '<small>nur zum Ansehen</small>' : ''}</span></button>`).join('')}</div>
+    <div class="sh-foot"><button type="button" class="tlink" data-act="prof-manage">Profile verwalten</button><button type="button" class="tbtn" data-act="prof-close">Schließen</button></div>`, '.sh-opt.on');
+}
+function add(file){
+  incoming = file || null; edit = null; col = [0, 1, 2, 3, 4, 5, 6, 7].find(c => !PROF.list.some(p => p.c === c)) ?? 0;
+  const first = !ME.name && !RO ? nameField('pfMine', 'Dein Name', '') : '';
+  const from = !incoming && !RO ? `<fieldset class="pf"><legend>Womit soll es losgehen?</legend><label class="opt"><input type="radio" name="pfPlan" value="std" checked><span>Mit dem Standardplan</span></label><label class="opt"><input type="radio" name="pfPlan" value="copy"><span>Mit dem Plan aus ${ME.name ? `dem Profil „${esc(ME.name)}“` : 'deinem Profil'}, ohne die Gewichte</span></label></fieldset>` : '';
+  sheetHTML(`<h3 id="profTitle">Neues Profil</h3><p class="sh-sub">${incoming ? 'Die Sicherung wird ein eigenes Profil. An den vorhandenen ändert sich nichts.' : 'Der Kalender ist leer, die Glocken werden übernommen. Beides lässt sich später ändern.'}</p>
+    ${first}${nameField('pfName', first ? 'Name der neuen Person' : 'Name', incoming ? incoming.name : '')}${colours()}${from}${foot('', 'prof-create', 'Anlegen und wechseln')}`, first ? '#pfMine' : '#pfName');
+}
+// writes the data of a new profile; nothing is left behind if the storage is full
+function create(name, c, data, view){
+  let id; do id = 'p' + Math.random().toString(36).slice(2, 9); while (PROF.list.some(p => p.id === id));
+  const all = {[PLAN_KEY]:data.plan, [LOG_KEY]:data.log, [SESS_KEY]:data.sessions, [BELLS_KEY]:data.bells, 'mytraining-mobility-v1':1, 'mytraining-plyo-v1':1, 'mytraining-sync-v1':data.sync};
+  const ok = Object.entries(all).every(([k, v]) => v == null || keyStore(pKey(k, id)).set(v));
+  if (ok){ PROF.list.push({id, name, c, view:!!view}); if (saveList()) return id; PROF.list.pop(); }
+  for (const k of DATA_KEYS) keyStore(pKey(k, id)).del();
+  return null;
+}
+async function go(id){
+  if (id === CUR || !PROF.list.some(p => p.id === id)){ close(); return; }
+  await Sync.flush(); PROF.cur = id; saveList(); location.reload();
+}
+function doCreate(){
+  const mine = dlg.querySelector('#pfMine'), name = cleanName(dlg.querySelector('#pfName').value), own = mine ? cleanName(mine.value) : '';
+  if (mine && !own){ fail('Trag auch deinen Namen ein, damit ihr die Profile unterscheiden könnt.'); mine.focus(); return; }
+  if (!name){ fail('Gib dem Profil einen Namen.'); dlg.querySelector('#pfName').focus(); return; }
+  if (PROF.list.some(p => p.name && p.name.toLowerCase() === name.toLowerCase()) || own.toLowerCase() === name.toLowerCase()){ fail('Diesen Namen gibt es schon.'); return; }
+  const copy = (dlg.querySelector('[name=pfPlan]:checked') || {}).value === 'copy';
+  const id = create(name, col, incoming ? incoming.data : {bells:BELLS, plan:copy ? {...plan, weights:{}, doses:{}} : null});
+  if (!id){ fail('Der Speicher auf diesem Gerät ist voll. Das Profil wurde nicht angelegt.'); return; }
+  if (own){ ME.name = own; saveList(); }
+  go(id);
+}
+function editSheet(id){
+  edit = PROF.list.find(p => p.id === id); if (!edit) return; col = edit.c;
+  const last = !many() ? '' : `<button type="button" class="tlink danger" data-act="prof-del">Profil löschen</button>`;
+  sheetHTML(`<h3 id="profTitle">Profil bearbeiten</h3><p class="sh-sub">${edit.view ? 'Name und Farbe kommen von der Person, deren Training du ansiehst.' : 'Name und Farbe sieht man oben auf jeder Seite.'}</p>${edit.view ? '' : nameField('pfName', 'Name', edit.name) + colours() + (last && `<p class="pr-del">${last}</p>`)}${edit.view ? `<div class="sh-foot">${last}<button type="button" class="tbtn" data-act="prof-close">Schließen</button></div>` : foot('', 'prof-save', 'Speichern')}`, edit.view ? '' : '#pfName');
+}
+function doSave(){
+  const name = cleanName(dlg.querySelector('#pfName').value);
+  if (!name && many()){ fail('Gib dem Profil einen Namen.'); return; }
+  if (PROF.list.some(p => p !== edit && p.name && p.name.toLowerCase() === name.toLowerCase())){ fail('Diesen Namen gibt es schon.'); return; }
+  edit.name = name; edit.c = col; saveList(); close(); render(); if (edit === ME) Sync.changed();
+}
+function remove(){
+  const p = edit, shared = !!keyStore(pKey('mytraining-sync-v1', p.id)).get();
+  if (!many() || !confirm(p.view ? `„${label(p)}“ nicht mehr ansehen? An den Daten der Person ändert sich nichts.` : `Profil „${label(p)}“ mit Plan, Kalender und allen Trainings von diesem Gerät löschen?${shared ? ' Auf den anderen Geräten bleibt es bestehen.' : ' Das lässt sich nicht rückgängig machen. Eine Sicherung legst du vorher im Kalender dieses Profils an.'}`)) return;
+  if (p.id === CUR) Sync.halt();
+  for (const k of DATA_KEYS) keyStore(pKey(k, p.id)).del();
+  PROF.list.splice(PROF.list.indexOf(p), 1); if (PROF.cur === p.id) PROF.cur = PROF.list[0].id; saveList(); close();
+  if (p.id === CUR) location.reload(); else { note = `„${label(p)}“ wurde ${p.view ? 'entfernt' : 'gelöscht'}.`; render(); }
+}
+fileIn.addEventListener('change', () => {
+  const f = fileIn.files && fileIn.files[0]; fileIn.value = ''; if (!f) return;
+  f.text().then(t => {
+    let j = null; try { j = JSON.parse(t); } catch(e){}
+    const p = j && cleanPlan(j.plan ? j.plan : j), l = j && j.log ? cleanLog(j.log) : null;
+    if (!p && !l){ note = 'Die Datei enthält keinen Plan und keinen Kalender von mytraining.'; render(); return; }
+    add({name:cleanName(j.profile), data:{plan:p, log:l, sessions:j.sessions ? cleanSessions(j.sessions) : null, bells:cleanBells(j.bells)}});
+  }).catch(() => { note = 'Die Datei konnte nicht gelesen werden.'; render(); });
+});
+dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+dlg.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input[type=text]')){ e.preventDefault(); const b = dlg.querySelector('.sh-foot .solid'); if (b) b.click(); } });
+function act(a, bt){
+  if (a === 'prof-menu') menu();
+  else if (a === 'prof-go') go(bt.dataset.id);
+  else if (a === 'prof-manage'){ close(); showTab('infos', true); $('#profCard').scrollIntoView({block:'center', behavior:'instant'}); }
+  else if (a === 'prof-close') close();
+  else if (a === 'prof-add') add();
+  else if (a === 'prof-file') fileIn.click();
+  else if (a === 'prof-col'){ col = +bt.dataset.c; dlg.querySelectorAll('.pcols button').forEach(b => b.setAttribute('aria-pressed', b === bt)); }
+  else if (a === 'prof-create') doCreate();
+  else if (a === 'prof-edit') editSheet(bt.dataset.id);
+  else if (a === 'prof-save') doSave();
+  else if (a === 'prof-del') remove();
+}
+return {act, render, sheet:sheetHTML, close, fail, foot, create, go, label, get open(){ return dlg.open; }};
+})();
+
+/* ---------- sync between devices ---------- */
+// A code connects the same profile on several devices. Everything is encrypted here before it leaves the device;
+// the server (cloudflare/worker.js) only keeps a sealed parcel and its version number.
+// What is compared is not the whole profile but its parts: plan, bells, name and every single day. Each part carries the time of
+// its last change, and the later one wins. So two devices can be used offline in parallel, and deleting a day travels as well.
+const SYNC_URL = '';      // address of the storage; as long as it is empty the app shows nothing about the sync
+const Sync = (() => {
+const SKEY = 'mytraining-sync-v1', box = keyStore(pKey(SKEY)), enc = new TextEncoder(), dec = new TextDecoder();
+let url = SYNC_URL; if (location.hostname === 'localhost') try { url = localStorage.getItem('mytraining-sync-url') || url; } catch(e){}
+const on = !!(url && window.crypto && crypto.subtle && window.fetch);
+let S = null, K = null, state = '', busy = null, again = false, timer = 0, wait = 0, tries = 0, note = '';
+
+/* the code: 4 bits kind (1 everything, 2 only look), 104 bits secret, 12 bits checksum, as 6 groups of 4 characters without I, L, O and U */
+const ABC = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const sha = async b => new Uint8Array(await crypto.subtle.digest('SHA-256', b));
+const hexOf = b => [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+async function toCode(kind, secret){
+  const h = await sha(Uint8Array.of(kind, ...secret)); let n = BigInt(kind);
+  for (const b of secret) n = n << 8n | BigInt(b); n = n << 12n | BigInt(h[0] << 4 | h[1] >> 4);
+  let t = ''; for (let i = 23; i >= 0; i--) t += ABC[Number(n >> BigInt(5 * i) & 31n)]; return t.match(/.{4}/g).join('-');
+}
+async function fromCode(text){
+  const t = String(text).toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1').replace(/U/g, 'V'); if (t.length !== 24) return null;
+  let n = 0n; for (const c of t) n = n << 5n | BigInt(ABC.indexOf(c));
+  const kind = Number(n >> 116n), secret = Uint8Array.from({length:13}, (_, i) => Number(n >> BigInt(12 + 8 * (12 - i)) & 255n));
+  return (kind === 1 || kind === 2) && await toCode(kind, secret) === t.match(/.{4}/g).join('-') ? {kind, secret} : null;
+}
+async function derive(secret, info, len){ const k = await crypto.subtle.importKey('raw', secret, 'HKDF', false, ['deriveBits']); return new Uint8Array(await crypto.subtle.deriveBits({name:'HKDF', hash:'SHA-256', salt:enc.encode('mytraining-sync-v1'), info:enc.encode(info)}, k, len * 8)); }
+// from the full code follows the code for looking, from that one the address and the key; the right to write only follows from the full code
+async function keysOfCode(code){
+  const c = await fromCode(code); if (!c) return null;
+  const look = c.kind === 1 ? await derive(c.secret, 'view', 13) : c.secret;
+  return {kind:c.kind, id:hexOf(await derive(look, 'id', 16)), key:await crypto.subtle.importKey('raw', await derive(look, 'key', 32), 'AES-GCM', false, ['encrypt', 'decrypt']), write:c.kind === 1 ? hexOf(await derive(c.secret, 'write', 32)) : null, look:await toCode(2, look)};
+}
+
+/* sealing and opening the parcel */
+async function seal(k, doc){
+  const raw = enc.encode(JSON.stringify(doc)); let body = raw, flag = 0;
+  if (window.CompressionStream) try { body = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()); flag = 1; } catch(e){ body = raw; }
+  const plain = new Uint8Array(5 + body.length); plain[0] = flag; new DataView(plain.buffer).setUint32(1, raw.length); plain.set(body, 5);
+  const iv = crypto.getRandomValues(new Uint8Array(12)), ct = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM', iv, additionalData:enc.encode(k.id)}, k.key, plain)), out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12);
+  let t = ''; for (let i = 0; i < out.length; i += 32766) t += btoa(String.fromCharCode(...out.subarray(i, i + 32766))); return t;
+}
+async function open(k, text){
+  try {
+    const bin = atob(text), b = new Uint8Array(bin.length); for (let i = 0; i < b.length; i++) b[i] = bin.charCodeAt(i);
+    const plain = new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM', iv:b.subarray(0, 12), additionalData:enc.encode(k.id)}, k.key, b.subarray(12))), len = new DataView(plain.buffer).getUint32(1);
+    const doc = JSON.parse(dec.decode(plain[0] ? inflate(plain.subarray(5), len) : plain.subarray(5))); if (doc && doc.v === 1 && doc.u && typeof doc.u === 'object') return doc;
+  } catch(e){}
+  throw {kind:'bad'};
+}
+async function call(k, method, opt = {}){
+  const stop = new AbortController(), t = setTimeout(() => stop.abort(), 20000); let res;
+  try { res = await fetch(`${url}/v1/${k.id}${opt.q || ''}`, {method, body:opt.body, headers:opt.headers, cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer', signal:stop.signal}); } catch(e){ throw {kind:'net'}; } finally { clearTimeout(t); }
+  if (res.ok || res.status === 409) return res;
+  throw {kind:{404:'gone', 403:'denied', 413:'big', 507:'full'}[res.status] || 'server'};
+}
+
+/* parts of the profile and when they were changed: S.t time, S.h fingerprint of what was last seen */
+const stable = v => v && typeof v === 'object' ? Array.isArray(v) ? `[${v.map(stable)}]` : `{${Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + stable(v[k]))}}` : JSON.stringify(v === undefined ? null : v);
+function print(v){ const s = stable(v); let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < s.length; i++){ const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); }
+function parts(){ const u = {plan:isCustom() ? plan : null, bells:BELLS, meta:{n:ME.name, c:ME.c}}; for (const d of Object.keys(log)) if (log[d]) u['d:' + d] = {k:log[d], s:sessData[d] || null}; return u; }
+const keep = () => box.set(S);
+// notices what was changed since the last look; at the start of the app only by a hair, because a real change elsewhere should win
+function touch(start){
+  if (!S || RO) return false;
+  const u = parts(), now = Date.now(); let any = false;
+  const mark = (k, h) => { if (S.h[k] === h) return; S.h[k] = h; S.t[k] = S.fresh ? S.t[k] || 1 : start && S.t[k] ? S.t[k] + 1 : Math.max(now, (S.t[k] || 0) + 1); any = true; };
+  for (const k in u) mark(k, print(u[k]));
+  for (const k in S.h) if (k.startsWith('d:') && !(k in u)) mark(k, '-');
+  if (any){ S.dirty = true; keep(); } return any;
+}
+// not while somebody is typing, dragging or reading something that would be redrawn under the finger
+const engaged = () => editing || Tour.on || !!document.querySelector('dialog[open]') || !!drag || (document.activeElement && document.activeElement.matches('input, select, textarea'));
+function take(list){
+  const put = (key, v) => v == null ? keyStore(pKey(key)).del() : keyStore(pKey(key)).set(v), days = Object.keys(list).filter(k => /^d:\d{4}-\d\d-\d\d$/.test(k));
+  for (const k of days){ const d = k.slice(2), v = list[k].v, l = v && cleanLog({[d]:v.k})[d]; delete log[d]; delete sessData[d]; if (l){ log[d] = l; const s = cleanSessions({[d]:v.s || {}})[d]; if (s) sessData[d] = s; } }
+  if (days.length){ pruneSessions(); put(LOG_KEY, log); put(SESS_KEY, sessData); }
+  if (list.meta && list.meta.v){ ME.name = cleanName(list.meta.v.n); ME.c = PCOL[list.meta.v.c] ? list.meta.v.c : 0; profStore.set(PROF); }
+  if (list.bells){ const std = !isCustom(); BELLS = cleanBells(list.bells.v) || STD_BELLS.slice(); put(BELLS_KEY, BELLS); DEFAULT_PLAN = buildDefault(); DEFAULT_CANON = canon(DEFAULT_PLAN); if (std) plan = clone(DEFAULT_PLAN); }
+  if (list.plan){ plan = list.plan.v && cleanPlan(list.plan.v) || clone(DEFAULT_PLAN); put(PLAN_KEY, isCustom() ? plan : null); }
+  const u = parts(); for (const k in list){ S.t[k] = list[k].t; S.h[k] = k in u ? print(u[k]) : '-'; }
+  if (list.plan || list.bells){ renderBells(); renderRack(); renderPlan(); renderCardWeights(); syncFigs(); }
+  if (days.length || list.plan){ renderCal(); if (curTab === 'statistik') renderStatsTab(); }
+  if (list.meta || list.bells) Prof.render();
+}
+async function cycle(force){
+  K = K || await keysOfCode(S.code); if (!K) throw {kind:'bad'};
+  for (let n = 0; n < 5; n++){
+    let doc = null;
+    if (S.rev || S.fresh || RO){
+      const res = await call(K, 'GET', {q:'?rev=' + S.rev});
+      if (res.status === 200){
+        doc = await open(K, await res.text()); const rev = +res.headers.get('x-rev') || S.rev; touch();
+        const list = {}, ok = r => r && Number.isFinite(r.t); let ahead = false;
+        for (const k of new Set([...Object.keys(doc.u), ...Object.keys(S.t)])){
+          const r = doc.u[k], mine = S.t[k] || 0; if (!ok(r)){ if (mine) ahead = true; continue; }
+          if (r.t > mine || (r.t === mine && S.h[k] !== (r.v === null && k !== 'plan' ? '-' : print(r.v)))) list[k] = r; else if (r.t < mine) ahead = true;
+        }
+        if (Object.keys(list).length){ if (!force && engaged()) throw {kind:'later'}; take(list); }
+        S.rev = rev; S.dirty = ahead && !RO; delete S.fresh; keep();
+      }
+    }
+    touch(); if (RO || !S.dirty) return;
+    const u = parts(), out = {v:1, u:{}}; for (const k in S.t) out.u[k] = {t:S.t[k], v:k in u ? u[k] : null};
+    const body = await seal(K, out); S.dirty = false;
+    let res; try { res = await call(K, 'PUT', {body, headers:{'x-rev':String(S.rev), 'x-write':K.write, 'content-type':'text/plain'}}); } catch(e){ S.dirty = true; throw e; }
+    if (res.status === 200){ S.rev = (await res.json()).rev; keep(); if (!touch() && !S.dirty) return; }
+    else { S.dirty = true; if (!S.rev) S.rev = -1; }      // another device was faster: fetch its version and join the two
+  }
+}
+function run(force){
+  if (!S) return Promise.resolve(); if (busy){ again = true; return busy; }
+  clearTimeout(timer); state = 'run'; line();
+  return busy = (async () => {
+    let err = null; try { await cycle(force); state = 'ok'; tries = 0; if (S){ S.last = Date.now(); keep(); } } catch(e){ err = e; }
+    busy = null;
+    if (err && S){ const kind = err.kind || (console.error(err), 'server');
+      if (kind === 'gone'){ halt(); box.del(); note = RO ? 'Dieses Profil wird nicht mehr geteilt. Du siehst den letzten Stand.' : 'Der Abgleich wurde auf einem anderen Gerät beendet. Deine Daten auf diesem Gerät sind unverändert.'; }
+      else { state = kind; soon(kind === 'later' ? 4000 : Math.min(300000, 4000 * 2 ** tries++)); } }
+    line(); if (again){ again = false; soon(200); }
+    if (err) throw err;
+  })();
+}
+const quiet = p => p.catch(() => {});
+function soon(ms){ clearTimeout(timer); timer = setTimeout(() => quiet(run()), ms); }
+function halt(){ clearTimeout(timer); clearTimeout(wait); S = null; K = null; onSave = () => {}; state = ''; }
+function changed(){ if (!S || RO) return; clearTimeout(wait); wait = setTimeout(() => { if (touch()) soon(1500); }, 200); }
+// before leaving a profile: send what is still open, but don't keep anybody waiting
+const flush = () => { if (!S || RO) return Promise.resolve(); touch(); return S.dirty || busy ? Promise.race([quiet(run(true)), new Promise(f => setTimeout(f, 2500))]) : Promise.resolve(); };
+
+/* what the tab Infos shows */
+function text(){
+  const t = S && S.last ? Math.round((Date.now() - S.last) / 60000) : null, when = t === null ? 'noch nie' : t < 1 ? 'gerade eben' : t < 60 ? `vor ${t} ${t === 1 ? 'Minute' : 'Minuten'}` : t < 1440 ? `vor ${Math.round(t / 60)} ${Math.round(t / 60) === 1 ? 'Stunde' : 'Stunden'}` : `am ${new Date(S.last).toLocaleDateString('de-DE')}`;
+  if (state === 'run') return 'Wird abgeglichen …';
+  if (state === 'net') return `Keine Verbindung. Der Abgleich folgt von selbst, zuletzt ${when}.`;
+  if (state === 'later') return 'Neue Daten sind da. Sie erscheinen, sobald du mit dem Bearbeiten fertig bist.';
+  return {bad:'Die Daten auf dem Server passen nicht zu diesem Code.', denied:'Der Server hat die Änderung abgelehnt.', big:'Das Profil ist zu groß für den Abgleich.', full:'Der Speicher auf dem Server ist voll.', server:`Der Server antwortet gerade nicht. Der nächste Versuch kommt von selbst, zuletzt ${when}.`}[state] || `Zuletzt abgeglichen: ${when}.`;
+}
+function line(){ const e = document.getElementById('syncLine'); if (e && S) e.textContent = text(); else render(); }
+function render(){
+  const c = document.getElementById('syncCard'); c.hidden = !on; if (!on) return;
+  const name = ME.name ? `„${esc(ME.name)}“` : 'dieses Profil';
+  c.innerHTML = `<h3>Auf mehreren Geräten</h3>` + (S ? `<p>${RO ? `Du siehst das Training von ${name} an.` : `Der Abgleich für ${name} ist an. Änderungen erscheinen auf allen Geräten mit demselben Code.`}</p><p id="syncLine" role="status">${text()}</p>
+    <div class="pr-acts"><button type="button" class="tbtn" data-act="sync-now">Jetzt abgleichen</button>${RO ? '' : '<button type="button" class="tlink" data-act="sync-code">Code zeigen</button><button type="button" class="tlink" data-act="sync-look">Nur zum Ansehen teilen</button><button type="button" class="tlink" data-act="sync-stop">Abgleich beenden</button>'}<button type="button" class="tlink" data-act="sync-join">Weiteren Code eingeben</button></div>`
+  : `<p>${RO ? `Du siehst den letzten Stand von ${name}. Neue Trainings kommen nicht mehr an. Mit einem anderen Code kannst du ein weiteres Training ansehen.` : `Mit einem Code gleichst du ${name} zwischen deinen Geräten ab, zum Beispiel iPhone und iPad. Ein Konto brauchst du nicht. Deine Daten werden verschlüsselt, bevor sie das Gerät verlassen.`}</p>
+    <div class="pr-acts">${RO ? '' : '<button type="button" class="tbtn" data-act="sync-new">Code erstellen</button>'}<button type="button" class="tbtn" data-act="sync-join">Code eingeben</button></div>`) + `<p class="pr-msg" role="status">${esc(note)}</p>`;
+}
+const showCode = (title, sub, code) => Prof.sheet(`<h3 id="profTitle">${title}</h3><p class="sh-sub">${sub}</p><div class="scode" data-code="${code}">${code.split('-').map(g => `<span>${g}</span>`).join('')}</div>
+  <div class="pr-acts"><button type="button" class="tbtn" data-act="sync-copy">Kopieren</button>${navigator.share ? '<button type="button" class="tbtn" data-act="sync-share">Senden</button>' : ''}<span class="pr-msg" style="margin:0!important" id="codeMsg" role="status"></span></div><div class="sh-foot"><span></span><button type="button" class="tbtn solid" data-act="prof-close">Fertig</button></div>`);
+const full = () => showCode('Dein Sync-Code', 'Öffne mytraining auf dem anderen Gerät, geh zu Infos, „Auf mehreren Geräten“, „Code eingeben“. Wer diesen Code hat, kann alles sehen und ändern. Gib ihn deshalb nur auf deinen eigenen Geräten ein.', S.code);
+const why = e => ({net:'Keine Verbindung zum Server. Prüf dein Internet und versuch es noch einmal.', gone:'Zu diesem Code gibt es keine Daten mehr. Vielleicht wurde der Abgleich beendet.', bad:'Die Daten zu diesem Code lassen sich nicht öffnen.', full:'Der Speicher auf dem Server ist voll.'}[e && e.kind] || 'Der Server antwortet gerade nicht. Versuch es später noch einmal.');
+async function make(bt){
+  bt.disabled = true; note = ''; S = {code:await toCode(1, crypto.getRandomValues(new Uint8Array(13))), rev:0, t:{}, h:{}, dirty:true, last:0}; K = null; touch();
+  try { await run(true); listen(); Prof.render(); full(); } catch(e){ halt(); box.del(); note = why(e); render(); }
+}
+function joinSheet(){
+  const free = !S && !RO, empty = !Object.keys(log).length && !isCustom();
+  Prof.sheet(`<h3 id="profTitle">Code eingeben</h3><p class="sh-sub">Den Code zeigt das andere Gerät unter Infos, „Auf mehreren Geräten“.${free ? '' : ' Das Training erscheint hier als eigenes Profil.'}</p><label class="pf"><span>Code</span><textarea id="syIn" rows="2" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX"></textarea></label>
+    ${free ? `<fieldset class="pf"><legend>Wo sollen die Daten hin?</legend><label class="opt"><input type="radio" name="syTo" value="here" checked><span>In ${ME.name ? `das Profil „${esc(ME.name)}“` : 'mein Profil auf diesem Gerät'}.${empty ? '' : ' Der Plan wird ersetzt, die Kalender werden zusammengeführt.'}</span></label><label class="opt"><input type="radio" name="syTo" value="new"><span>In ein neues Profil. Richtig, wenn es das Training einer anderen Person ist.</span></label></fieldset>` : ''}${Prof.foot('', 'sync-do', 'Verbinden')}`, '#syIn');
+}
+async function join(bt){
+  const code = document.getElementById('syIn').value, k = await keysOfCode(code);
+  if (!k){ Prof.fail('Der Code stimmt so nicht. Er hat 24 Zeichen; prüf ihn noch einmal oder kopier ihn.'); return; }
+  const c = await fromCode(code), clean = await toCode(c.kind, c.secret), there = PROF.list.find(p => (keyStore(pKey(SKEY, p.id)).get() || {}).code === clean);
+  if (there){ Prof.fail(`Dieser Code ist hier schon verbunden, im Profil „${Prof.label(there)}“.`); return; }
+  bt.disabled = true; let doc; try { doc = await open(k, await (await call(k, 'GET')).text()); } catch(e){ bt.disabled = false; Prof.fail(why(e)); return; }
+  const link = {code:clean, rev:0, t:{}, h:{}, dirty:false, last:0, fresh:true};
+  if (k.kind === 2 || S || RO || (document.querySelector('[name=syTo]:checked') || {}).value === 'new'){
+    const m = doc.u.meta && doc.u.meta.v || {}; let name = cleanName(m.n) || 'Neues Profil', n = 2; const base = name; while (PROF.list.some(p => p.name.toLowerCase() === name.toLowerCase())) name = `${base} ${n++}`;
+    const id = Prof.create(name, PCOL[m.c] ? m.c : 1, {sync:link}, k.kind === 2); if (!id){ bt.disabled = false; Prof.fail('Der Speicher auf diesem Gerät ist voll.'); return; } Prof.go(id); return;
+  }
+  note = ''; S = link; K = k; touch();
+  try { await run(true); listen(); Prof.close(); Prof.render(); } catch(e){ halt(); box.del(); bt.disabled = false; Prof.fail(why(e)); }
+}
+const stopSheet = () => Prof.sheet(`<h3 id="profTitle">Abgleich beenden</h3><p class="txt">Deine Daten bleiben auf jedem Gerät, das sie schon hat. Sie werden danach nur nicht mehr abgeglichen.</p><div class="sh-opts"><button type="button" class="sh-opt" data-act="sync-off"><span class="sh-t">Nur auf diesem Gerät<small>Die anderen Geräte gleichen weiter ab.</small></span></button><button type="button" class="sh-opt" data-act="sync-wipe"><span class="sh-t">Überall, und Daten auf dem Server löschen<small>Der Code gilt danach nicht mehr, auch nicht zum Ansehen.</small></span></button></div><p class="pr-err" role="alert"></p><div class="sh-foot"><span></span><button type="button" class="tbtn" data-act="prof-close">Abbrechen</button></div>`);
+async function act(a, bt){
+  if (a === 'sync-new') make(bt);
+  else if (a === 'sync-join') joinSheet();
+  else if (a === 'sync-do') join(bt);
+  else if (a === 'sync-now') quiet(run(true));
+  else if (a === 'sync-code') full();
+  else if (a === 'sync-look'){ K = K || await keysOfCode(S.code); showCode('Code zum Ansehen', 'Wer diesen Code eingibt, sieht Plan, Kalender und Statistik, kann aber nichts ändern. Zurücknehmen kannst du ihn, indem du den Abgleich überall beendest.', K.look); }
+  else if (a === 'sync-copy' || a === 'sync-share'){
+    const code = document.querySelector('.scode').dataset.code, m = document.getElementById('codeMsg');
+    if (a === 'sync-share') navigator.share({text:code}).catch(() => {}); else try { await navigator.clipboard.writeText(code); m.textContent = 'Kopiert.'; } catch(e){ getSelection().selectAllChildren(document.querySelector('.scode')); m.textContent = 'Markiert. Kopier ihn über das Menü.'; }
+  }
+  else if (a === 'sync-stop') stopSheet();
+  else if (a === 'sync-off'){ await flush(); halt(); box.del(); note = 'Der Abgleich ist auf diesem Gerät beendet.'; Prof.close(); Prof.render(); }
+  else if (a === 'sync-wipe'){ bt.disabled = true; try { K = K || await keysOfCode(S.code); await call(K, 'DELETE', {headers:{'x-write':K.write}}); } catch(e){ if (e.kind !== 'gone'){ bt.disabled = false; Prof.fail(why(e)); return; } } halt(); box.del(); note = 'Der Abgleich ist beendet, die Daten auf dem Server sind gelöscht.'; Prof.close(); Prof.render(); }
+}
+function listen(){ onSave = changed; }
+function start(){
+  if (!on) return; const s = box.get(); if (!s || typeof s.code !== 'string') return;
+  S = {code:s.code, rev:+s.rev || 0, t:s.t || {}, h:s.h || {}, dirty:!!s.dirty, last:+s.last || 0, ...(s.fresh ? {fresh:true} : {})}; touch(true); listen(); quiet(run(!!S.fresh));
+}
+if (on){
+  document.addEventListener('visibilitychange', () => { if (!S) return; if (document.hidden){ if (touch() || S.dirty) quiet(run()); } else quiet(run()); });
+  addEventListener('online', () => { tries = 0; if (S) quiet(run()); });
+  setInterval(() => { if (S && !document.hidden && !busy && state !== 'net') quiet(run()); }, 60000);
+}
+return {on, start, act, render, changed, flush, halt, run:() => quiet(run(true)), get state(){ return {state, S, busy:!!busy}; }, test:{toCode, fromCode, keysOfCode, seal, open}};
+})();
+if (RO){
+  // nothing in here may be changed; what is only looked at keeps working
+  document.documentElement.classList.add('ro');
+  const LOOK = ['cal-prev', 'cal-next', 'cal-today', 'day-open', 'day-close', 'lg-open', 'st-prange', 'st-range', 'st-mrange', 'st-mus', 'st-ex', 'reload', 'export', 'share', 'tour', 'tour-no'];
+  for (const t of ['click', 'change', 'input']) document.addEventListener(t, ev => { const b = ev.target.closest && ev.target.closest('[data-act]'), a = b && b.dataset.act; if (a && !LOOK.includes(a) && !/^(prof|sync)-/.test(a)){ ev.preventDefault(); ev.stopImmediatePropagation(); } }, true);
+}
 
 /* ---------- global clicks ---------- */
 document.addEventListener('click', ev => {
@@ -5927,7 +6312,9 @@ document.addEventListener('click', ev => {
   if (link && !link.closest('.tabbar')){ const id = link.getAttribute('href').slice(1); if (id && goTo(id)) ev.preventDefault(); return; }
   const bt = ev.target.closest('[data-act]'); if (!bt) return;
   const act = bt.dataset.act;
-  if (act === 'setw'){ setWeight(bt.dataset.ex, +bt.dataset.kg); }
+  if (act.startsWith('prof-')) Prof.act(act, bt);
+  else if (act.startsWith('sync-')) Sync.act(act, bt);
+  else if (act === 'setw'){ setWeight(bt.dataset.ex, +bt.dataset.kg); }
   else if (act === 'mkg'){ if (bt.tagName === 'BUTTON' && bt.getAttribute('aria-disabled') !== 'true') setKg(bt.dataset.ex, kgStep(bt.dataset.ex, wOf(bt.dataset.ex)[0], +bt.dataset.d)); }
   else if (act === 'export'){ exportData('backup'); }
   else if (act === 'share'){ exportData('plan'); }
@@ -6006,7 +6393,8 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
 
 if (!reduce) ensureLoop();
 setTimeout(makeRest, 300);
-window.__B3 = B3;
+Prof.render(); Sync.start();
+window.__B3 = B3; window.__SYNC = Sync;
 window.__KB = {EX, prepareFrames, Figure, interp, get players(){ return window.__P3D.players(); }};
 })();
 </script>

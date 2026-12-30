@@ -1,0 +1,15 @@
+{
+  // Settings of the sync storage at Cloudflare, see README.md in this folder
+  "name": "mytraining-sync",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "vars": {
+    // only the app may use the storage from a browser
+    "ORIGINS": "https://justusgruesing.github.io"
+  },
+  "d1_databases": [
+    // database_id: shown by Cloudflare next to the database, not a secret
+    {"binding": "DB", "database_name": "mytraining", "database_id": "00000000-0000-0000-0000-000000000000"}
+  ]
+}

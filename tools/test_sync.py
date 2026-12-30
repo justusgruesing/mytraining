@@ -1,0 +1,111 @@
+"""Checks the sync with several simulated devices against a locally running storage (cloudflare/worker.js).
+
+  python3 -m http.server 8765 --bind 127.0.0.1 &
+  npx wrangler dev --config cloudflare/wrangler.jsonc --local --port 8787 --var "ORIGINS:http://localhost:8765" &
+  python3 tools/test_sync.py
+"""
+import base64, datetime, json, sys
+from common import URL, launch_args, out
+from playwright.sync_api import sync_playwright
+
+SERVER = 'http://localhost:8787'; errors = []; done = []
+def ok(name, cond, info=''):
+    done.append(name); print(('ok   ' if cond else 'FAIL ') + name, info if not cond else '')
+    if not cond: errors.append(name)
+today = datetime.date.today(); day = lambda n: str(today - datetime.timedelta(days=n))
+SESS = lambda kg: {'A':{'warm':True, 'items':[{'id':'goblet', 's':4, 'r':10, 'kg':[kg], 'done':True}]}}
+
+class Dev:
+    """one device: its own browser storage"""
+    def __init__(self, b, name, data=None, server=True):
+        self.c = b.new_context(viewport={'width':390, 'height':800}, has_touch=True, is_mobile=True); self.name = name; self.p = self.c.new_page(); self.er = []; self.sent = []
+        self.p.on('pageerror', lambda e: self.er.append(str(e))); self.p.on('request', lambda r: self.sent.append((r.method, r.url, r.post_data)) if r.url.startswith(SERVER) else None)
+        self.p.goto(URL); self.p.evaluate('d => { for (const k in d) localStorage.setItem(k, typeof d[k] === "string" ? d[k] : JSON.stringify(d[k])); }', {**(data or {}), **({'mytraining-sync-url':SERVER} if server else {})}); self.load()
+    def load(self): self.p.reload(); self.ready()
+    def ready(self): self.p.wait_for_function('window.__SYNC'); self.idle()
+    def idle(self): self.p.wait_for_function('!__SYNC.state.busy'); self.p.wait_for_timeout(60)
+    def tab(self, t): self.p.click(f'.tabbar a[data-tab={t}]')
+    def ls(self, k): return self.p.evaluate('k => JSON.parse(localStorage.getItem(k) || "null")', k)
+    def pk(self, k):
+        P = self.ls('mytraining-profiles-v1'); cur = P['cur'] if P else 'p1'; return k if cur == 'p1' else f'{k}@{cur}'
+    def log(self): return self.ls(self.pk('mytraining-log-v1')) or {}
+    def sess(self): return self.ls(self.pk('mytraining-sessions-v1')) or {}
+    def plan(self): return self.ls(self.pk('kb-homegym-plan-v1'))
+    def sync(self): self.p.evaluate('__SYNC.run()'); self.idle(); return self.p.evaluate('__SYNC.state.state')
+    def mark(self, d, k):
+        self.tab('kalender'); self.p.click(f'.cd[data-date="{d}"]'); self.p.click(f'#daySheet .sh-opt[data-k="{k}"]'); self.p.click('#daySheet [data-act=day-close]'); self.p.wait_for_timeout(260)
+    def shown(self, d): return 'done' in (self.p.get_attribute(f'.cd[data-date="{d}"]', 'class') or '')
+    def join(self, code, to='here'):
+        self.tab('infos'); self.p.click('[data-act=sync-join]'); self.p.fill('#syIn', code)
+        if self.p.locator(f'[name=syTo][value={to}]').count(): self.p.check(f'[name=syTo][value={to}]')
+        self.p.click('[data-act=sync-do]')
+
+# all test days have to be in the month that is shown, otherwise the calendar has to be turned first
+D = [d for d in (day(i) for i in range(12)) if d[:7] == str(today)[:7]]
+if len(D) < 6: D = [str(today.replace(day=1) + datetime.timedelta(days=i)) for i in range(6)]
+future = [d for d in D if d > str(today)]
+
+with sync_playwright() as p:
+    b = p.chromium.launch(**launch_args())
+    # 0) without an address there is nothing to see and nothing is sent
+    z = Dev(b, 'none', server=False); z.tab('infos'); ok('without server: card hidden, nothing sent', not z.p.is_visible('#syncCard') and not z.sent); z.c.close()
+    if future: print('note: too early in the month, days are partly in the future; run again later'); sys.exit(0)
+
+    # 1) code: form, typing errors, two kinds
+    a = Dev(b, 'iPhone', {'mytraining-log-v1':{D[1]:'A', D[3]:'B'}, 'mytraining-sessions-v1':{D[1]:SESS(16)}})
+    r = a.p.evaluate("""async () => { const T = __SYNC.test, s = crypto.getRandomValues(new Uint8Array(13)), c = await T.toCode(1, s), k = await T.keysOfCode(c), v = await T.keysOfCode(k.look);
+      const back = await T.fromCode(' ' + c.toLowerCase().replace(/-/g, ' ').replace(/0/g, 'o').replace(/1/g, 'l') + ' '); let bad = 0, n = 0;
+      const t = c.replace(/-/g, ''), A = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'; for (let i = 0; i < 24; i++) for (const x of 'A7Z') if (x !== t[i]){ n++; if (await T.fromCode(t.slice(0, i) + x + t.slice(i + 1))) bad++; }
+      const p = await T.seal(k, {v:1, u:{plan:{t:1, v:null}}}); let foreign = 'opened'; const o = await T.keysOfCode(await T.toCode(1, crypto.getRandomValues(new Uint8Array(13)))); try { await T.open(o, p); } catch(e){ foreign = e.kind; }
+      return {form:/^([0-9A-Z]{4}-){5}[0-9A-Z]{4}$/.test(c), back:!!back && back.kind === 1 && back.secret.join() === s.join(), bad, n, sameRoom:k.id === v.id, noWrite:v.write === null && v.kind === 2, reads:JSON.stringify(await T.open(v, p)), foreign}; }""")
+    ok('code has 6 groups and survives sloppy typing', r['form'] and r['back'], r); ok('one wrong character is noticed', r['bad'] == 0, r); ok('look code: same place, can open, cannot write', r['sameRoom'] and r['noWrite'] and '"plan"' in r['reads'], r); ok('another code cannot open the parcel', r['foreign'] == 'bad', r)
+
+    # 2) create on the phone, join on the tablet which already has a day of its own
+    a.tab('infos'); a.p.click('[data-act=sync-new]'); a.p.wait_for_selector('.scode'); code = a.p.get_attribute('.scode', 'data-code'); a.p.click('[data-act=prof-close]'); a.idle()
+    ok('data on the phone unchanged by switching on', a.log() == {D[1]:'A', D[3]:'B'} and a.sess() == {D[1]:SESS(16)})
+    body = next(x[2] for x in a.sent if x[0] == 'PUT'); raw = base64.b64decode(body); ok('server only gets sealed data', b'goblet' not in raw and D[1].encode() not in raw and code.replace('-', '').encode() not in raw and all(code[:4] not in x[1] for x in a.sent))
+    t = Dev(b, 'iPad', {'mytraining-log-v1':{D[0]:'C'}, 'mytraining-bells-v1':[12, 20]}); t.tab('infos'); t.p.click('[data-act=sync-join]'); t.p.fill('#syIn', code[:-1] + ('A' if code[-1] != 'A' else 'B')); t.p.click('[data-act=sync-do]'); t.p.wait_for_timeout(300); ok('wrong code: clear message, nothing happens', 'stimmt so nicht' in t.p.inner_text('.pr-err') and t.log() == {D[0]:'C'}); t.p.click('[data-act=prof-close]')
+    t.join(code.lower().replace('-', ' ')); t.p.wait_for_function("!document.querySelector('#profSheet').open"); t.idle()
+    ok('calendars are joined', t.log() == {D[0]:'C', D[1]:'A', D[3]:'B'} and t.sess() == {D[1]:SESS(16)}, t.log()); ok('bells of the code win', (t.ls('mytraining-bells-v1') or [8, 16, 24]) == (a.ls('mytraining-bells-v1') or [8, 16, 24]), t.ls('mytraining-bells-v1'))
+    a.sync(); a.tab('kalender'); ok('phone gets the day of the tablet and shows it at once', a.log() == t.log() and a.shown(D[0]), a.log())
+
+    # 3) both directions, by itself after a change
+    a.mark(D[2], 'B'); a.p.wait_for_function("!__SYNC.state.S.dirty && !__SYNC.state.busy", timeout=9000); t.sync(); ok('new day travels by itself', t.log().get(D[2]) == 'B')
+    t.tab('kalender'); t.p.click(f'.cd[data-date="{D[2]}"]'); t.p.click('#daySheet .sh-opt.on'); t.p.click('#daySheet [data-act=day-close]'); t.p.wait_for_timeout(300); ok('day deleted on the tablet', D[2] not in t.log(), t.log()); t.sync(); a.sync(); ok('deleting travels too', D[2] not in a.log(), a.log()); t.sync(); ok('and the day does not come back', D[2] not in t.log())
+    a.tab('uebungen'); a.p.click('#ex-goblet .wbtn[data-kg="24"]'); a.p.wait_for_timeout(300); a.sync(); t.sync(); t.tab('uebungen'); ok('weights travel and are shown', (t.plan() or {}).get('weights', {}).get('goblet') and t.p.get_attribute('#ex-goblet .wbtn[data-kg="24"]', 'aria-pressed') == 'true', t.plan() and t.plan().get('weights'))
+    t.tab('plan'); t.p.click('[data-act=edit]'); t.p.fill('[data-act=title][data-wi="0"]', 'Vom iPad'); t.p.click('[data-act=edit]'); t.p.wait_for_timeout(300); t.sync(); a.sync(); ok('plan travels', a.plan()['workouts'][0]['title'] == 'Vom iPad')
+    t.tab('infos'); t.p.click('#bellSet [data-kg="12"]'); t.p.wait_for_timeout(300); t.sync(); a.sync(); ok('bells travel, plan stays', 12 in a.ls('mytraining-bells-v1') and a.plan()['workouts'][0]['title'] == 'Vom iPad', a.ls('mytraining-bells-v1'))
+
+    # 4) both offline, different days and the same day
+    a.c.set_offline(True); t.c.set_offline(True); a.mark(D[4], 'A'); a.mark(D[5], 'A'); ok('offline: the app keeps working', a.log()[D[4]] == 'A' and a.sync() == 'net'); a.tab('infos'); ok('offline is said calmly', 'Keine Verbindung' in a.p.inner_text('#syncLine'))
+    t.mark(D[2], 'C'); t.p.wait_for_timeout(50); t.mark(D[5], 'B'); ok('unsent changes are remembered', a.ls('mytraining-sync-v1')['dirty'])
+    a.c.set_offline(False); a.sync(); t.c.set_offline(False); t.sync(); a.sync(); ok('both sets of changes are there', a.log() == t.log() and a.log()[D[4]] == 'A' and a.log()[D[2]] == 'C', (a.log(), t.log())); ok('same day: the later change wins on both', a.log()[D[5]] == 'B' and t.log()[D[5]] == 'B')
+
+    # 5) both at the same moment: the slower one must not overwrite the faster one
+    a.mark(D[2], 'A'); a.mark(D[3], 'A'); t.p.evaluate("""() => { const f = window.fetch; let once = true; window.__late = null; window.fetch = async (u, o) => { if (once && o && o.method === 'PUT'){ once = false; await new Promise(r => window.__late = r); } return f(u, o); }; }""")
+    t.tab('uebungen'); t.p.click('#ex-goblet .wbtn[data-kg="8"]'); t.p.wait_for_function('!!window.__late', timeout=9000); st = a.log(); a.sync(); t.p.evaluate('__late()'); t.idle(); t.p.wait_for_timeout(300); t.idle(); a.sync(); t.sync(); ok('a collision loses nothing', a.log() == st == t.log() and a.plan() == t.plan() and '8' in json.dumps(a.plan()['weights'].get('goblet')), (st, a.log(), t.log(), a.plan()['weights'], t.plan()['weights']))
+
+    # 6) nothing is redrawn under the finger
+    t.tab('plan'); t.p.click('[data-act=edit]'); a.mark(D[4], 'A'); a.sync(); before = t.log(); s = t.p.evaluate("(async () => { document.dispatchEvent(new Event('visibilitychange')); await new Promise(r => setTimeout(r, 900)); return __SYNC.state.state; })()"); ok('waits while the plan is edited', s in ('later', 'ok') and t.log() == before, s); t.p.click('[data-act=edit]'); t.sync(); ok('and takes it afterwards', t.log() == a.log(), (t.log(), a.log()))
+
+    # 7) looking only
+    a.tab('infos'); a.p.click('[data-act=sync-look]'); a.p.wait_for_selector('.scode'); look = a.p.get_attribute('.scode', 'data-code'); a.p.click('[data-act=prof-close]'); ok('look code is a different one', look != code)
+    f = Dev(b, 'friend', {'mytraining-log-v1':{D[0]:'B'}}); f.join(look, 'here'); f.p.wait_for_function("window.__SYNC && document.documentElement.classList.contains('ro')", timeout=9000); f.ready(); P = f.ls('mytraining-profiles-v1'); ok('becomes a profile of its own to look at', len(P['list']) == 2 and P['list'][1]['view'] and f.ls('mytraining-log-v1') == {D[0]:'B'} and f.log() == a.log(), P)
+    f.tab('kalender'); f.p.screenshot(path=out('sync_look.png')); n = len([x for x in f.sent if x[0] != 'GET']); f.p.click(f'.cd[data-date="{D[1]}"]'); f.p.wait_for_timeout(200); f.p.evaluate("() => { const o = document.querySelector('#daySheet .sh-opt'); if (o) o.click(); }"); f.p.evaluate("() => { const d = document.querySelector('#daySheet'); if (d.open) d.close(); }"); f.tab('uebungen'); f.p.evaluate("document.querySelector('#ex-goblet .wbtn[data-kg=\"8\"]').click()"); f.tab('infos'); f.p.evaluate("document.querySelector('#bellSet [data-kg]').click()"); f.p.wait_for_timeout(2500)
+    ok('nothing can be changed, nothing is sent', f.log() == a.log() and f.plan() == a.plan() and len([x for x in f.sent if x[0] != 'GET']) == n); a.mark(D[0], 'C') if D[0] not in a.log() else a.mark(D[0], 'A'); a.sync(); f.sync(); ok('sees new trainings', f.log() == a.log(), (f.log(), a.log()))
+    w = f.p.evaluate("""async ([look, url]) => { const k = await __SYNC.test.keysOfCode(look); const r = await fetch(url + '/v1/' + k.id, {method:'PUT', headers:{'x-rev':'1', 'x-write':'0'.repeat(64)}, body:'A'.repeat(64)}); return r.status; }""", [look, SERVER]); ok('server refuses a change without the full code', w == 403, w); ok('and the data is still fine', a.sync() == 'ok' and t.sync() == 'ok')
+
+    # 8) the same code as a second profile, and the same code twice
+    o = Dev(b, 'second', {'mytraining-log-v1':{D[0]:'B'}}); o.join(code, 'new'); o.p.wait_for_function("(JSON.parse(localStorage.getItem('mytraining-profiles-v1') || '{\"list\":[]}').list.length > 1) && window.__SYNC && __SYNC.state.S && !__SYNC.state.busy && !__SYNC.state.S.fresh", timeout=9000); ok('as a new profile the own one stays untouched', o.ls('mytraining-log-v1') == {D[0]:'B'} and o.log() == a.log(), (o.log(), a.log())); o.join(code); o.p.wait_for_timeout(300); ok('the same code is not connected twice', 'schon verbunden' in o.p.inner_text('.pr-err')); o.p.click('[data-act=prof-close]')
+    o.mark(D[3], 'C'); o.p.click('[data-act=prof-menu]')
+    with o.p.expect_navigation(): o.p.click('#profSheet [data-id=p1]')
+    o.ready(); a.sync(); ok('a change just before switching is not lost', 'C' in a.log().get(D[3], ''), a.log())
+
+    # 9) ending: here only, then everywhere
+    t.sync(); t.tab('infos'); t.p.click('[data-act=sync-stop]'); t.p.click('[data-act=sync-off]'); t.p.wait_for_function("!document.querySelector('#profSheet').open"); keep = t.log(); ok('ended here: data stays, others go on', keep == a.log() and t.ls('mytraining-sync-v1') is None and a.sync() == 'ok'); n = len(t.sent); t.mark(D[1], 'B'); t.p.wait_for_timeout(2300); ok('nothing is sent any more', len(t.sent) == n)
+    x = Dev(b, 'late', {}); x.join(code); x.p.wait_for_function("!document.querySelector('#profSheet').open"); x.idle(); ok('empty device gets everything', x.log() == a.log() and x.plan() == a.plan(), (x.log(), a.log()))
+    a.tab('infos'); a.p.click('[data-act=sync-stop]'); a.p.click('[data-act=sync-wipe]'); a.p.wait_for_function("!document.querySelector('#profSheet').open"); ok('ended everywhere: own data stays', len(a.log()) > 3 and 'gelöscht' in a.p.inner_text('#syncCard')); keep = x.log(); x.sync(); x.tab('infos'); ok('the other device notices and keeps its data', x.log() == keep and 'beendet' in x.p.inner_text('#syncCard') and x.ls('mytraining-sync-v1') is None, x.p.inner_text('#syncCard')); f.p.evaluate('__SYNC.run()'); f.idle(); f.tab('infos'); ok('the friend is told', 'nicht mehr geteilt' in f.p.inner_text('#syncCard'), f.p.inner_text('#syncCard'))
+    x.join(code); x.p.wait_for_timeout(600); ok('the old code leads nowhere', 'keine Daten mehr' in x.p.inner_text('.pr-err'), x.p.inner_text('.pr-err'))
+    for d in (a, t, f, o, x): ok(f'no errors on {d.name}', not d.er, str(d.er))
+    b.close()
+print(f'{len(done) - len(errors)} of {len(done)} checks passed'); sys.exit(bool(errors))

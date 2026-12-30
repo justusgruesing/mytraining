@@ -30,7 +30,7 @@ with sync_playwright() as p:
         hint = pg.is_visible('#tourHint'); ok(f'{name}: hint on the first start only without data', hint == (not full))
         pg.click('.tabbar a[data-tab=infos]'); pg.wait_for_timeout(300); before = pg.evaluate(STORE); pg.click('#tourCard .tourgo'); V = []
         while pg.locator('.tour-card').count() and len(V) < 40: wait(pg); V.append(pg.evaluate(VIEW)); next_(pg)
-        ok(f'{name}: all steps', len(V) == (21 if full else 19), len(V)); ok(f'{name}: card always on the screen', all(v['inside'] for v in V), str([v['title'] for v in V if not v['inside']]))
+        ok(f'{name}: all steps', len(V) == (22 if full else 20), len(V)); ok(f'{name}: card always on the screen', all(v['inside'] for v in V), str([v['title'] for v in V if not v['inside']]))
         ok(f'{name}: every place is visible and not covered by the card', all(v['none'] or (v['hole'][2] > 40 and v['hole'][3] > 30 and v['over'] < 2) for v in V[1:]) and not any(v['none'] for v in V[1:]), str([(v['title'], v['hole'], v['over']) for v in V[1:] if v['none'] or v['over'] >= 2 or v['hole'][3] <= 30]))
         tabs = [v['tab'] for v in V]; ok(f'{name}: goes through all tabs in order', list(dict.fromkeys(tabs[1:])) == ['plan', 'kalender', 'statistik', 'uebungen', 'geraete', 'sprung', 'infos'], str(list(dict.fromkeys(tabs[1:]))))
         ok(f'{name}: nothing changed', pg.evaluate(STORE) == before); ok(f'{name}: back at the start', pg.is_visible('#tab-infos') and not pg.evaluate("document.querySelector('main').inert || !!document.querySelector('.tour, .tour-run, .tour-free')")); ok(f'{name}: opened exercise is closed again', pg.locator('#planTables details[open]').count() == 0)

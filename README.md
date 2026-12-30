@@ -9,7 +9,7 @@ Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Sieben Reiter:
 - **Geräte:** 44 Übungen fürs Fitnessstudio mit frei einstellbarem Gewicht in kg und einem Filter nach Gerät: 11 an Maschinen (Beinpresse mit beiden Beinen und einbeinig, Beinstrecker, Beinbeuger, Adduktoren, Abduktoren, Latzug, Rudermaschine, Brustpresse, Butterfly, Schulterpresse), 10 am Kabelturm (Trizepsdrücken, Bizepscurl, Face Pull, Fliegende, Rudern, Überzug, Seitheben, Holzhacker, Pallof Press, Kickback), 11 mit der Kurzhantel (Bankdrücken flach und schräg, Fliegende, Schulterdrücken, Seitheben, Reverse Flys, Rudern, Bizepscurl, Skull Crusher, Bulgarian Split Squat, rumänisches Kreuzheben), 7 mit der Langhantel (Kniebeuge, Kreuzheben, rumänisches Kreuzheben, Ausfallschritt, vorgebeugtes Rudern, Bankdrücken, Schulterdrücken) und 5 an der Landmine (Press, Rudern, Kniebeuge, Ausfallschritt, Rotation)
 - **Sprung:** 11 Sprungübungen für Schnell- und Sprungkraft, mit Hinweisen zu Umfang, Pausen und Steigerung
 - **Gewicht an der Figur:** Die Figur zeigt das Gewicht, das du bei der Übung wählst: Kettlebells wechseln Farbe, Größe und Zahl, auf Langhantel, Landmine und Beinpresse liegen die passenden Scheiben, Kurzhanteln werden größer und tragen die Zahl, und am Gewichtsstapel von Maschinen und Kabelturm steht sie auch. Bei Langhantel und Landmine steht darunter, welche Scheiben du brauchst
-- **Infos:** Rundgang durch die App starten (ganz oder nur für einen Bereich), eigene Glocken einstellen („Meine Glocken“), Steigerung und Tipps
+- **Infos:** Rundgang durch die App starten (ganz oder nur für einen Bereich), Profile für mehrere Personen, eigene Glocken einstellen („Meine Glocken“), Steigerung und Tipps
 
 ## Installieren
 
@@ -27,6 +27,8 @@ Nur das App-Symbol auf dem Home-Bildschirm übernimmt iOS nicht automatisch. Fü
 
 Alles, was du einträgst, bleibt auf deinem Gerät. Freunde, die denselben Link öffnen, starten mit eigenem, leerem Kalender und sehen nichts von deinen Daten.
 
+- **Profile:** Nutzen mehrere Personen ein Gerät, bekommt jede unter **Infos → Profile** ein eigenes mit eigenem Plan, Kalender, eigenen Gewichten und Glocken. Ab zwei Profilen steht oben auf jeder Seite, wer gerade trainiert; ein Tipp darauf wechselt.
+- **Sicherung als neues Profil öffnen:** nimmt die Sicherung einer anderen Person auf, ohne sie mit dem eigenen Kalender zu mischen.
 - **Plan teilen:** gibt nur den Plan weiter, ohne Kalender, zum Beispiel an Freunde.
 - **Daten sichern:** speichert Plan, Gewichte, Sätze × Wiederholungen, Glocken und Kalender mit allen Trainingsdetails als Datei, zum Beispiel in iCloud Drive.
 - **Importieren:** spielt eine geteilte oder gesicherte Datei ein.
@@ -43,9 +45,10 @@ mytraining/
 ├── manifest.webmanifest  Name, Farben und Symbole für „Zum Home-Bildschirm“
 ├── icons/                App-Symbol als SVG (Vorlage) und als PNG in den Größen, die iOS und Android brauchen
 ├── prototyp-3d.html      alte, eigenständige Testseite der 3D-Figuren (Goblet Squat, Halo, Skater Jumps); nicht Teil der App
+├── cloudflare/           der Speicher für den Abgleich zwischen Geräten, läuft bei Cloudflare statt bei GitHub Pages
 ├── tools/                Hilfsprogramme: Quellen der 3D-Figuren und des Muskelmodells, Build-Skripte, Gelenkcheck, App-Tests, Symbol-Generator
 ├── README.md             diese Beschreibung
-├── .gitignore            hält die Ergebnisse der Hilfsprogramme (tools/out/) aus dem Repository
+├── .gitignore            hält Ergebnisse und Zwischenstände der Hilfsprogramme aus dem Repository
 └── .nojekyll             sagt GitHub Pages, dass die Dateien ohne Umwandlung ausgeliefert werden
 ```
 
@@ -139,6 +142,15 @@ Bei allen Übungen im Reiter Geräte steht in `EX` statt der Glocken das Feld `m
 
 `sw.js` speichert beim ersten Öffnen alle Dateien auf dem Gerät. Danach startet die App aus diesem Speicher und lädt im Hintergrund die neueste Fassung nach. Für eine neue Version wird der Name `CACHE` in `sw.js` hochgezählt, zum Beispiel `mytraining-v8`. Daran erkennt die App das Update und zeigt „Neu laden“.
 
+### Profile und Abgleich
+
+Beides steht in `index.html` als eigener Abschnitt, `Prof` und `Sync`.
+
+- **Profile:** Das erste Profil behält die Schlüssel aus der Tabelle unten, jedes weitere hängt seine Kennung an, zum Beispiel `mytraining-log-v1@p3k9x2a`. Beim Wechsel lädt die App neu; sie arbeitet immer nur mit den Daten eines Profils.
+- **Abgleich:** Ein Code mit 24 Zeichen verbindet dasselbe Profil auf mehreren Geräten, ohne Konto. Aus ihm entstehen auf dem Gerät der Schlüssel (AES-GCM) und die Adresse im Speicher; der Server in [`cloudflare/`](cloudflare/) bekommt nur verschlüsselte Pakete. **Solange `SYNC_URL` in `index.html` leer ist, zeigt die App davon nichts und sendet nichts.**
+- **Zusammenführen:** Verglichen werden einzelne Teile: Plan, Glocken, Name mit Farbe und jeder Kalendertag. Jeder Teil trägt den Zeitpunkt seiner letzten Änderung, der spätere gewinnt. So können zwei Geräte gleichzeitig offline benutzt werden, und auch gelöschte Tage werden übertragen. Nur wenn derselbe Teil auf beiden geändert wurde, zählt allein die spätere Änderung.
+- **Code zum Ansehen:** Er öffnet dieselben Daten, enthält aber kein Schreibrecht. Das Training erscheint als eigenes Profil, in dem sich nichts ändern lässt.
+
 ### Wo deine Daten liegen
 
 Nicht im Repository, sondern im Browser-Speicher (`localStorage`) deines Geräts:
@@ -149,6 +161,8 @@ Nicht im Repository, sondern im Browser-Speicher (`localStorage`) deines Geräts
 | `mytraining-log-v1` | der Kalender, pro Tag die Buchstaben der Workouts, zum Beispiel `AE` |
 | `mytraining-sessions-v1` | die Details zu jedem Kalendereintrag: pro Tag und Workout die Übungen mit Sätzen, Wiederholungen, Gewicht und ob sie gemacht wurden, dazu getauschte (`for`) und zusätzliche (`add`) Übungen. Einträge von vor diesem Update haben keine Details und zählen in der Statistik mit den Übungen aus dem aktuellen Plan |
 | `mytraining-bells-v1` | deine Glocken |
+| `mytraining-profiles-v1` | die Liste der Profile mit Name und Farbe und das aktive Profil; fehlt, solange es nur eines gibt |
+| `mytraining-sync-v1` | der Code und der Stand des Abgleichs, nur wenn er eingeschaltet ist |
 | `mytraining-tab` | der zuletzt geöffnete Reiter |
 | `mytraining-mobility-v1`, `mytraining-plyo-v1` | Merker, dass die Workouts D und E einmalig in einen eigenen Plan übernommen wurden |
 

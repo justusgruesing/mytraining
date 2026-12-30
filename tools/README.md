@@ -32,6 +32,8 @@ Für die App selbst ist dieser Ordner nicht nötig: Sie läuft allein aus `index
 | `test_calendar_plyo.py` | App-Test: Reiter Sprung, Workout E, mehrere Workouts pro Tag im Kalender |
 | `muscles/prepare_model.py` | erzeugt `muskelmodell.bin`, den 3D-Körper der Statistik, aus anatomischen Daten |
 | `test_muscles3d.py` | prüft den 3D-Körper der Statistik: Sätze je Zeitraum, Farben, Drehen mit Maus, Finger und Tasten, Antippen aller 16 Muskelgruppen, offline und ohne WebGL (Exit-Code 1 bei Fehlern) |
+| `test_profiles.py` | prüft die Profile: getrennte Daten, anlegen, kopieren, umbenennen, löschen, Sicherung als neues Profil, alte Daten unverändert (Exit-Code 1 bei Fehlern) |
+| `test_sync.py` | prüft den Abgleich mit fünf simulierten Geräten gegen einen lokal laufenden Speicher: beide Richtungen, offline, gleichzeitige Änderungen, Code zum Ansehen, Beenden. Wie du ihn startest, steht in [`cloudflare/README.md`](../cloudflare/README.md) |
 | `test_tour.py` | prüft den Rundgang auf vier Bildschirmgrößen: Jede Stelle ist zu sehen, keine Daten ändern sich, Tastatur, Abbrechen, einzelne Bereiche (Exit-Code 1 bei Fehlern) |
 | `test_calendar_move.py` | prüft das Verschieben eines Trainings mit Maus und Finger, Rückgängig und den Weg in einen anderen Monat (Exit-Code 1 bei Fehlern) |
 | `icons/make_icons.py` | erzeugt das App-Symbol in allen Größen in `icons/` |
