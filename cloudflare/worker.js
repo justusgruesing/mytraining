@@ -10,7 +10,7 @@
 //   DELETE /v1/<id>           header x-write; 200 · 403 · 404
 
 const MAX = 1_800_000;   // characters per parcel; a row in D1 may hold 2 MB
-const ROOMS = 400;       // codes in total, so that nobody can fill the free storage
+const ROOMS = 4000;      // parcels in total (one per code, two per friendship), so that nobody can fill the free storage
 let ready = null;        // the table is created with the first request
 
 const table = db => ready || (ready = db.prepare('CREATE TABLE IF NOT EXISTS rooms (id TEXT PRIMARY KEY, rev INTEGER NOT NULL, token TEXT NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL)').run().catch(e => { ready = null; throw e; }));

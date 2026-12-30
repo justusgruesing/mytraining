@@ -9,7 +9,7 @@ Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Sieben Reiter:
 - **Geräte:** 44 Übungen fürs Fitnessstudio mit frei einstellbarem Gewicht in kg und einem Filter nach Gerät: 11 an Maschinen (Beinpresse mit beiden Beinen und einbeinig, Beinstrecker, Beinbeuger, Adduktoren, Abduktoren, Latzug, Rudermaschine, Brustpresse, Butterfly, Schulterpresse), 10 am Kabelturm (Trizepsdrücken, Bizepscurl, Face Pull, Fliegende, Rudern, Überzug, Seitheben, Holzhacker, Pallof Press, Kickback), 11 mit der Kurzhantel (Bankdrücken flach und schräg, Fliegende, Schulterdrücken, Seitheben, Reverse Flys, Rudern, Bizepscurl, Skull Crusher, Bulgarian Split Squat, rumänisches Kreuzheben), 7 mit der Langhantel (Kniebeuge, Kreuzheben, rumänisches Kreuzheben, Ausfallschritt, vorgebeugtes Rudern, Bankdrücken, Schulterdrücken) und 5 an der Landmine (Press, Rudern, Kniebeuge, Ausfallschritt, Rotation)
 - **Sprung:** 11 Sprungübungen für Schnell- und Sprungkraft, mit Hinweisen zu Umfang, Pausen und Steigerung
 - **Gewicht an der Figur:** Die Figur zeigt das Gewicht, das du bei der Übung wählst: Kettlebells wechseln Farbe, Größe und Zahl, auf Langhantel, Landmine und Beinpresse liegen die passenden Scheiben, Kurzhanteln werden größer und tragen die Zahl, und am Gewichtsstapel von Maschinen und Kabelturm steht sie auch. Bei Langhantel und Landmine steht darunter, welche Scheiben du brauchst
-- **Infos:** Rundgang durch die App starten (ganz oder nur für einen Bereich), Profile für mehrere Personen, Abgleich zwischen Geräten, eigene Glocken einstellen („Meine Glocken“), Steigerung und Tipps
+- **Infos:** Rundgang durch die App starten (ganz oder nur für einen Bereich), Freunde, Profile für mehrere Personen, Abgleich zwischen Geräten, eigene Glocken einstellen („Meine Glocken“), Steigerung und Tipps
 
 ## Installieren
 
@@ -25,12 +25,13 @@ Nur das App-Symbol auf dem Home-Bildschirm übernimmt iOS nicht automatisch. Fü
 
 ## Daten, Freunde und mehrere Geräte
 
-Alles, was du einträgst, bleibt auf deinem Gerät, solange du den Abgleich nicht selbst einschaltest. Freunde, die denselben Link öffnen, starten mit eigenem, leerem Kalender und sehen nichts von deinen Daten.
+Alles, was du einträgst, bleibt auf deinem Gerät, solange du den Abgleich nicht selbst einschaltest. Wer denselben Link öffnet, startet mit eigenem, leerem Kalender und sieht nichts von deinen Daten, bis ihr euch als Freunde verbindet.
 
 - **Profile:** Nutzen mehrere Personen ein Gerät, bekommt jede unter **Infos → Profile** ein eigenes mit eigenem Plan, Kalender, eigenen Gewichten und Glocken. Ab zwei Profilen steht oben auf jeder Seite, wer gerade trainiert; ein Tipp darauf wechselt.
 - **Sicherung als neues Profil öffnen:** nimmt die Sicherung einer anderen Person auf, ohne sie mit dem eigenen Kalender zu mischen.
 - **Auf mehreren Geräten:** Unter **Infos → Auf mehreren Geräten** erstellst du einen Code und gibst ihn auf dem anderen Gerät ein, danach gleichen sich beide von selbst ab. Alles wird auf dem Gerät verschlüsselt. Wer den Code hat, kann alles sehen und ändern; für andere gibt es einen eigenen Code nur zum Ansehen. Einen verlorenen Code kann niemand wiederherstellen, solange aber ein Gerät verbunden ist, zeigt es ihn an.
-- **Plan teilen:** gibt nur den Plan weiter, ohne Kalender, zum Beispiel an Freunde.
+- **Freunde:** Unter **Infos → Freunde** lädst du jemanden mit einem Code ein, der für genau eine Person gilt. Danach seht ihr im Reiter Statistik gegenseitig eure Zahlen und könnt euch Pläne schicken. Für jeden Freund stellst du ein, was er sieht: Statistik mit Gewichten, ohne Gewichte oder nichts. Beenden kann das jeder jederzeit.
+- **Plan teilen:** schickt deinen Plan an einen Freund, ohne deine Gewichte. Er sieht eine Vorschau und kann ihn übernehmen oder ablehnen; sein bisheriger Plan lässt sich 30 Tage lang zurückholen. „Als Datei teilen“ geht weiterhin.
 - **Daten sichern:** speichert Plan, Gewichte, Sätze × Wiederholungen, Glocken und Kalender mit allen Trainingsdetails als Datei, zum Beispiel in iCloud Drive.
 - **Importieren:** spielt eine geteilte oder gesicherte Datei ein.
 
@@ -46,7 +47,7 @@ mytraining/
 ├── manifest.webmanifest  Name, Farben und Symbole für „Zum Home-Bildschirm“
 ├── icons/                App-Symbol als SVG (Vorlage) und als PNG in den Größen, die iOS und Android brauchen
 ├── prototyp-3d.html      alte, eigenständige Testseite der 3D-Figuren (Goblet Squat, Halo, Skater Jumps); nicht Teil der App
-├── cloudflare/           der Speicher für den Abgleich zwischen Geräten, läuft bei Cloudflare statt bei GitHub Pages
+├── cloudflare/           der Speicher für den Abgleich zwischen Geräten und für Freunde, läuft bei Cloudflare statt bei GitHub Pages
 ├── tools/                Hilfsprogramme: Quellen der 3D-Figuren und des Muskelmodells, Build-Skripte, Gelenkcheck, App-Tests, Symbol-Generator
 ├── README.md             diese Beschreibung
 ├── .gitignore            hält Ergebnisse und Zwischenstände der Hilfsprogramme aus dem Repository
@@ -152,6 +153,16 @@ Beides steht in `index.html` als eigener Abschnitt, `Prof` und `Sync`.
 - **Zusammenführen:** Verglichen werden einzelne Teile: Plan, Glocken, Name mit Farbe und jeder Kalendertag. Jeder Teil trägt den Zeitpunkt seiner letzten Änderung, der spätere gewinnt. So können zwei Geräte gleichzeitig offline benutzt werden, und auch gelöschte Tage werden übertragen. Nur wenn derselbe Teil auf beiden geändert wurde, zählt allein die spätere Änderung.
 - **Code zum Ansehen:** Er öffnet dieselben Daten, enthält aber kein Schreibrecht. Das Training erscheint als eigenes Profil, in dem sich nichts ändern lässt.
 
+### Freunde
+
+Abschnitt `Friends` in `index.html`, ebenfalls ohne Konten:
+
+- **Zwei Postfächer:** Jede Freundschaft hat zwei verschlüsselte Fächer im Speicher. Jeder schreibt in sein eigenes und liest das andere. Was nicht freigegeben ist, wird gar nicht erst hochgeladen.
+- **Einladung:** Der Code führt nur zu einem Treffpunkt. Beim Annehmen wird dort das eigentliche Geheimnis der beiden hinterlegt und der Treffpunkt danach gelöscht. Eine alte Nachricht mit einem Code öffnet deshalb nichts mehr.
+- **Statistik:** Der Reiter zeichnet die Zahlen des Freundes mit denselben Funktionen wie die eigenen. Dafür werden Kalender, Details und Plan nur für die Dauer des Zeichnens ausgetauscht (`asFriend`); gespeichert wird dabei nichts.
+- **Eigene Geräte:** Die Freundesliste läuft im Abgleich mit, ist dort aber zusätzlich verschlüsselt. Mit dem Code zum Ansehen lässt sie sich nicht öffnen.
+- **Nicht in der Sicherung:** Die Datei aus „Daten sichern“ enthält keine Verbindungen zu Freunden.
+
 ### Wo deine Daten liegen
 
 Nicht im Repository, sondern im Browser-Speicher (`localStorage`) deines Geräts:
@@ -164,6 +175,9 @@ Nicht im Repository, sondern im Browser-Speicher (`localStorage`) deines Geräts
 | `mytraining-bells-v1` | deine Glocken |
 | `mytraining-profiles-v1` | die Liste der Profile mit Name und Farbe und das aktive Profil; fehlt, solange es nur eines gibt |
 | `mytraining-sync-v1` | der Code und der Stand des Abgleichs, nur wenn er eingeschaltet ist |
+| `mytraining-friends-v1` | deine Freunde und offene Einladungen mit der jeweiligen Freigabe |
+| `mytraining-friends-cache-v1` | der zuletzt geladene Stand deiner Freunde |
+| `mytraining-planbak-v1` | dein Plan von vor der letzten Übernahme |
 | `mytraining-tab` | der zuletzt geöffnete Reiter |
 | `mytraining-mobility-v1`, `mytraining-plyo-v1` | Merker, dass die Workouts D und E einmalig in einen eigenen Plan übernommen wurden |
 

@@ -1,4 +1,4 @@
-# cloudflare – der Speicher für den Abgleich
+# cloudflare – der Speicher für Abgleich und Freunde
 
 Damit ein Profil auf mehreren Geräten gleich bleibt, braucht es eine Stelle, an der die Geräte ihre Daten ablegen. Das ist dieses kleine Programm: ein Cloudflare Worker mit einer Datenbank (D1). Die App selbst liegt weiter bei GitHub Pages und läuft auch ohne den Speicher.
 
@@ -9,9 +9,9 @@ Damit ein Profil auf mehreren Geräten gleich bleibt, braucht es eine Stelle, an
 
 ## Was der Speicher sieht
 
-Pro Profil eine Zeile: eine zufällig aussehende Nummer, das verschlüsselte Paket, seine Version und den Zeitpunkt der letzten Änderung. Namen, Trainings und der Code selbst kommen nie dort an. Beides, die Nummer und der Schlüssel, entsteht auf dem Gerät aus dem Code. Schreiben und löschen darf nur, wer den vollständigen Code hat; der Code zum Ansehen reicht dafür nicht.
+Pro abgeglichenem Profil eine Zeile, pro Freundschaft zwei, dazu eine je offener Einladung: eine zufällig aussehende Nummer, das verschlüsselte Paket, seine Version und den Zeitpunkt der letzten Änderung. Namen, Trainings und der Code selbst kommen nie dort an. Beides, die Nummer und der Schlüssel, entsteht auf dem Gerät aus dem Code. Schreiben und löschen darf nur, wer den vollständigen Code hat; der Code zum Ansehen reicht dafür nicht.
 
-Grenzen gegen Missbrauch stehen oben in `worker.js`: höchstens 400 Profile und 1,8 Millionen Zeichen pro Profil.
+Grenzen gegen Missbrauch stehen oben in `worker.js`: höchstens 4000 Pakete und 1,8 Millionen Zeichen pro Paket.
 
 ## Einrichten
 
@@ -32,6 +32,7 @@ Danach veröffentlicht Cloudflare jede Änderung in diesem Ordner von selbst.
 python3 -m http.server 8765 --bind 127.0.0.1 &
 npx wrangler dev --config cloudflare/wrangler.jsonc --local --port 8787 --var "ORIGINS:http://localhost:8765" &
 python3 tools/test_sync.py
+python3 tools/test_friends.py
 ```
 
 Auf `localhost` nimmt die App die Adresse nur aus `localStorage['mytraining-sync-url']`; der Test setzt sie selbst. Die echte Datenbank ist dabei nicht beteiligt.

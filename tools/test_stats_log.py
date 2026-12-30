@@ -129,7 +129,7 @@ async def main():
         check('Zeitraum im Fortschritt: 1 / 2 / 3 / 4 Trainings', list(got.values()) == [1, 2, 3, 4], got)
         await pg.select_option('select[data-act=st-ex]', 'halo')
         await pg.click('[data-act=st-prange][data-r="1m"]'); await pg.wait_for_timeout(60)
-        check('Übung bleibt gewählt, auch ohne Eintrag im Zeitraum', await pg.input_value('select[data-act=st-ex]') == 'halo' and 'nicht eingetragen' in await pg.inner_text('#stProg'))
+        check('Übung bleibt gewählt, auch ohne Eintrag im Zeitraum', await pg.input_value('select[data-act=st-ex]') == 'halo' and 'keinen Eintrag' in await pg.inner_text('#stProg'))
         check('Oberer Zeitraum unabhängig vom Fortschritt', await pg.get_attribute('[data-act=st-range][data-r="4w"]', 'aria-pressed') == 'true')
         await pg.click('[data-act=st-range][data-r="12m"]'); await pg.wait_for_timeout(150)
         check('Zeitraum 12 Monate in Monaten', await pg.locator('#stFreq .hit').count() == 12)

@@ -615,6 +615,35 @@ fieldset.pf{border:0;padding:0;min-width:0}
 .tbtn.solid{background:var(--iron);color:var(--paper)}
 .sh-in p.txt{margin:0 0 14px;font-size:15.5px;line-height:1.45}
 @media (pointer: coarse){ .tbtn{min-height:44px} }
+/* friends */
+.frnote{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:calc(14px + env(safe-area-inset-top));padding:11px 14px;border-radius:10px;background:var(--iron);color:var(--paper)}
+.frnote p{margin:0;flex:1 1 210px;font-size:15.5px;line-height:1.4}
+.frnote .av{box-shadow:0 0 0 2px var(--paper)}
+.frnote .tbtn{border-color:var(--paper);color:var(--paper)}
+.frnote .tlink{color:var(--paper);text-decoration-color:rgba(255,255,255,.45)}
+.who:not([hidden])+#frNote .frnote{margin-top:26px}
+.av.wait{background:var(--chalk);color:var(--iron-2);box-shadow:inset 0 0 0 1.5px var(--rule)}
+.fr-b{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 14px;flex:none}
+.fr-li .pr-t{flex:1 1 170px}
+@media (max-width:480px){ .fr-li{flex-wrap:wrap} .fr-li .fr-b{flex-basis:100%;justify-content:flex-start;padding-left:42px;gap:0 20px} .fr-li .pr-t{flex-basis:0} }
+.fr-top{margin-bottom:16px}
+.pf .opt small{display:block;font-size:13.5px;color:var(--iron-2);margin-top:1px}
+.st-who{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.st-who[hidden]{display:none}
+.st-who .chip{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-color:var(--rule);max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.st-who .chip[aria-pressed="true"]{border-color:var(--iron)}
+.st-who .av{width:28px;height:28px;font-size:14px}
+.fr-plan{margin:0 0 14px;border-top:1px solid var(--rule)}
+.fr-plan details{border-bottom:1px solid var(--rule)}
+.fr-plan summary{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 0;cursor:pointer;font-weight:600;list-style:none}
+.fr-plan summary::-webkit-details-marker{display:none}
+.fr-plan summary::after{content:"";width:8px;height:8px;margin:0 6px 4px auto;border:solid var(--iron-2);border-width:0 2px 2px 0;transform:rotate(45deg);flex:none}
+.fr-plan details[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.fr-plan summary small{display:block;font-weight:500;font-size:13px;color:var(--iron-2)}
+.fr-plan .key{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:7px;background:var(--wc);color:#fff;font:800 20px/1 var(--display)}
+.fr-plan ul{list-style:none;margin:0;padding:0 0 10px 44px}
+.fr-plan li{display:flex;justify-content:space-between;gap:14px;padding:4px 0;font-size:15px;line-height:1.35}
+.fr-plan li span{color:var(--iron-2);text-align:right;flex:none;max-width:50%}
 /* a profile that is only looked at */
 .ro [data-act=edit],.ro [data-act=import],.ro [data-act=reset],.ro .cal-move,.ro .sh-opts,.ro .sh-hint,.ro .lg-acts,.ro .lg-ed,.ro [data-act=day-clear]{display:none!important}
 .ro .wsel,.ro .bs-chips,.ro .lg-chk{pointer-events:none}
@@ -682,6 +711,7 @@ main.tour-run{padding-bottom:75vh}
 <body>
 <main id="app">
 <div class="wrap who" id="who" hidden></div>
+<div class="wrap" id="frNote" role="status" hidden></div>
 <div class="tabpanel" id="tab-plan" data-tab="plan">
 <section class="wrap" id="plan">
   <div class="tour-start" id="tourHint" hidden><h3>Neu hier?</h3><p>Der Rundgang zeigt dir Schritt für Schritt, wo du was findest.</p><div class="tour-acts"><button type="button" class="tbtn tourgo" data-act="tour">Rundgang starten</button><button type="button" class="tlink" data-act="tour-no">Nicht jetzt</button></div></div>
@@ -720,8 +750,9 @@ main.tour-run{padding-bottom:75vh}
 </div>
 <div class="tabpanel" id="tab-statistik" data-tab="statistik" hidden>
 <section class="wrap" id="statistik">
-  <h2>Statistik</h2>
-  <p class="cal-intro">Wie oft du trainierst, welche Muskelgruppen dran waren und wie sich deine Übungen entwickeln. Die Zahlen kommen aus deinen Einträgen im Kalender. Tipp auf einen Balken oder Punkt, um den genauen Wert zu sehen.</p>
+  <h2 id="stTitle">Statistik</h2>
+  <div class="st-who" id="stWho" role="group" aria-label="Wessen Statistik" hidden></div>
+  <p class="cal-intro" id="stIntro">Wie oft du trainierst, welche Muskelgruppen dran waren und wie sich deine Übungen entwickeln. Die Zahlen kommen aus deinen Einträgen im Kalender. Tipp auf einen Balken oder Punkt, um den genauen Wert zu sehen.</p>
   <div id="statistik-body"></div>
 </section>
 </div>
@@ -793,8 +824,9 @@ main.tour-run{padding-bottom:75vh}
 <div class="tabpanel" id="tab-infos" data-tab="infos" hidden>
 <header class="wrap">
   <h1>mytraining</h1>
-  <p class="lede">Ein paar Kettlebells, eine Matte und ein Widerstandsband: Damit trainierst du zu Hause den ganzen Körper. Hier startest du den Rundgang durch die App, stellst ein, welche Glocken du hast, und siehst, welche Glocke wofür ist.</p>
+  <p class="lede">Ein paar Kettlebells, eine Matte und ein Widerstandsband: Damit trainierst du zu Hause den ganzen Körper. Hier startest du den Rundgang durch die App, verbindest dich mit Freunden, stellst ein, welche Glocken du hast, und siehst, welche Glocke wofür ist.</p>
   <div class="tour-start" id="tourCard"><h3>Rundgang durch die App</h3><p>In kurzen Schritten siehst du, wo du was findest. Du kannst jederzeit aufhören, und an deinen Daten ändert sich nichts.</p><button type="button" class="tbtn tourgo" data-act="tour">Rundgang starten</button><p class="tour-part">Oder nur ein Bereich:</p><div class="chips" id="tourParts"></div></div>
+  <div class="pcard" id="frCard" hidden></div>
   <div class="pcard" id="profCard"></div>
   <div class="pcard" id="syncCard" hidden></div>
   <div class="bellset" id="bellSet"></div>
@@ -4355,7 +4387,7 @@ function bodyMap(prim, sec, label, colorOf){
 }
 
 /* ================= build page ================= */
-const byId = Object.fromEntries(EX.map(e => [e.id, e]));
+const byId = Object.assign(Object.create(null), Object.fromEntries(EX.map(e => [e.id, e])));      // without a prototype: data from outside may ask for any name
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const stepLabels = e => P3D.has(e.id) ? P3D.labels(e.id) : e.anim.frames.map(f => f.label);
 const viewNote = e => P3D.has(e.id) ? P3D.note(e.id) : e.viewNote;
@@ -4505,6 +4537,7 @@ const keyStore = key => ({
 // Several people can use the app on one device, each with a plan, a calendar, weights and bells of their own.
 // The first profile keeps the keys the app always had, so nothing had to be moved; every further one has its id behind the key.
 // Changing the profile starts the app anew, so nothing of the other one can be left over.
+let LINK = location.hash.startsWith('#freund=') ? location.hash : '';      // the tabs replace the address, so it is kept for the friends
 const PROF_KEY = 'mytraining-profiles-v1', profStore = keyStore(PROF_KEY);
 const PCOL = [['#5B34C9', 'Violett'], ['#2F6EB8', 'Blau'], ['#00897B', 'Petrol'], ['#B26E0C', 'Ocker'], ['#C93F86', 'Pink'], ['#55822A', 'Grün'], ['#CF4338', 'Rot'], ['#5A616B', 'Grau']];
 const cleanName = v => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, 30) : '';
@@ -4516,8 +4549,8 @@ function cleanProfiles(p){
 const PROF = cleanProfiles(profStore.get() || {}), CUR = PROF.cur, ME = PROF.list.find(x => x.id === CUR);
 const RO = ME.view;                    // a profile of somebody else that may only be looked at
 const pKey = (key, id = CUR) => id === 'p1' ? key : `${key}@${id}`;
-let onSave = () => {};                 // the sync listens here
-const dataStore = key => { const s = keyStore(pKey(key)); return {get:s.get, set(v){ if (RO) return true; const ok = s.set(v); onSave(); return ok; }, del(){ if (!RO){ s.del(); onSave(); } }}; };
+let onSave = () => {}, onShare = () => {};      // the sync and the friends listen here
+const dataStore = key => { const s = keyStore(pKey(key)); return {get:s.get, set(v){ if (RO) return true; const ok = s.set(v); onSave(); onShare(); return ok; }, del(){ if (!RO){ s.del(); onSave(); onShare(); } }}; };
 const planStore = dataStore(PLAN_KEY), logStore = dataStore(LOG_KEY), bellStore = dataStore(BELLS_KEY);
 
 /* ---------- my bells ---------- */
@@ -4902,7 +4935,7 @@ function renderTools(){
     ? (saveOK ? 'Eigene Version, auf diesem Gerät gespeichert.' : 'Eigene Version. Dieses Gerät kann sie nicht speichern; exportiere sie als Datei.')
     : 'Standardplan');
   toolsEl.innerHTML = `<button type="button" class="tbtn" data-act="edit" aria-pressed="${editing}">${editing ? 'Fertig' : 'Plan bearbeiten'}</button><span class="tstat" role="status">${stat}</span>` +
-    `<span class="tacts">${custom && LOCAL ? `<button type="button" class="tlink" data-act="file">Als Datei sichern</button>` : ''}` +
+    `<span class="tacts">${Friends.undoHTML()}${custom && LOCAL ? `<button type="button" class="tlink" data-act="file">Als Datei sichern</button>` : ''}` +
     `<button type="button" class="tlink" data-act="share">Plan teilen</button><button type="button" class="tlink" data-act="export">Daten sichern</button><button type="button" class="tlink" data-act="import">Importieren</button>` +
     `${custom ? `<button type="button" class="tlink" data-act="reset">Standardplan wiederherstellen</button>` : ''}</span>`;
 }
@@ -5565,6 +5598,22 @@ return {
 }
 const stBox = document.getElementById('statistik-body');
 let stRange = '4w', stEx = null, stPRange = '3m';
+// The tab can show a friend instead of you. Everything below reads calendar, details and plan from the same three variables,
+// so they are swapped for the time of drawing (nothing in there waits or stores) and put back right after.
+let stWho = null, stSwap = false;
+const whoName = () => stWho ? Friends.name(stWho) : '';
+function asFriend(draw){
+  const f = Friends.data(stWho); if (!f) return;
+  const mine = [log, sessData, plan]; [log, sessData, plan] = [f.log, f.sess, f.plan]; stSwap = true;
+  try { draw(); } finally { [log, sessData, plan] = mine; stSwap = false; }
+}
+function showWho(id){ stWho = id && Friends.list().some(f => f.id === id) ? id : null; stMuscle = null; if (stWho) Friends.look(stWho); renderStatsTab(); }
+function renderWho(){
+  const L = Friends.list(), box = document.getElementById('stWho'), chip = (id, face, name) => `<button type="button" class="chip" data-act="st-who" data-id="${id}" aria-pressed="${(stWho || '') === id}">${face}${esc(name)}</button>`;
+  if (stWho && !L.some(f => f.id === stWho)) stWho = null;
+  box.hidden = !L.length; box.innerHTML = L.length ? chip('', Prof.av(ME), 'Ich') + L.map(f => chip(f.id, Prof.av({name:f.name, c:f.c}), f.name)).join('') : '';
+  document.getElementById('stTitle').textContent = stWho ? `Statistik von ${whoName()}` : 'Statistik'; document.getElementById('stIntro').hidden = !!stWho;
+}
 const RANGES = [['4w', '4 Wochen'], ['3m', '3 Monate'], ['12m', '12 Monate'], ['all', 'Gesamt']];
 // the progress section has its own period, counted back from today
 const P_RANGES = [['1m', '1 Monat', 1], ['3m', '3 Monate', 3], ['12m', '12 Monate', 12], ['all', 'Gesamt', 0]];
@@ -5722,10 +5771,15 @@ function progressData(list){
 
 function renderStatsTab(){
   if (!stBox || stBox.closest('.tabpanel').hidden) return;
-  hideTip();
+  hideTip(); if (!stSwap) renderWho();
+  if (stWho && !stSwap){
+    if (Friends.data(stWho)) asFriend(renderStatsTab); else stBox.innerHTML = `<div class="st-card"><p class="st-empty">${esc(Friends.empty(stWho))}</p></div>`;
+    return;
+  }
   const win = stWindow(), list = sessionList(), inR = list.filter(s => s.d >= win.s);
   const chips = '<p class="st-rlab">Zeitraum für Trainings und Häufigkeit</p>' + rangeChips('st-range', RANGES, stRange, 'Zeitraum für Trainings und Häufigkeit');
   if (!list.length){
+    if (stWho){ stBox.innerHTML = `<div class="st-card"><p class="st-empty">${esc(whoName())} hat noch keine Trainings eingetragen.</p></div>`; return; }
     stBox.innerHTML = '<div class="st-card"><p class="st-empty">Noch keine Trainings eingetragen. Trag im Kalender ein, was du gemacht hast, dann füllt sich diese Seite.</p></div>'
       + '<div class="st-card" id="stMusCard"><h3>Muskelgruppen</h3><p class="st-sub">Hier färbt sich der Körper ein, sobald du trainierst: je dunkler ein Muskel, desto mehr Sätze hat er pro Woche bekommen. Drehen kannst du ihn schon jetzt, zieh ihn einfach zur Seite.</p><div id="stMus"></div></div>';
     renderMuscles(list); return;
@@ -5750,7 +5804,7 @@ function renderStatsTab(){
     ${planned.length ? tile('Übungen abgehakt', Math.round(ticked / planned.length * 100) + '&nbsp;%', `${ticked} von ${planned.length} Übungen aus dem Plan`) : tile('Übungen abgehakt', '–', 'Noch keine Einträge mit Details')}
   </div>`;
   stBox.innerHTML = `${chips}${tiles}
-    <div class="st-card"><h3>Trainingshäufigkeit</h3><p class="st-sub">${win.weekly ? `Trainings pro Woche, nach Workout.${plannedKeys.size ? ' Die gestrichelte Linie ist dein Wochenziel laut Plan.' : ''}` : 'Trainings pro Monat, nach Workout.'}</p><div id="stFreq"></div></div>
+    <div class="st-card"><h3>Trainingshäufigkeit</h3><p class="st-sub">${win.weekly ? `Trainings pro Woche, nach Workout.${plannedKeys.size ? ' Die gestrichelte Linie ist das Wochenziel laut Plan.' : ''}` : 'Trainings pro Monat, nach Workout.'}</p><div id="stFreq"></div></div>
     <div class="st-card" id="stMusCard"><h3>Muskelgruppen</h3><p class="st-sub">Je dunkler ein Muskel, desto mehr Sätze hat er pro Woche bekommen. Sätze als Hauptmuskel zählen ganz, unterstützende halb. Mobility-Übungen zählen nicht mit, weil sie dehnen statt kräftigen.</p>
       <p class="st-rlab">Zeitraum</p>${rangeChips('st-mrange', M_RANGES, stMRange, 'Zeitraum für die Muskelgruppen')}<div id="stMus"></div></div>
     <div class="st-card"><h3>Fortschritt je Übung</h3><div id="stProg"></div></div>`;
@@ -5775,6 +5829,7 @@ function renderFreq(win, inR){
     + tableHTML([win.weekly ? 'Woche' : 'Monat', 'Trainings', 'Workouts'], cols.map(c => c.row.map(v => esc(String(v)))));
 }
 function renderMuscles(list){
+  if (stWho && !stSwap){ asFriend(() => renderMuscles()); return; }
   list = list || sessionList();
   const box = document.getElementById('stMus'); if (!box) return;
   const t = todayD(), days = stMRange === 'all' ? Infinity : +stMRange;
@@ -5796,7 +5851,7 @@ function renderMuscles(list){
   } else if (stMiss) info = '<h4>Nicht gezählt</h4><p>Diese Stelle gehört zu keiner der 16 Muskelgruppen.</p>';
   else info = `<h4>Am wenigsten dran</h4><p><b>${esc(MUSCLES[ids[0]])}</b>, <b>${esc(MUSCLES[ids[1]])}</b> und <b>${esc(MUSCLES[ids[2]])}</b></p><p>Zieh den Körper zur Seite, um ihn zu drehen. Tipp auf einen Muskel, um seine Werte zu sehen.</p>`;
   const rows = ids.map(m => `<li><button type="button" class="mrow" data-act="st-mus" data-m="${m}" aria-pressed="${m === k}"><i style="--c:${colors[m]}"></i><span class="mname">${esc(MUSCLES[m])}</span><span class="mwk">${num(wk(m))}<span class="vh"> Sätze pro Woche</span></span><span class="mlast">${lastTxt(m)}</span><span class="msets"><span class="mnum m"><b>${M[m].main}</b> als Hauptmuskel</span>, <span class="mnum s"><b>${M[m].sup}</b> unterstützend</span></span></button></li>`).join('');
-  const note = inR.some(s => s.est) ? '<p class="st-note">Trainings, die du eingetragen hast, bevor es Details gab, zählen mit den Übungen aus deinem aktuellen Plan.</p>' : '';
+  const note = inR.some(s => s.est) ? '<p class="st-note">Trainings ohne Details zählen mit den Übungen aus dem aktuellen Plan.</p>' : '';
   box.innerHTML = `<div class="st-mus"><div class="st-body">${steps}</div>
       <div><div class="st-minfo" aria-live="polite">${info}</div><p class="mhead" aria-hidden="true"><span>Von selten nach oft</span><span>Sätze pro Woche</span><span>Zuletzt als Hauptmuskel</span></p><ul class="mlist">${rows}</ul>
         ${tableHTML(['Muskelgruppe', 'Sätze als Hauptmuskel', 'Sätze unterstützend', 'gewertet pro Woche', 'Zuletzt als Hauptmuskel'], ids.map(m => [esc(MUSCLES[m]), M[m].main, M[m].sup, num(wk(m)), M[m].last ? fmtLong(dOf(M[m].last)) : '–']))}${note}</div>
@@ -5808,13 +5863,14 @@ try { localStorage.removeItem('mytraining-muskeln-v1'); } catch(e){}      // was
 function pickMuscle(m, miss){ stMuscle = m; stMiss = !m && !!miss; renderMuscles(); }
 B3.onPick = pickMuscle;
 function renderProgress(list){
+  if (stWho && !stSwap){ asFriend(() => renderProgress()); return; }
   hideTip();
   const box = document.getElementById('stProg'); if (!box) return;
   const E = progressData(list || sessionList());
   // the list keeps every exercise you have ever logged, in a fixed order, whatever the period
   const ids = Object.keys(E).sort((a, c) => E[c].length - E[a].length || byId[a].name.localeCompare(byId[c].name, 'de'));
   if (!ids.length){
-    box.innerHTML = '<p class="st-empty">Für den Verlauf je Übung braucht es Einträge mit Details. Jedes Training, das du ab jetzt im Kalender einträgst, hat sie: Sätze, Wiederholungen und Gewicht.</p>';
+    box.innerHTML = stWho ? `<p class="st-empty">${esc(whoName())} hat noch keine Einträge mit Details.</p>` : '<p class="st-empty">Für den Verlauf je Übung braucht es Einträge mit Details. Jedes Training, das du ab jetzt im Kalender einträgst, hat sie: Sätze, Wiederholungen und Gewicht.</p>';
     return;
   }
   if (!ids.includes(stEx)) stEx = ids[0];
@@ -5825,7 +5881,7 @@ function renderProgress(list){
     <div><p class="st-rlab">Zeitraum</p>${rangeChips('st-prange', P_RANGES, stPRange, 'Zeitraum für den Fortschritt')}</div></div>`;
   if (!rows.length){
     const l = all[all.length - 1];
-    box.innerHTML = pick + `<p class="st-empty">In diesem Zeitraum hast du die Übung nicht eingetragen. Zuletzt am ${fmtLong(dOf(l.d))}: ${esc(l.txt.join(', '))}.</p>`;
+    box.innerHTML = pick + `<p class="st-empty">In diesem Zeitraum gibt es keinen Eintrag zu dieser Übung. Zuletzt am ${fmtLong(dOf(l.d))}: ${esc(l.txt.join(', '))}.</p>`;
     return;
   }
   const W = Math.max(280, box.clientWidth), first = rows[0], last = rows[rows.length - 1];
@@ -5835,7 +5891,7 @@ function renderProgress(list){
   const best = hasKg ? `${kgWord}: ${de(Math.max(...rows.map(r => r.kg)), 2)}&nbsp;kg` : `Meiste ${repWord} in einem Training: ${de(Math.max(...rows.map(r => r.reps)))}`;
   const sumTxt = `<p class="st-sub">${rows.length} ${rows.length === 1 ? 'Training' : 'Trainings'} im Zeitraum. ${rows.length > 1 ? `Am ${fmtLong(dOf(first.d))}: ${esc(first.txt.join(', '))}. ` : ''}Zuletzt am ${fmtLong(dOf(last.d))}: ${esc(last.txt.join(', '))}. ${best}.${rows.length === 1 ? ' Ab dem zweiten Training wird daraus eine Linie.' : ''}</p>`;
   const chart = (title, f, unit) => `<h4 class="st-h4">${title}</h4><div class="st-chart">${timeChart(W, rows.map(r => ({dt:dOf(r.d), v:r[f], tv:`${de(r[f])} ${unit}`, tl:`${fmtLong(dOf(r.d))}: ${r.txt.join(', ')}`})), {from, to:today, unit, label:`${title}: ${e.name}`})}</div>`;
-  box.innerHTML = pick + sumTxt + (hasKg ? chart('Gewicht je Training', 'kg', 'kg') : '') + chart(`${repWord} je Training${d0.side ? ', ' + d0.side : ''}`, 'reps', U.lab)
+  box.innerHTML = pick + sumTxt + (stWho && Friends.noKg(stWho) ? `<p class="st-sub">${esc(whoName())} teilt keine Gewichte.</p>` : '') + (hasKg ? chart('Gewicht je Training', 'kg', 'kg') : '') + chart(`${repWord} je Training${d0.side ? ', ' + d0.side : ''}`, 'reps', U.lab)
     + tableHTML(['Datum', 'Ausführung', ...(hasKg ? [kgWord] : []), repWord], rows.slice().reverse().map(r => [fmtLong(dOf(r.d)), esc(r.txt.join(', ')), ...(hasKg ? [r.kg ? kgFmt(r.kg) + '&nbsp;kg' : '–'] : []), de(r.reps)]));
 }
 let stResize = 0;
@@ -5901,9 +5957,10 @@ const ALL = [
   {p:'geraete', el:'#gymchips', t:'Übungen fürs Studio', x:'Maschinen, Kabelturm, Kurzhantel, Langhantel und Landmine. Hier filterst du nach Gerät.'},
   {p:'geraete', el:() => card1('#machlist', ['.wsel']), t:'Gewicht als Zahl', x:'Bei den Geräten trägst du dein Gewicht in Kilogramm ein, mit Plus und Minus oder direkt als Zahl.'},
   {p:'sprung', el:'#sprung .plyo-rules', t:'Sprungkraft', x:'Erst die Regeln, wie oft und wie viel du springst, darunter die Sprungübungen. Im Standardplan sind sie Workout E.'},
+  {p:'infos', when:() => Friends.on, el:'#frCard', t:'Freunde', x:'Lade Freunde mit einem Code ein. Ihr seht gegenseitig eure Statistik und könnt euch Trainingspläne schicken.'},
   {p:'infos', el:'#bellSet', t:'Meine Glocken', x:'Tipp an, welche Kettlebells du hast. Die App schlägt dann nur Gewichte vor, die bei dir stehen.'},
   {p:'infos', el:'#profCard', t:'Profile für mehrere Personen', x:'Nutzt ihr das Gerät zu mehreren, legst du hier für jede Person ein Profil an. Jedes hat seinen eigenen Plan und Kalender.'},
-  {p:'infos', when:() => Sync.on, el:'#syncCard', t:'Auf mehreren Geräten', x:'Mit einem Code hältst du dein Training auf iPhone und iPad gleich. Ein zweiter Code ist nur zum Ansehen, zum Beispiel für Freunde.'},
+  {p:'infos', when:() => Sync.on, el:'#syncCard', t:'Auf mehreren Geräten', x:'Mit einem Code hältst du dein Training auf deinen eigenen Geräten gleich, zum Beispiel auf iPhone und iPad.'},
   {p:'infos', el:'#tourCard', t:'Geschafft', x:'Den Rundgang findest du jederzeit hier, auch für einzelne Bereiche. Viel Spaß beim Training!'}
 ];
 let list = [], i = 0, box = null, hole, card, shields, opened = null, from = null, timers = [];
@@ -5959,6 +6016,7 @@ const follow = () => place(false);
 function start(part){
   if (box) return;
   if (editing){ editing = false; renderPlan(); }
+  if (stWho) showWho(null);
   list = ALL.filter(s => (!part || s.p === part) && (!s.when || s.when())); from = {tab:curTab, y:scrollY, focus:document.activeElement};
   seen();
   box = document.createElement('div'); box.className = 'tour';
@@ -5987,7 +6045,7 @@ return {start, seen, get on(){ return !!box; }, steps: ALL.length};
 })();
 
 /* ---------- profiles: choose, add, change ---------- */
-const DATA_KEYS = [PLAN_KEY, LOG_KEY, SESS_KEY, BELLS_KEY, 'mytraining-mobility-v1', 'mytraining-plyo-v1', 'mytraining-sync-v1'];
+const DATA_KEYS = [PLAN_KEY, LOG_KEY, SESS_KEY, BELLS_KEY, 'mytraining-mobility-v1', 'mytraining-plyo-v1', 'mytraining-sync-v1', 'mytraining-friends-v1', 'mytraining-friends-cache-v1', 'mytraining-planbak-v1'];
 const Prof = (() => {
 const $ = x => document.querySelector(x), dlg = $('#profSheet'), fileIn = $('#profFile'), many = () => PROF.list.length > 1;
 const label = p => p.name || (many() ? 'Ohne Namen' : 'Mein Profil');
@@ -6011,7 +6069,7 @@ function render(){
   $('#profCard').innerHTML = `<h3>Profile</h3><p>Nutzt ihr dieses Gerät zu mehreren, bekommt jede Person ein eigenes Profil mit eigenem Plan, Kalender, eigenen Gewichten und Glocken. ${many() ? 'Gewechselt wird oben auf jeder Seite.' : ''}</p>
     <ul class="pr-list">${PROF.list.map(p => `<li>${av(p)}<span class="pr-t"><span class="pr-name">${esc(label(p))}</span><small>${sub(p)}</small></span>${p.id === CUR ? '' : `<button type="button" class="tlink" data-act="prof-go" data-id="${p.id}">Wechseln</button>`}<button type="button" class="tlink" data-act="prof-edit" data-id="${p.id}" aria-label="${escA(label(p))} bearbeiten">Bearbeiten</button></li>`).join('')}</ul>
     <div class="pr-acts"><button type="button" class="tbtn" data-act="prof-add">Profil hinzufügen</button><button type="button" class="tlink" data-act="prof-file">Sicherung als neues Profil öffnen</button></div><p class="pr-msg" role="status">${esc(note)}</p>`;
-  Sync.render();
+  Sync.render(); Friends.render();
 }
 function menu(){
   sheetHTML(`<h3 id="profTitle">Wer trainiert?</h3><p class="sh-sub">Jedes Profil hat seinen eigenen Plan und Kalender.</p>
@@ -6036,7 +6094,7 @@ function create(name, c, data, view){
 }
 async function go(id){
   if (id === CUR || !PROF.list.some(p => p.id === id)){ close(); return; }
-  await Sync.flush(); PROF.cur = id; saveList(); location.reload();
+  await Sync.flush(); await Friends.flush(); PROF.cur = id; saveList(); location.reload();
 }
 function doCreate(){
   const mine = dlg.querySelector('#pfMine'), name = cleanName(dlg.querySelector('#pfName').value), own = mine ? cleanName(mine.value) : '';
@@ -6058,12 +6116,13 @@ function doSave(){
   const name = cleanName(dlg.querySelector('#pfName').value);
   if (!name && many()){ fail('Gib dem Profil einen Namen.'); return; }
   if (PROF.list.some(p => p !== edit && p.name && p.name.toLowerCase() === name.toLowerCase())){ fail('Diesen Namen gibt es schon.'); return; }
-  edit.name = name; edit.c = col; saveList(); close(); render(); if (edit === ME) Sync.changed();
+  edit.name = name; edit.c = col; saveList(); close(); render(); if (edit === ME){ Sync.changed(); Friends.changed(); }
 }
-function remove(){
+async function remove(){
   const p = edit, shared = !!keyStore(pKey('mytraining-sync-v1', p.id)).get();
-  if (!many() || !confirm(p.view ? `„${label(p)}“ nicht mehr ansehen? An den Daten der Person ändert sich nichts.` : `Profil „${label(p)}“ mit Plan, Kalender und allen Trainings von diesem Gerät löschen?${shared ? ' Auf den anderen Geräten bleibt es bestehen.' : ' Das lässt sich nicht rückgängig machen. Eine Sicherung legst du vorher im Kalender dieses Profils an.'}`)) return;
+  if (!many() || !confirm(p.view ? `„${label(p)}“ nicht mehr ansehen? An den Daten der Person ändert sich nichts.` : `Profil „${label(p)}“ mit Plan, Kalender und allen Trainings von diesem Gerät löschen?${shared ? ' Auf den anderen Geräten bleibt es bestehen.' : (Friends.count(p.id) ? ' Die Verbindungen zu Freunden enden.' : '') + ' Das lässt sich nicht rückgängig machen. Eine Sicherung legst du vorher im Kalender dieses Profils an.'}`)) return;
   if (p.id === CUR) Sync.halt();
+  if (!p.view && !shared) await Friends.drop(p.id);
   for (const k of DATA_KEYS) keyStore(pKey(k, p.id)).del();
   PROF.list.splice(PROF.list.indexOf(p), 1); if (PROF.cur === p.id) PROF.cur = PROF.list[0].id; saveList(); close();
   if (p.id === CUR) location.reload(); else { note = `„${label(p)}“ wurde ${p.view ? 'entfernt' : 'gelöscht'}.`; render(); }
@@ -6092,7 +6151,9 @@ function act(a, bt){
   else if (a === 'prof-save') doSave();
   else if (a === 'prof-del') remove();
 }
-return {act, render, sheet:sheetHTML, close, fail, foot, create, go, label, get open(){ return dlg.open; }};
+// also used by the friends: they need a name to show
+function myName(name){ ME.name = name; saveList(); render(); Sync.changed(); }
+return {act, render, sheet:sheetHTML, close, fail, foot, create, go, label, av, nameField, myName, get many(){ return many(); }, get open(){ return dlg.open; }};
 })();
 
 /* ---------- sync between devices ---------- */
@@ -6107,7 +6168,7 @@ let url = SYNC_URL; if (location.hostname === 'localhost') try { url = localStor
 const on = !!(url && window.crypto && crypto.subtle && window.fetch);
 let S = null, K = null, state = '', busy = null, again = false, timer = 0, wait = 0, tries = 0, note = '';
 
-/* the code: 4 bits kind (1 everything, 2 only look), 104 bits secret, 12 bits checksum, as 6 groups of 4 characters without I, L, O and U */
+/* the code: 4 bits kind (1 everything, 2 only look, 3 invitation of a friend), 104 bits secret, 12 bits checksum, as 6 groups of 4 characters without I, L, O and U */
 const ABC = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const sha = async b => new Uint8Array(await crypto.subtle.digest('SHA-256', b));
 const hexOf = b => [...b].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -6120,14 +6181,19 @@ async function fromCode(text){
   const t = String(text).toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1').replace(/U/g, 'V'); if (t.length !== 24) return null;
   let n = 0n; for (const c of t) n = n << 5n | BigInt(ABC.indexOf(c));
   const kind = Number(n >> 116n), secret = Uint8Array.from({length:13}, (_, i) => Number(n >> BigInt(12 + 8 * (12 - i)) & 255n));
-  return (kind === 1 || kind === 2) && await toCode(kind, secret) === t.match(/.{4}/g).join('-') ? {kind, secret} : null;
+  return kind >= 1 && kind <= 3 && await toCode(kind, secret) === t.match(/.{4}/g).join('-') ? {kind, secret} : null;
 }
+// finds a code in whatever was pasted, a whole message for example
+async function findCode(text){ for (const m of String(text).toUpperCase().match(/(?:[0-9A-Z]{4}[\s-]){5}[0-9A-Z]{4}/g) || []){ const c = await fromCode(m); if (c) return c; } return fromCode(text); }
+const aes = raw => crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
 async function derive(secret, info, len){ const k = await crypto.subtle.importKey('raw', secret, 'HKDF', false, ['deriveBits']); return new Uint8Array(await crypto.subtle.deriveBits({name:'HKDF', hash:'SHA-256', salt:enc.encode('mytraining-sync-v1'), info:enc.encode(info)}, k, len * 8)); }
 // from the full code follows the code for looking, from that one the address and the key; the right to write only follows from the full code
 async function keysOfCode(code){
-  const c = await fromCode(code); if (!c) return null;
+  const c = await fromCode(code); if (!c || c.kind === 3) return null;
   const look = c.kind === 1 ? await derive(c.secret, 'view', 13) : c.secret;
-  return {kind:c.kind, id:hexOf(await derive(look, 'id', 16)), key:await crypto.subtle.importKey('raw', await derive(look, 'key', 32), 'AES-GCM', false, ['encrypt', 'decrypt']), write:c.kind === 1 ? hexOf(await derive(c.secret, 'write', 32)) : null, look:await toCode(2, look)};
+  return {kind:c.kind, id:hexOf(await derive(look, 'id', 16)), key:await aes(await derive(look, 'key', 32)), write:c.kind === 1 ? hexOf(await derive(c.secret, 'write', 32)) : null,
+    fk:c.kind === 1 ? await aes(await derive(c.secret, 'friends', 32)) : null,      // the list of friends is sealed once more, the code for looking does not open it
+     look:await toCode(2, look)};
 }
 
 /* sealing and opening the parcel */
@@ -6156,7 +6222,7 @@ async function call(k, method, opt = {}){
 /* parts of the profile and when they were changed: S.t time, S.h fingerprint of what was last seen */
 const stable = v => v && typeof v === 'object' ? Array.isArray(v) ? `[${v.map(stable)}]` : `{${Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + stable(v[k]))}}` : JSON.stringify(v === undefined ? null : v);
 function print(v){ const s = stable(v); let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < s.length; i++){ const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); }
-function parts(){ const u = {plan:isCustom() ? plan : null, bells:BELLS, meta:{n:ME.name, c:ME.c}}; for (const d of Object.keys(log)) if (log[d]) u['d:' + d] = {k:log[d], s:sessData[d] || null}; return u; }
+function parts(){ const u = {plan:isCustom() ? plan : null, bells:BELLS, meta:{n:ME.name, c:ME.c}}; for (const d of Object.keys(log)) if (log[d]) u['d:' + d] = {k:log[d], s:sessData[d] || null}; return Object.assign(u, Friends.units()); }
 const keep = () => box.set(S);
 // notices what was changed since the last look; at the start of the app only by a hair, because a real change elsewhere should win
 function touch(start){
@@ -6176,10 +6242,12 @@ function take(list){
   if (list.meta && list.meta.v){ ME.name = cleanName(list.meta.v.n); ME.c = PCOL[list.meta.v.c] ? list.meta.v.c : 0; profStore.set(PROF); }
   if (list.bells){ const std = !isCustom(); BELLS = cleanBells(list.bells.v) || STD_BELLS.slice(); put(BELLS_KEY, BELLS); DEFAULT_PLAN = buildDefault(); DEFAULT_CANON = canon(DEFAULT_PLAN); if (std) plan = clone(DEFAULT_PLAN); }
   if (list.plan){ plan = list.plan.v && cleanPlan(list.plan.v) || clone(DEFAULT_PLAN); put(PLAN_KEY, isCustom() ? plan : null); }
+  const fr = Object.keys(list).filter(k => k.startsWith('f:')); if (fr.length) Friends.take(fr.map(k => [k.slice(2), list[k].v]));
   const u = parts(); for (const k in list){ S.t[k] = list[k].t; S.h[k] = k in u ? print(u[k]) : '-'; }
   if (list.plan || list.bells){ renderBells(); renderRack(); renderPlan(); renderCardWeights(); syncFigs(); }
   if (days.length || list.plan){ renderCal(); if (curTab === 'statistik') renderStatsTab(); }
   if (list.meta || list.bells) Prof.render();
+  Friends.changed();
 }
 async function cycle(force){
   K = K || await keysOfCode(S.code); if (!K) throw {kind:'bad'};
@@ -6188,10 +6256,14 @@ async function cycle(force){
     if (S.rev || S.fresh || RO){
       const res = await call(K, 'GET', {q:'?rev=' + S.rev});
       if (res.status === 200){
-        doc = await open(K, await res.text()); const rev = +res.headers.get('x-rev') || S.rev; touch();
+        doc = await open(K, await res.text()); const rev = +res.headers.get('x-rev') || S.rev;
+        for (const k of Object.keys(doc.u)) if (k.startsWith('f:')){ const r = doc.u[k], v = K.fk && r && typeof r.v === 'string' ? await open({id:K.id, key:K.fk}, r.v).then(d => d.u, () => null) : null; if (v) doc.u[k] = {t:r.t, v}; else delete doc.u[k]; }
+        touch();
         const list = {}, ok = r => r && Number.isFinite(r.t); let ahead = false;
         for (const k of new Set([...Object.keys(doc.u), ...Object.keys(S.t)])){
-          const r = doc.u[k], mine = S.t[k] || 0; if (!ok(r)){ if (mine) ahead = true; continue; }
+          const r = doc.u[k], mine = S.t[k] || 0;
+          if (!/^(plan|bells|meta)$|^[df]:/.test(k)){ if (ok(r)) (S.x = S.x || {})[k] = r; continue; }      // from a newer version of the app: pass it on untouched
+          if (!ok(r)){ if (mine) ahead = true; continue; }
           if (r.t > mine || (r.t === mine && S.h[k] !== (r.v === null && k !== 'plan' ? '-' : print(r.v)))) list[k] = r; else if (r.t < mine) ahead = true;
         }
         if (Object.keys(list).length){ if (!force && engaged()) throw {kind:'later'}; take(list); }
@@ -6199,9 +6271,10 @@ async function cycle(force){
       }
     }
     touch(); if (RO || !S.dirty) return;
-    const u = parts(), out = {v:1, u:{}}; for (const k in S.t) out.u[k] = {t:S.t[k], v:k in u ? u[k] : null};
-    const body = await seal(K, out); S.dirty = false;
-    let res; try { res = await call(K, 'PUT', {body, headers:{'x-rev':String(S.rev), 'x-write':K.write, 'content-type':'text/plain'}}); } catch(e){ S.dirty = true; throw e; }
+    S.dirty = false; const u = JSON.parse(JSON.stringify(parts())), t = {...S.t}, out = {v:1, u:{...S.x}};      // whatever changes from here on is for the next round
+    let res; try {
+      for (const k in t) out.u[k] = {t:t[k], v:!(k in u) ? null : k.startsWith('f:') ? await seal({id:K.id, key:K.fk}, {v:1, u:u[k]}) : u[k]};
+      const body = await seal(K, out); res = await call(K, 'PUT', {body, headers:{'x-rev':String(S.rev), 'x-write':K.write, 'content-type':'text/plain'}}); } catch(e){ S.dirty = true; throw e; }
     if (res.status === 200){ S.rev = (await res.json()).rev; keep(); if (!touch() && !S.dirty) return; }
     else { S.dirty = true; if (!S.rev) S.rev = -1; }      // another device was faster: fetch its version and join the two
   }
@@ -6211,9 +6284,9 @@ function run(force){
   clearTimeout(timer); state = 'run'; line();
   return busy = (async () => {
     let err = null; try { await cycle(force); state = 'ok'; tries = 0; if (S){ S.last = Date.now(); keep(); } } catch(e){ err = e; }
-    busy = null;
+    busy = null; if (!err) Friends.synced();
     if (err && S){ const kind = err.kind || (console.error(err), 'server');
-      if (kind === 'gone'){ halt(); box.del(); note = RO ? 'Dieses Profil wird nicht mehr geteilt. Du siehst den letzten Stand.' : 'Der Abgleich wurde auf einem anderen Gerät beendet. Deine Daten auf diesem Gerät sind unverändert.'; }
+      if (kind === 'gone'){ halt(); box.del(); Friends.forget(); note = RO ? 'Dieses Profil wird nicht mehr geteilt. Du siehst den letzten Stand.' : 'Der Abgleich wurde auf einem anderen Gerät beendet. Deine Daten auf diesem Gerät sind unverändert.'; }
       else { state = kind; soon(kind === 'later' ? 4000 : Math.min(300000, 4000 * 2 ** tries++)); } }
     line(); if (again){ again = false; soon(200); }
     if (err) throw err;
@@ -6257,9 +6330,10 @@ function joinSheet(){
     ${free ? `<fieldset class="pf"><legend>Wo sollen die Daten hin?</legend><label class="opt"><input type="radio" name="syTo" value="here" checked><span>In ${ME.name ? `das Profil „${esc(ME.name)}“` : 'mein Profil auf diesem Gerät'}.${empty ? '' : ' Der Plan wird ersetzt, die Kalender werden zusammengeführt.'}</span></label><label class="opt"><input type="radio" name="syTo" value="new"><span>In ein neues Profil. Richtig, wenn es das Training einer anderen Person ist.</span></label></fieldset>` : ''}${Prof.foot('', 'sync-do', 'Verbinden')}`, '#syIn');
 }
 async function join(bt){
-  const code = document.getElementById('syIn').value, k = await keysOfCode(code);
+  const found = await findCode(document.getElementById('syIn').value), code = found ? await toCode(found.kind, found.secret) : '', k = await keysOfCode(code);
+  if (found && found.kind === 3){ Prof.fail('Das ist die Einladung eines Freundes. Gib sie weiter oben unter „Freunde“ ein.'); return; }
   if (!k){ Prof.fail('Der Code stimmt so nicht. Er hat 24 Zeichen; prüf ihn noch einmal oder kopier ihn.'); return; }
-  const c = await fromCode(code), clean = await toCode(c.kind, c.secret), there = PROF.list.find(p => (keyStore(pKey(SKEY, p.id)).get() || {}).code === clean);
+  const clean = code, there = PROF.list.find(p => (keyStore(pKey(SKEY, p.id)).get() || {}).code === clean);
   if (there){ Prof.fail(`Dieser Code ist hier schon verbunden, im Profil „${Prof.label(there)}“.`); return; }
   bt.disabled = true; let doc; try { doc = await open(k, await (await call(k, 'GET')).text()); } catch(e){ bt.disabled = false; Prof.fail(why(e)); return; }
   const link = {code:clean, rev:0, t:{}, h:{}, dirty:false, last:0, fresh:true};
@@ -6270,7 +6344,7 @@ async function join(bt){
   note = ''; S = link; K = k; touch();
   try { await run(true); listen(); Prof.close(); Prof.render(); } catch(e){ halt(); box.del(); bt.disabled = false; Prof.fail(why(e)); }
 }
-const stopSheet = () => Prof.sheet(`<h3 id="profTitle">Abgleich beenden</h3><p class="txt">Deine Daten bleiben auf jedem Gerät, das sie schon hat. Sie werden danach nur nicht mehr abgeglichen.</p><div class="sh-opts"><button type="button" class="sh-opt" data-act="sync-off"><span class="sh-t">Nur auf diesem Gerät<small>Die anderen Geräte gleichen weiter ab.</small></span></button><button type="button" class="sh-opt" data-act="sync-wipe"><span class="sh-t">Überall, und Daten auf dem Server löschen<small>Der Code gilt danach nicht mehr, auch nicht zum Ansehen.</small></span></button></div><p class="pr-err" role="alert"></p><div class="sh-foot"><span></span><button type="button" class="tbtn" data-act="prof-close">Abbrechen</button></div>`);
+const stopSheet = () => Prof.sheet(`<h3 id="profTitle">Abgleich beenden</h3><p class="txt">Deine Daten bleiben auf jedem Gerät, das sie schon hat. Sie werden danach nur nicht mehr abgeglichen.</p><div class="sh-opts"><button type="button" class="sh-opt" data-act="sync-off"><span class="sh-t">Nur auf diesem Gerät<small>Die anderen Geräte gleichen weiter ab.${Friends.count() ? ' Deine Freunde bleiben nur dort verbunden. Hast du kein anderes Gerät, nimm die zweite Möglichkeit.' : ''}</small></span></button><button type="button" class="sh-opt" data-act="sync-wipe"><span class="sh-t">Überall, und Daten auf dem Server löschen<small>Der Code gilt danach nicht mehr, auch nicht zum Ansehen.</small></span></button></div><p class="pr-err" role="alert"></p><div class="sh-foot"><span></span><button type="button" class="tbtn" data-act="prof-close">Abbrechen</button></div>`);
 async function act(a, bt){
   if (a === 'sync-new') make(bt);
   else if (a === 'sync-join') joinSheet();
@@ -6283,21 +6357,263 @@ async function act(a, bt){
     if (a === 'sync-share') navigator.share({text:code}).catch(() => {}); else try { await navigator.clipboard.writeText(code); m.textContent = 'Kopiert.'; } catch(e){ getSelection().selectAllChildren(document.querySelector('.scode')); m.textContent = 'Markiert. Kopier ihn über das Menü.'; }
   }
   else if (a === 'sync-stop') stopSheet();
-  else if (a === 'sync-off'){ await flush(); halt(); box.del(); note = 'Der Abgleich ist auf diesem Gerät beendet.'; Prof.close(); Prof.render(); }
+  else if (a === 'sync-off'){ await flush(); halt(); box.del(); Friends.forget(); note = 'Der Abgleich ist auf diesem Gerät beendet.'; Prof.close(); Prof.render(); }
   else if (a === 'sync-wipe'){ bt.disabled = true; try { K = K || await keysOfCode(S.code); await call(K, 'DELETE', {headers:{'x-write':K.write}}); } catch(e){ if (e.kind !== 'gone'){ bt.disabled = false; Prof.fail(why(e)); return; } } halt(); box.del(); note = 'Der Abgleich ist beendet, die Daten auf dem Server sind gelöscht.'; Prof.close(); Prof.render(); }
 }
 function listen(){ onSave = changed; }
 function start(){
   if (!on) return; const s = box.get(); if (!s || typeof s.code !== 'string') return;
-  S = {code:s.code, rev:+s.rev || 0, t:s.t || {}, h:s.h || {}, dirty:!!s.dirty, last:+s.last || 0, ...(s.fresh ? {fresh:true} : {})}; touch(true); listen(); quiet(run(!!S.fresh));
+  S = {code:s.code, rev:+s.rev || 0, t:s.t || {}, h:s.h || {}, dirty:!!s.dirty, last:+s.last || 0, ...(s.fresh ? {fresh:true} : {}), ...(s.x ? {x:s.x} : {})}; touch(true); listen(); quiet(run(!!S.fresh));
 }
 if (on){
   document.addEventListener('visibilitychange', () => { if (!S) return; if (document.hidden){ if (touch() || S.dirty) quiet(run()); } else quiet(run()); });
   addEventListener('online', () => { tries = 0; if (S) quiet(run()); });
   setInterval(() => { if (S && !document.hidden && !busy && state !== 'net') quiet(run()); }, 60000);
 }
-return {on, start, act, render, changed, flush, halt, run:() => quiet(run(true)), get state(){ return {state, S, busy:!!busy}; }, test:{toCode, fromCode, keysOfCode, seal, open}};
+return {on, start, act, render, changed, flush, halt, run:() => quiet(run(true)), get state(){ return {state, S, busy:!!busy}; }, get settled(){ return !S || (state === 'ok' && !S.dirty && !busy); }, get linked(){ return !!S; }, why,
+  lib:{toCode, fromCode, findCode, derive, aes, hexOf, seal, open, call, print}, test:{toCode, fromCode, keysOfCode, seal, open}};
 })();
+/* ---------- friends ---------- */
+// A friendship is a pair of mailboxes on the same storage the sync uses: each side writes into its own one and reads the other.
+// What lies in mine is what I allow this friend to see, and plans I sent. Both boxes follow from one secret only the two know.
+// The invitation code only leads to the meeting point: whoever accepts leaves the real secret there, then the meeting point is
+// deleted. So an old message with a code opens nothing. FR.l[id] is one friend: {n name, c colour, sh what I share (0 nothing,
+// 1 without weights, 2 everything), s secret + side, or inv = open invitation, out plans on their way, got answered plans,
+// done the last answer to mine}; {gone:1} stays behind so that my other devices drop the friend as well.
+const Friends = (() => {
+const $ = x => document.querySelector(x), {toCode, fromCode, findCode, derive, aes, hexOf, seal, open, call, print} = Sync.lib;
+const on = Sync.on && !RO, FKEY = 'mytraining-friends-v1', CKEY = 'mytraining-friends-cache-v1', box = dataStore(FKEY), raw = keyStore(pKey(FKEY)), cacheBox = keyStore(pKey(CKEY)), bak = keyStore(pKey('mytraining-planbak-v1'));
+const is = (v, n) => typeof v === 'string' && v.length === n && /^[0-9a-f]+$/.test(v), num = v => Number.isFinite(+v) ? +v : 0, rnd = n => hexOf(crypto.getRandomValues(new Uint8Array(n))), bytes = h => Uint8Array.from(h.match(/../g), x => parseInt(x, 16));
+const cleanPlans = l => (Array.isArray(l) ? l : []).slice(-3).map(o => o && is(o.id, 8) && {id:o.id, at:num(o.at), plan:cleanPlan(o.plan)}).filter(o => o && o.plan);
+const cleanGot = g => Object.fromEntries(Object.entries(g && typeof g === 'object' ? g : {}).filter(([k, v]) => is(k, 8) && (v === 'y' || v === 'n')).slice(-20));
+function cleanEntry(o){
+  if (!o || typeof o !== 'object') return null;
+  const way = typeof o.inv === 'string' ? {inv:o.inv.slice(0, 40)} : is(o.s, 26) && (o.side === 'a' || o.side === 'b') ? {s:o.s, side:o.side} : null;
+  if (o.gone) return {gone:1, ...way}; if (!way) return null;
+  return {n:cleanName(o.n), c:PCOL[o.c] ? o.c : 0, sh:[0, 1, 2].includes(o.sh) ? o.sh : 0, at:num(o.at), ...way, up:o.up ? 1 : 0, out:cleanPlans(o.out), got:cleanGot(o.got), done:o.done && (o.done.r === 'y' || o.done.r === 'n') ? {r:o.done.r, at:num(o.done.at)} : null};
+}
+const cleanDoc = d => ({n:cleanName(d.n), c:PCOL[d.c] ? d.c : 0, sh:[0, 1, 2].includes(d.sh) ? d.sh : 0, st:d.st && typeof d.st === 'object' ? {log:cleanLog(d.st.log), sess:cleanSessions(d.st.sess), plan:cleanPlan(d.st.plan) || clone(DEFAULT_PLAN)} : null, out:cleanPlans(d.out), got:cleanGot(d.got)});
+const load = o => Object.fromEntries(Object.entries(o && o.l && typeof o.l === 'object' ? o.l : {}).filter(([k]) => is(k, 12)).map(([k, v]) => [k, cleanEntry(v)]).filter(([, v]) => v));
+const FR = {l:on ? load(raw.get()) : {}}, C = on && cacheBox.get() || {}, news = [], later = new Set(), lost = new Set();
+for (const id in C) if (!FR.l[id] || FR.l[id].gone) delete C[id]; else if (C[id].doc) C[id].doc = cleanDoc(C[id].doc);
+const cache = id => C[id] || (C[id] = {rev:0}), keepCache = () => cacheBox.set(C), show = e => e.n || 'Ohne Namen';
+const hue = e => e.c === ME.c ? (e.c + 2) % PCOL.length : e.c;      // a friend with my colour is shown in another one, so the two can be told apart
+let busy = null, again = false, timer = 0, last = 0, state = '', want = false, note = '', offer = null;
+const put = (id, e) => { FR.l[id] = cleanEntry(e); const ok = box.set(FR); if (FR.l[id].gone){ delete C[id]; keepCache(); } return ok; };
+const live = () => Object.entries(FR.l).filter(([, e]) => !e.gone), list = () => live().filter(([, e]) => e.s).map(([id, e]) => ({id, name:show(e), c:hue(e)}));
+const inbox = () => list().flatMap(f => (((C[f.id] || {}).doc || {}).out || []).filter(o => !FR.l[f.id].got[o.id]).map(o => ({...f, o})));
+
+/* mailboxes */
+const chans = {}, chan = (s, side) => chans[s + side] || (chans[s + side] = (async () => { const b = bytes(s), d = (w, n) => derive(b, `friend ${side} ${w}`, n); return {id:hexOf(await d('id', 16)), key:await aes(await d('key', 32)), write:hexOf(await d('write', 32))}; })());
+const meeting = async code => { const c = await fromCode(code); return c && c.kind === 3 ? chan(hexOf(c.secret), 'i') : null; };
+const post = async (k, rev, u) => call(k, 'PUT', {body:await seal(k, {v:1, u}), headers:{'x-rev':String(rev), 'x-write':k.write, 'content-type':'text/plain'}});
+const wipe = k => call(k, 'DELETE', {headers:{'x-write':k.write}}).catch(e => { if (e.kind !== 'gone') throw e; });
+// the plan as somebody else gets it: no weights, and only the sets × reps that belong to its exercises
+function sendable(){ const ids = new Set([...plan.warm, ...plan.workouts.flatMap(w => w.items)].map(x => x.id)); return cleanPlan({...plan, weights:{}, doses:Object.fromEntries(Object.entries(plan.doses).filter(([id]) => ids.has(id)))}); }
+function mine(e){
+  const bare = () => Object.fromEntries(Object.entries(sessData).map(([d, day]) => [d, Object.fromEntries(Object.entries(day).map(([k, s]) => [k, {...s, items:s.items.map(x => ({...x, kg:[]}))}]))]));
+  return JSON.parse(JSON.stringify({n:ME.name, c:ME.c, sh:e.sh, st:e.sh ? {log, sess:e.sh === 2 ? sessData : bare(), plan:sendable()} : null, out:e.out, got:e.got}));
+}
+async function publish(id){
+  const e = FR.l[id], c = cache(id), u = mine(e), h = print(u); if (c.pub && c.pub.h === h) return;
+  const k = await chan(e.s, e.side); let rev = c.pub ? c.pub.rev : 0;
+  for (let n = 0; n < 4; n++){
+    const res = await post(k, rev, u); if (res.status === 200){ c.pub = {rev:(await res.json()).rev, h}; keepCache(); return; }
+    const r = await call(k, 'GET'), d = await open(k, await r.text()).catch(() => null); rev = +r.headers.get('x-rev');      // another device of mine was faster
+    if (d && print(d.u) === h){ c.pub = {rev, h}; keepCache(); return; }
+  }
+}
+function ended(id){ const e = FR.l[id]; put(id, {gone:1, s:e.s, side:e.side}); say2(`${show(e)} hat die Verbindung beendet.`); }
+async function visit(id){
+  let e = FR.l[id];
+  if (e.gone){      // tidy up what is still on the server, also if it was removed while offline
+    if (e.inv){ const k = await meeting(e.inv); if (k) await wipe(k); } else if (e.s) for (const x of ['a', 'b']) await wipe(await chan(e.s, x)); else return;
+    put(id, {gone:1}); return;
+  }
+  if (e.inv){
+    const k = await meeting(e.inv); if (!k) return; let res;
+    try { res = await call(k, 'GET', {q:'?rev=1'}); } catch(x){ if (x.kind !== 'gone') throw x; lost.add(id); return; }
+    lost.delete(id); if (res.status !== 200) return;
+    const d = (await open(k, await res.text())).u; e = FR.l[id]; if (!is(d.join, 26) || !e || !e.inv) return;
+    put(id, {...e, inv:undefined, s:d.join, side:'a', n:d.n, c:d.c}); say2(`${show(FR.l[id])} ist jetzt mit dir verbunden.`, id); await wipe(k).catch(() => {}); e = FR.l[id];
+  }
+  const c = cache(id), k = await chan(e.s, e.side === 'a' ? 'b' : 'a'); let res;
+  try { res = await call(k, 'GET', {q:'?rev=' + c.rev}); } catch(x){ if (x.kind !== 'gone') throw x; if (e.up || c.rev){ ended(id); return visit(id); } res = null; }
+  if (res && res.status === 200){
+    const d = cleanDoc((await open(k, await res.text())).u), was = FR.l[id]; if (!was || was.s !== e.s || was.gone) return;
+    c.rev = +res.headers.get('x-rev') || 0; c.doc = d; keepCache();
+    const answered = was.out.filter(o => d.got[o.id]), ids = d.out.map(o => o.id), a = answered[answered.length - 1];
+    const nx = {...was, up:1, n:d.n || was.n, c:d.c, out:was.out.filter(o => !d.got[o.id]), got:Object.fromEntries(Object.entries(was.got).filter(([i]) => ids.includes(i))), done:a ? {r:d.got[a.id], at:a.at} : was.done};
+    if (print(cleanEntry(nx)) !== print(was)) put(id, nx);
+    if (stWho === id) renderStatsTab();
+  }
+  if (!FR.l[id] || FR.l[id].gone) return;
+  if (Sync.settled) await publish(id); else want = true;      // first my own devices agree, then the friend gets the result
+}
+function run(){
+  if (!on || !Object.keys(FR.l).length) return Promise.resolve(); if (busy){ again = true; return busy; }
+  clearTimeout(timer); timer = 0; want = false;
+  return busy = (async () => {
+    let err = null; for (const id of Object.keys(FR.l)) try { await visit(id); } catch(e){ err = e; if (e.kind === 'net') break; if (!e.kind) console.error(e); }
+    busy = null; state = err ? err.kind || 'server' : 'ok'; last = Date.now(); render(); if (again){ again = false; soon(300); }
+  })();
+}
+function soon(ms){ clearTimeout(timer); timer = setTimeout(run, ms); }
+const changed = () => { if (on && live().some(([, e]) => e.s)) soon(3000); };
+const flush = () => timer || busy || want ? Promise.race([run(), new Promise(f => setTimeout(f, 2000))]) : Promise.resolve();
+
+/* what the other modules need */
+const units = () => on ? Object.fromEntries(Object.entries(FR.l).map(([id, e]) => ['f:' + id, e])) : {};
+function take(l){ if (!on) return; for (const [id, v] of l){ const e = is(id, 12) && cleanEntry(v); if (!e) continue; if (e.gone || (FR.l[id] && FR.l[id].s !== e.s)) delete C[id]; FR.l[id] = e; lost.delete(id); } raw.set(FR); keepCache(); render(); if (stWho) renderStatsTab(); }
+const forget = () => { if (!on) return; FR.l = {}; for (const id in C) delete C[id]; raw.del(); cacheBox.del(); render(); };
+const count = id => Object.values(id && id !== CUR ? load(keyStore(pKey(FKEY, id)).get()) : FR.l).filter(e => !e.gone).length;
+// a profile is deleted: its friends must not keep a box that nobody fills any more
+async function drop(id){
+  const L = id === CUR ? FR.l : load(keyStore(pKey(FKEY, id)).get()); if (!on) return; clearTimeout(timer);
+  await Promise.race([Promise.all(Object.values(L).map(async e => { try { if (e.inv) await wipe(await meeting(e.inv)); else if (e.s) await Promise.all([wipe(await chan(e.s, 'a')), wipe(await chan(e.s, 'b'))]); } catch(x){} })), new Promise(f => setTimeout(f, 3000))]);
+}
+const data = id => { const d = (C[id] || {}).doc; return d && d.st || null; };
+const name = id => FR.l[id] ? show(FR.l[id]) : '', noKg = id => ((C[id] || {}).doc || {}).sh === 1;
+const empty = id => (C[id] || {}).doc ? `${name(id)} teilt gerade keine Statistik mit dir.` : `Sobald ${name(id)} die App öffnet, erscheint hier die Statistik.`;
+const look = id => { const i = news.findIndex(n => n.id === id); if (i >= 0){ news.splice(i, 1); drawNote(); } if (Date.now() - last > 15000) run(); };
+
+/* what you see */
+function say2(t, id){ news.push({t, id}); drawNote(); }
+function drawNote(){
+  const el = $('#frNote'), p = inbox().find(x => !later.has(x.o.id)), n = news[0]; el.hidden = !p && !n; if (el.hidden){ el.innerHTML = ''; return; }
+  el.innerHTML = `<div class="frnote">${p ? `${Prof.av(p)}<p><b>${esc(p.name)}</b> hat dir einen Trainingsplan geschickt.</p><span class="pr-acts"><button type="button" class="tbtn" data-act="fr-plan" data-id="${p.id}" data-o="${p.o.id}">Ansehen</button><button type="button" class="tlink" data-act="fr-later" data-o="${p.o.id}">Später</button></span>`
+    : `<p>${esc(n.t)}</p><span class="pr-acts">${n.id && FR.l[n.id] && !FR.l[n.id].gone ? `<button type="button" class="tbtn" data-act="fr-stat" data-id="${n.id}">Statistik ansehen</button>` : ''}<button type="button" class="tlink" data-act="fr-read">Schließen</button></span>`}</div>`;
+}
+function lastDay(id){ const d = data(id), t = keyOf(todayD()), k = d && Object.keys(d.log).filter(x => x <= t).sort().pop(); return k ? `Letztes Training ${ago(dayDiff(dOf(k), todayD()))}` : 'Noch kein Training eingetragen'; }
+function lineOf(id, e){
+  if (e.inv) return lost.has(id) ? 'Diese Einladung gilt nicht mehr' : `Einladung ${ago(dayDiff(dOf(keyOf(new Date(e.at))), todayD()))} erstellt, noch nicht angenommen`;
+  const d = (C[id] || {}).doc, plan1 = e.out.length ? 'dein Plan wartet auf eine Antwort' : e.done ? `hat deinen Plan ${e.done.r === 'y' ? 'übernommen' : 'abgelehnt'}` : '';
+  return [d ? d.sh ? lastDay(id) : 'Teilt gerade keine Statistik' : `Wartet, bis ${show(e)} die App öffnet`, plan1].filter(Boolean).join(', ');
+}
+function render(){
+  const card = $('#frCard'); card.hidden = !on; if (!on) return; drawNote(); renderWho();
+  const waiting = inbox(), b = (act, id, t, cls = 'tlink', more = '') => `<button type="button" class="${cls}" data-act="${act}" data-id="${id}"${more}>${t}</button>`;
+  const L = live().sort(([, a], [, c]) => (a.inv ? 1 : 0) - (c.inv ? 1 : 0) || a.at - c.at);
+  card.innerHTML = `<h3>Freunde</h3><p>Verbinde dich mit einem Freund: Ihr seht gegenseitig eure Statistik und könnt euch Trainingspläne schicken. Was jemand von dir sieht, bestimmst du für jeden einzeln.</p>
+    ${L.length ? `<ul class="pr-list">${L.map(([id, e]) => { const p = waiting.find(x => x.id === id); return `<li class="fr-li">${e.inv ? '<span class="av wait" aria-hidden="true">?</span>' : Prof.av({name:e.n, c:hue(e)})}<span class="pr-t"><span class="pr-name">${e.inv ? 'Offene Einladung' : esc(show(e))}</span><small>${esc(lineOf(id, e))}</small></span><span class="fr-b">${e.inv ? (lost.has(id) ? '' : b('fr-code', id, 'Code zeigen')) + b('fr-back', id, lost.has(id) ? 'Entfernen' : 'Zurückziehen') : (p ? b('fr-plan', id, 'Plan ansehen', 'tlink', ` data-o="${p.o.id}"`) : b('fr-stat', id, 'Statistik')) + b('fr-edit', id, 'Mehr', 'tlink', ` aria-label="Mehr zu ${escA(show(e))}"`)}</span></li>`; }).join('')}</ul>` : ''}
+    <div class="pr-acts"><button type="button" class="tbtn" data-act="fr-inv">Freund einladen</button><button type="button" class="tbtn" data-act="fr-join">Einladung annehmen</button></div><p class="pr-msg" role="status">${esc(note || (L.length && state === 'net' ? 'Keine Verbindung. Neues von deinen Freunden kommt, sobald du online bist.' : state === 'full' ? 'Der Speicher auf dem Server ist voll.' : ''))}</p>`;
+}
+const SHARE = [[2, 'Statistik mit Gewichten', 'Trainingstage, Übungen, Sätze, Wiederholungen, Gewichte und dein Plan'], [1, 'Statistik ohne Gewichte', 'Dasselbe, nur ohne die Kilogramm'], [0, 'Nichts', 'Pläne könnt ihr euch trotzdem schicken']];
+const shareField = (who, cur) => `<fieldset class="pf"><legend>${who} sieht von dir</legend>${SHARE.map(([v, t, d]) => `<label class="opt"><input type="radio" name="frSh" value="${v}"${v === cur ? ' checked' : ''}><span>${t}<small>${d}</small></span></label>`).join('')}</fieldset>`;
+const shareVal = () => +(($('[name=frSh]:checked') || {}).value || 0);
+const myNameField = () => ME.name ? '' : Prof.nameField('frMe', 'Dein Name, so sieht dich dein Freund', '');
+function takeName(){ const f = $('#frMe'); if (!f) return true; const n = cleanName(f.value); if (!n){ Prof.fail('Trag deinen Namen ein, damit dein Freund weiß, wer du bist.'); f.focus(); return false; } Prof.myName(n); return true; }
+const link = code => `${location.origin}${location.pathname}#freund=${code}`;
+const message = code => `${ME.name} möchte sich mit dir in mytraining verbinden.\n\n1. Öffne ${link(code)}\n2. Tipp auf „Annehmen“.\n\nHast du mytraining schon auf dem Home-Bildschirm? Dann öffne die App dort, geh zu Infos, „Freunde“, „Einladung annehmen“ und füg diese Nachricht ein.\n\nCode: ${code}`;
+
+function inviteSheet(){ Prof.sheet(`<h3 id="profTitle">Freund einladen</h3><p class="sh-sub">Du bekommst einen Code für genau eine Person. Nimmt sie ihn an, seid ihr verbunden.</p>${myNameField()}${shareField('Dein Freund', 2)}${Prof.foot('', 'fr-make', 'Einladung erstellen')}`, ME.name ? '' : '#frMe'); }
+async function make(bt){
+  if (!takeName()) return; const sh = shareVal(); bt.disabled = true;
+  try {
+    const secret = crypto.getRandomValues(new Uint8Array(13)), code = await toCode(3, secret), k = await chan(hexOf(secret), 'i'), res = await post(k, 0, {inv:1, n:ME.name, c:ME.c});
+    if (res.status !== 200) throw {kind:'server'}; note = ''; put(rnd(6), {inv:code, sh, at:Date.now(), c:7}); render(); codeSheet(code);
+  } catch(e){ bt.disabled = false; Prof.fail(Sync.why(e)); }
+}
+function codeSheet(code){
+  Prof.sheet(`<h3 id="profTitle">Deine Einladung</h3><p class="sh-sub">Schick sie direkt an deinen Freund. Sie gilt für eine Person und nur, bis sie angenommen ist.</p><div class="scode" data-code="${code}">${code.split('-').map(g => `<span>${g}</span>`).join('')}</div>
+    <div class="pr-acts">${navigator.share ? '<button type="button" class="tbtn solid" data-act="fr-send">Einladung senden</button>' : ''}<button type="button" class="tbtn" data-act="fr-copy">Einladung kopieren</button><span class="pr-msg" style="margin:0!important" id="codeMsg" role="status"></span></div><div class="sh-foot"><span></span><button type="button" class="tbtn" data-act="prof-close">Fertig</button></div>`);
+}
+function joinSheet(){ Prof.sheet(`<h3 id="profTitle">Einladung annehmen</h3><p class="sh-sub">Füg die Nachricht deines Freundes ein oder nur den Code daraus.</p><label class="pf"><span>Einladung</span><textarea id="frIn" rows="3" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX"></textarea></label>${Prof.foot('', 'fr-look', 'Weiter')}`, '#frIn'); }
+async function lookUp(text, bt){
+  const c = await findCode(text), code = c && await toCode(c.kind, c.secret);
+  if (!c){ Prof.fail('Darin steckt kein gültiger Code. Er hat 24 Zeichen; prüf ihn noch einmal oder kopier die ganze Nachricht.'); return; }
+  if (c.kind !== 3){ Prof.fail('Das ist kein Freundes-Code, sondern ein Sync-Code. Gib ihn unter „Auf mehreren Geräten“ ein.'); return; }
+  if (Object.values(FR.l).some(e => e.inv === code)){ Prof.fail('Das ist deine eigene Einladung. Schick sie deinem Freund.'); return; }
+  if (bt) bt.disabled = true; const k = await meeting(code); let d;
+  try { d = (await open(k, await (await call(k, 'GET')).text())).u; } catch(e){ if (bt) bt.disabled = false; Prof.fail(e.kind === 'gone' ? 'Diese Einladung gilt nicht mehr. Bitte deinen Freund um eine neue.' : Sync.why(e)); return; }
+  const mineAgain = offer && offer.code === code && offer.join === d.join;
+  if (d.join && !mineAgain){ if (bt) bt.disabled = false; Prof.fail('Diese Einladung hat schon jemand angenommen. Bitte deinen Freund um eine neue.'); return; }
+  offer = {code, k, n:cleanName(d.join ? offer.n : d.n), c:PCOL[d.c] ? d.c : 0, join:offer && offer.code === code ? offer.join : rnd(13), sent:!!d.join};
+  const home = /iP(hone|ad|od)/.test(navigator.userAgent) && navigator.standalone === false;
+  Prof.sheet(`<h3 id="profTitle">Einladung von ${esc(offer.n || 'einem Freund')}</h3><p class="sh-sub">Danach seht ihr gegenseitig eure Statistik und könnt euch Trainingspläne schicken. Beenden könnt ihr das jederzeit.</p>${Prof.many ? `<p class="txt">Verbunden wird das Profil „${esc(ME.name || 'Ohne Namen')}“.</p>` : ''}${home ? `<p class="txt"><b>Du bist gerade in Safari.</b> Nutzt du mytraining vom Home-Bildschirm, dann nimm die Einladung dort an: Infos, „Freunde“, „Einladung annehmen“. <button type="button" class="tlink" data-act="fr-copy" data-code="${code}">Code kopieren</button> <span id="codeMsg" role="status"></span></p>` : ''}${myNameField()}${shareField(esc(offer.n || 'Dein Freund'), 2)}${Prof.foot('', 'fr-yes', 'Annehmen')}`, ME.name ? '' : '#frMe');
+}
+async function accept(bt){
+  if (!offer || !takeName()) return; const o = offer, sh = shareVal(); bt.disabled = true;
+  try {
+    if (!o.sent){ const res = await post(o.k, 1, {join:o.join, n:ME.name, c:ME.c}); if (res.status !== 200){ bt.disabled = false; Prof.fail('Diese Einladung hat gerade schon jemand angenommen.'); return; } }
+    const id = rnd(6); put(id, {s:o.join, side:'b', n:o.n, c:o.c, sh, at:Date.now()}); offer = null; Prof.close(); note = `Du bist mit ${show(FR.l[id])} verbunden.`; render(); toCard(); run();
+  } catch(e){ bt.disabled = false; Prof.fail(e.kind === 'gone' ? 'Diese Einladung gilt nicht mehr. Bitte deinen Freund um eine neue.' : Sync.why(e)); }
+}
+const toCard = () => { showTab('infos', true); $('#frCard').scrollIntoView({block:'start', behavior:'instant'}); };
+function friendSheet(id){
+  const e = FR.l[id], n = esc(show(e));
+  Prof.sheet(`<h3 id="profTitle">${n}</h3><p class="sh-sub">${esc(lineOf(id, e))}.</p><div class="pr-acts fr-top"><button type="button" class="tbtn" data-act="fr-stat" data-id="${id}">Statistik ansehen</button><button type="button" class="tbtn" data-act="fr-give" data-id="${id}">Plan schicken</button></div>${shareField(n, e.sh)}
+    <p class="pr-err" role="alert"></p><div class="sh-foot"><button type="button" class="tlink danger" data-act="fr-end" data-id="${id}">Verbindung beenden</button><button type="button" class="tbtn solid" data-act="fr-save" data-id="${id}">Fertig</button></div>`);
+}
+
+/* sending plans */
+const workouts = n => `${n} ${n === 1 ? 'Workout' : 'Workouts'}`;
+function shareSheet(){
+  Prof.sheet(`<h3 id="profTitle">Plan teilen</h3><p class="sh-sub">Dein aktueller Plan mit ${workouts(plan.workouts.length)}, ohne deine Gewichte. Tipp auf einen Freund, um ihn zu schicken.</p><div class="sh-opts" style="display:flex!important">${list().map(f => `<button type="button" class="sh-opt" data-act="fr-give" data-id="${f.id}">${Prof.av(f)}<span class="sh-t">${esc(f.name)}</span></button>`).join('')}</div><div class="sh-foot"><button type="button" class="tlink" data-act="fr-file">Als Datei teilen</button><button type="button" class="tbtn" data-act="prof-close">Abbrechen</button></div>`);
+}
+function give(id){
+  const e = FR.l[id]; if (!e || e.gone) return;
+  if (!plan.workouts.some(w => w.items.length)){ Prof.sheet(`<h3 id="profTitle">Plan schicken</h3><p class="txt">Dein Plan enthält noch keine Übungen.</p><div class="sh-foot"><span></span><button type="button" class="tbtn" data-act="prof-close">Schließen</button></div>`); return; }
+  put(id, {...e, out:[{id:rnd(4), at:Date.now(), plan:sendable()}], done:null}); render(); soon(100);
+  Prof.sheet(`<h3 id="profTitle">Plan ${navigator.onLine === false ? 'wird geschickt' : 'geschickt'}</h3><p class="txt">${navigator.onLine === false ? `Du bist offline. Der Plan geht an ${esc(show(e))}, sobald du wieder online bist.` : `${esc(show(e))} sieht ihn beim nächsten Öffnen der App und kann ihn übernehmen oder ablehnen.`} Die Antwort findest du unter Infos bei „Freunde“.</p><div class="sh-foot"><span></span><button type="button" class="tbtn solid" data-act="prof-close">Fertig</button></div>`);
+}
+function planSheet(id, oid){
+  const x = inbox().find(y => y.id === id && y.o.id === oid); if (!x) return; const p = x.o.plan;
+  const dose = it => { const d = p.doses[it.id]; return d ? doseText({...doseOf0(it.id), ...d}) : it.dose; }, days = p.week.map((k, i) => k ? `${DAYS[i]} ${k}` : '').filter(Boolean).join(', ');
+  Prof.sheet(`<h3 id="profTitle">Plan von ${esc(x.name)}</h3><p class="sh-sub">${workouts(p.workouts.length)}${days ? `, Woche: ${esc(days)}` : ''}</p><div class="fr-plan">${p.workouts.map(w => `<details><summary><span class="key" style="--wc:${wc(w.key)}">${esc(w.key)}</span><span>${esc(w.title || 'Workout ' + w.key)}<small>${w.items.length} ${w.items.length === 1 ? 'Übung' : 'Übungen'}</small></span></summary><ul>${w.items.map(it => `<li>${esc(byId[it.id].name)}<span>${esc(dose(it))}</span></li>`).join('')}</ul></details>`).join('')}</div>
+    <p class="txt">Übernimmst du ihn, ersetzt er deinen jetzigen Plan. Deine Gewichte und dein Kalender bleiben, und den bisherigen Plan kannst du im Reiter Plan zurückholen.</p><p class="pr-err" role="alert"></p><div class="sh-foot"><button type="button" class="tlink" data-act="fr-no" data-id="${id}" data-o="${oid}">Ablehnen</button><button type="button" class="tlink" data-act="prof-close">Später</button><button type="button" class="tbtn solid" data-act="fr-ok" data-id="${id}" data-o="${oid}">Plan übernehmen</button></div>`);
+}
+const answer = (id, oid, r) => { const e = FR.l[id]; put(id, {...e, got:{...e.got, [oid]:r}}); render(); soon(100); };
+function redraw(msg){ editing = false; persist(); renderPlan(); renderWeek(); renderCardWeights(); renderRack(); renderCal(); if (curTab === 'statistik') renderStatsTab(); toolMsg = msg; renderTools(); }
+function adopt(id, oid){
+  const x = inbox().find(y => y.id === id && y.o.id === oid); if (!x) return; const p = x.o.plan, ids = new Set([...p.warm, ...p.workouts.flatMap(w => w.items)].map(i => i.id));
+  if (!bak.set({at:Date.now(), plan})){ Prof.fail('Der Speicher auf diesem Gerät ist voll. Dein Plan wurde nicht geändert.'); return; }
+  plan = cleanPlan({...clone(p), weights:plan.weights, doses:{...Object.fromEntries(Object.entries(plan.doses).filter(([i]) => !ids.has(i))), ...p.doses}});
+  answer(id, oid, 'y'); Prof.close(); showTab('plan'); redraw(`Plan von ${esc(x.name)} übernommen.`);
+}
+const oldPlan = () => { const b = on && bak.get(); return b && Date.now() - b.at < 30 * 864e5 ? cleanPlan(b.plan) : null; };
+const undoHTML = () => oldPlan() ? '<button type="button" class="tlink" data-act="fr-undo">Vorherigen Plan zurückholen</button>' : '';
+function undo(){ const p = oldPlan(); if (!p || !confirm('Den Plan von vor der Übernahme zurückholen? Der jetzige Plan wird dadurch ersetzt.')) return; plan = {...p, weights:plan.weights}; bak.del(); redraw('Dein vorheriger Plan ist zurück.'); }
+
+async function act(a, bt){
+  const id = bt.dataset.id, e = id && FR.l[id];
+  if (a === 'fr-inv'){ note = ''; inviteSheet(); }
+  else if (a === 'fr-make') make(bt);
+  else if (a === 'fr-code') codeSheet(e.inv);
+  else if (a === 'fr-join'){ note = ''; joinSheet(); }
+  else if (a === 'fr-look') lookUp($('#frIn').value, bt);
+  else if (a === 'fr-yes') accept(bt);
+  else if (a === 'fr-send') navigator.share({text:message($('.scode').dataset.code)}).catch(() => {});
+  else if (a === 'fr-copy'){ const m = $('#codeMsg'); try { await navigator.clipboard.writeText(bt.dataset.code || message($('.scode').dataset.code)); m.textContent = 'Kopiert.'; } catch(x){ m.textContent = 'Kopieren geht hier nicht. Schreib den Code ab.'; } }
+  else if (a === 'fr-back'){ if (lost.has(id) || confirm('Einladung zurückziehen? Der Code gilt dann nicht mehr.')){ put(id, {gone:1, inv:e.inv}); render(); soon(100); } }
+  else if (a === 'fr-stat'){ Prof.close(); stWho = null; showTab('statistik'); showWho(id); window.scrollTo(0, 0); }
+  else if (a === 'fr-edit') friendSheet(id);
+  else if (a === 'fr-save'){ const sh = shareVal(); if (sh !== e.sh){ put(id, {...e, sh}); soon(100); } Prof.close(); render(); }
+  else if (a === 'fr-end'){ if (!confirm(`Verbindung mit ${show(e)} beenden? Ihr seht dann nichts mehr voneinander. Übernommene Pläne bleiben.`)) return; put(id, {gone:1, s:e.s, side:e.side}); note = `Die Verbindung mit ${show(e)} ist beendet.`; Prof.close(); render(); soon(100); }
+  else if (a === 'fr-give') give(id);
+  else if (a === 'fr-file'){ Prof.close(); exportData('plan'); }
+  else if (a === 'fr-plan') planSheet(id, bt.dataset.o);
+  else if (a === 'fr-later'){ later.add(bt.dataset.o); drawNote(); }
+  else if (a === 'fr-read'){ news.shift(); drawNote(); }
+  else if (a === 'fr-ok') adopt(id, bt.dataset.o);
+  else if (a === 'fr-no'){ answer(id, bt.dataset.o, 'n'); Prof.close(); }
+  else if (a === 'fr-undo') undo();
+}
+// a link from an invitation: #freund=CODE
+function fromLink(){
+  const m = /^#freund=([0-9A-Za-z-]{24,40})$/.exec(LINK || location.hash); LINK = ''; if (!m) return; if (location.hash.startsWith('#freund')) history.replaceState(null, '', '#' + (curTab || 'infos'));
+  if (RO){ Prof.sheet('<h3 id="profTitle">Einladung annehmen</h3><p class="txt">Du siehst dir gerade das Profil einer anderen Person an. Wechsle zuerst in dein eigenes und öffne die Einladung dann noch einmal.</p><div class="sh-foot"><span></span><button type="button" class="tbtn" data-act="prof-close">Schließen</button></div>'); return; } if (!on) return;
+  toCard(); joinSheet(); $('#frIn').value = m[1]; lookUp(m[1], $('[data-act=fr-look]'));
+}
+function start(){
+  addEventListener('hashchange', fromLink); fromLink(); render(); if (!on) return; onShare = changed; soon(Sync.linked ? 1500 : 50);
+  document.addEventListener('visibilitychange', () => { if (document.hidden){ if (timer) run(); } else if (Date.now() - last > 20000) soon(Sync.linked ? 1200 : 100); });
+  addEventListener('online', () => soon(Sync.linked ? 1500 : 100));
+  setInterval(() => { if (!document.hidden && !busy && Date.now() - last > (stWho && curTab === 'statistik' || curTab === 'infos' && live().some(([i, e]) => e.inv || !(C[i] || {}).doc) ? 20000 : 180000)) run(); }, 5000);
+}
+return {on, start, act, render, changed, flush, synced:() => { if (want) soon(200); }, units, take, forget, count, drop, list, data, name, noKg, empty, look, shareSheet, undoHTML, run, get state(){ return {FR, C, state, busy:!!busy, want, timer:!!timer}; }, test:{chan, meeting, message}};
+})();
+
 if (RO){
   // nothing in here may be changed; what is only looked at keeps working
   document.documentElement.classList.add('ro');
@@ -6315,10 +6631,12 @@ document.addEventListener('click', ev => {
   const act = bt.dataset.act;
   if (act.startsWith('prof-')) Prof.act(act, bt);
   else if (act.startsWith('sync-')) Sync.act(act, bt);
+  else if (act.startsWith('fr-')) Friends.act(act, bt);
+  else if (act === 'st-who') showWho(bt.dataset.id || null);
   else if (act === 'setw'){ setWeight(bt.dataset.ex, +bt.dataset.kg); }
   else if (act === 'mkg'){ if (bt.tagName === 'BUTTON' && bt.getAttribute('aria-disabled') !== 'true') setKg(bt.dataset.ex, kgStep(bt.dataset.ex, wOf(bt.dataset.ex)[0], +bt.dataset.d)); }
   else if (act === 'export'){ exportData('backup'); }
-  else if (act === 'share'){ exportData('plan'); }
+  else if (act === 'share'){ if (Friends.list().length) Friends.shareSheet(); else exportData('plan'); }
   else if (act === 'bell'){ toggleBell(+bt.dataset.kg); }
   else if (act === 'import'){ dataFile.click(); }
   else if (act === 'reload'){ location.reload(); }
@@ -6394,8 +6712,8 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
 
 if (!reduce) ensureLoop();
 setTimeout(makeRest, 300);
-Prof.render(); Sync.start();
-window.__B3 = B3; window.__SYNC = Sync;
+Prof.render(); Sync.start(); Friends.start();
+window.__B3 = B3; window.__SYNC = Sync; window.__FR = Friends;
 window.__KB = {EX, prepareFrames, Figure, interp, get players(){ return window.__P3D.players(); }};
 })();
 </script>
