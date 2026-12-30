@@ -653,7 +653,7 @@ span.lg-main{cursor:default}
 <div class="tabpanel" id="tab-geraete" data-tab="geraete" hidden>
 <section class="wrap" id="geraete">
   <h2>Training im Studio</h2>
-  <p class="plyo-lede">Für Tage im Fitnessstudio: zehn Maschinen, zehn Übungen am Kabelturm, elf mit der Kurzhantel, sieben mit der Langhantel und fünf an der Landmine. Maschinen führen die Bewegung, deshalb lernst du sie schnell. Am Kabel und mit freien Gewichten arbeiten mehr Muskeln mit, dafür braucht die Technik mehr Übung. In den Figuren ist der Teil orange, den du bewegst.</p>
+  <p class="plyo-lede">Für Tage im Fitnessstudio: elf Übungen an Maschinen, zehn Übungen am Kabelturm, elf mit der Kurzhantel, sieben mit der Langhantel und fünf an der Landmine. Maschinen führen die Bewegung, deshalb lernst du sie schnell. Am Kabel und mit freien Gewichten arbeiten mehr Muskeln mit, dafür braucht die Technik mehr Übung. In den Figuren ist der Teil orange, den du bewegst.</p>
   <div class="plyo-rules">
     <div><h3>Gerät einstellen</h3><p>Zuerst der Sitz, dann das Gewicht. An Beinstrecker und Beinbeuger liegt die Drehachse auf Höhe deiner Knie, an Brustpresse und Rudermaschine sind die Griffe auf Brusthöhe. Merk dir die Nummer der Einstellung.</p></div>
     <div><h3>Gewicht finden</h3><p>Die Startgewichte in der App sind nur Platzhalter. Such dir eins, mit dem du alle Wiederholungen sauber schaffst und am Ende noch etwa zwei übrig hättest, und trag es bei der Übung ein. Vergleich nur am selben Gerät: Jeder Hersteller übersetzt anders.</p></div>
@@ -1036,6 +1036,49 @@ const EX = [
  ]}},
 
 /* ---------------- Brust ---------------- */
+/* ---------------- Einbeinig (3D-Figuren in tools/3d/single3d.js) ---------------- */
+{id:'stepup', name:'Step-up auf die Kiste', group:'beine', focus:'Kraft auf einem Bein', bells:[{w:16,note:'Start'},{w:24,note:'später'}], equip:'box', dose:'3 × 8–10 pro Seite',
+ prim:['quads','glutes'], sec:['hamstrings','adductors','calves','abs'],
+ cues:['Glocke in Goblet-Haltung vor der Brust. Den ganzen Fuß auf eine stabile Kiste oder Stufe stellen, höchstens kniehoch.',
+   'Den Oberkörper leicht vorneigen und über die ganze Fußsohle hochdrücken. Der hintere Fuß hilft nicht mit.',
+   'Oben die Hüfte ganz strecken, dann in etwa zwei Sekunden wieder absteigen. Erst alle Wiederholungen einer Seite.'],
+ warn:'Das Knie zeigt über die Zehen und kippt nicht nach innen. Musst du dich vom Boden abstoßen, ist die Kiste zu hoch oder die Glocke zu schwer.'},
+{id:'stepdown', name:'Step-down (langsam absteigen)', group:'beine', focus:'Kniekontrolle, sichere Landungen', noW:true, bells:[], equip:'box', dose:'3 × 8 pro Seite, 3 s absenken',
+ prim:['quads','glutes'], sec:['adductors','calves','abs'],
+ cues:['Auf einem Bein am Rand einer 15 bis 25 cm hohen Kiste oder Treppenstufe stehen, das andere Bein hängt frei daneben.',
+   'In drei Sekunden absenken: Die Hüfte geht nach hinten, die Arme nach vorn, bis die freie Ferse den Boden nur antippt.',
+   'Ohne Schwung über das Standbein wieder hochdrücken.'],
+ warn:'Das Knie bleibt über dem Fuß und das Becken waagerecht. Schaffst du das nicht, nimm eine niedrigere Stufe. Genau diese Kontrolle brauchst du bei Landungen auf einem Bein.'},
+{id:'boxpistol', name:'Einbeinige Kniebeuge auf die Bank', group:'beine', focus:'Kraft und Gleichgewicht', bells:[{w:8,note:'Start'},{w:16,note:'später'}], equip:'bench', dose:'3 × 5–8 pro Seite',
+ prim:['quads','glutes'], sec:['hamstrings','adductors','calves','abs'],
+ cues:['Mit dem Rücken vor einer Bank oder einem stabilen Stuhl stehen, ein Bein leicht nach vorn anheben. Die Glocke vor der Brust dient als Gegengewicht.',
+   'Die Hüfte nach hinten schieben und langsam hinsetzen, das andere Bein bleibt in der Luft.',
+   'Kurz berühren, ohne dich auszuruhen, und auf demselben Bein wieder aufstehen.'],
+ warn:'Lass dich unten nicht fallen. Zu schwer? Leg ein Kissen auf die Sitzfläche oder setz den freien Fuß mit der Ferse auf. Sobald es leicht geht, such dir eine niedrigere Sitzfläche. Das ist der Weg zur Pistol Squat ohne Bank.'},
+{id:'sidelunge', name:'Seitlicher Ausfallschritt', group:'beine', focus:'Seitliche Kraft, Innenseite der Oberschenkel', bells:[{w:16,note:'Start'},{w:24,note:'später'}], dose:'3 × 8 pro Seite',
+ prim:['adductors','glutes'], sec:['quads','hamstrings','abs'],
+ cues:['Aufrecht stehen, die Glocke in Goblet-Haltung vor der Brust.',
+   'Einen großen Schritt zur Seite machen und die Hüfte über diesem Bein nach hinten unten setzen. Das andere Bein bleibt lang, beide Füße stehen flach.',
+   'Kräftig vom gebeugten Bein zurück in den Stand drücken.'],
+ warn:'Geh nur so tief, wie die Ferse am Boden und der Rücken gerade bleibt. Die Übung bereitet auf seitliche Wege im Sand vor und dehnt zugleich die Leiste.'},
+{id:'slbridge', name:'Einbeinige Hüftbrücke', group:'beine', focus:'Gesäß', noW:true, bells:[], equip:'mat', dose:'3 × 10–12 pro Seite',
+ prim:['glutes'], sec:['hamstrings','erectors','abs'],
+ cues:['Rückenlage, ein Fuß steht nah am Gesäß, das andere Bein ist gestreckt. Die Arme liegen neben dem Körper.',
+   'Über die Ferse drücken und die Hüfte heben, bis Rumpf und gestrecktes Bein eine Linie bilden.',
+   'Eine Sekunde halten, das Gesäß fest anspannen und langsam ablassen.'],
+ warn:'Das Becken bleibt gerade und sinkt auf der freien Seite nicht ab. Kein Hohlkreuz: Die Rippen bleiben unten. Zieht es vor allem hinten im Oberschenkel, stell den Fuß näher ans Gesäß.'},
+{id:'calfraise', name:'Einbeiniges Wadenheben auf der Stufe', group:'beine', focus:'Waden und Achillessehne', bells:[{w:8,note:'Start'},{w:16,note:'später'}], equip:'step', dose:'3 × 10–15 pro Seite',
+ prim:['calves'], sec:[],
+ cues:['Mit dem Ballen auf eine Treppenstufe stellen, die Ferse ist frei. Mit einer Hand an Wand oder Geländer festhalten, die Glocke hängt in der anderen.',
+   'Die Ferse langsam so tief sinken lassen, wie es geht.',
+   'Ganz nach oben auf den Ballen drücken und eine Sekunde halten.'],
+ warn:'Das Knie bleibt gestreckt, und du wippst nicht. Lern die Bewegung zuerst ohne Glocke. Kräftige Waden und Sehnen helfen beim Springen und machen die Fußgelenke belastbarer.'},
+{id:'copenhagen', name:'Copenhagen Plank', group:'beine', focus:'Innenseite der Oberschenkel, Leiste', noW:true, bells:[], equip:'bench', dose:'2–3 × 6–10 pro Seite',
+ prim:['adductors'], sec:['obliques','abs','delts'],
+ cues:['Seitlich auf den Unterarm stützen, der Ellbogen steht unter der Schulter. Der obere Fuß liegt mit der Innenseite auf einer Bank oder einem Stuhl, das untere Bein ist darunter.',
+   'Den oberen Fuß in die Bank drücken und die Hüfte heben, bis der Körper eine Linie bildet. Das untere Bein geht mit nach oben.',
+   'Kurz halten und langsam ablassen.'],
+ warn:'Anfangs das Knie statt des Fußes auflegen, das ist deutlich leichter. Langsam steigern: Die Übung macht zu Beginn starken Muskelkater. Bei Schmerzen in der Leiste oder innen am Knie aufhören. Stell den Stuhl an eine Wand, damit er nicht wegrutscht.'},
 {id:'floorpress', name:'Floor Press', group:'brust',
  bells:[{w:16,note:'Start'},{w:24,note:'später'}], dose:'3–4 × 6–10 pro Seite',
  prim:['chest','triceps'], sec:['delts','abs'],
@@ -1674,6 +1717,13 @@ const EX = [
    'Die Sicherung lösen und den Schlitten langsam absenken, bis die Knie etwa 90 Grad gebeugt sind.',
    'Über den ganzen Fuß drücken, bis die Beine fast gestreckt sind. Nach jedem Satz die Sicherung wieder einhängen.'],
  warn:'Rollt sich das Becken vom Polster ab, bist du zu tief: Geh nur so weit, wie der untere Rücken liegen bleibt. Die Knie zeigen in Richtung der Zehen, und oben streckst du sie nicht ruckartig durch.'},
+{id:'sllegpress', name:'Beinpresse einbeinig', group:'geraet', focus:'Unterschiede zwischen links und rechts ausgleichen',
+ bells:[], mach:{kg:40, step:5}, dose:'3 × 8–12 pro Seite',
+ prim:['quads','glutes'], sec:['hamstrings','adductors'],
+ cues:['Rücken und Becken fest ans Polster. Einen Fuß mittig auf die Platte stellen, der andere steht am Boden.',
+   'Die Sicherung lösen und langsam absenken, bis das Knie etwa 90 Grad gebeugt ist.',
+   'Über den ganzen Fuß drücken, bis das Bein fast gestreckt ist. Nach der schwächeren Seite die stärkere mit genauso vielen Wiederholungen.'],
+ warn:'Mit weniger als der Hälfte deines Gewichts für beide Beine anfangen. Das Becken bleibt gerade am Polster und dreht nicht mit, das Knie zeigt in Richtung der Zehen.'},
 {id:'legext', name:'Beinstrecker', group:'geraet', focus:'Vorderer Oberschenkel gezielt',
  bells:[], mach:{kg:30, step:2.5}, dose:'3 × 10–15',
  prim:['quads'], sec:[],
@@ -1989,10 +2039,12 @@ const el = (tag, attrs = {}, parent) => {
 function kbIcon(w, size = 16){
   return `<svg width="${size}" height="${Math.round(size*1.08)}" viewBox="0 0 24 26" aria-hidden="true"><path d="M6.5 11 C5 5 8 2.2 12 2.2 C16 2.2 19 5 17.5 11" fill="none" stroke="#3A3F47" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="16" r="8.6" fill="${KBHEX[w]}"/><rect x="7" y="23" width="10" height="2.4" rx="1" fill="${KBHEX[w]}"/></svg>`;
 }
-const EQ = {mat:'Matte', band:'Band', box:'Kiste', plate:'Flache Erhöhung'};
+const EQ = {mat:'Matte', band:'Band', box:'Kiste', plate:'Flache Erhöhung', bench:'Bank oder Stuhl', step:'Stufe'};
 function eqIcon(t, size = 16){
   if (t === 'mat') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="10" width="15" height="7" rx="1.5" fill="#9AA79E"/><circle cx="18" cy="13.5" r="5" fill="#7C897F"/><circle cx="18" cy="13.5" r="1.8" fill="#C3CCC5"/></svg>`;
   if (t === 'box') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v14H3z" fill="#D8C3A0"/><path d="M15 6l6-2v13l-6 3z" fill="#B89F78"/><path d="M3 6l6-2h12l-6 2z" fill="#E8D9BE"/></svg>`;
+  if (t === 'bench') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12v7.5M19 12v7.5" stroke="#9AA39D" stroke-width="2.4" stroke-linecap="round"/><rect x="1.5" y="7.5" width="21" height="5" rx="1.8" fill="#7C95BF"/></svg>`;
+  if (t === 'step') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20V14.5h7V9h7V3.5h6V20z" fill="#C9B28C"/><path d="M2 14.5h7M9 9h7M16 3.5h6" stroke="#8F7850" stroke-width="1.8" stroke-linecap="round"/></svg>`;
   if (t === 'plate') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12.5v3c0 2.2 4.5 4 10 4s10-1.8 10-4v-3z" fill="#4A515B"/><ellipse cx="12" cy="12.5" rx="10" ry="4" fill="#7A828D"/></svg>`;
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.5" ry="6" fill="none" stroke="#D9622B" stroke-width="3.2"/></svg>`;
 }
@@ -3559,11 +3611,13 @@ const LPH = [92, 150, 0], LPD = [Math.SQRT1_2, -Math.SQRT1_2, 0], LPU = [-Math.S
 const lpLegs = q => { const a = V.add(LPH, LPD, q), leg = s => ({ik:[a[0], a[1], 13*s], k:[-1, -1, .22*s], ft:-28, fy:8}); return {lR:leg(1), lL:leg(-1)}; };
 const sled = (along, up) => J => { const a = mid(J.anR, J.anL); return V.add(V.add(a, LPD, along), LPU, up); };
 const sledPlate = J => [[7.6, 27], [7.6, -15], [13, -15], [13, 27]].map(([p, q]) => { const v = sled(p, q)(J); return [v[0], v[1]]; });
-A3.legpress = {theta:35, props:[backrest(LPH, LPT, -2, 78, 16), slab([[86, 160], [112, 155], [114, 162], [88, 168]], 16), rod([48, 138, 0], [48, 186, 0], 3, 'm-fr', {dz:-6}), rod([98, 168, 0], [98, 186, 0], 3, 'm-fr', {dz:-6}),
+// who(J) says which ankles push the sled: both, or only one for the exercise on one leg
+const pressProps = (who = J => J) => [backrest(LPH, LPT, -2, 78, 16), slab([[86, 160], [112, 155], [114, 162], [88, 168]], 16), rod([48, 138, 0], [48, 186, 0], 3, 'm-fr', {dz:-6}), rod([98, 168, 0], [98, 186, 0], 3, 'm-fr', {dz:-6}),
     ...[-26, 26].flatMap(z => [rod([110, 164, z], [204, 70, z], 2.4), rod([110, 164, z], [110, 186, z], 2.4), rod([204, 70, z], [204, 186, z], 2.4, 'm-fr', {fade:58, ref:[204, 0, 0]})]), rod([204, 70, -26], [204, 70, 26], 2.4, 'm-fr', {fade:58, ref:[204, 0, 0]}),
-    slab(sledPlate, 24, 'm-mv', {fade:37, ref:[160, 0, 0]}), ...[-1, 1].flatMap(k => plateParts(kg => kg/2, (J, kg, d) => off(sled(24, -2)(J), 0, 0, (28 + d)*k), () => .68)),
-    rod((J, kg) => off(sled(24, -2)(J), 0, 0, -32 - platesFor(kg/2).end), (J, kg) => off(sled(24, -2)(J), 0, 0, 32 + platesFor(kg/2).end), 2.2, 'm-mv', {dz:-8}),
-    ...[-1, 1].map(k => rod([80, 152, 25*k], [92, 152, 25*k], 2.4))],
+    slab(J => sledPlate(who(J)), 24, 'm-mv', {fade:37, ref:[160, 0, 0]}), ...[-1, 1].flatMap(k => plateParts(kg => kg/2, (J, kg, d) => off(sled(24, -2)(who(J)), 0, 0, (28 + d)*k), () => .68)),
+    rod((J, kg) => off(sled(24, -2)(who(J)), 0, 0, -32 - platesFor(kg/2).end), (J, kg) => off(sled(24, -2)(who(J)), 0, 0, 32 + platesFor(kg/2).end), 2.2, 'm-mv', {dz:-8}),
+    ...[-1, 1].map(k => rod([80, 152, 25*k], [92, 152, 25*k], 2.4))];
+A3.legpress = {theta:35, props:pressProps(),
   note:'Dreh auf „Seite“: Dann siehst du, wie weit du die Knie beugst. Das Becken bleibt dabei am Polster.', frames:[
   {hip:LPH, t:LPT, h:-38, ...lpLegs(81), ...two([86, 153, 25], [-.6, .5, 1]), bells:[], hold:.3, dur:1.5, label:'Die Beine fast gestreckt, die Füße hüftbreit auf der Platte'},
   {hip:LPH, t:LPT, h:-38, ...lpLegs(62.5), ...two([86, 153, 25], [-.6, .5, 1]), bells:[], hold:.3, dur:1, label:'Langsam absenken, bis die Knie etwa 90 Grad gebeugt sind'}
@@ -3884,6 +3938,66 @@ A3.dbrdl = {theta:35, pingpong:true, props:pairDB(alongX), frames:[
   {hip:[120, 94.6, 0], t:0, h:0, ...stand(121, 12, 8), ...hangDB(121), bells:[], hold:.3, dur:.8, label:'Aufrecht, die Hanteln neben den Oberschenkeln'},
   {hip:[100.2, 101.5, 0], t:38.7, h:31, ...stand(121, 12, 8), ...hangDB(130), bells:[], hold:0, dur:.7, label:'Die Hüfte nach hinten schieben, die Hanteln bleiben nah an den Beinen'},
   {hip:[91.5, 107.6, 0], t:66, h:55, ...stand(121, 12, 8), ...hangDB(134), bells:[], hold:.3, dur:.7, label:'Bis kurz unter die Knie, bis es hinten im Oberschenkel zieht'}
+]};
+
+/* ---------- exercises on one leg ---------- */
+// The right leg (dark, toward you) works, the left one moves freely or helps. Boxes: [x0, x1, y0, y1, z0, z1].
+const SUT = G - 40, suGob = (hip, t) => ({hip, t, h:t*.6, bells:[{h:'B', w:16, d:[0, 1, 0]}], ...GOB(hip, t)}), suR = {ik:[143, SUT, 10], k:[1, 0, .1], ft:FT, fy:6};
+A3.stepup = {theta:35, pingpong:true, props:[{box:[124, 186, 148.2, 188.2, -26, 26]}], note:'Dreh auf „Seite“: Dann siehst du, dass das vordere Bein die Arbeit macht und das hintere nur mitkommt.', frames:[
+  {...suGob([106, 97.5, 0], 17), lR:suR, lL:foot(-1, 97, 10, 6), hold:.3, dur:.6, label:'Der ganze vordere Fuß steht auf der Kiste, der Oberkörper leicht vorgeneigt'},
+  {...suGob([127, 73, 0], 14), lR:suR, lL:{ik:[102, 130, -10], k:[1, 0, -.1], ft:128}, hold:0, dur:.55, label:'Über die ganze Fußsohle hochdrücken, nicht vom hinteren Fuß abstoßen'},
+  {...suGob([143, 54.6, 0], 2), lR:suR, lL:{ik:[142, SUT, -10], k:[1, 0, -.1], ft:FT, fy:6}, hold:.35, dur:.9, label:'Oben aufrichten, die Hüfte strecken'}
+]};
+
+const sdR = {ik:[122, G - 22, 9], k:[1, 0, .1], ft:FT, fy:6};
+A3.stepdown = {theta:55, angles:true, props:[{box:[96, 146, 166.2, 188.2, -1, 32]}], note:'Dreh auf „Vorn“: Das Knie bleibt über dem Fuß und kippt nicht nach innen, das Becken bleibt gerade.', frames:[
+  {hip:[120, 72.8, 1], t:2, h:1, lR:sdR, lL:{ik:[128, 151, -11], k:[1, 0, -.1], ft:100}, ...arms(172, 166, 5, 3), bells:[], hold:.3, dur:1.5, label:'Auf einem Bein am Rand der Kiste stehen, das andere hängt frei daneben'},
+  {hip:[104, 101, 1], t:27, h:17, lR:sdR, lL:{ik:[141, 177.5, -12], k:[1, 0, -.1], ft:88}, ...arms(98, 92, 2, 0), bells:[], hold:.2, dur:.9, label:'Langsam absenken, bis die Ferse den Boden nur antippt'}
+]};
+
+const bpR = {ik:[128, G, 7], k:[1, 0, .12], ft:FT, fy:6}, bpF = (hip, t, l) => { const c = tor([hip[0], hip[1], 0], t, 18, 47); return {hip, t, h:t*.6, lR:bpR, lL:l, bells:[{h:'B', w:8, d:[0, 1, 0]}], ...two([c[0], c[1], 4], [0, 1, .45])}; };
+A3.boxpistol = {theta:35, props:flatBench(52, 106, 146, 17), note:'Dreh auf „Seite“: Du setzt dich nach hinten, die Glocke vor der Brust hält dich im Gleichgewicht.', frames:[
+  {...bpF([124, 95.4, 2], 5, {ik:[151, 164, -9], k:[1, -.2, -.1], ft:86}), hold:.35, dur:1.4, label:'Auf einem Bein vor der Bank stehen, das andere leicht nach vorn heben'},
+  {...bpF([89, 137, 2], 37, {ik:[168, 169, -9], k:[.4, -1, -.1], ft:70}), hold:.3, dur:1.1, label:'Langsam auf die Bank setzen, kurz berühren und auf einem Bein wieder aufstehen'}
+]};
+
+// the hip travels sideways, so the bell in front of the chest has to travel with it
+const sideGob = (hip, t) => { const g = GOB(hip, t), sh = a => ({...a, ik:[a.ik[0], a.ik[1], a.ik[2] + hip[2]]}); return {aR:sh(g.aR), aL:sh(g.aL)}; };
+const slF = (hip, t, r) => ({hip, t, h:t*.55, lL:foot(-1, 120, 46, 6), lR:r, bells:[{h:'B', w:16, d:[0, 1, 0]}], ...sideGob(hip, t)});
+A3.sidelunge = {theta:75, pingpong:true, note:'Von vorn siehst du es am besten: Ein Bein beugt sich, das andere bleibt lang, beide Füße stehen flach.', frames:[
+  {...slF([118, 94.8, -34], 2, {ik:[120, G, -22], k:[1, 0, .1], ft:FT, fy:6}), hold:.3, dur:.5, label:'Aufrecht, die Glocke vor der Brust'},
+  {...slF([114, 102, -8], 14, {ik:[121, 169, 18], k:[1, 0, .2], ft:112, fy:8}), hold:0, dur:.55, label:'Einen großen Schritt zur Seite machen'},
+  {...slF([98, 131, 28], 36, {ik:[124, G, 52], k:[1, 0, .25], ft:FT, fy:14}), hold:.3, dur:.8, label:'Die Hüfte nach hinten setzen, das andere Bein bleibt lang, dann kräftig zurückdrücken'}
+]};
+
+const slbArms = {aR:{ik:[142, 179, 25], k:[0, -1, .4]}, aL:{ik:[142, 179, -25], k:[0, -1, -.4]}}, slbR = {ik:[178, GM, 9], k:[0, -1, .1], ft:FT};
+A3.slbridge = {theta:30, mat:true, angles:true, note:'Dreh auf „Seite“: Oben bilden Schulter, Hüfte und das gestreckte Bein eine Linie.', frames:[
+  {hip:[140, 173, 0], t:270, h:272, lR:slbR, lL:{a:[60, 63], b:[0, 0], fa:10}, ...slbArms, bells:[], hold:.3, dur:.9, label:'Rückenlage, ein Fuß steht am Boden, das andere Bein ist gestreckt'},
+  {hip:[136.5, 154, 0], t:249.4, h:267, lR:slbR, lL:{a:[69, 70], b:[0, 0], fa:10}, ...slbArms, bells:[], hold:.5, dur:1.2, label:'Über die Ferse die Hüfte heben, bis Rumpf und Bein eine Linie bilden'}
+]};
+
+// the ball of the foot stays on the edge of the step, the ankle turns around it
+const ballAt = ft => { const d = sdir(ft); return {ik:[138 - d[0]*15, 168.6 - d[1]*15, 9], k:[1, 0, .1], ft}; };
+const caF = (hip, ft, bent) => ({hip, t:2, h:1, lR:ballAt(ft), lL:{a:bent, b:[0, 0], fa:30}, aR:{a:[180, 178], b:[9, 8]}, aL:{ik:[166.5, 60, -21], k:[-.3, 1, -.4]}, bells:[{h:'R', w:8, d:[0, 1, 0]}]});
+A3.calfraise = {theta:35, angles:true, props:[{box:[127, 178, 172.2, 188.2, -20, 26]}, rod([170, 187, -22], [170, -4, -22], 2.6, 'm-fr', {bar:true})], note:'Dreh auf „Seite“: Dann siehst du den ganzen Weg der Ferse, von unter der Stufe bis auf den Ballen.', frames:[
+  {...caF([121, 85.8, 2], 79, [176, 246]), hold:.35, dur:.9, label:'Der Ballen steht auf der Stufe, die Ferse sinkt so tief es geht'},
+  {...caF([126, 71.2, 2], 137, [176, 246]), hold:.5, dur:1.5, label:'Ganz nach oben auf den Ballen drücken und kurz halten'}
+]};
+
+// a bench across, high enough for the lower leg to pass beneath it
+const crossBench = (x0, x1, y, w) => [slab([[x0, y], [x1, y], [x1, y + 6], [x0, y + 6]], w), ...[-1, 1].flatMap(k => [x0 + 5, x1 - 5].map(x => rod([x, y + 8, (w - 5)*k], [x, 186, (w - 5)*k], 2.4, 'm-fr', {dz:-4})))];
+const cop = (hip, t, l) => ({hip, t, roll:-90, proll:-90, h:t, hl:0, aL:{ik:[175, 180, 27], k:[0, 1, -.6]}, aR:{a:[0, 0], b:[0, 0]}, lR:{ik:[32, 141.6, 0], k:[0, 0, 1], ft:90, fy:90}, lL:l, bells:[]});
+A3.copenhagen = {theta:20, props:crossBench(14, 50, 146, 36), note:'Die Innenseite des oberen Beins trägt dich. Leichter wird es, wenn du statt des Fußes das Knie auflegst.', frames:[
+  {...cop([118.1, 150.1, 0], 70, {ik:[37, 178, 0], k:[0, 0, 1], ft:90, fy:-90}), hold:.3, dur:.9, label:'Unterarm unter der Schulter, der obere Fuß liegt auf der Bank, das untere Bein am Boden'},
+  {...cop([118.7, 140.2, 0], 80, {ik:[35, 159.5, 0], k:[0, 0, 1], ft:90, fy:-90}), hold:.6, dur:1.1, label:'Die Hüfte heben und das untere Bein zur Bank ziehen'}
+]};
+
+// leg press with one leg: the sled follows the right foot only
+const oneSled = J => ({anR:[J.anR[0], J.anR[1], 0], anL:[J.anR[0], J.anR[1], 0]}), slpL = {ik:[134, G, -15], k:[.4, -1, -.1], ft:FT, fy:8};
+const slpF = q => { const l = lpLegs(q).lR; return {hip:LPH, t:LPT, h:-38, lR:{...l, ik:[l.ik[0], l.ik[1], 9]}, lL:slpL, ...two([86, 153, 25], [-.6, .5, 1]), bells:[]}; };
+A3.sllegpress = {theta:35, props:pressProps(oneSled), note:A3.legpress.note, frames:[
+  {...slpF(81), hold:.3, dur:1.5, label:'Ein Fuß mittig auf der Platte, das Bein fast gestreckt, der andere Fuß steht am Boden'},
+  {...slpF(63), hold:.3, dur:1, label:'Langsam absenken, bis das Knie etwa 90 Grad gebeugt ist'}
 ]};
 
 /* ================= player for the app's cards ================= */

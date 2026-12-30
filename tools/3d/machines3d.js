@@ -97,11 +97,13 @@ const LPH = [92, 150, 0], LPD = [Math.SQRT1_2, -Math.SQRT1_2, 0], LPU = [-Math.S
 const lpLegs = q => { const a = V.add(LPH, LPD, q), leg = s => ({ik:[a[0], a[1], 13*s], k:[-1, -1, .22*s], ft:-28, fy:8}); return {lR:leg(1), lL:leg(-1)}; };
 const sled = (along, up) => J => { const a = mid(J.anR, J.anL); return V.add(V.add(a, LPD, along), LPU, up); };
 const sledPlate = J => [[7.6, 27], [7.6, -15], [13, -15], [13, 27]].map(([p, q]) => { const v = sled(p, q)(J); return [v[0], v[1]]; });
-A3.legpress = {theta:35, props:[backrest(LPH, LPT, -2, 78, 16), slab([[86, 160], [112, 155], [114, 162], [88, 168]], 16), rod([48, 138, 0], [48, 186, 0], 3, 'm-fr', {dz:-6}), rod([98, 168, 0], [98, 186, 0], 3, 'm-fr', {dz:-6}),
+// who(J) says which ankles push the sled: both, or only one for the exercise on one leg
+const pressProps = (who = J => J) => [backrest(LPH, LPT, -2, 78, 16), slab([[86, 160], [112, 155], [114, 162], [88, 168]], 16), rod([48, 138, 0], [48, 186, 0], 3, 'm-fr', {dz:-6}), rod([98, 168, 0], [98, 186, 0], 3, 'm-fr', {dz:-6}),
     ...[-26, 26].flatMap(z => [rod([110, 164, z], [204, 70, z], 2.4), rod([110, 164, z], [110, 186, z], 2.4), rod([204, 70, z], [204, 186, z], 2.4, 'm-fr', {fade:58, ref:[204, 0, 0]})]), rod([204, 70, -26], [204, 70, 26], 2.4, 'm-fr', {fade:58, ref:[204, 0, 0]}),
-    slab(sledPlate, 24, 'm-mv', {fade:37, ref:[160, 0, 0]}), ...[-1, 1].flatMap(k => plateParts(kg => kg/2, (J, kg, d) => off(sled(24, -2)(J), 0, 0, (28 + d)*k), () => .68)),
-    rod((J, kg) => off(sled(24, -2)(J), 0, 0, -32 - platesFor(kg/2).end), (J, kg) => off(sled(24, -2)(J), 0, 0, 32 + platesFor(kg/2).end), 2.2, 'm-mv', {dz:-8}),
-    ...[-1, 1].map(k => rod([80, 152, 25*k], [92, 152, 25*k], 2.4))],
+    slab(J => sledPlate(who(J)), 24, 'm-mv', {fade:37, ref:[160, 0, 0]}), ...[-1, 1].flatMap(k => plateParts(kg => kg/2, (J, kg, d) => off(sled(24, -2)(who(J)), 0, 0, (28 + d)*k), () => .68)),
+    rod((J, kg) => off(sled(24, -2)(who(J)), 0, 0, -32 - platesFor(kg/2).end), (J, kg) => off(sled(24, -2)(who(J)), 0, 0, 32 + platesFor(kg/2).end), 2.2, 'm-mv', {dz:-8}),
+    ...[-1, 1].map(k => rod([80, 152, 25*k], [92, 152, 25*k], 2.4))];
+A3.legpress = {theta:35, props:pressProps(),
   note:'Dreh auf „Seite“: Dann siehst du, wie weit du die Knie beugst. Das Becken bleibt dabei am Polster.', frames:[
   {hip:LPH, t:LPT, h:-38, ...lpLegs(81), ...two([86, 153, 25], [-.6, .5, 1]), bells:[], hold:.3, dur:1.5, label:'Die Beine fast gestreckt, die Füße hüftbreit auf der Platte'},
   {hip:LPH, t:LPT, h:-38, ...lpLegs(62.5), ...two([86, 153, 25], [-.6, .5, 1]), bells:[], hold:.3, dur:1, label:'Langsam absenken, bis die Knie etwa 90 Grad gebeugt sind'}

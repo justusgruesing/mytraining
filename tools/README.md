@@ -11,6 +11,7 @@ Für die App selbst ist dieser Ordner nicht nötig: Sie läuft allein aus `index
 | `3d/barbell3d.js` | Langhantel (`barbell`), Landmine (`landmine`, Stange dreht sich um ein Gelenk am Boden) und der Schwimmer |
 | `3d/cable3d.js` | Kabelturm (`tower`: Turm vor oder neben der Figur, Höhe der Rolle, Kabel und Gewichtsblock, der mit dem Kabel steigt), Griffe (Stange, Seil, Einzelgriff) und die Übungen dazu |
 | `3d/dumbbell3d.js` | Kurzhantel (`dumbbell`: Größe und Zahl nach Gewicht, Ausrichtung nach Griff) und die Übungen dazu |
+| `3d/single3d.js` | Übungen auf einem Bein: Step-up, Step-down, einbeinige Kniebeuge, seitlicher Ausfallschritt, Hüftbrücke, Wadenheben, Copenhagen Plank und einbeinige Beinpresse |
 | `3d/machines3d.js` | die Trainingsgeräte: Positionen der Figur und die Teile der Geräte (Sitz, Lehne, Hebel, Gewichtsblock) |
 | `3d/player3d.js` | Abspielen in den Übungskarten: Positionsknöpfe, Blickwinkel, Ziehen zum Drehen |
 | `3d/style3d.css` | Aussehen der Blickwinkel-Knöpfe und der 3D-Figur |
