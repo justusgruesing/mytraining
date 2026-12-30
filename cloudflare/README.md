@@ -15,8 +15,8 @@ Grenzen gegen Missbrauch stehen oben in `worker.js`: höchstens 400 Profile und 
 
 ## Einrichten
 
-1. Bei Cloudflare unter **Storage & databases → D1** eine Datenbank `mytraining` anlegen und dabei als Jurisdiction **European Union** wählen. Das lässt sich später nicht mehr ändern. Die Tabelle legt der Worker selbst an.
-2. Die **Database ID** in `wrangler.jsonc` eintragen. Sie ist kein Geheimnis. Solange dort nur Nullen stehen, schlägt das Veröffentlichen fehl.
+1. Bei Cloudflare unter **Storage & databases → D1** eine Datenbank `mytraining` anlegen und dabei unter **Data location → Specify jurisdiction** **The European Union** wählen. Das lässt sich später nicht mehr ändern. Die Tabelle legt der Worker selbst an.
+2. Die **Database ID** in `wrangler.jsonc` eintragen. Sie ist kein Geheimnis: Ohne Zugang zum Cloudflare-Konto lässt sich damit nichts anfangen.
 3. Unter **Workers & Pages → Create application → Import a repository** das Repository `mytraining` auswählen:
    - Name: `mytraining-sync`, genau wie in `wrangler.jsonc`
    - Root directory: `cloudflare`
