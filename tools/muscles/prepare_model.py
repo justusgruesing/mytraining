@@ -1,4 +1,4 @@
-"""Builds the muscle model of prototyp-muskeln.html from the anatomical data of BodyParts3D.
+"""Builds muskelmodell.bin, the 3D body of the tab Statistik, from the anatomical data of BodyParts3D.
 
   python3 -I tools/muscles/prepare_model.py ATLAS_DIR STL_DIR [CACHE]
 
@@ -7,16 +7,16 @@ STL_DIR    FMA13358.stl (latissimus dorsi) and FMA13377.stl (rectus abdominis) o
            https://github.com/Kevin-Mattheus-Moerman/BodyParts3D (BodyParts3D 3.0);
            both muscles are missing in version 4.0
 CACHE      optional file that keeps the slow part of step 3, handy while tuning the look; delete it after changing MUSCLES or SKIP
-Result     tools/muscles/model.txt (packed right half of the body, the page mirrors it)
+Result     muskelmodell.bin (packed right half of the body, the app mirrors it)
 
-The anatomy only decides where each muscle group lies. What the page shows is one soft body surface around it,
+The anatomy only decides where each muscle group lies. What the app shows is one soft body surface around it,
 with the 16 groups as smooth fields and a groove between them, like the flat muscle map of the app.
 
 Model data: BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution 4.0 International.
 The copy of version 3.0 still names the earlier licence CC BY-SA 2.1 Japan for its two muscles; see README.md.
 Needs numpy, scipy, scikit-image, trimesh, embreex, fast-simplification.
 """
-import base64, json, pathlib, pickle, re, sys, zlib
+import json, pathlib, pickle, re, sys, zlib
 import numpy as np, trimesh, fast_simplification
 from scipy import ndimage as ndi, sparse
 import scipy.sparse.csgraph
@@ -25,7 +25,7 @@ from skimage import measure
 from trimesh.ray.ray_pyembree import RayMeshIntersector
 
 ATLAS, STL = map(pathlib.Path, sys.argv[1:3])
-OUT = pathlib.Path(__file__).resolve().parent / 'model.txt'
+OUT = pathlib.Path(__file__).resolve().parents[2] / 'muskelmodell.bin'
 FAT = .0020                                  # metres of soft cover over the muscles
 SOFT = .0042                                 # how far the surface is smoothed
 GROOVE = .0036                               # depth of the groove between two groups
@@ -243,10 +243,10 @@ assert np.median(acc/np.maximum(tot, 1e-6)) > .5, 'surface faces inwards'
 ao = spread(v, f, 3)((acc/np.maximum(tot, 1e-6))[:, None])[:, 0]
 out = []
 for g in range(17):
-    t = f[(grp == g) | (dist[:, g][f] > 0).any(1)]      # a triangle on an outline is stored for both groups, the page shows of each only its own side
+    t = f[(grp == g) | (dist[:, g][f] > 0).any(1)]      # a triangle on an outline is stored for both groups, the app shows of each only its own side
     if len(t): u, ix = np.unique(t, return_inverse=True); out.append((g, v[u], ix.reshape(-1, 3), N[u], ao[u], dist[u, g]))
 
-# ---------- 6. pack: whole numbers, differences to the previous value, deflate, base64 ----------
+# ---------- 6. pack: whole numbers, differences to the previous value, deflate ----------
 def ordered(f, n):
     """points in the order of their first use, triangles by neighbourhood: makes the differences small"""
     nb = [[] for _ in range(n)]
@@ -282,6 +282,7 @@ delta = lambda a: zig(np.diff(a, prepend=0))
 hi = np.maximum.accumulate(np.r_[-1, idx.ravel()])[:-1]
 raw = b''.join([varint(delta(q[:, c])) for c in range(3)] + [varint(delta(oct_[:, c])) for c in range(2)] + [varint(delta(np.round(aos*255).astype(int))), varint(delta(np.array(pid))), varint(delta(rim)), varint(hi + 1 - idx.ravel())])
 c = zlib.compressobj(9, zlib.DEFLATED, -15); z = c.compress(raw) + c.flush()
-OUT.write_text(json.dumps({'n':k, 't':len(idx), 'q':Q, 'keys':GROUPS}, ensure_ascii=False) + '\n' + base64.b64encode(z).decode() + '\n')
+head = json.dumps({'n':k, 't':len(idx), 'q':Q, 'keys':GROUPS}).encode()
+OUT.write_bytes(len(head).to_bytes(4, 'little') + head + z)          # length of the header, header as JSON, then deflate
 print(f'{len(idx)} triangles and {k} points in the half body, {len(raw)} bytes raw, {OUT.stat().st_size} bytes packed')
 for g, _, f, _, _, _ in out: print(['not counted', *GROUPS][g].ljust(12), len(f))

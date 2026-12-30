@@ -487,8 +487,6 @@ span.lg-main{cursor:default}
 .st-sub{color:var(--iron-2);font-size:14.5px;margin:0 0 12px;max-width:72ch}
 .st-note,.st-cap{color:var(--iron-2);font-size:13.5px;margin:10px 0 0}
 .st-cap{margin-top:2px}
-.st-3d{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;text-decoration:none}
-.st-3d+.st-cap{margin-top:8px}
 .st-empty{color:var(--iron-2);margin:0}
 .st-h4{font:650 15.5px/1.3 var(--text);margin:16px 0 4px}
 .st-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--iron-2);margin:2px 0 8px}
@@ -517,33 +515,59 @@ span.lg-main{cursor:default}
 .st-table table{border-collapse:collapse;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}
 .st-table th,.st-table td{text-align:left;padding:5px 16px 5px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 .st-table th{font-weight:600;color:var(--iron-2)}
-.st-mus{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
-.st-body svg{display:block;width:100%;height:auto;margin-bottom:8px}
+.st-mus{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px;align-items:start}
+.st-body{min-width:0}
+@media (min-width:821px){.st-mus>.st-body{position:sticky;top:12px}}
+.st-solo{max-width:460px}
+.b3 [hidden]{display:none!important}
+.b3{scroll-margin-top:12px}
+.b3-gl{position:relative;height:clamp(330px,56svh,600px)}
+.b3 canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-radius:6px}
+.b3 canvas.drag{cursor:grabbing}
+.b3-tag{position:absolute;left:0;top:0;max-width:37%;margin:0;font-size:14px;line-height:1.25;pointer-events:none}
+.b3-tag b{display:block;font:800 21px/1.05 var(--display);margin-bottom:3px;hyphens:auto}
+.b3-tag span{display:block}
+.b3-alt{position:absolute;inset:0;display:grid;place-items:center;color:var(--iron-2);font-size:14.5px}
+.b3-alt svg{width:100%;height:100%;max-width:340px}
+.b3-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 14px;padding:10px 0}
+.b3-seg{display:flex;border:1.5px solid var(--iron);border-radius:999px;overflow:hidden}
+.b3-seg button{font:600 14px/1 var(--text);font-stretch:92%;min-height:38px;padding:0 13px;border:0;border-left:1px solid var(--rule);background:transparent;color:var(--iron);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.b3-seg button:first-child{border-left:0}
+.b3-seg button[aria-pressed="true"]{background:var(--iron);color:var(--paper);border-color:var(--iron)}
+.b3-seg button:focus-visible{outline:2px solid var(--muscle);outline-offset:-4px}
+.b3-steps{padding:8px 0 4px;border-top:1px solid var(--rule)}
+.b3-steps p{margin:0 0 7px;font-size:14px;font-weight:600}
+.b3-steps>div{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.b3-steps span{font-size:13px;line-height:1.2;color:var(--iron-2);text-align:center;font-variant-numeric:tabular-nums}
+.b3-steps i{display:block;height:18px;margin-bottom:5px;border-radius:4px;background:var(--c)}
+.b3-steps .on{color:var(--iron);font-weight:700}
+.b3-steps .on i{box-shadow:0 0 0 2px var(--paper),0 0 0 4.5px var(--iron)}
+.st-minfo{background:var(--iron);color:#D9DCE0;border-radius:6px;padding:13px 15px;min-height:106px;font-size:15px;line-height:1.45;margin-bottom:14px}
+.st-minfo h4{margin:0 0 4px;font:800 22px/1.1 var(--display);color:var(--paper);display:flex;align-items:center;gap:9px}
+.st-minfo h4 i{width:17px;height:17px;border-radius:4px;background:var(--c);box-shadow:0 0 0 2px var(--paper);flex:none}
+.st-minfo p{margin:0}
+.st-minfo b{color:#fff}
 .mlist{list-style:none;margin:0;padding:0}
-.mrow{display:grid;grid-template-columns:158px minmax(0,1fr) 46px 46px 112px;grid-template-areas:"name bar main sup last";align-items:center;gap:4px 10px;padding:6px 0;border-bottom:1px solid var(--chalk);font-size:14.5px}
-.mbar{display:flex;align-items:center;gap:2px;min-height:18px}
-.mbar i{display:block;height:12px;min-width:3px}
-.mbar i.m{background:#5B34C9}
-.mbar i.s{background:#A58EE8}
-.mbar i:last-of-type{border-radius:0 4px 4px 0}
-.mname{grid-area:name}
-.mbar{grid-area:bar}
-.mnum{position:relative;display:flex;align-items:center;gap:6px;font:650 13.5px/1 var(--text);font-variant-numeric:tabular-nums}
-.mnum b{font-weight:inherit;min-width:2ch;text-align:right}
-.mnum i{width:8px;height:8px;border-radius:2px;flex:none}
-.mnum.m{grid-area:main}
-.mnum.m i{background:#5B34C9}
-.mnum.s{grid-area:sup}
-.mnum.s i{background:#A58EE8}
+.mhead,.mrow{display:grid;grid-template-columns:16px minmax(0,1fr) 56px 108px;gap:0 10px}
+.mhead{margin:0;padding:0 8px 6px;font-size:13px;line-height:1.25;color:var(--iron-2);align-items:end}
+.mhead span:first-child{grid-column:1 / 3;font:650 15.5px/1.3 var(--text);color:var(--iron)}
+.mhead span:nth-child(2){text-align:right}
+.mrow{width:100%;align-items:center;min-height:48px;padding:6px 8px;border:0;border-top:1px solid var(--rule);background:transparent;color:inherit;font:400 15px/1.3 var(--text);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mrow>i{width:16px;height:16px;border-radius:4px;background:var(--c)}
+.mrow[aria-pressed="true"]{background:var(--chalk);box-shadow:inset 4px 0 0 var(--iron)}
+.mrow:focus-visible{outline:2px solid var(--muscle);outline-offset:-2px}
+@media (hover:hover){.mrow:hover{background:var(--chalk)}}
+.mwk{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.mlast{color:var(--iron-2);font-size:13.5px}
+.msets{grid-column:2 / -1;color:var(--iron-2);font-size:13px;font-variant-numeric:tabular-nums}
+.msets b{font-weight:650;color:var(--iron)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.mlast{grid-area:last;color:var(--iron-2);font-size:13.5px;text-align:right}
 .st-pick{display:flex;flex-direction:column;gap:4px;max-width:420px;margin:6px 0 10px}
 .st-pick span{font-size:13px;color:var(--iron-2)}
 .st-pick select{font:500 15px/1.3 var(--text);color:var(--iron);background:var(--chalk);border:1px solid var(--rule);border-radius:6px;padding:8px 10px}
+@media (max-width: 820px){ .st-mus{grid-template-columns:minmax(0,1fr);gap:16px} }
+@media (max-width: 480px){ .b3-bar{flex-wrap:nowrap;gap:8px} .b3-seg button{padding:0 9px;font-size:13.5px;min-height:40px} }
 @media (max-width: 700px){
-  .st-mus{grid-template-columns:1fr}
-  .st-body{max-width:260px}
-  .mrow{grid-template-columns:minmax(0,1fr) 52px 52px;grid-template-areas:"name last last" "bar main sup"}
   .st-ctl{flex-direction:column;gap:10px}
   .st-ctl .st-pick{flex:none;max-width:none}
 }
@@ -555,6 +579,33 @@ span.lg-main{cursor:default}
   .st-range .chip{font-size:14px;padding:9px 9px}
 }
 @media (pointer: coarse){ .lg-f select,.st-pick select{font-size:16px;padding:10px} }
+
+/* ---------- guided tour ---------- */
+.tour-shield{position:fixed;z-index:60;touch-action:none}
+.tour-hole{position:fixed;z-index:61;pointer-events:none;border-radius:12px;box-shadow:0 0 0 3px #A58EE8,0 0 0 300vmax rgba(34,38,44,.66)}
+.tour-hole.none{box-shadow:0 0 0 300vmax rgba(34,38,44,.66)}
+.tour-card{position:fixed;z-index:62;width:min(372px,calc(100vw - 24px));background:var(--paper);color:var(--iron);border-radius:12px;padding:14px 18px 16px;box-shadow:0 10px 34px rgba(0,0,0,.28)}
+.tour-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--iron-2)}
+.tour-top button{font:600 14px/1 var(--text);min-height:40px;margin-right:-8px;padding:0 8px;border:0;background:transparent;color:var(--iron);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tour-prog{height:4px;border-radius:2px;background:var(--rule);overflow:hidden;margin:2px 0 12px}
+.tour-prog i{display:block;height:100%;background:var(--muscle);transition:width .25s}
+.tour-card h3{font:800 25px/1.1 var(--display);margin:0 0 6px}
+.tour-card p{margin:0;font-size:16px;line-height:1.45}
+.tour-nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.tour-nav button{font:600 16px/1 var(--text);min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--iron);background:transparent;color:var(--iron);cursor:pointer}
+.tour-nav button:last-child{background:var(--iron);color:var(--paper);margin-left:auto}
+.tour-card button:focus-visible{outline:3px solid var(--muscle);outline-offset:2px}
+.tour-move .tour-hole,.tour-move .tour-card{transition:left .28s ease,top .28s ease,width .28s ease,height .28s ease}
+.tour-start{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:18px 18px 16px;margin:0 0 22px;max-width:760px}
+.tour-start h3{margin:0 0 4px}
+.tour-start p{margin:0 0 12px;font-size:15.5px;line-height:1.5}
+.tour-start .tourgo{background:var(--iron);color:var(--paper);min-height:44px;padding:0 20px}
+.tour-start .tour-part{margin:16px 0 8px;font-size:14px;color:var(--iron-2)}
+#tourParts{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+.tour-free .filterbar{position:static}
+main.tour-run{padding-bottom:75vh}
+.tour-start .tour-acts{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+@media (prefers-reduced-motion: reduce){ .tour-move .tour-hole,.tour-move .tour-card,.tour-prog i{transition:none} }
 
 /* 3D figures */
 .fig.f3{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
@@ -593,6 +644,7 @@ span.lg-main{cursor:default}
 <main id="app">
 <div class="tabpanel" id="tab-plan" data-tab="plan">
 <section class="wrap" id="plan">
+  <div class="tour-start" id="tourHint" hidden><h3>Neu hier?</h3><p>Der Rundgang zeigt dir Schritt für Schritt, wo du was findest.</p><div class="tour-acts"><button type="button" class="tbtn tourgo" data-act="tour">Rundgang starten</button><button type="button" class="tlink" data-act="tour-no">Nicht jetzt</button></div></div>
   <h2 id="planTitle">Trainingsplan: 3 Workouts pro Woche</h2>
   <p class="plan-intro">Der Standardplan hat drei Ganzkörper-Workouts mit unterschiedlichem Schwerpunkt. Jedes trainiert Beine und Hüfte, Oberkörper und Rumpf, jeweils mit anderen Hauptübungen. Zwischen zwei Workouts liegt mindestens ein Ruhetag. Dazu kommt Workout D, eine Mobility-Einheit von etwa 15 Minuten für freie Tage oder nach dem Training; Workout E trainiert die Sprungkraft, mehr dazu im Reiter Sprung. Über „Plan bearbeiten“ gibst du beiden im Wochenstreifen einen festen Tag. Tipp auf eine Übung, um Animation, Muskelkarte und Hinweise aufzuklappen; dort stellst du auch dein Gewicht ein.</p>
   <div class="plan-tools" id="planTools"></div>
@@ -701,7 +753,8 @@ span.lg-main{cursor:default}
 <div class="tabpanel" id="tab-infos" data-tab="infos" hidden>
 <header class="wrap">
   <h1>mytraining</h1>
-  <p class="lede">Ein paar Kettlebells, eine Matte und ein Widerstandsband: Damit trainierst du zu Hause den ganzen Körper. Hier stellst du ein, welche Glocken du hast, und siehst, welche Glocke wofür ist. Die 46 Übungen findest du im Reiter Übungen, Maschinen, Langhantel und Landmine im Reiter Geräte, die Sprungübungen im Reiter Sprung, deinen Trainingsplan im Reiter Plan.</p>
+  <p class="lede">Ein paar Kettlebells, eine Matte und ein Widerstandsband: Damit trainierst du zu Hause den ganzen Körper. Hier startest du den Rundgang durch die App, stellst ein, welche Glocken du hast, und siehst, welche Glocke wofür ist.</p>
+  <div class="tour-start" id="tourCard"><h3>Rundgang durch die App</h3><p>In kurzen Schritten siehst du, wo du was findest. Du kannst jederzeit aufhören, und an deinen Daten ändert sich nichts.</p><button type="button" class="tbtn tourgo" data-act="tour">Rundgang starten</button><p class="tour-part">Oder nur ein Bereich:</p><div class="chips" id="tourParts"></div></div>
   <div class="bellset" id="bellSet"></div>
 
   <div class="rack" id="rack" aria-hidden="true"></div>
@@ -719,7 +772,7 @@ span.lg-main{cursor:default}
       <p><strong>16&nbsp;kg ist der Allrounder.</strong> Goblet Squat, beide Ausfallschritte, Clean, Floor Press, Upright Row und einbeiniges Kreuzheben laufen über sie. Mit ihr lernst du den Swing, und der American Swing bleibt bei ihr. Später wird sie dein Ziel für Get-up, Schulterdrücken und Thruster. Auch der Gorilla Swing läuft über sie.</p>
       <p><strong>24&nbsp;kg für Hüfte, Zug und Tragen.</strong> Swing, Kreuzheben, Rudern, Gorilla Row und Suitcase Carry trainierst du von Anfang an mit ihr, später auch Goblet Squat und Floor Press.</p>
       <p><strong>Matte und Band füllen die Lücken.</strong> Liegestütze und Rumpfübungen auf der Matte ergänzen das Drücken und den Bauch. Das Band übernimmt kleine Muskeln wie die seitliche und hintere Schulter, für die selbst 8&nbsp;kg zu schwer wären.</p>
-      <p><strong>Mobility hält dich beweglich.</strong> Die acht Mobility-Übungen brauchen fast nur die Matte. Zusammen sind sie Workout D und dauern etwa 15 Minuten; einzelne davon passen auch ins Aufwärmen.</p>
+      <p><strong>Mobility hält dich beweglich.</strong> Die Mobility-Übungen brauchen fast nur die Matte. Acht davon bilden Workout D und dauern zusammen etwa 15 Minuten; einzelne passen auch ins Aufwärmen.</p>
     </div>
     <aside class="alt" aria-label="Von 8 auf 16 kg">
       <h3>Von 8 auf 16&nbsp;kg</h3>
@@ -760,6 +813,7 @@ span.lg-main{cursor:default}
 
 <footer class="wrap">
   <p>Die Seite ersetzt keine Trainerstunde. Filme dich bei neuen Übungen mit dem Handy und vergleiche deine Haltung mit den Figuren. Bei Schmerz, der sich nicht wie Muskelarbeit anfühlt, brich die Übung ab. Die Figuren sind vereinfacht. Ihre Gelenke bleiben in normalen Bewegungsumfängen; dreh eine Figur, wenn du eine Bewegung aus einem anderen Blickwinkel sehen willst.</p>
+  <p>Körper in der Statistik: gebaut nach BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="noopener">CC Attribution 4.0 International</a>; breiter Rückenmuskel und gerader Bauchmuskel nach der älteren Version 3.0 (<a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" rel="noopener">CC BY-SA 2.1 Japan</a>). Stark vereinfacht: 16 weiche Flächen auf einer glatten Körperform.</p>
 </footer>
 </div>
 </main>
@@ -5217,6 +5271,228 @@ calEl.addEventListener('touchmove', ev => { if (drag && drag.on && ev.cancelable
 calEl.addEventListener('contextmenu', ev => { if (drag && !drag.mouse) ev.preventDefault(); });
 calEl.addEventListener('click', ev => { if (dropClick && ev.target.closest('.cd')){ dropClick = false; ev.preventDefault(); ev.stopPropagation(); } }, true);
 
+/* ---------- 3D body of the statistics ---------- */
+// A body to turn, one colour per muscle group. Own small WebGL renderer, drawn only while something moves.
+// The model (muskelmodell.bin, made by tools/muscles/prepare_model.py) is loaded when the tab Statistik opens for the first time.
+// Without WebGL or without the file the flat muscle map takes its place.
+const B3 = (() => {
+'use strict';
+const el = document.createElement('div'); el.className = 'b3';
+el.innerHTML = `<div class="b3-gl"><canvas tabindex="0" role="img" aria-label="Drehbarer Körper mit Muskelgruppen. Mit den Pfeiltasten nach links und rechts drehen. Alle Werte stehen auch in der Liste."></canvas><p class="b3-tag" aria-hidden="true" hidden></p><div class="b3-alt"><p>Körper wird geladen …</p></div></div>
+  <div class="b3-bar"><div class="b3-seg" data-k="a" role="group" aria-label="Ansicht"><button type="button" data-v="0">Vorn</button><button type="button" data-v="90">Seite</button><button type="button" data-v="180">Hinten</button></div>
+  <div class="b3-seg" data-k="z" role="group" aria-label="Ausschnitt"><button type="button" data-v="all">Ganz</button><button type="button" data-v="up">Oben</button><button type="button" data-v="low">Unten</button></div></div>`;
+const cv = el.querySelector('canvas'), alt = el.querySelector('.b3-alt'), tag = el.querySelector('.b3-tag'), bar = el.querySelector('.b3-bar');
+const lin = h => [1, 3, 5].map(i => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); });
+const BODY = lin('#E9EBE7'), INK = lin('#22262C');
+let state = 'new', colors = {}, sel = null, onPick = () => {};
+
+// raw deflate, small and without a library, because older iPads lack DecompressionStream
+function inflate(src, size){
+  const out = new Uint8Array(size); let o = 0, p = 0, bit = 0, nb = 0;
+  const bits = n => { while (nb < n){ bit |= src[p++] << nb; nb += 8; } const v = bit & (1 << n) - 1; bit >>>= n; nb -= n; return v; };
+  const tree = L => { const c = new Uint16Array(16), of = new Uint16Array(16), s = new Uint16Array(L.length); for (const l of L) c[l]++; c[0] = 0; for (let i = 1; i < 16; i++) of[i] = of[i - 1] + c[i - 1]; L.forEach((l, i) => { if (l) s[of[l]++] = i; }); return {c, s}; };
+  const read = t => { let code = 0, first = 0, i = 0; for (let l = 1; l < 16; l++){ code |= bits(1); const n = t.c[l]; if (code - n < first) return t.s[i + code - first]; i += n; first = first + n << 1; code <<= 1; } throw Error('model'); };
+  const LB = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258], LE = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+  const DB = [1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577], OR = [16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+  for (let end = 0; !end;){
+    end = bits(1); const type = bits(2); let lt, dt;
+    if (type === 0){ bit = nb = 0; const n = src[p] | src[p + 1] << 8; p += 4; out.set(src.subarray(p, p + n), o); p += n; o += n; continue; }
+    if (type === 1){ const L = Array(288).fill(8, 0, 144).fill(9, 144, 256).fill(7, 256, 280).fill(8, 280); lt = tree(L); dt = tree(Array(30).fill(5)); }
+    else { const hl = bits(5) + 257, hd = bits(5) + 1, hc = bits(4) + 4, C = Array(19).fill(0), L = []; for (let i = 0; i < hc; i++) C[OR[i]] = bits(3); const ct = tree(C);
+      while (L.length < hl + hd){ const s = read(ct); if (s < 16) L.push(s); else { const v = s === 16 ? L[L.length - 1] : 0; let n = s === 16 ? 3 + bits(2) : s === 17 ? 3 + bits(3) : 11 + bits(7); while (n--) L.push(v); } }
+      lt = tree(L.slice(0, hl)); dt = tree(L.slice(hl)); }
+    for (;;){ const s = read(lt); if (s < 256) out[o++] = s; else if (s === 256) break; else { const n = LB[s - 257] + bits(LE[s - 257]), d = read(dt), q = DB[d] + bits(d < 4 ? 0 : (d >> 1) - 1); for (let i = 0; i < n; i++, o++) out[o] = out[o - q]; } }
+  }
+  return out.subarray(0, o);
+}
+function unpack(buffer){
+  const hl = new DataView(buffer).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 4, hl)));
+  const raw = inflate(new Uint8Array(buffer, 4 + hl), H.n * 24 + H.t * 9), n = H.n; let p = 0;
+  const num = () => { let v = 0, s = 0, b; do { b = raw[p++]; v |= (b & 127) << s; s += 7; } while (b > 127); return v; };
+  const col = (A, o, step) => { let a = 0; for (let i = 0; i < n; i++){ const z = num(); a += z & 1 ? -(z + 1 >> 1) : z >> 1; A[o + i * step] = a; } };
+  const pos = new Int16Array(n * 3), oct = new Int8Array(n * 2), ao = new Uint8Array(n), id = new Uint8Array(n), rim = new Uint8Array(n), idx = new Uint16Array(H.t * 3);
+  for (let c = 0; c < 3; c++) col(pos, c, 3); for (let c = 0; c < 2; c++) col(oct, c, 2); col(ao, 0, 1); col(id, 0, 1); col(rim, 0, 1);
+  for (let i = 0, hi = -1; i < idx.length; i++){ const v = hi + 1 - num(); idx[i] = v; if (v > hi) hi = v; }
+  // one record per point: position (3 x int16), group, shade, normal (3 x int8), distance to the outline of the group (1/8 mm, 64 is the outline)
+  const buf = new ArrayBuffer(n * 12), i16 = new Int16Array(buf), i8 = new Int8Array(buf), u8 = new Uint8Array(buf);
+  for (let i = 0; i < n; i++){
+    for (let c = 0; c < 3; c++) i16[i * 6 + c] = pos[i * 3 + c];
+    u8[i * 12 + 6] = id[i]; u8[i * 12 + 11] = rim[i]; u8[i * 12 + 7] = ao[i];
+    let x = oct[i * 2] / 127, z = oct[i * 2 + 1] / 127; const y = 1 - Math.abs(x) - Math.abs(z);
+    if (y < 0){ const X = x; x = (1 - Math.abs(z)) * (x >= 0 ? 1 : -1); z = (1 - Math.abs(X)) * (z >= 0 ? 1 : -1); }
+    const l = Math.hypot(x, y, z) || 1; i8[i * 12 + 8] = Math.round(x / l * 127); i8[i * 12 + 9] = Math.round(y / l * 127); i8[i * 12 + 10] = Math.round(z / l * 127);
+  }
+  return {H, pos, id, rim, idx, buf};
+}
+
+const VS = `
+attribute vec3 p; attribute vec2 g; attribute vec3 n; attribute float e; uniform mat4 m; uniform mat3 r; uniform mediump float mir; uniform float q; uniform vec4 col[17];
+varying vec3 N; varying vec4 C; varying float A; varying float E;
+void main(){ vec3 s = vec3(mir, 1., 1.); gl_Position = m * vec4(p * s / q, 1.); N = r * (n * s); C = col[int(g.x + .5)]; A = g.y / 255.; E = (e - 64.) / 8.; }`, FS = `
+precision mediump float; varying vec3 N; varying vec4 C; varying float A; varying float E; uniform mediump float mir; uniform vec3 ink; uniform float px; uniform float top;
+void main(){
+  vec3 n = normalize(N); if ((gl_FrontFacing ? 1. : -1.) * mir < 0.) n = -n;
+  float key = .5 + .5 * dot(n, normalize(vec3(-.35, .6, .72))), sky = .5 + .5 * n.y;
+  float light = (.66 + .33 * key * key + .06 * sky) * mix(.68, 1., smoothstep(.08, .66, A));      // gentle, so shade is never mistaken for the next colour step
+  float w = max(px * .75, .25);                                    // edge as wide as a pixel, so lines stay clean at every size
+  float gap = max(1.7, px * .9), inside = C.a < -.5 ? smoothstep(-w, w, E) : smoothstep(gap - w, gap + w, E);      // the gap never gets thinner than two pixels; the body itself (-1) has none
+  vec3 c = mix(vec3(.95, .955, .94), C.rgb, inside);
+  float line = max(0., C.a) * smoothstep(0., w, E) * (1. - smoothstep(max(3.4, px * 2.4) - w, max(3.4, px * 2.4) + w, E));
+  if (top > .5 && max(inside, line) < .02) discard;                // second pass: only the side that belongs to this group
+  c = mix(c, ink, line);
+  gl_FragColor = vec4(pow(clamp(c * light, 0., 1.), vec3(1. / 2.2)), 1.);
+}`, FVS = `attribute vec2 p; uniform mat4 m; varying vec2 u; void main(){ u = p; gl_Position = m * vec4(p.x * .42, 0.002, p.y * .30, 1.); }`,
+FFS = `precision mediump float; varying vec2 u; void main(){ float d = 1. - smoothstep(0., 1., length(u)); gl_FragColor = vec4(0., 0., 0., d * d * .20); }`;
+const FRAMES = {all:[.865, 1.86, .74], up:[1.275, .98, .74], low:[.50, 1.12, .52]}, FOV = 18 * Math.PI / 180, TILT = 5 * Math.PI / 180;
+let gl = null, M = null, pr = null, fl = null, ang = reduce ? 0 : -.75, vel = 0, frame = 'all', cam = FRAMES.all.slice(), colNow = null, colTo = null, anim = null, raf = 0, last = 0, mat = null, rot = null, drag = null;
+const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; };
+function program(vs, fs, names){
+  const p = gl.createProgram();
+  for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]){ const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS) && !gl.isContextLost()) throw Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); }
+  names.forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw Error(gl.getProgramInfoLog(p));
+  const u = {}; return {p, u:n => u[n] || (u[n] = gl.getUniformLocation(p, n))};
+}
+function setup(){
+  pr = program(VS, FS, ['p', 'g', 'n', 'e']); fl = program(FVS, FFS, ['p']);
+  const b = (t, d) => { const o = gl.createBuffer(); gl.bindBuffer(t, o); gl.bufferData(t, d, gl.STATIC_DRAW); return o; };
+  pr.v = b(gl.ARRAY_BUFFER, M.buf); pr.i = b(gl.ELEMENT_ARRAY_BUFFER, M.idx); fl.v = b(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]));
+  gl.enable(gl.DEPTH_TEST);
+}
+function matrices(){
+  const w = cv.width, h = cv.height, as = w / h, [cy, H, W] = cam, need = Math.max(H, W / as), dist = need / 2 / Math.tan(FOV / 2) + .12, f = 1 / Math.tan(FOV / 2), near = dist - 1, far = dist + 1;
+  const P = new Float32Array([f / as, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0]);
+  const c = Math.cos(ang), s = Math.sin(ang), C = Math.cos(TILT), Z = Math.sin(TILT);
+  const R = [c, s * Z, -s * C, 0, 0, C, Z, 0, s, -c * Z, c * C, 0], t = [0, -cy, .012], T = [0, 1, 2].map(r => R[r] * t[0] + R[4 + r] * t[1] + R[8 + r] * t[2]);      // turn round the vertical axis, then look down a little
+  const V = new Float32Array([...R, T[0], T[1], T[2] - dist, 1]);
+  rot = new Float32Array([R[0], R[1], R[2], R[4], R[5], R[6], R[8], R[9], R[10]]); mat = {VP:mul(P, V), V, f, as, mm:need * 1000 / h};      // mm: size of one pixel at the body
+}
+function draw(){
+  if (state !== 'ready' || gl.isContextLost() || !cv.width) return;
+  matrices(); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+  gl.useProgram(fl.p); gl.uniformMatrix4fv(fl.u('m'), false, mat.VP); gl.bindBuffer(gl.ARRAY_BUFFER, fl.v); for (const i of [1, 2, 3]) gl.disableVertexAttribArray(i); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  gl.depthMask(true); gl.disable(gl.BLEND);
+  gl.useProgram(pr.p); gl.uniformMatrix4fv(pr.u('m'), false, mat.VP); gl.uniformMatrix3fv(pr.u('r'), false, rot); gl.uniform1f(pr.u('q'), M.H.q); gl.uniform4fv(pr.u('col[0]'), colNow);
+  gl.bindBuffer(gl.ARRAY_BUFFER, pr.v); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, pr.i); for (const i of [0, 1, 2, 3]) gl.enableVertexAttribArray(i);
+  gl.uniform3fv(pr.u('ink'), INK); gl.uniform1f(pr.u('px'), mat.mm);
+  gl.vertexAttribPointer(0, 3, gl.SHORT, false, 12, 0); gl.vertexAttribPointer(1, 2, gl.UNSIGNED_BYTE, false, 12, 6); gl.vertexAttribPointer(2, 3, gl.BYTE, true, 12, 8); gl.vertexAttribPointer(3, 1, gl.UNSIGNED_BYTE, false, 12, 11);
+  // triangles on an outline exist once per group: the first pass fills them with the colour of the gap, the second one lays each group's own side on top
+  gl.depthFunc(gl.LEQUAL);
+  for (const top of [0, 1]){ gl.uniform1f(pr.u('top'), top); for (const s of [1, -1]){ gl.uniform1f(pr.u('mir'), s); gl.drawElements(gl.TRIANGLES, M.idx.length, gl.UNSIGNED_SHORT, 0); } }
+}
+// draws only while something moves
+function wake(){ if (!raf) raf = requestAnimationFrame(tick); }
+function tick(t){
+  raf = 0; const dt = Math.min(50, last ? t - last : 16); last = t; let more = false;
+  if (anim){
+    const p = Math.min(1, (t - (anim.t0 ??= t)) / anim.ms), e = 1 - Math.pow(1 - p, 3);
+    if (anim.a) ang = anim.a[0] + (anim.a[1] - anim.a[0]) * e; if (anim.c) cam = anim.c[0].map((v, i) => v + (anim.c[1][i] - v) * e);
+    if (p < 1) more = true; else { anim = null; ang = wrap(ang); }
+  } else if (vel && !drag){ ang += vel * dt; vel *= Math.exp(-dt / 260); if (Math.abs(vel) < 4e-5) vel = 0; else more = true; }
+  if (colTo){ const k = reduce ? 1 : 1 - Math.exp(-dt / 70); let d = 0; for (let i = 0; i < colNow.length; i++){ const x = colTo[i] - colNow[i]; d = Math.max(d, Math.abs(x)); colNow[i] += x * k; } if (d < .002){ colNow.set(colTo); colTo = null; } else more = true; }
+  draw(); marks(); if (more) wake(); else last = 0;
+}
+const wrap = a => { a %= 2 * Math.PI; return a > Math.PI ? a - 2 * Math.PI : a <= -Math.PI ? a + 2 * Math.PI : a; };
+function go(a, z, ms = 520){
+  const n = {ms: reduce ? 1 : ms}; vel = 0;
+  if (a != null) n.a = [ang, ang + wrap(a - ang)]; else if (anim && anim.a) n.a = [ang, anim.a[1]];
+  if (z){ frame = z; n.c = [cam.slice(), FRAMES[z]]; } else if (anim && anim.c) n.c = [cam.slice(), anim.c[1]];
+  anim = n; wake();
+}
+function paint(){
+  if (!M) return;
+  const c = new Float32Array(17 * 4); c.set([...BODY, -1]);
+  M.H.keys.forEach((m, i) => {
+    let v = lin(colors[m] || '#D8DCD6'); if (sel && m !== sel){ const y = .3 * v[0] + .5 * v[1] + .2 * v[2]; v = BODY.map(b => b * .72 + y * .28); }      // the others turn grey, only the chosen one stays purple
+    c.set([...v, m === sel ? 1 : 0], i * 4 + 4);      // the fourth value draws the dark outline
+  });
+  if (!colNow) colNow = c; else colTo = c;
+  wake();
+}
+function size(){
+  const d = Math.min(2.5, devicePixelRatio || 1), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
+  if (w && h){ if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; } draw(); }
+}
+function marks(){
+  const a = Math.abs(wrap(anim && anim.a ? anim.a[1] : ang)) * 180 / Math.PI;
+  for (const b of bar.querySelectorAll('button')) b.setAttribute('aria-pressed', b.parentNode.dataset.k === 'a' ? Math.abs(a - b.dataset.v) < 12 : b.dataset.v === frame);
+}
+// which muscle is under the finger: a ray through all triangles of both halves
+function pick(x, y){
+  const r = cv.getBoundingClientRect(), {V, f, as} = mat, nx = ((x - r.left) / r.width * 2 - 1) * as / f, ny = (1 - (y - r.top) / r.height * 2) / f, q = M.H.q;
+  const back = v => [0, 1, 2].map(i => V[i * 4] * v[0] + V[i * 4 + 1] * v[1] + V[i * 4 + 2] * v[2]), D = back([nx, ny, -1]), O = back([-V[12], -V[13], -V[14]]);
+  let best = Infinity, deep = -1, id = -1;
+  for (const s of [1, -1]){
+    const ox = O[0] * s, oy = O[1], oz = O[2], dx = D[0] * s, dy = D[1], dz = D[2];
+    for (let i = 0; i < M.idx.length; i += 3){
+      const a = M.idx[i] * 3, b = M.idx[i + 1] * 3, c = M.idx[i + 2] * 3, P = M.pos, ax = P[a] / q, ay = P[a + 1] / q, az = P[a + 2] / q;
+      const ex = P[b] / q - ax, ey = P[b + 1] / q - ay, ez = P[b + 2] / q - az, gx = P[c] / q - ax, gy = P[c + 1] / q - ay, gz = P[c + 2] / q - az;
+      const px = dy * gz - dz * gy, py = dz * gx - dx * gz, pz = dx * gy - dy * gx, det = ex * px + ey * py + ez * pz; if (Math.abs(det) < 1e-12) continue;
+      const tx = ox - ax, ty = oy - ay, tz = oz - az, u = (tx * px + ty * py + tz * pz) / det; if (u < 0 || u > 1) continue;
+      const kx = ty * ez - tz * ey, ky = tz * ex - tx * ez, kz = tx * ey - ty * ex, v = (dx * kx + dy * ky + dz * kz) / det; if (v < 0 || u + v > 1) continue;
+      const t = (gx * kx + gy * ky + gz * kz) / det; if (t <= 0 || t > best + 1e-5) continue;
+      const A = M.idx[i], e = M.rim[A] * (1 - u - v) + M.rim[M.idx[i + 1]] * u + M.rim[M.idx[i + 2]] * v;
+      if (t < best - 1e-5 || e > deep){ best = Math.min(best, t); deep = e; id = M.id[A]; }      // on an outline the group that lies deeper inside wins
+    }
+  }
+  return id < 0 ? null : {group: id ? M.H.keys[id - 1] : null};
+}
+
+cv.addEventListener('pointerdown', e => {
+  if (state !== 'ready' || drag || e.button > 0) return;
+  drag = {id:e.pointerId, x:e.clientX, y:e.clientY, lx:e.clientX, lt:e.timeStamp, moved:false, v:0}; anim = null; vel = 0;
+  try { cv.setPointerCapture(e.pointerId); } catch(_){}
+});
+cv.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+  if (!drag.moved){ drag.moved = true; drag.lx = e.clientX; drag.lt = e.timeStamp; cv.classList.add('drag'); return; }
+  const k = Math.PI * 1.25 / Math.min(520, cv.clientWidth), d = (e.clientX - drag.lx) * k, dt = Math.max(1, e.timeStamp - drag.lt);
+  ang = wrap(ang + d); drag.v = drag.v * .6 + d / dt * .4; drag.lx = e.clientX; drag.lt = e.timeStamp; wake();
+});
+function up(e){
+  if (!drag || e.pointerId !== drag.id) return; const g = drag; drag = null; cv.classList.remove('drag');
+  if (e.type === 'pointercancel') return;
+  if (g.moved){ if (!reduce && e.timeStamp - g.lt < 60) vel = Math.max(-.012, Math.min(.012, g.v)); wake(); return; }
+  const h = pick(e.clientX, e.clientY);
+  onPick(h && h.group ? (h.group === sel ? null : h.group) : null, !!h && !h.group);
+}
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+cv.addEventListener('keydown', e => { const d = {ArrowLeft:-1, ArrowRight:1}[e.key]; if (d && state === 'ready'){ e.preventDefault(); go((anim && anim.a ? anim.a[1] : ang) + d * Math.PI / 8, null, 260); } else if (e.key === 'Escape' && sel) onPick(null, false); });
+
+bar.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || state !== 'ready') return;
+  if (b.parentNode.dataset.k === 'z') go(null, b.dataset.v); else { let a = +b.dataset.v * Math.PI / 180; if (b.dataset.v === '90' && wrap(ang) < 0) a = -a; go(a); }
+});
+const HOME = {traps:180, delts:25, chest:0, biceps:0, triceps:180, forearms:0, abs:0, obliques:40, lats:180, upperback:180, erectors:180, glutes:180, quads:0, hamstrings:180, adductors:0, calves:180}, LEGS = ['quads', 'hamstrings', 'adductors', 'calves'];
+// without 3D: the flat map in the same colours
+function flat(){ cv.hidden = bar.hidden = true; alt.hidden = false; alt.innerHTML = bodyMap([], [], 'Muskelkarte: wie oft jede Muskelgruppe trainiert wurde', m => colors[m] || 'var(--muscle-off)'); }
+async function load(){
+  state = 'load';
+  try {
+    const res = await fetch('muskelmodell.bin'); if (!res.ok) throw Error('model ' + res.status);
+    const data = await res.arrayBuffer();
+    gl = cv.getContext('webgl', {antialias:true, alpha:true, premultipliedAlpha:true, powerPreference:'low-power'}); if (!gl) throw Error('no WebGL');
+    M = unpack(data); setup(); state = 'ready'; alt.hidden = true; paint(); size(); marks();
+    cv.addEventListener('webglcontextlost', e => { e.preventDefault(); state = 'lost'; }); cv.addEventListener('webglcontextrestored', () => { setup(); state = 'ready'; wake(); });
+    new ResizeObserver(size).observe(cv);
+    // one short turn when the body first comes into view shows that it can be moved
+    if (!reduce && window.IntersectionObserver){ const io = new IntersectionObserver(x => { if (x.some(i => i.isIntersecting)){ io.disconnect(); if (!drag && ang === -.75) go(0, null, 1100); } }, {threshold:.6}); io.observe(cv); }
+  } catch(e){ console.warn('3D body:', e.message); state = 'flat'; flat(); }
+}
+return {
+  el,
+  show(c, m, lines){      // colours per group, chosen group, text beside the head
+    colors = c; sel = m; tag.hidden = !lines; if (lines){ const b = document.createElement('b'); b.textContent = lines[0]; tag.replaceChildren(b, ...lines.slice(1).map(t => { const s = document.createElement('span'); s.textContent = t; return s; })); }
+    if (state === 'new') load(); else if (state === 'flat') flat(); else paint();
+  },
+  turnTo(m){ if (state !== 'ready') return; const low = LEGS.includes(m), z = frame === 'up' && low || frame === 'low' && !low && m !== 'glutes' ? 'all' : null; go(HOME[m] * Math.PI / 180, z); },
+  set onPick(f){ onPick = f; },
+  get state(){ return {name:state, ang, vel, frame, cam, sel, tris: M ? M.idx.length / 3 : 0}; },
+  pick, set(a){ anim = null; vel = 0; ang = a; draw(); }
+};
+})();
+
 /* ---------- statistics ---------- */
 { // the numbers in the introduction of the tab Übungen follow the list
   const home = EX.filter(e => !e.mach && e.group !== 'plyo'), mob = home.filter(e => e.group === 'mobil').length, put = (id, n) => { const el = document.getElementById(id); if (el) el.textContent = n; };
@@ -5230,9 +5506,12 @@ const P_RANGES = [['1m', '1 Monat', 1], ['3m', '3 Monate', 3], ['12m', '12 Monat
 const monthsBack = (dt, n) => new Date(dt.getFullYear(), dt.getMonth() - n, Math.min(dt.getDate(), new Date(dt.getFullYear(), dt.getMonth() - n + 1, 0).getDate()));
 const rangeChips = (act, list, cur, label) => `<div class="st-range" role="group" aria-label="${escA(label)}">${list.map(([k, t]) => `<button type="button" class="chip" data-act="${act}" data-r="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
 const MON_S = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.'];
-// how recently a muscle group was trained as a main muscle: one purple from dark (recent) to light
-const RECENT = [[3, '#5B34C9', 'bis 3 Tage'], [7, '#7F5CD7', '4 bis 7 Tage'], [Infinity, '#A58EE8', 'länger her']];
-const C_MAIN = '#5B34C9', C_SUP = '#A58EE8', C_LINE = '#5B34C9';
+// the muscle groups have their own period as well, in days back from today
+const M_RANGES = [['7', '7 Tage'], ['14', '14 Tage'], ['28', '4 Wochen'], ['91', '3 Monate'], ['365', '12 Monate'], ['all', 'Gesamt']];
+let stMRange = '28', stMuscle = null, stMiss = false;
+// sets per week of a muscle group: one purple in steps, dark is much; grey as on the flat map: not trained
+const STEPS = [[0, '#D8DCD6', '0'], [5, '#CDBFF4', 'bis 5'], [10, '#A58EE8', 'bis 10'], [20, '#7F5CD7', 'bis 20'], [30, '#5B34C9', 'bis 30'], [Infinity, '#381A8E', 'mehr']];
+const stepOf = v => STEPS.findIndex(([max]) => v <= max + 1e-9);
 const dOf = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
 const addD = (dt, n) => new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + n);
 const monOf = dt => addD(dt, -((dt.getDay() + 6) % 7));
@@ -5361,15 +5640,6 @@ function muscleStats(list, win){
   }
   return M;
 }
-// prototyp-muskeln.html (the 3D body) is a page of its own. It gets the sets per training and muscle group from here, so both count the same way.
-const snapStore = keyStore('mytraining-muskeln-v1');
-function saveMuscleSnap(list){
-  snapStore.set({v:1, s:list.map(x => {
-    const M = muscleStats([x], {s:''}), m = {};
-    for (const k of Object.keys(M)) if (M[k].main || M[k].sup) m[k] = [M[k].main, M[k].sup];
-    return [x.d, m];
-  })});
-}
 function progressData(list){
   const E = {};
   for (const s of list){
@@ -5389,11 +5659,11 @@ function renderStatsTab(){
   if (!stBox || stBox.closest('.tabpanel').hidden) return;
   hideTip();
   const win = stWindow(), list = sessionList(), inR = list.filter(s => s.d >= win.s);
-  saveMuscleSnap(list);
-  const chips = '<p class="st-rlab">Zeitraum für Häufigkeit und Muskelgruppen</p>' + rangeChips('st-range', RANGES, stRange, 'Zeitraum für Häufigkeit und Muskelgruppen');
+  const chips = '<p class="st-rlab">Zeitraum für Trainings und Häufigkeit</p>' + rangeChips('st-range', RANGES, stRange, 'Zeitraum für Trainings und Häufigkeit');
   if (!list.length){
-    stBox.innerHTML = chips + '<div class="st-card"><p class="st-empty">Noch keine Trainings eingetragen. Trag im Kalender ein, was du gemacht hast, dann füllt sich diese Seite.</p></div>';
-    return;
+    stBox.innerHTML = '<div class="st-card"><p class="st-empty">Noch keine Trainings eingetragen. Trag im Kalender ein, was du gemacht hast, dann füllt sich diese Seite.</p></div>'
+      + '<div class="st-card" id="stMusCard"><h3>Muskelgruppen</h3><p class="st-sub">Hier färbt sich der Körper ein, sobald du trainierst: je dunkler ein Muskel, desto mehr Sätze hat er pro Woche bekommen. Drehen kannst du ihn schon jetzt, zieh ihn einfach zur Seite.</p><div id="stMus"></div></div>';
+    renderMuscles(list); return;
   }
   // tiles
   const firstD = dOf(list[0].d), from = new Date(Math.max(win.start, monOf(firstD)));
@@ -5414,12 +5684,12 @@ function renderStatsTab(){
     ${goal ? tile('Plan geschafft', Math.round(met / goal * 100) + '&nbsp;%', `${met} von ${goal} geplanten Workouts`) : tile('Plan geschafft', '–', 'Kein Wochenplan festgelegt')}
     ${planned.length ? tile('Übungen abgehakt', Math.round(ticked / planned.length * 100) + '&nbsp;%', `${ticked} von ${planned.length} Übungen aus dem Plan`) : tile('Übungen abgehakt', '–', 'Noch keine Einträge mit Details')}
   </div>`;
-  const estNote = inR.some(s => s.est) ? '<p class="st-note">Trainings, die du eingetragen hast, bevor es Details gab, zählen mit den Übungen aus deinem aktuellen Plan.</p>' : '';
   stBox.innerHTML = `${chips}${tiles}
     <div class="st-card"><h3>Trainingshäufigkeit</h3><p class="st-sub">${win.weekly ? `Trainings pro Woche, nach Workout.${plannedKeys.size ? ' Die gestrichelte Linie ist dein Wochenziel laut Plan.' : ''}` : 'Trainings pro Monat, nach Workout.'}</p><div id="stFreq"></div></div>
-    <div class="st-card"><h3>Muskelgruppen</h3><p class="st-sub">Wie viele Sätze jede Muskelgruppe im Zeitraum bekommen hat, als Hauptmuskel oder unterstützend, und wann sie zuletzt als Hauptmuskel trainiert wurde. Mobility-Übungen zählen nicht mit, weil sie dehnen statt kräftigen.</p><div id="stMus"></div>${estNote}</div>
+    <div class="st-card" id="stMusCard"><h3>Muskelgruppen</h3><p class="st-sub">Je dunkler ein Muskel, desto mehr Sätze hat er pro Woche bekommen. Sätze als Hauptmuskel zählen ganz, unterstützende halb. Mobility-Übungen zählen nicht mit, weil sie dehnen statt kräftigen.</p>
+      <p class="st-rlab">Zeitraum</p>${rangeChips('st-mrange', M_RANGES, stMRange, 'Zeitraum für die Muskelgruppen')}<div id="stMus"></div></div>
     <div class="st-card"><h3>Fortschritt je Übung</h3><div id="stProg"></div></div>`;
-  renderFreq(win, inR); renderMuscles(win, list, Math.max(1, span / 7)); renderProgress(list);
+  renderFreq(win, inR); renderMuscles(list); renderProgress(list);
 }
 function renderFreq(win, inR){
   const box = document.getElementById('stFreq'), W = Math.max(280, box.clientWidth);
@@ -5439,25 +5709,39 @@ function renderFreq(win, inR){
     + `<div class="st-chart">${colChart(W, cols, {target, targetLab:`Ziel ${target}`, label:'Trainings pro ' + (win.weekly ? 'Woche' : 'Monat')})}</div>`
     + tableHTML([win.weekly ? 'Woche' : 'Monat', 'Trainings', 'Workouts'], cols.map(c => c.row.map(v => esc(String(v)))));
 }
-function renderMuscles(win, list, weeks){
-  const box = document.getElementById('stMus'), M = muscleStats(list, win), t = win.today;
-  const ids = Object.keys(MUSCLES).sort((a, c) => M[c].main - M[a].main || M[c].sup - M[a].sup || MUSCLES[a].localeCompare(MUSCLES[c], 'de'));
-  const maxT = Math.max(1, ...ids.map(m => M[m].main + M[m].sup));
-  const since = m => M[m].last ? dayDiff(dOf(M[m].last), t) : null;
-  const fill = m => { const n = M[m] ? since(m) : null; return n === null ? 'var(--muscle-off)' : RECENT.find(([lim]) => n <= lim)[1]; };
-  const lastTxt = m => { const n = since(m); return n !== null ? ago(n) : M[m].lastSup ? 'nur unterstützend' : 'noch nicht'; };
-  const rows = ids.map(m => {
-    const a = M[m].main, b = M[m].sup, tot = a + b;
-    return `<li class="mrow"><span class="mname">${esc(MUSCLES[m])}</span><span class="mbar" data-tv="${tot} ${tot === 1 ? 'Satz' : 'Sätze'}" data-tl="${escA(`${MUSCLES[m]}: ${a} als Hauptmuskel, im Schnitt ${de(a / weeks)} pro Woche, dazu ${b} unterstützend`)}">${a ? `<i class="m" style="width:${a / maxT * 100}%"></i>` : ''}${b ? `<i class="s" style="width:${b / maxT * 100}%"></i>` : ''}</span><span class="mnum m"><i></i><span class="vh">Sätze als Hauptmuskel: </span><b>${a}</b></span><span class="mnum s"><i></i><span class="vh">Sätze unterstützend: </span><b>${b}</b></span><span class="mlast">${lastTxt(m)}</span></li>`;
-  }).join('');
-  box.innerHTML = `<div class="st-mus">
-      <div class="st-body">${bodyMap([], [], 'Muskelkarte: wann jede Muskelgruppe zuletzt als Hauptmuskel trainiert wurde', fill)}
-        ${legendHTML([...RECENT.map(([, c, l]) => [c, l]), ['#D8DCD6', 'noch nicht']])}<p class="st-cap">Zuletzt als Hauptmuskel trainiert</p>
-        <a class="chip st-3d" href="prototyp-muskeln.html">Körper in 3D drehen</a><p class="st-cap">Prototyp: Je dunkler ein Muskel, desto öfter war er dran</p></div>
-      <div>${legendHTML([[C_MAIN, 'Sätze als Hauptmuskel'], [C_SUP, 'Sätze unterstützend']])}<ul class="mlist">${rows}</ul>
-        ${tableHTML(['Muskelgruppe', 'Sätze als Hauptmuskel', 'pro Woche', 'Sätze unterstützend', 'Zuletzt als Hauptmuskel'], ids.map(m => [esc(MUSCLES[m]), M[m].main, de(M[m].main / weeks), M[m].sup, M[m].last ? fmtLong(dOf(M[m].last)) : '–']))}</div>
+function renderMuscles(list){
+  list = list || sessionList();
+  const box = document.getElementById('stMus'); if (!box) return;
+  const t = todayD(), days = stMRange === 'all' ? Infinity : +stMRange;
+  // somebody who only started last week is not measured against a month
+  const used = list.length ? Math.min(days, Math.max(7, dayDiff(dOf(list[0].d), t) + 1)) : 7, weeks = used / 7, from = keyOf(addD(t, 1 - used));
+  const M = muscleStats(list, {s:from}), inR = list.filter(s => s.d >= from), wk = m => (M[m].main + M[m].sup / 2) / weeks;
+  const colors = Object.fromEntries(Object.keys(MUSCLES).map(m => [m, STEPS[stepOf(wk(m))][1]])), num = v => de(v, v < 10 ? 1 : 0);
+  const steps = `<div class="b3-steps" role="group" aria-label="Farben: Sätze pro Woche"><p>Sätze pro Woche</p><div>${STEPS.map(([, c, l], i) => `<span class="${stMuscle && i === stepOf(wk(stMuscle)) ? 'on' : ''}"><i style="--c:${c}"></i>${l}</span>`).join('')}</div></div>`;
+  if (!list.length){
+    stMuscle = null; box.innerHTML = `<div class="st-body st-solo">${steps}</div>`; box.firstChild.prepend(B3.el); B3.show(colors, null, null); return;
+  }
+  const lastTxt = m => M[m].last ? ago(dayDiff(dOf(M[m].last), t)) : M[m].lastSup ? 'nur unterstützend' : 'noch nicht';
+  const ids = Object.keys(MUSCLES).sort((a, c) => wk(a) - wk(c) || (M[a].last || '').localeCompare(M[c].last || '') || MUSCLES[a].localeCompare(MUSCLES[c], 'de'));
+  const sets = n => `${n} ${n === 1 ? 'Satz' : 'Sätze'}`, k = stMuscle;
+  let info;
+  if (k){
+    const n = inR.filter(s => { const x = muscleStats([s], {s:''})[k]; return x.main || x.sup; }).length;
+    info = `<h4><i style="--c:${colors[k]}"></i>${esc(MUSCLES[k])}</h4><p><b>${num(wk(k))} Sätze pro Woche</b></p><p>${n ? `${sets(M[k].main)} als Hauptmuskel und ${sets(M[k].sup)} unterstützend, in ${n} von ${inR.length} Trainings` : 'In diesem Zeitraum nicht trainiert'}</p><p>${M[k].last ? `Zuletzt als Hauptmuskel ${lastTxt(k)}` : M[k].lastSup ? `Bisher nur unterstützend, zuletzt ${ago(dayDiff(dOf(M[k].lastSup), t))}` : 'Noch nie trainiert'}</p>`;
+  } else if (stMiss) info = '<h4>Nicht gezählt</h4><p>Diese Stelle gehört zu keiner der 16 Muskelgruppen.</p>';
+  else info = `<h4>Am wenigsten dran</h4><p><b>${esc(MUSCLES[ids[0]])}</b>, <b>${esc(MUSCLES[ids[1]])}</b> und <b>${esc(MUSCLES[ids[2]])}</b></p><p>Zieh den Körper zur Seite, um ihn zu drehen. Tipp auf einen Muskel, um seine Werte zu sehen.</p>`;
+  const rows = ids.map(m => `<li><button type="button" class="mrow" data-act="st-mus" data-m="${m}" aria-pressed="${m === k}"><i style="--c:${colors[m]}"></i><span class="mname">${esc(MUSCLES[m])}</span><span class="mwk">${num(wk(m))}<span class="vh"> Sätze pro Woche</span></span><span class="mlast">${lastTxt(m)}</span><span class="msets"><span class="mnum m"><b>${M[m].main}</b> als Hauptmuskel</span>, <span class="mnum s"><b>${M[m].sup}</b> unterstützend</span></span></button></li>`).join('');
+  const note = inR.some(s => s.est) ? '<p class="st-note">Trainings, die du eingetragen hast, bevor es Details gab, zählen mit den Übungen aus deinem aktuellen Plan.</p>' : '';
+  box.innerHTML = `<div class="st-mus"><div class="st-body">${steps}</div>
+      <div><div class="st-minfo" aria-live="polite">${info}</div><p class="mhead" aria-hidden="true"><span>Von selten nach oft</span><span>Sätze pro Woche</span><span>Zuletzt als Hauptmuskel</span></p><ul class="mlist">${rows}</ul>
+        ${tableHTML(['Muskelgruppe', 'Sätze als Hauptmuskel', 'Sätze unterstützend', 'gewertet pro Woche', 'Zuletzt als Hauptmuskel'], ids.map(m => [esc(MUSCLES[m]), M[m].main, M[m].sup, num(wk(m)), M[m].last ? fmtLong(dOf(M[m].last)) : '–']))}${note}</div>
     </div>`;
+  box.querySelector('.st-body').prepend(B3.el);      // the body itself is kept, only its colours change
+  B3.show(colors, k, k ? [MUSCLES[k], num(wk(k)) + ' Sätze pro Woche'] : null);
 }
+try { localStorage.removeItem('mytraining-muskeln-v1'); } catch(e){}      // was only needed by the prototype of the 3D body
+function pickMuscle(m, miss){ stMuscle = m; stMiss = !m && !!miss; renderMuscles(); }
+B3.onPick = pickMuscle;
 function renderProgress(list){
   hideTip();
   const box = document.getElementById('stProg'); if (!box) return;
@@ -5490,7 +5774,9 @@ function renderProgress(list){
     + tableHTML(['Datum', 'Ausführung', ...(hasKg ? [kgWord] : []), repWord], rows.slice().reverse().map(r => [fmtLong(dOf(r.d)), esc(r.txt.join(', ')), ...(hasKg ? [r.kg ? kgFmt(r.kg) + '&nbsp;kg' : '–'] : []), de(r.reps)]));
 }
 let stResize = 0;
-window.addEventListener('resize', () => { clearTimeout(stResize); stResize = setTimeout(() => { if (curTab === 'statistik') renderStatsTab(); }, 160); });
+// only a new width matters: on phones the height changes whenever the browser's bars slide in and out
+let stW = innerWidth;
+window.addEventListener('resize', () => { clearTimeout(stResize); stResize = setTimeout(() => { if (innerWidth === stW) return; stW = innerWidth; if (curTab === 'statistik') renderStatsTab(); }, 160); });
 
 /* ---------- tabs ---------- */
 const TABS = ['plan', 'kalender', 'statistik', 'uebungen', 'geraete', 'sprung', 'infos'];
@@ -5520,6 +5806,118 @@ function goTo(id){
   else el.scrollIntoView({block:'start'});
   return true;
 }
+
+/* ---------- guided tour ---------- */
+// Leads through all tabs: darkens the app, leaves the place in question visible and explains it on a card.
+// It only looks: nothing is entered or changed. Whatever it opens on the way is closed again.
+const Tour = (() => {
+const SEEN = 'mytraining-tour-v1', q = x => document.querySelector(x), nav = q('.tabbar'), has = () => sessionList().length > 0;
+const PARTS = {start:'Überblick', plan:'Plan', kalender:'Kalender', statistik:'Statistik', uebungen:'Übungen', geraete:'Geräte', sprung:'Sprung', infos:'Infos'};
+const firstEx = () => [...document.querySelectorAll('#planTables details.pi')].find(d => !d.closest('#warm')), card1 = (list, part) => { const e = [...document.querySelectorAll(list + ' .ex')].find(x => x.offsetHeight); return e ? part.map(p => e.querySelector(p)) : []; };
+// p: tab, el: what to show (selector or function), t: title, x: text, use: may be tried out, when: only then, open: opens the first exercise of the plan
+const ALL = [
+  {p:'start', t:'Willkommen bei mytraining', x:'Dieser Rundgang führt dich einmal durch die App und zeigt dir, wo du was findest. Du kannst jederzeit aufhören. An deinen Daten ändert sich nichts.'},
+  {p:'start', el:'.tabbar', t:'Sieben Bereiche', x:'Über diese Leiste wechselst du den Bereich. Der Rundgang geht sie jetzt der Reihe nach durch.'},
+  {p:'plan', el:'#week', t:'Deine Woche', x:'Hier siehst du, an welchem Tag welches Workout dran ist. Jedes Workout hat einen Buchstaben und eine eigene Farbe.'},
+  {p:'plan', el:() => { const d = firstEx(); return d ? [d.querySelector('summary')] : []; }, t:'Übung aufklappen', x:'Unter der Woche stehen die Workouts mit ihren Übungen. Tipp auf eine Übung, dann klappt sie auf und zeigt Animation, Muskeln und Hinweise.'},
+  {p:'plan', open:true, el:() => { const d = firstEx(); return d ? [...d.querySelectorAll('.xp-text .wsel')] : []; }, t:'Gewicht, Sätze, Wiederholungen', x:'In der aufgeklappten Übung stellst du dein Gewicht und deine Vorgabe ein. Das gilt überall in der App, auch die Figur zeigt dein Gewicht.'},
+  {p:'plan', el:'#planTools', t:'Plan anpassen und teilen', x:'Mit „Plan bearbeiten“ tauschst du Übungen, änderst die Reihenfolge, legst eigene Workouts an und gibst ihnen feste Tage. „Plan teilen“ gibt nur den Plan weiter, nicht deinen Kalender.'},
+  {p:'kalender', el:'#cal .cal-grid', t:'Training eintragen', x:'Tipp auf einen Tag und wähl dein Workout. Die Übungen sind schon abgehakt. Lief etwas anders, änderst du dort Sätze, Wiederholungen, Gewicht oder die Übung.'},
+  {p:'kalender', el:'#cal .cal-grid', t:'Training verschieben', x:'Am falschen Tag eingetragen? Halt das Training gedrückt und zieh es auf den richtigen Tag.'},
+  {p:'kalender', el:'.cal-tools', t:'Daten sichern', x:'Deine Einträge liegen nur auf diesem Gerät. Leg deshalb ab und zu eine Sicherung an. Mit „Importieren“ spielst du sie wieder ein, auch auf einem anderen Gerät.'},
+  {p:'statistik', when:() => !has(), el:'#statistik-body .st-card', t:'Deine Auswertung', x:'Sobald du Trainings einträgst, siehst du hier, wie oft du trainierst, welche Muskeln dran waren und wie sich deine Übungen entwickeln.'},
+  {p:'statistik', when:has, el:() => [q('#statistik-body .st-range'), q('.st-tiles')], t:'Wie oft du trainierst', x:'Oben stellst du den Zeitraum ein. Die Kacheln zeigen deine Trainings und wie viel vom Plan du schaffst, darunter folgt der Verlauf.'},
+  {p:'statistik', use:true, el:'.b3', t:'Dein Körper in 3D', x:() => 'Je dunkler ein Muskel, desto mehr Sätze hat er bekommen. Probier es aus: Zieh den Körper zur Seite, um ihn zu drehen.' + (has() ? ' Tipp auf einen Muskel, um seine Werte zu sehen.' : '')},
+  {p:'statistik', when:has, el:() => [q('.st-minfo'), q('.mhead'), q('.mlist li')], t:'Was kam zu kurz?', x:'Hier stehen die Muskeln, die am wenigsten dran waren. Auch die Liste darunter beginnt mit den seltensten.'},
+  {p:'statistik', when:has, el:() => { const c = q('#stProg .st-ctl'); return c ? [c] : [q('#stProg')]; }, t:'Fortschritt je Übung', x:'Wähl eine Übung und einen Zeitraum. Das Diagramm darunter zeigt, wie sich Gewicht und Wiederholungen entwickeln.'},
+  {p:'uebungen', el:'#chips', t:'Übungen für zu Hause', x:'Hier findest du alle Übungen mit Kettlebell, Band, Matte und eigenem Körpergewicht, dazu Mobility. Mit diesen Knöpfen filterst du sie.'},
+  {p:'uebungen', use:true, el:() => card1('#exlist', ['.ex-fig svg', '.ctrl']), t:'Figuren von allen Seiten', x:'Zieh waagerecht über die Figur, um sie zu drehen. Die Nummern springen zu den einzelnen Positionen, „Pause“ hält die Figur an.'},
+  {p:'uebungen', el:() => card1('#exlist', ['.ex-body']), t:'Welche Muskeln arbeiten', x:'Dunkelviolett sind die Hauptmuskeln, hellviolett die unterstützenden.'},
+  {p:'geraete', el:'#gymchips', t:'Übungen fürs Studio', x:'Maschinen, Kabelturm, Kurzhantel, Langhantel und Landmine. Hier filterst du nach Gerät.'},
+  {p:'geraete', el:() => card1('#machlist', ['.wsel']), t:'Gewicht als Zahl', x:'Bei den Geräten trägst du dein Gewicht in Kilogramm ein, mit Plus und Minus oder direkt als Zahl.'},
+  {p:'sprung', el:'#sprung .plyo-rules', t:'Sprungkraft', x:'Erst die Regeln, wie oft und wie viel du springst, darunter die Sprungübungen. Im Standardplan sind sie Workout E.'},
+  {p:'infos', el:'#bellSet', t:'Meine Glocken', x:'Tipp an, welche Kettlebells du hast. Die App schlägt dann nur Gewichte vor, die bei dir stehen.'},
+  {p:'infos', el:'#tourCard', t:'Geschafft', x:'Den Rundgang findest du jederzeit hier, auch für einzelne Bereiche. Viel Spaß beim Training!'}
+];
+let list = [], i = 0, box = null, hole, card, shields, opened = null, from = null, timers = [];
+const targets = s => { const e = !s.el ? [] : typeof s.el === 'function' ? s.el() : [q(s.el)]; return e.filter(x => x && x.getClientRects().length); };
+const union = a => { const R = a.map(e => e.getBoundingClientRect()), l = Math.min(...R.map(r => r.left)), t = Math.min(...R.map(r => r.top)); return {l, t, r:Math.max(...R.map(r => r.right)), b:Math.max(...R.map(r => r.bottom))}; };
+const clearPick = () => { if (stMuscle || stMiss) pickMuscle(null); };
+const put = (e, l, t, w, h) => { e.style.left = l + 'px'; e.style.top = t + 'px'; e.style.width = Math.max(0, w) + 'px'; e.style.height = Math.max(0, h) + 'px'; };
+// places the hole and the card; with scroll the target is brought into the free part of the screen first
+function place(scroll){
+  if (!box) return;
+  const s = list[i], a = targets(s), W = document.documentElement.clientWidth, H = innerHeight, g = 14, w = card.offsetWidth, h = card.offsetHeight, onBar = s.el === '.tabbar';
+  if (!a.length){
+    hole.className = 'tour-hole none'; put(hole, W / 2, H / 2, 0, 0); card.style.left = (W - w) / 2 + 'px'; card.style.top = Math.max(12, (H - h) / 2.4) + 'px'; shield(0, 0, 0, 0, false); return;
+  }
+  const top = 12, end = H - (onBar ? 8 : nav.offsetHeight + 10), free = end - top;
+  let r = union(a); const beside = r.r - r.l + w + 3 * g < W && r.b - r.t > free - h - 2 * g;
+  if (scroll && !onBar){
+    const th = Math.min(r.b - r.t + 12, beside ? free : free - h - g), y = top + Math.max(0, (free - (beside ? Math.max(th, h) : th + g + h)) / 2) + 6;
+    window.scrollBy({top:r.t - y, behavior:'instant'}); r = union(a);
+  }
+  let l = Math.max(4, r.l - 6), R = Math.min(W - 4, r.r + 6), t = Math.max(onBar ? 0 : top - 6, r.t - 6), b = Math.min(onBar ? H - 2 : end, r.b + 6), x = Math.min(W - w - 12, Math.max(12, l + (R - l - w) / 2)), y;
+  if (beside){ x = R + g + w <= W - 12 ? R + g : l - g - w; if (x < 12) x = W - w - 12; y = Math.min(end - h, Math.max(12, t + (b - t - h) / 2)); }
+  else if (b + g + h <= end) y = b + g;
+  else if (t - g - h >= 8) y = t - g - h;
+  else { y = end - h; b = Math.min(b, y - g); }
+  hole.className = 'tour-hole'; put(hole, l, t, R - l, b - t); card.style.left = x + 'px'; card.style.top = y + 'px'; shield(l, t, R, b, s.use);
+}
+// everything around the hole is blocked, the hole itself only where nothing should be tried out
+function shield(l, t, r, b, open){ const W = innerWidth, H = innerHeight; put(shields[0], 0, 0, W, t); put(shields[1], 0, b, W, H - b); put(shields[2], 0, t, l, b - t); put(shields[3], r, t, W - r, b - t); put(shields[4], l, t, open ? 0 : r - l, open ? 0 : b - t); }
+function show(n, dir = 1){
+  timers.forEach(clearTimeout); i = n; const s = list[i];
+  clearPick();
+  if (opened && !s.open){ opened.open = false; opened = null; }
+  if (s.p !== 'start') showTab(s.p, true); else if (i && curTab !== 'plan') showTab('plan', true);
+  if (s.open && !opened){ const d = firstEx(); if (d && !d.open){ d.open = true; opened = d; } }
+  document.querySelector('main').classList.toggle('tour-free', s.el !== '#chips');      // the filter bar must not cover the exercise in question
+  document.querySelector('main').inert = !s.use; nav.inert = true;
+  card.querySelector('.tour-where').textContent = `${PARTS[s.p]}, Schritt ${i + 1} von ${list.length}`; card.querySelector('.tour-prog i').style.width = (i + 1) / list.length * 100 + '%';
+  card.querySelector('h3').textContent = s.t; card.querySelector('#tourText').textContent = typeof s.x === 'function' ? s.x() : s.x;
+  const [back, next] = card.querySelectorAll('.tour-nav button'); back.hidden = !i; next.textContent = i === list.length - 1 ? 'Fertig' : i ? 'Weiter' : 'Los geht’s';
+  box.classList.add('tour-move'); place(true); next.focus({preventScroll:true});
+  // parts of a tab are built or loaded a moment later: look again
+  timers = [setTimeout(() => place(true), 120), setTimeout(() => { place(true); }, 420), setTimeout(() => box && box.classList.remove('tour-move'), 760)];
+}
+function step(d){ if (i + d >= list.length) end(); else if (i + d >= 0) show(i + d, d); }
+function onKey(e){
+  if (e.key === 'Escape'){ e.preventDefault(); end(); return; }
+  if (e.key === 'Tab'){ const f = [...card.querySelectorAll('button:not([hidden])')], k = f.indexOf(document.activeElement); if (!list[i].use || k < 0 || (e.shiftKey ? k === 0 : k === f.length - 1)){ e.preventDefault(); f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); } return; }
+  if (!card.contains(document.activeElement)) return;
+  if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1);
+}
+const follow = () => place(false);
+function start(part){
+  if (box) return;
+  if (editing){ editing = false; renderPlan(); }
+  list = ALL.filter(s => (!part || s.p === part) && (!s.when || s.when())); from = {tab:curTab, y:scrollY, focus:document.activeElement};
+  seen();
+  box = document.createElement('div'); box.className = 'tour';
+  box.innerHTML = '<div class="tour-shield"></div>'.repeat(5) + `<div class="tour-hole"></div><div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourText"><div class="tour-top"><span class="tour-where"></span><button type="button">Beenden</button></div><div class="tour-prog"><i></i></div><h3 id="tourTitle"></h3><p id="tourText"></p><div class="tour-nav"><button type="button">Zurück</button><button type="button">Weiter</button></div></div>`;
+  document.querySelector('main').classList.add('tour-run');      // room below, so that the end of a page can be moved up as well
+  document.body.append(box); shields = box.querySelectorAll('.tour-shield'); hole = box.querySelector('.tour-hole'); card = box.querySelector('.tour-card');
+  card.querySelector('.tour-top button').onclick = end; const [back, next] = card.querySelectorAll('.tour-nav button'); back.onclick = () => step(-1); next.onclick = () => step(1);
+  document.addEventListener('keydown', onKey, true); addEventListener('scroll', follow, {passive:true}); addEventListener('resize', follow);
+  show(0);
+}
+function end(){
+  if (!box) return;
+  timers.forEach(clearTimeout); document.removeEventListener('keydown', onKey, true); removeEventListener('scroll', follow); removeEventListener('resize', follow);
+  if (opened){ opened.open = false; opened = null; }
+  clearPick(); box.remove(); box = null; document.querySelector('main').inert = false; document.querySelector('main').classList.remove('tour-free', 'tour-run'); nav.inert = false;
+  showTab(from.tab, true); window.scrollTo({top:from.y, behavior:'instant'}); if (from.focus && from.focus.isConnected && from.focus.focus) from.focus.focus({preventScroll:true});
+}
+// the hint on the first start only appears for somebody who has nothing stored yet
+function seen(){ try { localStorage.setItem(SEEN, '1'); } catch(e){} q('#tourHint').hidden = true; }
+{
+  let known = true; try { known = !!localStorage.getItem(SEEN); } catch(e){}
+  q('#tourHint').hidden = known || !!planStore.get() || Object.keys(log).length > 0;
+  q('#tourParts').innerHTML = TABS.map(t => `<button type="button" class="chip" data-act="tour" data-p="${t}">${PARTS[t]}</button>`).join('');
+}
+return {start, seen, get on(){ return !!box; }, steps: ALL.length};
+})();
 
 /* ---------- global clicks ---------- */
 document.addEventListener('click', ev => {
@@ -5554,7 +5952,14 @@ document.addEventListener('click', ev => {
   else if (act === 'day-clear'){ if (sheetDate){ delete log[sheetDate]; dropSession(sheetDate); saveLog(); saveSess(); const k = sheetDate; closeDay(); renderCal(); focusSel(`.cd[data-date="${k}"]`); } }
   else if (act.startsWith('lg-')){ if (bt.tagName === 'BUTTON') lgAct(bt, act); }
   else if (act === 'pd-step'){ if (bt.getAttribute('aria-disabled') !== 'true') setDose(bt.dataset.ex, bt.dataset.f, +bt.dataset.d); }
+  else if (act === 'tour') Tour.start(bt.dataset.p);
+  else if (act === 'tour-no') Tour.seen();
   else if (act === 'st-prange'){ stPRange = bt.dataset.r; renderProgress(); focusSel(`[data-act="st-prange"][data-r="${stPRange}"]`); }
+  else if (act === 'st-mrange'){ stMRange = bt.dataset.r; document.querySelectorAll('[data-act="st-mrange"]').forEach(b => b.setAttribute('aria-pressed', b === bt)); renderMuscles(); }
+  else if (act === 'st-mus'){
+    const m = bt.dataset.m; pickMuscle(m === stMuscle ? null : m); focusSel(`[data-act="st-mus"][data-m="${m}"]`);
+    if (stMuscle){ B3.turnTo(m); const r = B3.el.getBoundingClientRect(); if (r.top < -r.height * .25 || r.bottom > innerHeight + r.height * .25) B3.el.scrollIntoView({block:'start', behavior: reduce ? 'auto' : 'smooth'}); }
+  }
   else if (act === 'st-range'){ stRange = bt.dataset.r; renderStatsTab(); focusSel(`[data-act="st-range"][data-r="${stRange}"]`); }
   else if (act === 'day-close'){ closeDay(); }
 });
@@ -5601,6 +6006,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
 
 if (!reduce) ensureLoop();
 setTimeout(makeRest, 300);
+window.__B3 = B3;
 window.__KB = {EX, prepareFrames, Figure, interp, get players(){ return window.__P3D.players(); }};
 })();
 </script>

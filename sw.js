@@ -1,10 +1,11 @@
 // mytraining – offline cache. Serves the saved copy first and refreshes it in the background,
 // so a new version shows up the next time the app is opened.
-const CACHE = 'mytraining-v23';
+const CACHE = 'mytraining-v24';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './muskelmodell.bin',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',

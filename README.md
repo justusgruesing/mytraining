@@ -3,13 +3,13 @@
 Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Sieben Reiter:
 
 - **Plan:** Trainingsplan mit drei Workouts pro Woche, einer Mobility- und einer Sprungkraft-Einheit, direkt in der App bearbeitbar
-- **Kalender:** Trainingstage eintragen, auch mehrere Workouts an einem Tag; jedes Workout hat eine eigene Farbe. Zu jedem Eintrag gehören die Übungen des Workouts mit deinen Werten für Sätze, Wiederholungen und Gewicht. Du hakst ab, was du gemacht hast, änderst Werte, tauschst Übungen oder nimmst weitere dazu Falsch eingetragen? Training gedrückt halten und auf den richtigen Tag ziehen; Sätze, Gewichte und Haken ziehen mit um. In einen anderen Monat geht es im Tag über „Auf anderen Tag verschieben“
-- **Statistik:** Trainingshäufigkeit pro Woche oder Monat, Planerfüllung, Sätze pro Muskelgruppe und wann jede zuletzt trainiert wurde, Fortschritt je Übung (Gewicht und Wiederholungen als Linie); Zeitraum oben 4 Wochen, 3 Monate, 12 Monate oder gesamt, beim Fortschritt getrennt davon 1 Monat, 3 Monate, 12 Monate oder gesamt
+- **Kalender:** Trainingstage eintragen, auch mehrere Workouts an einem Tag; jedes Workout hat eine eigene Farbe. Zu jedem Eintrag gehören die Übungen des Workouts mit deinen Werten für Sätze, Wiederholungen und Gewicht. Du hakst ab, was du gemacht hast, änderst Werte, tauschst Übungen oder nimmst weitere dazu. Falsch eingetragen? Training gedrückt halten und auf den richtigen Tag ziehen; Sätze, Gewichte und Haken ziehen mit um. In einen anderen Monat geht es im Tag über „Auf anderen Tag verschieben“
+- **Statistik:** Trainingshäufigkeit pro Woche oder Monat, Planerfüllung und Fortschritt je Übung (Gewicht und Wiederholungen als Linie). Dazu ein drehbarer 3D-Körper: Je dunkler ein Muskel, desto mehr Sätze pro Woche; die Liste daneben beginnt mit den Muskeln, die am seltensten dran waren. Trainings, Muskelgruppen und Fortschritt haben jeweils ihren eigenen Zeitraum
 - **Übungen:** 43 Kraft- und 10 Mobility-Übungen mit animierten Figuren und Muskelkarten, das eigene Gewicht und die eigenen Sätze × Wiederholungen pro Übung einstellbar; alle als drehbare 3D-Figuren (waagerecht ziehen oder Blickwinkel antippen)
 - **Geräte:** 44 Übungen fürs Fitnessstudio mit frei einstellbarem Gewicht in kg und einem Filter nach Gerät: 11 an Maschinen (Beinpresse mit beiden Beinen und einbeinig, Beinstrecker, Beinbeuger, Adduktoren, Abduktoren, Latzug, Rudermaschine, Brustpresse, Butterfly, Schulterpresse), 10 am Kabelturm (Trizepsdrücken, Bizepscurl, Face Pull, Fliegende, Rudern, Überzug, Seitheben, Holzhacker, Pallof Press, Kickback), 11 mit der Kurzhantel (Bankdrücken flach und schräg, Fliegende, Schulterdrücken, Seitheben, Reverse Flys, Rudern, Bizepscurl, Skull Crusher, Bulgarian Split Squat, rumänisches Kreuzheben), 7 mit der Langhantel (Kniebeuge, Kreuzheben, rumänisches Kreuzheben, Ausfallschritt, vorgebeugtes Rudern, Bankdrücken, Schulterdrücken) und 5 an der Landmine (Press, Rudern, Kniebeuge, Ausfallschritt, Rotation)
 - **Sprung:** 11 Sprungübungen für Schnell- und Sprungkraft, mit Hinweisen zu Umfang, Pausen und Steigerung
 - **Gewicht an der Figur:** Die Figur zeigt das Gewicht, das du bei der Übung wählst: Kettlebells wechseln Farbe, Größe und Zahl, auf Langhantel, Landmine und Beinpresse liegen die passenden Scheiben, Kurzhanteln werden größer und tragen die Zahl, und am Gewichtsstapel von Maschinen und Kabelturm steht sie auch. Bei Langhantel und Landmine steht darunter, welche Scheiben du brauchst
-- **Infos:** eigene Glocken einstellen („Meine Glocken“), Steigerung und Tipps
+- **Infos:** Rundgang durch die App starten (ganz oder nur für einen Bereich), eigene Glocken einstellen („Meine Glocken“), Steigerung und Tipps
 
 ## Installieren
 
@@ -37,12 +37,12 @@ Die App braucht weder Server noch Build-Schritt: GitHub Pages liefert die Dateie
 
 ```
 mytraining/
-├── index.html            die komplette App in einer Datei
+├── index.html            die komplette App in einer Datei, bis auf das Körpermodell
+├── muskelmodell.bin      der 3D-Körper der Statistik, gepackt; wird erst beim Öffnen der Statistik geladen
 ├── sw.js                 Service Worker: Offline-Speicher und Updates
 ├── manifest.webmanifest  Name, Farben und Symbole für „Zum Home-Bildschirm“
 ├── icons/                App-Symbol als SVG (Vorlage) und als PNG in den Größen, die iOS und Android brauchen
 ├── prototyp-3d.html      alte, eigenständige Testseite der 3D-Figuren (Goblet Squat, Halo, Skater Jumps); nicht Teil der App
-├── prototyp-muskeln.html Prototyp: drehbarer Körper, eingefärbt nach Sätzen pro Woche; Link im Reiter Statistik
 ├── tools/                Hilfsprogramme: Quellen der 3D-Figuren und des Muskelmodells, Build-Skripte, Gelenkcheck, App-Tests, Symbol-Generator
 ├── README.md             diese Beschreibung
 ├── .gitignore            hält die Ergebnisse der Hilfsprogramme (tools/out/) aus dem Repository
@@ -67,15 +67,19 @@ Alles, was die App ausmacht, steht in dieser einen Datei: Aussehen, Inhalte, Ani
 | `3D figures (drag to rotate)` | Motor der drehbaren 3D-Figuren, gekapselt in `P3D` (siehe unten) |
 | `body map` | die Muskelkarte vorn und hinten als SVG-Pfade |
 | `build page` | baut aus `EX` die Übungskarten |
-| `app: tabs, plan, weights, calendar` | Trainingsplan und Plan-Editor, Gewicht und Sätze × Wiederholungen pro Übung (`dRow`, `setDose`), „Meine Glocken“, Kalender mit Trainingsdetails (`sessData`, `renderSheet`), Statistik (`renderStatsTab`), Teilen, Sichern, Importieren, Reiter, Offline-Modus und Update-Hinweis |
+| `app: tabs, plan, weights, calendar` | Trainingsplan und Plan-Editor, Gewicht und Sätze × Wiederholungen pro Übung (`dRow`, `setDose`), „Meine Glocken“, Kalender mit Trainingsdetails (`sessData`, `renderSheet`), Statistik (`renderStatsTab`), 3D-Körper (`B3`), Rundgang (`Tour`), Teilen, Sichern, Importieren, Reiter, Offline-Modus und Update-Hinweis |
 
-### prototyp-muskeln.html
+### Der 3D-Körper in der Statistik
 
-Eine eigene Seite, die den Körper als 3D-Modell zeigt (WebGL, ohne fremde Bibliothek, Modell und Schriften sind eingebettet). Jede der 16 Muskelgruppen ist danach gefärbt, wie viele Sätze sie im gewählten Zeitraum pro Woche bekommen hat: je dunkler das Violett, desto mehr (Stufen: 0, bis 5, bis 10, bis 20, bis 30, mehr). Grau heißt gar nicht trainiert. Sätze als Hauptmuskel zählen ganz, unterstützende halb.
+Der Code steht in `index.html` im Abschnitt `3D body of the statistics` (Objekt `B3`): ein kleiner eigener WebGL-Zeichner ohne fremde Bibliothek, der nur zeichnet, solange sich etwas bewegt. Das Modell liegt getrennt in `muskelmodell.bin`, damit die App schnell startet; `sw.js` speichert es für den Offline-Betrieb. Fehlt die Datei oder kann der Browser kein WebGL, erscheint die flache Muskelkarte in denselben Farben.
 
-Die Zahlen rechnet die App aus: Beim Öffnen des Reiters Statistik legt `saveMuscleSnap()` die Sätze je Training und Muskelgruppe unter `mytraining-muskeln-v1` im Speicher des Geräts ab, und die Seite liest sie dort. So zählen beide gleich. Ohne eigene Trainings zeigt die Seite Beispieldaten und sagt das auch. Geändert wird die Seite in `tools/muscles/`, siehe [`tools/README.md`](tools/README.md).
+Die 16 Muskelgruppen sind nach Sätzen pro Woche gefärbt: je dunkler das Violett, desto mehr (Stufen in `STEPS`: 0, bis 5, bis 10, bis 20, bis 30, mehr). Grau heißt gar nicht trainiert. Sätze als Hauptmuskel zählen ganz, unterstützende halb. `renderMuscles()` rechnet die Werte aus und hält Körper, Liste und Text zusammen.
 
-**Quelle des Modells:** BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International ([Lizenz](https://creativecommons.org/licenses/by/4.0/)). Das Modell ist stark verändert: Die Anatomie bestimmt nur noch, wo welche Muskelgruppe liegt. Gezeigt wird eine glatte, gespiegelte Körperform mit 16 weichen Feldern und hellen Fugen, passend zur flachen Muskelkarte der App. Breiter Rückenmuskel und gerader Bauchmuskel fehlen in der aktuellen Version 4.0 und stammen aus Version 3.0. Die benutzte [Kopie](https://github.com/Kevin-Mattheus-Moerman/BodyParts3D) nennt dafür noch die frühere Lizenz [CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en). Wer `tools/muscles/model.txt` weiterverwendet, sollte deshalb die Quelle nennen und das Ergebnis unter gleichen Bedingungen weitergeben.
+**Quelle des Modells:** BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International ([Lizenz](https://creativecommons.org/licenses/by/4.0/)). Das Modell ist stark verändert: Die Anatomie bestimmt nur noch, wo welche Muskelgruppe liegt. Gezeigt wird eine glatte, gespiegelte Körperform mit 16 weichen Feldern und hellen Fugen, passend zur flachen Muskelkarte der App. Breiter Rückenmuskel und gerader Bauchmuskel fehlen in der aktuellen Version 4.0 und stammen aus Version 3.0. Die benutzte [Kopie](https://github.com/Kevin-Mattheus-Moerman/BodyParts3D) nennt dafür noch die frühere Lizenz [CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en). Wer `muskelmodell.bin` weiterverwendet, sollte deshalb die Quelle nennen und das Ergebnis unter gleichen Bedingungen weitergeben.
+
+### Der Rundgang
+
+Der Abschnitt `guided tour` (Objekt `Tour`) führt durch alle Reiter. Die Schritte stehen in der Liste `ALL`: Reiter (`p`), gezeigte Stelle (`el`), Überschrift (`t`) und Text (`x`), dazu wahlweise `use` (darf ausprobiert werden), `when` (nur unter einer Bedingung, zum Beispiel wenn es schon Trainings gibt) und `open` (klappt die erste Übung im Plan auf). Kommt eine Funktion in die App, genügt hier eine neue Zeile. Der Rundgang ändert keine Daten; wer die App zum ersten Mal öffnet, bekommt ihn im Plan einmal angeboten.
 
 ### Wo die Animationen liegen und welcher Dateityp sie sind
 

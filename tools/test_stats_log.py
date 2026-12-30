@@ -114,7 +114,7 @@ async def main():
         check('Hinweis bei nur einem Training', 'zweiten Training' in await pg.inner_text('#stProg'))
         # both numbers per muscle group match the table below the list
         nums = await pg.evaluate("[...document.querySelectorAll('.mrow')].map(r => [r.querySelector('.mname').textContent, r.querySelector('.mnum.m b').textContent, r.querySelector('.mnum.s b').textContent])")
-        tab = await pg.evaluate("[...document.querySelectorAll('#stMus tbody tr')].map(r => [r.cells[0].textContent, r.cells[1].textContent, r.cells[3].textContent])")
+        tab = await pg.evaluate("[...document.querySelectorAll('#stMus tbody tr')].map(r => [r.cells[0].textContent, r.cells[1].textContent, r.cells[2].textContent])")
         check('Beide Zahlen je Muskelgruppe', nums == tab and any(n[1] != '0' and n[2] != '0' for n in nums), nums[0])
 
         # the progress section has its own period and keeps the chosen exercise
