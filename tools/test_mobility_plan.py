@@ -42,6 +42,7 @@ async def main():
         res['sheetOpts'] = await pg.evaluate("[...document.querySelectorAll('.sh-opt')].map(o => o.textContent.trim())")
         await pg.click('.sh-opt[data-k="D"]'); await pg.wait_for_timeout(200)
         res['logged30'] = await pg.evaluate("JSON.parse(localStorage.getItem('mytraining-log-v1'))['2026-12-30']")
+        await pg.click('[data-act="day-close"]'); await pg.wait_for_timeout(100)
         # exercises tab: mobility chip
         await pg.click('.tabbar a[data-tab="uebungen"]'); await pg.wait_for_timeout(300)
         await pg.click('.chip[data-g="mobil"]'); await pg.wait_for_timeout(400)

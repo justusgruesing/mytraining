@@ -33,6 +33,7 @@ async def main():
         await pg.click('.tabbar a[data-tab="kalender"]'); await pg.wait_for_timeout(200)
         t = datetime.date.today().isoformat()
         await pg.click(f'.cd[data-date="{t}"]'); await pg.click('.sh-opt[data-k="A"]'); await pg.wait_for_timeout(200)
+        await pg.click('[data-act="day-close"]'); await pg.wait_for_timeout(100)
         await pg.click('.tabbar a[data-tab="plan"]'); await pg.wait_for_timeout(200)
         async with pg.expect_download() as dl:
             await pg.click('#planTools [data-act="share"]')

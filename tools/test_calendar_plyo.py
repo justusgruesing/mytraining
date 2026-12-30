@@ -36,13 +36,14 @@ async def main():
         res['plyoStillVisible'] = await pg.evaluate("[...document.querySelectorAll('#plyolist .ex')].filter(e => e.hidden).length")
         res['nordicWsel'] = await pg.evaluate("!!document.querySelector('#ex-nordic .wsel')")
         res['gmWsel'] = await pg.evaluate("!!document.querySelector('#ex-goodmorning .wsel')")
-        # calendar: empty day -> single tap saves & closes; then add second
+        # calendar: a tap on an empty day saves the workout and shows its exercises; then add a second one
         await pg.click('.tabbar a[data-tab="kalender"]'); await pg.wait_for_timeout(300)
         await pg.evaluate("localStorage.setItem('mytraining-log-v1', '{}')")
         d = await pg.evaluate("document.querySelector('.cd[data-date]').dataset.date")
         await pg.click(f'.cd[data-date="{d}"]'); await pg.wait_for_timeout(200)
         await pg.click('.sh-opt[data-k="E"]'); await pg.wait_for_timeout(200)
         res['afterFirst'] = [await pg.evaluate("JSON.parse(localStorage.getItem('mytraining-log-v1'))"), await pg.evaluate("document.getElementById('daySheet').open")]
+        await pg.click('[data-act="day-close"]'); await pg.wait_for_timeout(100)
         await pg.click(f'.cd[data-date="{d}"]'); await pg.wait_for_timeout(200)
         await pg.click('.sh-opt[data-k="A"]'); await pg.wait_for_timeout(200)
         res['afterSecond'] = [await pg.evaluate("JSON.parse(localStorage.getItem('mytraining-log-v1'))"), await pg.evaluate("document.getElementById('daySheet').open")]

@@ -1,10 +1,11 @@
 # mytraining
 
-Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Fünf Reiter:
+Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Sechs Reiter:
 
 - **Plan:** Trainingsplan mit drei Workouts pro Woche, einer Mobility- und einer Sprungkraft-Einheit, direkt in der App bearbeitbar
-- **Kalender:** Trainingstage eintragen, auch mehrere Workouts an einem Tag; jedes Workout hat eine eigene Farbe
-- **Übungen:** 36 Kraft- und 9 Mobility-Übungen mit animierten Figuren und Muskelkarten, das eigene Gewicht pro Übung einstellbar; alle als drehbare 3D-Figuren (waagerecht ziehen oder Blickwinkel antippen)
+- **Kalender:** Trainingstage eintragen, auch mehrere Workouts an einem Tag; jedes Workout hat eine eigene Farbe. Zu jedem Eintrag gehören die Übungen des Workouts mit deinen Werten für Sätze, Wiederholungen und Gewicht. Du hakst ab, was du gemacht hast, änderst Werte, tauschst Übungen oder nimmst weitere dazu
+- **Statistik:** Trainingshäufigkeit pro Woche oder Monat, Planerfüllung, Sätze pro Muskelgruppe und wann jede zuletzt trainiert wurde, Fortschritt je Übung (Gewicht und Wiederholungen); Zeitraum 4 Wochen, 3 Monate, 12 Monate oder alles
+- **Übungen:** 36 Kraft- und 9 Mobility-Übungen mit animierten Figuren und Muskelkarten, das eigene Gewicht und die eigenen Sätze × Wiederholungen pro Übung einstellbar; alle als drehbare 3D-Figuren (waagerecht ziehen oder Blickwinkel antippen)
 - **Sprung:** 9 Sprungübungen für Schnell- und Sprungkraft, mit Hinweisen zu Umfang, Pausen und Steigerung
 - **Infos:** eigene Glocken einstellen („Meine Glocken“), Steigerung und Tipps
 
@@ -25,7 +26,7 @@ Nur das App-Symbol auf dem Home-Bildschirm übernimmt iOS nicht automatisch. Fü
 Alles, was du einträgst, bleibt auf deinem Gerät. Freunde, die denselben Link öffnen, starten mit eigenem, leerem Kalender und sehen nichts von deinen Daten.
 
 - **Plan teilen:** gibt nur den Plan weiter, ohne Kalender, zum Beispiel an Freunde.
-- **Daten sichern:** speichert Plan, Gewichte, Glocken und Kalender als Datei, zum Beispiel in iCloud Drive.
+- **Daten sichern:** speichert Plan, Gewichte, Sätze × Wiederholungen, Glocken und Kalender mit allen Trainingsdetails als Datei, zum Beispiel in iCloud Drive.
 - **Importieren:** spielt eine geteilte oder gesicherte Datei ein.
 
 ## Aufbau des Repositories
@@ -52,7 +53,7 @@ Die App braucht `tools/` nicht. Wer die 3D-Figuren ändern oder die App prüfen 
 Alles, was die App ausmacht, steht in dieser einen Datei: Aussehen, Inhalte, Animationen und Programmlogik. Von oben nach unten:
 
 1. **`<head>` mit `<style>`:** das Design als CSS. Die beiden Schriften (Archivo für Text, Big Shoulders Display für Überschriften) sind als Base64 eingebettet, damit die App auch offline gleich aussieht. Sie machen den größten Teil der Datei aus.
-2. **`<body>`:** das HTML-Gerüst der Reiter (`<section id="plan">`, `kalender`, `uebungen`, `sprung`, `glocken` und `steigern` für den Reiter Infos) und die Leiste mit den Reitern unten. Die Übungskarten selbst entstehen erst beim Start aus den Daten.
+2. **`<body>`:** das HTML-Gerüst der Reiter (`<section id="plan">`, `kalender`, `statistik`, `uebungen`, `sprung`, `glocken` und `steigern` für den Reiter Infos) und die Leiste mit den Reitern unten. Die Übungskarten selbst entstehen erst beim Start aus den Daten.
 3. **`<script type="application/json" id="plan-data">`:** der Standardplan mit den Workouts A bis E als JSON.
 4. **`<script>`:** das JavaScript, in Abschnitte mit Überschriften wie `/* ===== data ===== */` gegliedert:
 
@@ -63,7 +64,7 @@ Alles, was die App ausmacht, steht in dieser einen Datei: Aussehen, Inhalte, Ani
 | `3D figures (drag to rotate)` | Motor der drehbaren 3D-Figuren, gekapselt in `P3D` (siehe unten) |
 | `body map` | die Muskelkarte vorn und hinten als SVG-Pfade |
 | `build page` | baut aus `EX` die Übungskarten |
-| `app: tabs, plan, weights, calendar` | Trainingsplan und Plan-Editor, Gewicht pro Übung, „Meine Glocken“, Kalender, Teilen, Sichern, Importieren, Reiter, Offline-Modus und Update-Hinweis |
+| `app: tabs, plan, weights, calendar` | Trainingsplan und Plan-Editor, Gewicht und Sätze × Wiederholungen pro Übung (`dRow`, `setDose`), „Meine Glocken“, Kalender mit Trainingsdetails (`sessData`, `renderSheet`), Statistik (`renderStatsTab`), Teilen, Sichern, Importieren, Reiter, Offline-Modus und Update-Hinweis |
 
 ### Wo die Animationen liegen und welcher Dateityp sie sind
 
@@ -119,8 +120,18 @@ Nicht im Repository, sondern im Browser-Speicher (`localStorage`) deines Geräts
 
 | Schlüssel | Inhalt |
 |---|---|
-| `kb-homegym-plan-v1` | dein Trainingsplan mit Gewichten pro Übung |
+| `kb-homegym-plan-v1` | dein Trainingsplan mit Gewichten (`weights`) und Sätzen × Wiederholungen (`doses`) pro Übung |
 | `mytraining-log-v1` | der Kalender, pro Tag die Buchstaben der Workouts, zum Beispiel `AE` |
+| `mytraining-sessions-v1` | die Details zu jedem Kalendereintrag: pro Tag und Workout die Übungen mit Sätzen, Wiederholungen, Gewicht und ob sie gemacht wurden, dazu getauschte (`for`) und zusätzliche (`add`) Übungen. Einträge von vor diesem Update haben keine Details und zählen in der Statistik mit den Übungen aus dem aktuellen Plan |
 | `mytraining-bells-v1` | deine Glocken |
 | `mytraining-tab` | der zuletzt geöffnete Reiter |
 | `mytraining-mobility-v1`, `mytraining-plyo-v1` | Merker, dass die Workouts D und E einmalig in einen eigenen Plan übernommen wurden |
+
+### Statistik
+
+Alle Zahlen entstehen beim Öffnen des Reiters aus dem Kalender und den Trainingsdetails; gespeichert wird dafür nichts zusätzlich.
+
+- **Plan geschafft** zählt pro Woche höchstens so viele Workouts aus dem Wochenplan, wie geplant waren, und beginnt mit der Woche deines ersten Eintrags.
+- **Muskelgruppen** zählen Sätze: Eine Übung gibt ihre Sätze an ihre Hauptmuskeln und, getrennt, an die unterstützenden Muskeln. Mobility-Übungen zählen nicht mit. Die Muskelkarte färbt jede Gruppe danach, wie lange sie zuletzt Hauptmuskel war.
+- **Fortschritt je Übung** nutzt nur Einträge mit Details. Pro Training zeigt er die schwerste verwendete Glocke und die Summe aus Sätzen × Wiederholungen (bei Halteübungen Sekunden, beim Tragen Meter).
+- Die Diagramme sind SVG, in der Breite des Bildschirms gezeichnet. Jeder Balken und Punkt zeigt beim Antippen seinen Wert, und jedes Diagramm hat eine Tabellenansicht.
