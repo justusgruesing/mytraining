@@ -4,7 +4,7 @@ Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Sechs Reiter:
 
 - **Plan:** Trainingsplan mit drei Workouts pro Woche, einer Mobility- und einer Sprungkraft-Einheit, direkt in der App bearbeitbar
 - **Kalender:** Trainingstage eintragen, auch mehrere Workouts an einem Tag; jedes Workout hat eine eigene Farbe. Zu jedem Eintrag gehören die Übungen des Workouts mit deinen Werten für Sätze, Wiederholungen und Gewicht. Du hakst ab, was du gemacht hast, änderst Werte, tauschst Übungen oder nimmst weitere dazu
-- **Statistik:** Trainingshäufigkeit pro Woche oder Monat, Planerfüllung, Sätze pro Muskelgruppe und wann jede zuletzt trainiert wurde, Fortschritt je Übung (Gewicht und Wiederholungen); Zeitraum 4 Wochen, 3 Monate, 12 Monate oder alles
+- **Statistik:** Trainingshäufigkeit pro Woche oder Monat, Planerfüllung, Sätze pro Muskelgruppe und wann jede zuletzt trainiert wurde, Fortschritt je Übung (Gewicht und Wiederholungen als Linie); Zeitraum oben 4 Wochen, 3 Monate, 12 Monate oder gesamt, beim Fortschritt getrennt davon 1 Monat, 3 Monate, 12 Monate oder gesamt
 - **Übungen:** 36 Kraft- und 9 Mobility-Übungen mit animierten Figuren und Muskelkarten, das eigene Gewicht und die eigenen Sätze × Wiederholungen pro Übung einstellbar; alle als drehbare 3D-Figuren (waagerecht ziehen oder Blickwinkel antippen)
 - **Sprung:** 9 Sprungübungen für Schnell- und Sprungkraft, mit Hinweisen zu Umfang, Pausen und Steigerung
 - **Infos:** eigene Glocken einstellen („Meine Glocken“), Steigerung und Tipps
@@ -132,6 +132,6 @@ Nicht im Repository, sondern im Browser-Speicher (`localStorage`) deines Geräts
 Alle Zahlen entstehen beim Öffnen des Reiters aus dem Kalender und den Trainingsdetails; gespeichert wird dafür nichts zusätzlich.
 
 - **Plan geschafft** zählt pro Woche höchstens so viele Workouts aus dem Wochenplan, wie geplant waren, und beginnt mit der Woche deines ersten Eintrags.
-- **Muskelgruppen** zählen Sätze: Eine Übung gibt ihre Sätze an ihre Hauptmuskeln und, getrennt, an die unterstützenden Muskeln. Mobility-Übungen zählen nicht mit. Die Muskelkarte färbt jede Gruppe danach, wie lange sie zuletzt Hauptmuskel war.
-- **Fortschritt je Übung** nutzt nur Einträge mit Details. Pro Training zeigt er die schwerste verwendete Glocke und die Summe aus Sätzen × Wiederholungen (bei Halteübungen Sekunden, beim Tragen Meter).
+- **Muskelgruppen** zählen Sätze: Eine Übung gibt ihre Sätze an ihre Hauptmuskeln und, getrennt, an die unterstützenden Muskeln; neben dem Balken stehen beide Zahlen. Mobility-Übungen zählen nicht mit. Die Muskelkarte färbt jede Gruppe danach, wie lange sie zuletzt Hauptmuskel war.
+- **Fortschritt je Übung** nutzt nur Einträge mit Details. Pro Training zeigt er die schwerste verwendete Glocke und die Summe aus Sätzen × Wiederholungen (bei Halteübungen Sekunden, beim Tragen Meter). Gezeichnet wird eine Linie über blassen Säulen (`timeChart`) auf einer echten Zeitachse: Pausen erscheinen als Lücke. Der Zeitraum (`stPRange`) ist unabhängig vom Zeitraum oben auf der Seite.
 - Die Diagramme sind SVG, in der Breite des Bildschirms gezeichnet. Jeder Balken und Punkt zeigt beim Antippen seinen Wert, und jedes Diagramm hat eine Tabellenansicht.

@@ -109,7 +109,28 @@ async def main():
         opts = await pg.evaluate("[...document.querySelectorAll('select[data-act=st-ex] option')].map(o => o.value)")
         check('Fortschritt nur aus Einträgen mit Details', 'deadlift' in opts and 'curl' in opts, opts[:6])
         await pg.select_option('select[data-act=st-ex]', 'deadlift'); await pg.wait_for_timeout(150)
-        check('Gewichtsverlauf beim Kreuzheben', await pg.locator('#stProg .ln').count() == 1)
+        check('Linie für Gewicht und Wiederholungen', await pg.locator('#stProg .ln').count() == 2)
+        check('Blasse Säulen hinter der Linie', await pg.locator('#stProg .bg path').count() == 2)
+        check('Hinweis bei nur einem Training', 'zweiten Training' in await pg.inner_text('#stProg'))
+        # both numbers per muscle group match the table below the list
+        nums = await pg.evaluate("[...document.querySelectorAll('.mrow')].map(r => [r.querySelector('.mname').textContent, r.querySelector('.mnum.m b').textContent, r.querySelector('.mnum.s b').textContent])")
+        tab = await pg.evaluate("[...document.querySelectorAll('#stMus tbody tr')].map(r => [r.cells[0].textContent, r.cells[1].textContent, r.cells[3].textContent])")
+        check('Beide Zahlen je Muskelgruppe', nums == tab and any(n[1] != '0' and n[2] != '0' for n in nums), nums[0])
+
+        # the progress section has its own period and keeps the chosen exercise
+        old = [(today - datetime.timedelta(days=n)).isoformat() for n in (10, 60, 200, 500)]
+        await pg.evaluate("(ds) => { const l = JSON.parse(localStorage.getItem('mytraining-log-v1')), s = JSON.parse(localStorage.getItem('mytraining-sessions-v1')); ds.forEach((d, i) => { l[d] = '+'; s[d] = {'+': {warm: null, items: [{id: 'pullover', s: 3, r: 8 - i, kg: [i < 2 ? 16 : 8], done: true, add: true}].concat(i === 3 ? [{id: 'halo', s: 2, r: 5, kg: [8], done: true, add: true}] : [])}}; }); localStorage.setItem('mytraining-log-v1', JSON.stringify(l)); localStorage.setItem('mytraining-sessions-v1', JSON.stringify(s)); }", old)
+        await pg.reload(); await pg.wait_for_timeout(300)
+        await pg.select_option('select[data-act=st-ex]', 'pullover')
+        got = {}
+        for r in ['1m', '3m', '12m', 'all']:
+            await pg.click(f'[data-act=st-prange][data-r="{r}"]'); await pg.wait_for_timeout(60)
+            got[r] = await pg.locator('#stProg .st-chart').first.locator('.hp').count()
+        check('Zeitraum im Fortschritt: 1 / 2 / 3 / 4 Trainings', list(got.values()) == [1, 2, 3, 4], got)
+        await pg.select_option('select[data-act=st-ex]', 'halo')
+        await pg.click('[data-act=st-prange][data-r="1m"]'); await pg.wait_for_timeout(60)
+        check('Übung bleibt gewählt, auch ohne Eintrag im Zeitraum', await pg.input_value('select[data-act=st-ex]') == 'halo' and 'nicht eingetragen' in await pg.inner_text('#stProg'))
+        check('Oberer Zeitraum unabhängig vom Fortschritt', await pg.get_attribute('[data-act=st-range][data-r="4w"]', 'aria-pressed') == 'true')
         await pg.click('[data-act=st-range][data-r="12m"]'); await pg.wait_for_timeout(150)
         check('Zeitraum 12 Monate in Monaten', await pg.locator('#stFreq .hit').count() == 12)
         await pg.hover('#stFreq .hit >> nth=-1'); await pg.wait_for_timeout(100)
