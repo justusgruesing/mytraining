@@ -266,11 +266,14 @@ A3.row = {theta:30, frames:[
    bells:[{h:'R', w:24, d:[0, 1, 0]}], hold:.45, dur:.8, label:'Ellbogen Richtung Hüfte ziehen'}
 ]};
 
-A3.gorillarow = {theta:50, note:'Dreh auf „Vorn“: Dann siehst du den breiten Stand und die beiden Glocken, die nebeneinander zwischen den Füßen stehen.', frames:[
-  {hip:[108, 126, 0], t:65, h:62, lR:foot(1, 122, 27, 22), lL:foot(-1, 122, 27, 22), aR:{ik:[138, 158.5, 12], k:[-1, 0, .3]}, aL:{ik:[139, 161, -12], k:[-1, 0, -.3]},
-   bells:[{h:'R', w:24, d:[0, 1, 0]}, {h:'L', w:16, d:[0, 1, 0]}], hold:.3, dur:.6, label:'Vorgebeugt, beide Hände an den Glocken am Boden'},
-  {hip:[108, 126, 0], t:65, h:62, lR:foot(1, 122, 27, 22), lL:foot(-1, 122, 27, 22), aR:{a:[275, 180], b:[2, -4]}, aL:{ik:[139, 161, -12], k:[-1, 0, -.3]},
-   bells:[{h:'R', w:24, d:[0, 1, 0]}, {h:'L', w:16, d:[0, 1, 0]}], hold:.45, dur:.7, label:'Ellbogen eng zur Hüfte ziehen, die andere Hand drückt ihre Glocke in den Boden'}
+// gorilla row: very wide stance, knees out over the toes, torso low; the bells stand side by side under the shoulders,
+// in front of the knees, so they rise straight up past the legs before the elbow pulls back beside the ribs
+const GR = {hip:[108, 126, 0], t:62, h:58, lR:foot(1, 122, 34, 24), lL:foot(-1, 122, 34, 24), aL:{ik:[157, 161, -11], k:[-1, 0, -.3]},
+  bells:[{h:'R', w:24, d:[0, 1, 0]}, {h:'L', w:16, d:[0, 1, 0]}]};
+A3.gorillarow = {theta:50, pingpong:true, note:'Dreh auf „Vorn“: Dann siehst du den breiten Stand und die beiden Glocken, die nebeneinander unter den Schultern stehen und an den Knien vorbei nach oben gezogen werden.', frames:[
+  {...GR, aR:{ik:[156, 158.5, 11], k:[-1, 0, .3]}, hold:.3, dur:.35, label:'Vorgebeugt, beide Hände an den Glocken am Boden'},
+  {...GR, aR:{ik:[157, 124, 14], k:[-1, .2, .4]}, hold:0, dur:.35, label:'Die Glocke dicht am Körper senkrecht anheben'},
+  {...GR, aR:{ik:[148, 105, 32], k:[-1, .5, .6]}, hold:.45, dur:.5, label:'Ellbogen eng zur Hüfte ziehen, die andere Hand drückt ihre Glocke in den Boden'}
 ]};
 
 A3.pullapart = {theta:55, pingpong:true, band:[['haR', 'haL']], frames:[
@@ -292,14 +295,14 @@ A3.facepull = {theta:25, band:[[DOOR_ANCHOR, 'haR'], [DOOR_ANCHOR, 'haL']],
 ]};
 
 const PRONE3 = {hip:[98, 172, 0], lR:{a:[270, 270], b:[0, 0], ft:185, fs:.5}, lL:{a:[270, 270], b:[0, 0], ft:185, fs:.5}};
-A3.pronepulldown = {theta:30, mat:{x0:8, x1:226, w:32}, pingpong:true, band:[['haR', 'haL']],
-  note:'Das Band spannst du quer zwischen den Händen. Dreh auf „Vorn“: Dann siehst du, wie die Ellbogen nach außen und hinten gehen und das Band gespannt bleibt.', frames:[
-  {...PRONE3, t:84, h:94, aR:{a:[82, 82], b:[0, 0]}, aL:{a:[82, 82], b:[0, 0]}, bells:[], hold:.3, dur:.6,
+A3.pronepulldown = {theta:30, mat:{x0:8, x1:226, w:44}, pingpong:true, band:[['haR', 'haL']],
+  note:'Das Band spannst du quer zwischen den Händen und ziehst es Richtung Brust: Es läuft unter dem Kinn durch, der Kopf ist leicht angehoben. Dreh auf „Vorn“, um zu sehen, wie die Ellbogen nach außen und hinten gehen.', frames:[
+  {...PRONE3, t:84, h:92, aR:{ik:[204, 160, 22], k:[0, -.3, 1]}, aL:{ik:[204, 160, -22], k:[0, -.3, -1]}, bells:[], hold:.3, dur:.6,
    label:'Arme lang nach vorn, Band auf Spannung, Brust leicht vom Boden'},
-  {...PRONE3, t:79, h:89, aR:{a:[82, 84], b:[70, 4]}, aL:{a:[82, 84], b:[70, 4]}, bells:[], hold:0, dur:.6,
+  {...PRONE3, t:79, h:80, aR:{ik:[184, 171, 42], k:[-.3, -.3, 1]}, aL:{ik:[184, 171, -42], k:[-.3, -.3, -1]}, bells:[], hold:0, dur:.6,
    label:'Ellbogen nach außen und hinten führen, das Band bleibt gespannt'},
-  {...PRONE3, t:74, h:84, aR:{a:[275, 82], b:[42, 34]}, aL:{a:[275, 82], b:[42, 34]}, bells:[], hold:.8, dur:.8,
-   label:'Ellbogen zu den Rippen ziehen, Schulterblätter zusammen, 2 s halten'}
+  {...PRONE3, t:74, h:72, aR:{ik:[160, 175, 34], k:[-.6, -.3, 1]}, aL:{ik:[160, 175, -34], k:[-.6, -.3, -1]}, bells:[], hold:.8, dur:.8,
+   label:'Band Richtung Brust ziehen, Ellbogen zu den Rippen, Schulterblätter zusammen, 2 s halten'}
 ]};
 
 const TOP_ANCHOR = [126, -36, 0];
@@ -368,8 +371,8 @@ A3.situp = {theta:30, mat:true, frames:[
 ]};
 
 const TWIST_SEAT = {hip:[110, 173, 0], t:-40, lR:{ik:[170, GM - 2, 12], k:[0, -1, .2], ft:70}, lL:{ik:[170, GM - 2, -12], k:[0, -1, -.2], ft:70}};
-A3.russiantwist = {theta:60, mat:true, pingpong:true,
-  note:'Dreh auf „Vorn“: Dann siehst du, wie Oberkörper und Glocke zur Seite drehen, während die Knie ruhig bleiben.', frames:[
+A3.russiantwist = {theta:50, pitch:30, mat:{x0:40, x1:215, w:50}, pingpong:true,
+  note:'Diese Figur ist leicht von oben gezeigt. Dreh sie, um zu sehen, wie Oberkörper und Glocke zur Seite drehen, während die Knie ruhig bleiben.', frames:[
   {...TWIST_SEAT, tw:55, lean:6, h:-30, hy:35, aR:{ik:[112, 159, 28], k:[-.3, .5, 1]}, aL:{ik:[112, 159, 19], k:[.3, .5, -1]},
    bells:[{h:'B', w:8, d:[0, 1, 0]}], hold:.25, dur:.7, label:'Zur einen Seite drehen, die Glocke fast am Boden'},
   {...TWIST_SEAT, h:-30, ...hands(V.add(V.add(V.add([110, 173, 0], torsoDir(-40, 0), 42), [Math.cos(-40*D2R), Math.sin(-40*D2R), 0], 24), [0, 0, 0], 0), 4.5, [0, 1, .5]),
@@ -387,14 +390,16 @@ A3.deadbug = {theta:30, mat:true, frames:[
   {...DB3, aR:{a:[274, 274], b:[0, 0]}, lL:{a:[84, 84], b:[0, 0], ft:30}, hold:.35, dur:.9, label:'Andere Seite'}
 ]};
 
-// side plank on the left forearm: the body is turned on its left side, the chest faces you in the side view
+// side plank on the left forearm: the body is turned on its left side, the chest faces you in the side view.
+// The hip heights are chosen so the left shoulder stays at (175, 148.5) right above the elbow, which rests on the mat;
+// the forearm lies on the mat pointing forward, the feet are stacked.
 const SIDE = (hip, t) => ({hip, t, roll:-90, proll:-90, h:t, hl:0,
-  aL:{ik:tor(hip, t, 0, 48, 29), k:[0, 1, 0]}, aR:{a:[0, 0], b:[0, 0]},
+  aL:{ik:[175, 180, 27], k:[0, 1, -.6]}, aR:{a:[0, 0], b:[0, 0]},
   lL:{ik:[40, 178, 0], k:[0, 0, 1], ft:90, fy:-90}, lR:{ik:[36, 168, 0], k:[0, 0, 1], ft:90, fy:90}, bells:[]});
 A3.sideplank = {theta:20, mat:{x0:20, x1:215, w:34},
-  note:'Dreh die Figur: Von hinten siehst du, dass Schulter, Hüfte und Füße in einer Linie liegen, wenn die Hüfte oben ist.', frames:[
-  Object.assign(SIDE([126, 163, 0], 64), {hold:.35, dur:.8, label:'Unterarm unter der Schulter, Hüfte unten'}),
-  Object.assign(SIDE([123, 149, 0], 72), {hold:.45, dur:.8, label:'Hüfte hoch, bis der Körper eine Linie bildet'})
+  note:'Dreh die Figur: Von hinten siehst du, dass Schulter, Hüfte und Füße in einer Linie liegen, wenn die Hüfte oben ist. Der Ellbogen bleibt die ganze Zeit unter der Schulter.', frames:[
+  Object.assign(SIDE([119.2, 159.9, 0], 60), {hold:.35, dur:.8, label:'Unterarm unter der Schulter, Hüfte unten'}),
+  Object.assign(SIDE([118.2, 152, 0], 68), {hold:.45, dur:.8, label:'Hüfte hoch, bis der Körper eine Linie bildet'})
 ]};
 
 // on all fours: knees under the hip, hands under the shoulders
@@ -474,15 +479,15 @@ A3.ankle = {theta:25, mat:{x0:40, x1:210, w:32}, pingpong:true, frames:[
    aR:{ik:[172, 140, 19], k:[-.2, 1, .5]}, aL:{ik:[171, 141, 6], k:[-.2, 1, -.5]}, hold:.6, dur:1, label:'Knie weit über die Zehen schieben, die Ferse bleibt unten'}
 ]};
 
-// deep goblet squat, the hips shift from side to side
+// deep goblet squat, the hips shift from side to side; the upper body turns a little with the shift and the hands stay at the chest
+const gobletT = (hip, t, tw = 0, lean = 0, bend = 0) => { const f = frameAt(hip, t, 0, lean, 0, tw, bend), c = V.add(V.add(f.sc, f.Fw, 15), f.dT, -15);
+  return {aR:{ik:V.add(c, f.Ls, 4), k:V.add([0, 1, 0], f.Ls, .45)}, aL:{ik:V.add(c, f.Ls, -4), k:V.add([0, 1, 0], f.Ls, -.45)}}; };
+const PRY3 = (hip, t, tw, lean, h, hy) => Object.assign({hip, t, tw, lean, bend:8, h, hy, ...stand(121, 21, 24), bells:[{h:'B', w:16, d:[0, 1, 0]}]}, gobletT(hip, t, tw, lean, 8));
 A3.pry = {theta:70, pingpong:true,
-  note:'Dreh auf „Vorn“: Dann siehst du, wie die Hüfte zur Seite wandert und die Ellbogen die Knie nach außen drücken.', frames:[
-  Object.assign({hip:[100, 150, 10], t:24, lean:6, bend:6, h:12, ...stand(121, 20, 20), bells:[{h:'B', w:16, d:[0, 1, 0]}], hold:.4, dur:1.1,
-    label:'Hüfte zur einen Seite schieben, der Ellbogen drückt das Knie nach außen'}, GOB([100, 150, 10], 28)),
-  Object.assign({hip:[100, 150, 0], t:24, bend:6, h:12, ...stand(121, 20, 20), bells:[{h:'B', w:16, d:[0, 1, 0]}], hold:.3, dur:1.1,
-    label:'Tief in der Goblet-Hocke, die Ellbogen innen an den Knien'}, GOB([100, 150, 0], 28)),
-  Object.assign({hip:[100, 150, -10], t:24, lean:-6, bend:6, h:12, ...stand(121, 20, 20), bells:[{h:'B', w:16, d:[0, 1, 0]}], hold:.4, dur:1.1,
-    label:'Zur anderen Seite schieben'}, GOB([100, 150, -10], 28))
+  note:'Dreh auf „Vorn“: Dann siehst du, wie die Hüfte zur Seite wandert, der Oberkörper leicht mitdreht und die Ellbogen die Knie nach außen drücken.', frames:[
+  Object.assign(PRY3([99, 153, 14], 26, -12, 8, 14, -12), {hold:.25, dur:1, label:'Hüfte zur einen Seite schieben, der Ellbogen drückt das Knie nach außen'}),
+  Object.assign(PRY3([101, 147, 0], 22, 0, 0, 10, 0), {hold:.15, dur:1, label:'Tief in der Goblet-Hocke, die Ellbogen innen an den Knien, die Brust oben'}),
+  Object.assign(PRY3([99, 153, -14], 26, 12, -8, 14, 12), {hold:.25, dur:1, label:'Zur anderen Seite schieben'})
 ]};
 
 // shoulder pass-through with a wide grip; the arms swing over the head to behind the hips

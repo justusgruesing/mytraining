@@ -239,7 +239,9 @@ class Fig3 {
     for (const s of ['R', 'L']){ seg('th'+s); seg('sh'+s, true); seg('ua'+s); seg('fa'+s, true); }
     const tg = el('g', {});
     this.torsoO = el('path', {class:'p3-ol p3-olt'}, tg);
+    this.torsoHO = el('path', {class:'p3-ol p3-olt'}, tg);
     this.torso = el('path', {class:'nearf'}, tg);
+    this.torsoH = el('path', {class:'nearf'}, tg);
     this.neck = el('line', {class:'ln near', 'stroke-width':8.5}, tg);
     this.it.torso = {grp:tg, z:0}; this.items.push(this.it.torso);
     const hg = el('g', {});
@@ -301,9 +303,13 @@ class Fig3 {
     const B = J.B, sp = J.spine.map(pr);
     const W = [[12.5, 9.5, B.Lp, B.Fp], [11, 8.5, V.norm(V.lerp(B.Lp, B.Ls, .5)), V.norm(V.lerp(B.Fp, B.Fw, .5))], [16, 10.5, B.Ls, B.Fw], [18.5, 9.5, B.Ls, B.Fw]];
     const left = [], right = [];
+    // spine direction on screen; when you look along the spine it shrinks to nothing, so fall back to the whole spine or to upright
+    const whole = [sp[3][0] - sp[0][0], sp[3][1] - sp[0][1]], wl = Math.hypot(whole[0], whole[1]);
     sp.forEach((q, i) => {
       const a = sp[Math.max(0, i - 1)], b = sp[Math.min(3, i + 1)];
-      let u = [b[0] - a[0], b[1] - a[1]]; const ul = Math.hypot(u[0], u[1]) || 1; u = [u[0]/ul, u[1]/ul];
+      let u = [b[0] - a[0], b[1] - a[1]]; let ul = Math.hypot(u[0], u[1]);
+      if (ul < 3){ u = wl > 3 ? whole : [0, -1]; ul = Math.hypot(u[0], u[1]); }
+      u = [u[0]/ul, u[1]/ul];
       const p = [-u[1], u[0]], [w, d, L, F] = W[i];
       const hw = Math.max(5, Math.hypot(w*dot2(pv(L), p), d*dot2(pv(F), p)));
       left.push(a2(q, p, hw)); right.push(a2(q, p, -hw));
@@ -313,6 +319,15 @@ class Fig3 {
     const outline = [bot, ...left, top, ...right.slice().reverse()];
     const d = smooth(outline);
     this.torso.setAttribute('d', d); this.torsoO.setAttribute('d', d);
+    // plus the hull of each pair of neighbouring cross-sections: from any angle, also end-on, the trunk keeps its round shape
+    const rings = J.spine.map((c3, i) => { const [w, dd, L, F] = W[i];
+      return Array.from({length:18}, (_, k) => { const ph = k/18*2*Math.PI; return pr(V.add(V.add(c3, L, w*Math.cos(ph)), F, dd*Math.sin(ph))); }); });
+    const hull = pts => { const P = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), cr = (o, a, b) => (a[0] - o[0])*(b[1] - o[1]) - (a[1] - o[1])*(b[0] - o[0]);
+      const lo = [], up = []; for (const q of P){ while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+      for (const q of P.reverse()){ while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+      return lo.slice(0, -1).concat(up.slice(0, -1)); };
+    const hd3 = [0, 1, 2].map(i => 'M' + hull(rings[i].concat(rings[i + 1])).map(f2).join('L') + 'Z').join('');
+    this.torsoH.setAttribute('d', hd3); this.torsoHO.setAttribute('d', hd3);
     const hd = pr(J.head), sc = sp[3];
     this.neck.setAttribute('x1', sc[0].toFixed(2)); this.neck.setAttribute('y1', sc[1].toFixed(2));
     this.neck.setAttribute('x2', hd[0].toFixed(2)); this.neck.setAttribute('y2', hd[1].toFixed(2));
