@@ -1,0 +1,123 @@
+"""Checks the guided Pilates workout: the sound files against the table in index.html, the timetable of every exercise and length, the big
+figure on its way between all positions, choosing, starting, pausing, skipping, ending, the calendar entry, offline use and the layout.
+
+  python3 -m http.server 8765 --bind 127.0.0.1 &
+  python3 tools/test_guide.py              needs ffprobe (part of ffmpeg) for the length of the sound files
+"""
+import datetime, hashlib, itertools, json, subprocess, sys
+from common import ROOT, URL, launch_args, out
+from playwright.sync_api import sync_playwright
+
+errors = []; done = []
+def ok(name, cond, info=''):
+    done.append(name); print(('ok   ' if cond else 'FAIL ') + name, str(info)[:700] if not cond else '')
+    if not cond: errors.append(name)
+today = str(datetime.date.today())
+
+# the figure goes from one exercise to the next in steps of 1/60 s; its picture must not jump, nothing may sink into the mat
+WAY = """pairs => { const {Stage3, A3} = __P3D, host = document.createElement('div'); host.style.cssText = 'position:absolute;left:0;top:0;width:240px;height:170px'; document.body.append(host); const bad = [], V = JSON.parse(JSON.stringify(__GD.voice));
+ const R = Math.PI/180, seen = (st, p) => { const c = Math.cos(st.theta*R), s = Math.sin(st.theta*R), a = Math.cos(st.pitch*R), b = Math.sin(st.pitch*R); return [120 + (p[0] - 120)*c - p[2]*s, 188 - 70*b + (p[1] - 188)*a + ((p[0] - 120)*s + p[2]*c)*b - st.y0]; };
+ const marks = st => { const J = st.J, f = k => seen(st, J[k]); return [[f('head')], [f('hip')], [f('knR'), f('knL')], [f('anR'), f('anL')], [f('haR'), f('haL')], [f('elR'), f('elL')]]; };
+ const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), far = (A, B) => Math.max(...A.map((a, i) => { const b = B[i]; return a.length === 1 ? d(a[0], b[0]) : Math.min(Math.max(d(a[0], b[0]), d(a[1], b[1])), Math.max(d(a[0], b[1]), d(a[1], b[0]))); }));
+ const deep = J => Math.max(J.head[1] + 11, ...J.spine.map((p, i) => p[1] + [9.5, 8.5, 9.5, 9][i]), ...['R', 'L'].flatMap(s => [J['kn' + s][1] + 5.9, J['an' + s][1] + 3.9, J['to' + s][1] + 2.6, J['ha' + s][1] + 3.2])) - 182.5;
+ let n = 0, most = 0, longest = 0; const names = {};
+ for (const [a, fa, b, fb] of pairs){ const st = new Stage3(host); st.go(a, V[a] ? V[a].pos : a, fa, [1], {jump:true}); for (let i = 0; i < 25; i++) st.tick(1/60); let last = marks(st); st.go(b, V[b] ? V[b].pos : b, fb, [1], {wait:.1}); const T0 = deep(st.J); let t = 0, mx = 0, low = -9, nan = false;
+   while (st.moving && t < 20){ st.tick(1/60); t += 1/60; const m = marks(st); mx = Math.max(mx, far(m, last)); last = m; low = Math.max(low, deep(st.J)); if (/NaN/.test(st.shown.svg.innerHTML.slice(0, 9000))) nan = true; }
+   const T1 = deep(st.J); n++; most = Math.max(most, mx); longest = Math.max(longest, t); if (mx > 8 || low > Math.max(1.6, T0 + .4, T1 + .4) || nan || t > 12) bad.push(`${a}${fa ? '*' : ''} > ${b}${fb ? '*' : ''}: ${mx.toFixed(1)} px, ${low.toFixed(1)} tief, ${t.toFixed(1)} s${nan ? ', NaN' : ''}`); st.keep([]); host.innerHTML = ''; }
+ host.remove(); return {n, most, longest, bad}; }"""
+PLAN = "([ids, len]) => { const c = __GD.course(ids, len); return {total:c.total, ids:c.ids, segs:c.segs.map(s => ({k:s.k, id:s.id, side:s.side, dur:s.dur, cues:s.cues.map(q => [q.on, q.d, q.f, q.t]), fig:s.fig.map(f => [f.on, f.id, f.pos, f.flip])}))}; }"
+
+with sync_playwright() as p:
+    b = p.chromium.launch(**{**launch_args(), 'args':['--no-sandbox', '--autoplay-policy=user-gesture-required']}); er = []
+    def page(w=390, h=844, data=None, **kw):
+        c = b.new_context(viewport={'width':w, 'height':h}, has_touch=True, **kw); q = c.new_page(); q.on('pageerror', lambda e: er.append(str(e))); q.goto(URL)
+        q.evaluate('d => { localStorage.clear(); for (const k in d) localStorage.setItem(k, typeof d[k] === "string" ? d[k] : JSON.stringify(d[k])); }', data or {}); q.reload(); q.wait_for_function('!!window.__GD'); return q
+    ls = lambda q, k: q.evaluate('k => JSON.parse(localStorage.getItem(k) || "null")', k)
+    def pick(q, preset): q.click('.tabbar a[data-tab=pilates]'); q.click('#guideCard [data-act=gd-open]'); q.click(f'#guideSel .g-quick [data-k={preset}]')
+    def begin(q): q.click('#guideSel [data-act=gd-go]'); q.wait_for_function('__GD.run && !__GD.run.load', timeout=15000)
+    # lets the time run fast until a condition holds
+    def until(q, cond, step=.05): return q.evaluate("([c, d]) => { const f = new Function('R', 's', 'return ' + c); let g = 0; while (__GD.run && !f(__GD.run, __GD.run.C.segs[__GD.run.i]) && g++ < 400000) __GD.tick(d); return !!__GD.run; }", [cond, step])
+    now = lambda q: q.evaluate("(() => { const R = __GD.run; if (!R) return null; const s = R.C.segs[R.i]; return {i:R.i, k:s.k, id:s.id, t:R.t, on:R.on, done:[...R.done], how:R.how}; })()")
+
+    # 1) sound files and table
+    q = page(); V = q.evaluate('__GD.voice'); files = {f.stem:f for f in (ROOT / 'stimme').glob('*.mp3')}; ok('a sound file for every exercise and one for the rest', set(files) == set(V) and len(files) == 32, set(files) ^ set(V))
+    ok('files are the ones the table was made for', all(hashlib.sha1(files[k].read_bytes()).hexdigest()[:8] == V[k]['v'] for k in V if k in files)); wrong = []
+    for k, v in V.items():
+        clips = list(v['c'].values()) if k == 'allgemein' else [v['at'], *v['h'], *([v['side']] if 'side' in v else [])]; L = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', files[k]], capture_output=True, text=True).stdout)
+        clips.sort(); 
+        if clips[-1][0] + clips[-1][1] > L or any(a[0] + a[1] > c[0] - .3 for a, c in itertools.pairwise(clips)): wrong.append(k)
+    ok('times lie inside the files and do not overlap', not wrong, wrong); ok('all files together stay small', sum(f.stat().st_size for f in files.values()) < 12e6, sum(f.stat().st_size for f in files.values()))
+    ids = q.evaluate('__GD.ORDER'); ok('every Pilates exercise is part of the order', set(ids) == set(q.evaluate("[...document.querySelectorAll('#pillist .ex')].map(e => e.id.slice(3))")) and len(ids) == 31)
+
+    # 2) the timetable, for each length: all exercises, and each one alone
+    for len_, one, side in (('kurz', 30, 20), ('mittel', 45, 30), ('lang', 60, 40)):
+        bad = []; few = []; counts = []
+        for sel in [ids] + [[i] for i in ids] + [ids[a::3] for a in range(3)]:
+            c = q.evaluate(PLAN, [sel, len_]); S = c['segs']
+            if abs(c['total'] - sum(s['dur'] for s in S)) > .01 or S[0]['k'] != 'in' or S[-1]['k'] != 'out': bad.append(('total', sel[:2]))
+            for s in S:
+                C = s['cues']
+                if any(a[0] + a[1] > n[0] - .25 for a, n in itertools.pairwise(C)) or (C and C[-1][0] + C[-1][1] > s['dur'] - .5): bad.append((s['k'], s.get('id'), 'overlap'))
+                if s['k'] == 'work':
+                    if s['dur'] != (side if s['side'] else one): bad.append((s['id'], s['dur']))
+                    own = [x for x in C if x[2] == s['id']]; counts.append(len(own))
+                    if len(own) < 2: few.append((s['id'], len(own)))
+                    if len_ != 'kurz' and not s['side'] and C[-1][3] != 'Noch zehn Sekunden.': bad.append((s['id'], 'ten'))
+                if s['k'] == 'prep' and (s['dur'] < 12 or s['dur'] > 45): bad.append((s['id'], 'prep', s['dur']))
+        ok(f'{len_}: nothing overlaps, every phase is long enough', not bad, bad[:8]); ok(f'{len_}: at least two hints in every round', not few, few); print('     hints per round', min(counts), 'to', max(counts))
+    c = q.evaluate(PLAN, [ids, 'mittel']); txt = [' '.join(x[3] for x in s['cues']) for s in c['segs']]; preps = [i for i, s in enumerate(c['segs']) if s['k'] == 'prep']
+    pos = [V[c['segs'][i]['id']]['pos'] for i in preps]; ok('few changes of position', sum(a != d for a, d in itertools.pairwise(pos)) == 5, pos)
+    moved = [any(w in txt[i] for w in ('Rücken', 'Sitz', 'Setz', 'Bauch', 'Vierfüßler', 'Seite', 'Kniestand')) for j, i in enumerate(preps) if j and pos[j] != pos[j - 1]]; ok('every change of position is announced', all(moved) and len(moved) == 5, txt)
+    ok('equipment is put away before something else is needed', sum('zur Seite.' in t and 'Leg d' in t or 'Manschette ab' in t for t in txt) >= 6, [t for t in txt if 'zur Seite' in t]); ok('the last one is announced', 'letzte Übung' in txt[preps[-1]])
+    ok('both sides are trained', all(sum(s['k'] == 'work' and s['id'] == i for s in c['segs']) == (2 if 'side' in V[i] else 1) for i in ids))
+    side = [(s['id'], s['fig'][-1][3]) for s in c['segs'] if s['k'] == 'work' and V[s['id']]['pos'] == 'side']; ok('no needless turning over between two side exercises', all(a[1] == d[1] for a, d in itertools.pairwise(side) if a[0] != d[0]), side)
+
+    # 3) the figure on its way
+    two = {i:'side' in V[i] for i in ids}; pairs = [[a, two[a], d, False if V[d]['pos'] != 'side' or V[a]['pos'] != 'side' else True] for a, d in itertools.pairwise(ids)] + [[i, False, i, True] for i in ids if two[i]]
+    rest = 'STLPQK'; pairs += [[a, False, d, False] for a in rest for d in rest if a != d] + [[a, False, d, False] for k, a in enumerate(ids) for d in ids[(k * 7) % 5::5] if a != d] + [['pibandclam', True, d, False] for d in rest]
+    r = q.evaluate(WAY, pairs); ok(f'{r["n"]} ways between positions without a jump and without sinking in', not r['bad'], r['bad']); print('     largest step per picture', round(r['most'], 1), 'px of 240, longest way', round(r['longest'], 1), 's')
+
+    # 4) choosing
+    q = page(); pick(q, 'kurz'); n = q.locator('#guideSel .g-ex input:checked').count(); s1 = q.inner_text('#gSum'); ok('short choice', n == 6 and '6 Übungen' in s1, s1); q.click('#guideSel .g-seg label:nth-child(3)'); s2 = q.inner_text('#gSum'); ok('more time per exercise, longer workout', int(s2.split('etwa ')[1].split()[0]) > int(s1.split('etwa ')[1].split()[0]), (s1, s2)); q.click('#guideSel .g-seg label:nth-child(2)')
+    q.click('#guideSel .g-quick [data-k=none]'); ok('nothing chosen: no start', q.locator('[data-act=gd-go]').is_disabled()); q.click('#guideSel .g-ex:has([data-id=piballtap])'); ok('names what is needed', 'Redondo-Ball' in q.inner_text('#gNeed'), q.inner_text('#gNeed')); q.click('.g-close'); ok('closes', not q.evaluate("document.querySelector('#guideSel').open"))
+    q2 = page(data={'mytraining-aids-v1':{'off':['piring', 'picuff'], 'pil':'all'}}); pick(q2, 'all'); ok('equipment you do not have is left out', q2.locator('#guideSel .g-ex').count() == 31 - 5 and 'fehlen hier' in q2.inner_text('#guideSel'), q2.locator('#guideSel .g-ex').count())
+
+    # 5) running, with the real sound files
+    q = page(); pick(q, 'plan'); q.click('#guideSel .g-seg label:nth-child(1)'); begin(q); q.wait_for_timeout(1700); ok('full screen, the voice comes from the files', q.evaluate("document.querySelector('#guide').open") and now(q)['how'] == 'datei' and q.evaluate('__GD.Snd.ctx.state') == 'running', now(q))
+    a = q.evaluate('__GD.Snd.ctx.currentTime'); q.click('.gd-play'); q.wait_for_timeout(300); t = now(q); q.wait_for_timeout(500); ok('pause stops time and sound', now(q)['t'] == t['t'] and not t['on'] and q.evaluate('__GD.Snd.ctx.state') == 'suspended' and 'Pause' in q.inner_text('.gd-kick'), (t, now(q))); q.click('.gd-play'); q.wait_for_timeout(400); ok('goes on', now(q)['t'] > t['t'] and q.evaluate('__GD.Snd.ctx.state') == 'running')
+    until(q, "s.k === 'work' && R.t > 3"); q.wait_for_timeout(700); t = now(q); ok('exercise runs with its own voice', t['id'] == 'pihundred' and t['how'] == 'datei', t)
+    T = lambda q: [sum(int(x) * m for x, m in zip(q.evaluate(f"document.querySelector('.gd-t{k} b').textContent").split(':'), (60, 1))) for k in (1, 2)]; x = T(q); q.wait_for_timeout(2100); y = T(q); ok('both timers count down together', 1 <= x[0] - y[0] <= 3 and abs((x[0] - y[0]) - (x[1] - y[1])) <= 1 and x[1] > x[0], (x, y))
+    q.click('[data-act=gd-next]'); t = now(q); ok('next: explanation of the second exercise, the first one does not count', t['k'] == 'prep' and t['id'] == 'pirollup' and t['done'] == [], t); q.click('[data-act=gd-back]'); ok('back: the exercise before', now(q)['id'] == 'pihundred', now(q))
+    q.evaluate("0"); q.click('[data-act=gd-next]'); ok('next during the explanation starts the exercise at once', now(q)['k'] == 'work' and now(q)['id'] == 'pihundred'); q.keyboard.press('ArrowRight'); q.keyboard.press('ArrowLeft'); q.focus('.gd-play'); q.keyboard.press(' '); ok('keyboard', not now(q)['on']); q.keyboard.press(' ')
+    q.click('[data-act=gd-mute]'); until(q, "s.k === 'work' && R.t > 4"); ok('sound off', now(q)['how'] == 'aus' and q.locator('.gd-cap').inner_text() != ''); q.click('[data-act=gd-mute]')
+    q.click('[data-act=gd-quit]'); ok('asks before ending and waits', q.locator('.gd-ask').count() == 1 and not now(q)['on']); q.keyboard.press('Escape'); ok('escape goes on training', q.locator('.gd-ask').count() == 0 and now(q)['on'])
+    q.evaluate("Object.defineProperty(document, 'hidden', {value:true, configurable:true}); document.dispatchEvent(new Event('visibilitychange'))"); ok('pauses when the phone is put away', not now(q)['on']); q.evaluate("delete document.hidden"); q.click('.gd-play')
+    until(q, "s.id === 'picircle' && s.side === 1 && R.t > 13.5"); ok('the circle turns the other way', q.evaluate('__GD.run.stage.dir') == -1); until(q, "s.k === 'side'"); ok('second side: its own announcement', 'andere Bein' in q.evaluate("(__GD.tick(1.2), document.querySelector('.gd-cap').textContent)"))
+    until(q, 'false'); q.wait_for_timeout(200); d = q.locator('.gd-fin li').count(); ok('finished: 14 exercises', d == 14 and 'Geschafft' in q.inner_text('.gd-fin'), d); ok('belongs to workout F', 'Workout F' in q.inner_text('#gdBook'), q.inner_text('#gdBook')); q.click('[data-act=gd-book]')
+    L = ls(q, 'mytraining-log-v1'); S = ls(q, 'mytraining-sessions-v1')[today]['F']; ok('entered as workout F with all exercises', L[today] == 'F' and len(S['items']) == 14 and all(i['done'] and i['s'] == 1 for i in S['items']), (L, S)); q.click('[data-act=gd-shut]'); ok('closed, the page works again', not q.evaluate("document.querySelector('#guide').open") and q.evaluate("document.querySelector('#guideCard').textContent").count('Beim letzten Mal') == 1)
+
+    # 6) ended early, another choice on the same day
+    pick(q, 'none'); [q.click(f'#guideSel .g-ex:has([data-id={i}])') for i in ('pihug', 'pibandrow', 'pisaw')]; begin(q); until(q, "s.k === 'work' && s.id === 'pisaw' && R.t > 1"); q.click('[data-act=gd-quit]'); q.click('[data-act=gd-end]'); ok('only what was done is listed', q.locator('.gd-fin li').all_inner_texts() == ['Rudern mit Band'], q.locator('.gd-fin li').all_inner_texts())
+    q.click('[data-act=gd-book]'); L = ls(q, 'mytraining-log-v1'); S = ls(q, 'mytraining-sessions-v1')[today]; ok('counts as other training next to F', set(L[today]) == {'F', '+'} and [i['id'] for i in S['+']['items']] == ['pibandrow'], (L, S)); q.click('[data-act=gd-shut]')
+    pick(q, 'none'); q.click('#guideSel .g-ex:has([data-id=pihug])'); begin(q); until(q, 'false'); q.click('[data-act=gd-book]'); S = ls(q, 'mytraining-sessions-v1')[today]; ok('a second one on the same day is added', [i['id'] for i in S['+']['items']] == ['pibandrow', 'pihug'] and len(S['F']['items']) == 14, S['+']); q.click('[data-act=gd-shut]')
+    begin_empty = page(); pick(begin_empty, 'kurz'); begin(begin_empty); begin_empty.click('[data-act=gd-quit]'); begin_empty.click('[data-act=gd-end]'); ok('ended without a finished exercise: simply closed', not begin_empty.evaluate("document.querySelector('#guide').open") and not ls(begin_empty, 'mytraining-log-v1'))
+    q.click('.tabbar a[data-tab=plan]'); q.click('.gd-plan'); ok('start from the plan', q.locator('#guideSel .g-ex input:checked').count() == 14)
+
+    # 7) offline: files that were used once stay, others are read by the device
+    q = page(); q.evaluate('navigator.serviceWorker.ready.then(() => 1)'); q.wait_for_timeout(900); q.reload(); q.wait_for_function('!!window.__GD'); pick(q, 'kurz'); begin(q); q.wait_for_timeout(1500); K = q.evaluate("caches.open('mytraining-stimme').then(c => c.keys()).then(k => k.map(r => r.url.split('/').pop().split('.')[0]))"); ok('the voice of this workout is kept', set(K) == {'allgemein', 'pihundred', 'picircle', 'pibridge', 'pispine', 'piswan', 'pisidekick'}, K)
+    q.context.set_offline(True); q.reload(); q.wait_for_function('!!window.__GD'); pick(q, 'kurz'); begin(q); q.wait_for_timeout(1700); ok('offline with the recorded voice', now(q)['how'] == 'datei', now(q)); q.evaluate("document.querySelector('[data-act=gd-quit]').click()"); q.click('[data-act=gd-end]'); pick(q, 'none'); q.click('#guideSel .g-ex:has([data-id=pihug])'); begin(q); until(q, "s.k === 'work' && R.t > 3"); ok('without a file the course goes on', now(q)['how'] in ('gerät', 'stumm') and q.locator('.gd-cap').inner_text() != '', now(q))
+
+    # 8) layout: everything on the screen, texts fit, nothing covers anything
+    LAY = """() => { const r = s => document.querySelector(s).getBoundingClientRect(), W = innerWidth, H = innerHeight, bad = [], c = document.querySelector('.gd-cap'), n = document.querySelector('.gd-name');
+      for (const s of ['.gd-top', '.gd-fig', '.gd-name', '.gd-cap', '.gd-time', '.gd-ctl', '.gd-play']){ const q = r(s); if (q.left < -9 || q.top < -1 || q.right > W + 9 || q.bottom > H + 1) bad.push(s + ' outside'); }
+      if (r('.gd-cap').bottom > r('.gd-t1 b').top + 1) bad.push('text over timer: ' + c.textContent.slice(0, 40)); if (r('.gd-time').bottom > r('.gd-ctl').top + 1) bad.push('timer over buttons'); if (r('.gd-fig').height < 120) bad.push('figure small ' + r('.gd-fig').height); if (r('.gd-t1 b').right > r('.gd-t2 b').left) bad.push('timers touch');
+      if (n.scrollWidth > n.clientWidth + 1) bad.push('name ' + n.textContent); if (document.querySelector('.gd').scrollHeight > H + 1) bad.push('scrolls'); return bad; }"""
+    for w, h in ((390, 844), (340, 620), (375, 667), (820, 1180), (1180, 820), (844, 390), (667, 375), (1366, 1024), (1500, 900)):
+        q = page(w, h); pick(q, 'all'); begin(q); bad = set(); y0 = set()
+        while q.evaluate("(() => { const R = __GD.run; if (!R) return false; const i = R.i; let g = 0; while (__GD.run && R.i === i && R.cue < R.C.segs[i].cues.length && g++ < 5000) __GD.tick(.1); return !!__GD.run; })()"):
+            bad |= set(q.evaluate(LAY)); y0.add(round(q.evaluate("document.querySelector('.gd-time').getBoundingClientRect().top")))
+            q.evaluate("(() => { const R = __GD.run, i = R.i; let g = 0; while (__GD.run && __GD.run.i === i && g++ < 5000) __GD.tick(.1); })()")
+        ok(f'{w} × {h}: everything fits, the timers stay in place', not bad and len(y0) == 1, (sorted(bad)[:6], y0)); f = q.locator('.gd-fin'); ok(f'{w} × {h}: end', f.count() == 1 and q.evaluate("document.querySelector('.gd').scrollWidth <= innerWidth"))
+        q.context.close()
+    ok('no script errors', not er, er[:4]); b.close()
+print(f'{len(done) - len(errors)} of {len(done)} checks passed'); sys.exit(1 if errors else 0)

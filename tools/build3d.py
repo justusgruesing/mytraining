@@ -1,17 +1,18 @@
 """Copy the 3D figure sources from tools/3d/ into index.html.
 
-index.html stays the single file the app runs from. This script replaces two marked blocks in it:
+index.html stays the single file the app runs from. This script replaces three marked parts in it:
   - the styles from "/* 3D figures */" up to </style>          <- tools/3d/style3d.css
   - the script block "3D figures (drag to rotate)" up to the
     "animation controller" heading                               <- tools/3d/engine3d.js, exercises3d.js, machines3d.js, barbell3d.js,
-                                                                    cable3d.js, dumbbell3d.js, single3d.js, pilates3d.js, player3d.js
+                                                                    cable3d.js, dumbbell3d.js, single3d.js, pilates3d.js, guide3d.js, player3d.js
+  - the line "const VOICE = …"                                    <- tools/stimme/tabelle.json
 
 Usage (from the repository folder):
   python3 tools/build3d.py             update index.html
   python3 tools/build3d.py --release   also count up the cache name in sw.js, so installed apps show "Neu laden"
   python3 tools/build3d.py --check     only report whether index.html matches the sources
 """
-import pathlib, re, sys
+import json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'tools' / '3d'
@@ -30,7 +31,11 @@ def build(html):
     html = html[:a] + read('style3d.css') + html[b:]
     js = ("const P3D = (() => {\n'use strict';\n" + read('engine3d.js') + "\n" + read('exercises3d.js') + "\n"
           + read('machines3d.js') + "\n" + read('barbell3d.js') + "\n" + read('cable3d.js') + "\n"
-          + read('dumbbell3d.js') + "\n" + read('single3d.js') + "\n" + read('pilates3d.js') + "\n" + read('player3d.js') + "\n})();\n\n")
+          + read('dumbbell3d.js') + "\n" + read('single3d.js') + "\n" + read('pilates3d.js') + "\n" + read('guide3d.js') + "\n" + read('player3d.js') + "\n})();\n\n")
+    # what the trainer of the guided workout says, with the times in the sound files (written by tools/stimme/sprechen.py)
+    table = json.loads((ROOT / 'tools' / 'stimme' / 'tabelle.json').read_text(encoding='utf-8'))
+    line = 'const VOICE = ' + json.dumps(table, ensure_ascii=False, separators=(',', ':')) + ';\n'
+    html = re.sub(r'^const VOICE = .*\n', lambda m: line, html, count=1, flags=re.M)
     a = html.index(JS_START) + len(JS_START)
     b = html.index(JS_END, a)
     return html[:a] + js + html[b:]

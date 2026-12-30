@@ -1,12 +1,10 @@
 /* ================= player for the app's cards ================= */
 const VIEWS3 = [['Seite', 0], ['Schräg', 35], ['Vorn', 90], ['Hinten', 180]];
 const ease3 = t => .5 - .5*Math.cos(Math.PI*t);
-class Player3D {
-  constructor(ex, root){
-    const def = A3[ex.id]; this.ex = ex; this.def = def; this.root = root;
-    const svg = root.querySelector('svg.fig'); svg.classList.add('f3');
-    this.fig3 = new Fig3(svg, {mat:def.mat, band:def.band, props:def.props, walk:def.walk, pitch:def.pitch, top:def.top}); this.tick = 0; this.tickT = 0;
-    this.theta = def.theta ?? 35; this.tween = null;
+// the movement of one exercise: which pose the figure has at a given time
+class Move3 {
+  constructor(def){
+    this.def = def;
     if (def.proc){
       this.total = def.proc.period;
       this.frames = def.proc.steps.map(ph => Object.assign(def.proc.pose(ph), {label:def.proc.label(ph), ph}));
@@ -17,6 +15,36 @@ class Player3D {
       this.seq = def.pingpong ? [...Array(n).keys(), ...Array.from({length:Math.max(0, n - 2)}, (_, i) => n - 2 - i)] : [...Array(n).keys()];
       this.total = this.seq.reduce((a, i) => a + this.frames[i].hold + this.frames[i].dur, 0);
     }
+  }
+  poseAt(time){
+    let t = ((time % this.total) + this.total) % this.total;
+    if (this.def.proc){
+      const ph = t / this.total, st = this.def.proc.steps;
+      let idx = 0, best = 9; st.forEach((s, i) => { const d = Math.min(Math.abs(ph - s), 1 - Math.abs(ph - s)); if (d < best){ best = d; idx = i; } });
+      return {P:this.def.proc.pose(ph), label:this.def.proc.label(ph), idx};
+    }
+    const S = this.seq, K = this.frames, n = S.length;
+    for (let j = 0; j < n; j++){
+      const f = K[S[j]];
+      if (t < f.hold) return {P:f, label:f.label, idx:S[j]};
+      t -= f.hold;
+      if (t < f.dur){
+        const nx = K[S[(j + 1) % n]], u = warp(t / f.dur, f.hold > 0, nx.hold > 0);
+        const Q = [K[S[(j - 1 + n) % n]], f, nx, K[S[(j + 2) % n]]];
+        const idx = t / f.dur < .15 ? S[j] : S[(j + 1) % n];
+        return {P:blend(Q, crw(u), this.modes), label:K[idx].label, idx};
+      }
+      t -= f.dur;
+    }
+    return {P:K[0], label:K[0].label, idx:0};
+  }
+}
+class Player3D extends Move3 {
+  constructor(ex, root){
+    const def = A3[ex.id]; super(def); this.ex = ex; this.root = root;
+    const svg = root.querySelector('svg.fig'); svg.classList.add('f3');
+    this.fig3 = new Fig3(svg, {mat:def.mat, band:def.band, props:def.props, walk:def.walk, pitch:def.pitch, top:def.top}); this.tick = 0; this.tickT = 0;
+    this.theta = def.theta ?? 35; this.tween = null;
     this.fig3.w0 = [...new Set(this.frames.flatMap(f => (f.bells || []).map(b => b.w)))].sort((a, b) => a - b);
     // the app draws a still frame through fig.draw; a jump resets the elbow memory so the pose is shown exactly
     this.fig = {draw:P => { this.fig3.state = {}; this.lastP = P; this.fig3.draw(P, this.theta); }};
@@ -64,28 +92,6 @@ class Player3D {
   }
   redraw(){ this.fig3.draw(this.lastP || this.poseAt(this.time).P, this.theta); }
   updViews(){ const a = ((this.theta % 360) + 360) % 360; this.viewBtns.forEach(b => { if (b.dataset.th !== 'spin') b.setAttribute('aria-pressed', String(Math.abs(a - +b.dataset.th) < 1.5)); }); }
-  poseAt(time){
-    let t = ((time % this.total) + this.total) % this.total;
-    if (this.def.proc){
-      const ph = t / this.total, st = this.def.proc.steps;
-      let idx = 0, best = 9; st.forEach((s, i) => { const d = Math.min(Math.abs(ph - s), 1 - Math.abs(ph - s)); if (d < best){ best = d; idx = i; } });
-      return {P:this.def.proc.pose(ph), label:this.def.proc.label(ph), idx};
-    }
-    const S = this.seq, K = this.frames, n = S.length;
-    for (let j = 0; j < n; j++){
-      const f = K[S[j]];
-      if (t < f.hold) return {P:f, label:f.label, idx:S[j]};
-      t -= f.hold;
-      if (t < f.dur){
-        const nx = K[S[(j + 1) % n]], u = warp(t / f.dur, f.hold > 0, nx.hold > 0);
-        const Q = [K[S[(j - 1 + n) % n]], f, nx, K[S[(j + 2) % n]]];
-        const idx = t / f.dur < .15 ? S[j] : S[(j + 1) % n];
-        return {P:blend(Q, crw(u), this.modes), label:K[idx].label, idx};
-      }
-      t -= f.dur;
-    }
-    return {P:K[0], label:K[0].label, idx:0};
-  }
   render(){
     const r = this.poseAt(this.time);
     // while a position is held the pose does not change: after a few frames (the elbows settle) there is nothing to redraw
@@ -120,5 +126,5 @@ class Player3D {
 }
 const labels3 = id => { const d = A3[id]; return d.proc ? d.proc.steps.map(ph => d.proc.label(ph)) : d.frames.map(f => f.label); };
 const viewsHTML3 = () => `<div class="views3" role="group" aria-label="Blickwinkel">${VIEWS3.map(([n, a]) => `<button type="button" class="vw" data-th="${a}">${n}</button>`).join('')}<button type="button" class="vw" data-th="spin">Rundum</button></div><p class="hint3">Oder waagerecht über die Figur ziehen, um sie zu drehen.</p>`;
-return {has:id => !!A3[id], steps:id => A3[id].steps !== false, Player:Player3D, labels:labels3, views:viewsHTML3, note:id => A3[id] && A3[id].note, plates:platesFor,
-  test:{A3, joints3, romReport, ROM, AVOID, V, RAD, prepare, Player3D}};
+return {has:id => !!A3[id], steps:id => A3[id].steps !== false, Player:Player3D, labels:labels3, views:viewsHTML3, note:id => A3[id] && A3[id].note, plates:platesFor, Stage:Stage3,
+  test:{A3, Stage3, REST, FAM, wayTo, lowest, joints3, romReport, ROM, AVOID, V, RAD, prepare, Player3D}};

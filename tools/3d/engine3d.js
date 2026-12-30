@@ -282,7 +282,7 @@ class Fig3 {
     // fixed objects such as an anchor, a door frame or a padded bar: capsules between two 3D points;
     // with fade they turn see-through while they stand between you and the figure
     // box:[x0, x1, y0, y1, z0, z1] is a crate with shaded sides, disc:{c:[x, z], r, y0, y1} a flat plate on the floor
-    const build = it => { const p = it, grp = el('g', {}), ol = el('path', {class:p.bar ? 'p3-ol p3-olb' : 'p3-ol'}, grp), body = el('path', {class:p.cls || (p.box ? 'box3' : p.ball ? 'ball3' : p.disc ? 'pad3' : 'anchor')}, grp);
+    const build = it => { const p = it, grp = el('g', {class:'pr'}), ol = el('path', {class:p.bar ? 'p3-ol p3-olb' : 'p3-ol'}, grp), body = el('path', {class:p.cls || (p.box ? 'box3' : p.ball ? 'ball3' : p.disc ? 'pad3' : 'anchor')}, grp);
       Object.assign(it, {grp, ol, body, z:0}); if (p.box) it.side = el('path', {class:'box3s'}, grp);
       // prism: a convex outline [[x, y], …] seen from the side, w:[z0, z1] wide; its sides and its top get their own shade
       if (p.prism){ it.side = el('path', {class:(p.cls || 'm-fr') + ' m-side'}, grp); it.topf = el('path', {class:(p.cls || 'm-fr') + ' m-top'}, grp); }
@@ -298,7 +298,7 @@ class Fig3 {
       this.items.push(it); };
     // parts that only appear at some weights (on) are created when they are needed for the first time
     this.build = build; this.props = (opts.props || []).map(p => { const it = Object.assign({}, p); if (!p.on) build(it); return it; });
-    this.bands = (opts.band || []).map(ends => { const ln = el('line', {class:'band'}); const it = {grp:ln, ln, ends, z:0}; this.items.push(it); return it; });
+    this.bands = (opts.band || []).map(ends => { const ln = el('line', {class:'band pr'}); const it = {grp:ln, ln, ends, z:0}; this.items.push(it); return it; });
   }
   // the weight you chose for the exercise. The poses name the usual bells (w0, light to heavy); with two bells of different
   // weight the lighter chosen one replaces the lighter usual one. Without a choice the usual bells stay.
@@ -354,7 +354,7 @@ class Fig3 {
     const pv = v => [v[0]*c - v[2]*s, v[1]*cp + (v[0]*s + v[2]*c)*sn];
     const dv = v => (v[0]*s + v[2]*c)*cp - v[1]*sn;
     const dot2 = (a, b) => a[0]*b[0] + a[1]*b[1];
-    const J = joints3(P, this.state), zT = dp(V.lerp(J.spine[1], J.spine[2], .5));
+    const J = P.J || joints3(P, this.state), zT = dp(V.lerp(J.spine[1], J.spine[2], .5));
     // like the 2D figures: the side of the body that faces you is dark, the side turned away is light
     const facing = {R:dv(J.B.Ls), L:-dv(J.B.Ls)}, facingLeg = {R:dv(J.B.Lp), L:-dv(J.B.Lp)};
     const tone = f => mix(clamp(-f*1.15, 0, 1));

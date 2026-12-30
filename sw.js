@@ -1,6 +1,9 @@
 // mytraining – offline cache. Serves the saved copy first and refreshes it in the background,
 // so a new version shows up the next time the app is opened.
-const CACHE = 'mytraining-v29';
+// The voice of the guided workout has a cache of its own: a file is fetched when it is needed for the first time and stays there
+// through all updates; its address changes (?v=…) only when it was spoken anew.
+const CACHE = 'mytraining-v30';
+const VOICE = 'mytraining-stimme';
 const ASSETS = [
   './',
   './index.html',
@@ -22,7 +25,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== VOICE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -30,6 +33,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  if (/\/stimme\/[^/]+\.mp3$/.test(new URL(req.url).pathname)){ event.respondWith(voice(req)); return; }
   event.respondWith(caches.open(CACHE).then(async cache => {
     const cached = await cache.match(req, {ignoreSearch: true});
     const fresh = fetch(req).then(res => {
@@ -43,3 +47,13 @@ self.addEventListener('fetch', event => {
     return Response.error();
   }));
 });
+
+async function voice(req){
+  const cache = await caches.open(VOICE), cached = await cache.match(req);
+  if (cached) return cached;
+  try {
+    const res = await fetch(req);
+    if (res.status === 200){ const copy = res.clone(); await cache.delete(req, {ignoreSearch: true}); await cache.put(req, copy); }
+    return res;
+  } catch(e){ return (await cache.match(req, {ignoreSearch: true})) || Response.error(); }
+}

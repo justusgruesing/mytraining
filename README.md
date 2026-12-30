@@ -9,6 +9,7 @@ Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Acht Reiter:
 - **Geräte:** 44 Übungen fürs Fitnessstudio mit frei einstellbarem Gewicht in kg und einem Filter nach Gerät: 11 an Maschinen (Beinpresse mit beiden Beinen und einbeinig, Beinstrecker, Beinbeuger, Adduktoren, Abduktoren, Latzug, Rudermaschine, Brustpresse, Butterfly, Schulterpresse), 10 am Kabelturm (Trizepsdrücken, Bizepscurl, Face Pull, Fliegende, Rudern, Überzug, Seitheben, Holzhacker, Pallof Press, Kickback), 11 mit der Kurzhantel (Bankdrücken flach und schräg, Fliegende, Schulterdrücken, Seitheben, Reverse Flys, Rudern, Bizepscurl, Skull Crusher, Bulgarian Split Squat, rumänisches Kreuzheben), 7 mit der Langhantel (Kniebeuge, Kreuzheben, rumänisches Kreuzheben, Ausfallschritt, vorgebeugtes Rudern, Bankdrücken, Schulterdrücken) und 5 an der Landmine (Press, Rudern, Kniebeuge, Ausfallschritt, Rotation)
 - **Sprung:** 11 Sprungübungen für Schnell- und Sprungkraft, mit Hinweisen zu Umfang, Pausen und Steigerung
 - **Pilates:** 31 Übungen auf der Matte, 15 davon klassisch ohne Hilfsmittel, die übrigen mit Redondo-Ball, Band, Ring, kleinen Hanteln oder Gewichtsmanschetten. Was du nicht hast, wählst du unter Infos ab, dann blendet die App die Übungen dazu aus. Workout F im Standardplan ist eine Einheit von etwa 25 Minuten
+- **Geführtes Workout:** im Reiter Pilates, oder im Plan über „Geführt trainieren“. Du wählst die Übungen und die Zeit pro Übung. Danach zeigt die App jede Übung im Vollbild, mit einem Timer für die Übung und einem für das ganze Workout. Eine ruhige Stimme erklärt, worauf du achten musst, und führt dich von einer Position in die nächste; eine Glocke zeigt Anfang und Ende jeder Übung an. Am Schluss trägst du das Workout mit einem Tipp in den Kalender ein
 - **Gewicht an der Figur:** Die Figur zeigt das Gewicht, das du bei der Übung wählst: Kettlebells wechseln Farbe, Größe und Zahl, auf Langhantel, Landmine und Beinpresse liegen die passenden Scheiben, Kurzhanteln werden größer und tragen die Zahl, und am Gewichtsstapel von Maschinen und Kabelturm steht sie auch. Bei Langhantel und Landmine steht darunter, welche Scheiben du brauchst
 - **Infos:** Rundgang durch die App starten (ganz oder nur für einen Bereich), Freunde, Profile für mehrere Personen, Abgleich zwischen Geräten, eigene Glocken einstellen („Meine Glocken“), Steigerung und Tipps
 
@@ -44,6 +45,7 @@ Die App braucht weder Server noch Build-Schritt: GitHub Pages liefert die Dateie
 mytraining/
 ├── index.html            die komplette App in einer Datei, bis auf das Körpermodell
 ├── muskelmodell.bin      der 3D-Körper der Statistik, gepackt; wird erst beim Öffnen der Statistik geladen
+├── stimme/               die gesprochenen Texte des geführten Workouts als MP3, eine Datei je Übung; geladen wird nur, was du auswählst
 ├── sw.js                 Service Worker: Offline-Speicher und Updates
 ├── manifest.webmanifest  Name, Farben und Symbole für „Zum Home-Bildschirm“
 ├── icons/                App-Symbol als SVG (Vorlage) und als PNG in den Größen, die iOS und Android brauchen
@@ -182,7 +184,15 @@ Nicht im Repository, sondern im Browser-Speicher (`localStorage`) deines Geräts
 | `mytraining-planbak-v1` | dein Plan von vor der letzten Übernahme |
 | `mytraining-tab` | der zuletzt geöffnete Reiter |
 | `mytraining-aids-v1` | welche Pilates-Hilfsmittel du abgewählt hast (`off`) |
+| `mytraining-guide-v1` | die letzte Auswahl im geführten Workout: Übungen, Zeit pro Übung, Stimme und Klänge; gilt nur auf diesem Gerät |
 | `mytraining-mobility-v1`, `mytraining-plyo-v1`, `mytraining-pilates-v1` | Merker, dass die Workouts D, E und F einmalig in einen eigenen Plan übernommen wurden |
+
+### Geführtes Workout
+
+- **Ablauf:** `Guide.course(ids, len)` rechnet aus der Auswahl einen festen Zeitplan: Ankommen, dann je Übung eine Überleitung und die Übung selbst, bei einseitigen Übungen mit Seitenwechsel, am Ende der Ausklang. Die Reihenfolge steht in `ORDER` und wechselt möglichst selten die Position und das Hilfsmittel.
+- **Stimme:** Die Texte stehen in `tools/stimme/texte.py`, die Aufnahmen in `stimme/`, ihre Zeiten in der Zeile `const VOICE = …`. Die Stimme ist computererzeugt (Supertonic 3 von Supertone, Stimme F5, Modell unter der Lizenz OpenRAIL-M); das steht auch in der App, und die Lizenz verlangt diesen Hinweis. Fehlt eine Datei, spricht das Gerät den Text selbst.
+- **Offline:** `sw.js` legt jede Datei beim ersten Gebrauch in einen eigenen Speicher (`mytraining-stimme`), der bei Updates erhalten bleibt.
+- **Figur:** `P3D.Stage` zeigt die große Figur und bewegt sie von der letzten Position einer Übung in die erste der nächsten, wenn nötig über Zwischenpositionen.
 
 ### Statistik
 

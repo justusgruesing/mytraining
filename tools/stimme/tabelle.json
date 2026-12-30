@@ -1,0 +1,1445 @@
+{
+ "allgemein": {
+  "v": "abcad887",
+  "c": {
+   "hello": [
+    0.4,
+    6.89,
+    "Schön, dass du da bist. Leg dir die Matte zurecht und alles, was du gleich brauchst."
+   ],
+   "breathe": [
+    7.69,
+    8.26,
+    "Atme tief durch die Nase ein und langsam durch den Mund wieder aus. Lass dabei die Schultern sinken."
+   ],
+   "first": [
+    16.35,
+    0.8,
+    "Wir beginnen."
+   ],
+   "next1": [
+    17.55,
+    1.06,
+    "Als Nächstes:"
+   ],
+   "next2": [
+    19.01,
+    1.08,
+    "Weiter geht es:"
+   ],
+   "next3": [
+    20.49,
+    0.82,
+    "Und jetzt:"
+   ],
+   "last": [
+    21.71,
+    1.76,
+    "Und jetzt die letzte Übung:"
+   ],
+   "rest1": [
+    23.87,
+    3.69,
+    "Lass kurz locker und atme einmal tief durch."
+   ],
+   "rest2": [
+    27.96,
+    3.46,
+    "Sehr schön. Nimm dir einen Atemzug Pause."
+   ],
+   "rest3": [
+    31.82,
+    2.27,
+    "Gut gemacht. Kurz lösen."
+   ],
+   "ten": [
+    34.49,
+    1.34,
+    "Noch zehn Sekunden."
+   ],
+   "end": [
+    36.23,
+    6.46,
+    "Das war die letzte Übung. Bleib noch einen Moment ganz ruhig und spür nach."
+   ],
+   "end2": [
+    43.09,
+    6.97,
+    "Atme noch einmal tief ein und lang wieder aus. Schön, dass du dir die Zeit genommen hast."
+   ],
+   "off_piball": [
+    50.46,
+    1.52,
+    "Leg den Ball zur Seite."
+   ],
+   "off_piband": [
+    52.38,
+    1.56,
+    "Leg das Band zur Seite."
+   ],
+   "off_piring": [
+    54.34,
+    1.56,
+    "Leg den Ring zur Seite."
+   ],
+   "off_pihantel": [
+    56.3,
+    1.72,
+    "Leg die Hanteln zur Seite."
+   ],
+   "off_picuff": [
+    58.42,
+    1.68,
+    "Leg die Manschette wieder ab."
+   ],
+   "move_sup": [
+    60.5,
+    1.38,
+    "Leg dich auf den Rücken."
+   ],
+   "move_sit_sup": [
+    62.28,
+    3.82,
+    "Roll dich langsam auf den Rücken ab, Wirbel für Wirbel."
+   ],
+   "move_sit": [
+    66.5,
+    1.68,
+    "Komm in den aufrechten Sitz."
+   ],
+   "move_sup_sit": [
+    68.58,
+    3.88,
+    "Roll dich über die Seite auf und komm in den Sitz."
+   ],
+   "move_prone": [
+    72.86,
+    1.84,
+    "Leg dich in Ruhe auf den Bauch."
+   ],
+   "move_sup_prone": [
+    75.1,
+    2.44,
+    "Dreh dich über die Seite auf den Bauch."
+   ],
+   "move_quad": [
+    77.94,
+    1.86,
+    "Komm in den Vierfüßlerstand."
+   ],
+   "move_prone_quad": [
+    80.2,
+    3.92,
+    "Drück dich aus der Bauchlage hoch in den Vierfüßlerstand."
+   ],
+   "move_side": [
+    84.52,
+    1.92,
+    "Leg dich lang auf die linke Seite."
+   ],
+   "move_sup_side": [
+    86.84,
+    2.04,
+    "Roll dich weich auf die linke Seite."
+   ],
+   "stay": [
+    89.28,
+    1.66,
+    "Bleib gleich auf dieser Seite."
+   ],
+   "move_kneel": [
+    91.34,
+    2.4,
+    "Komm hoch in den aufrechten Kniestand."
+   ],
+   "move_quad_kneel": [
+    94.14,
+    4.07,
+    "Richte dich auf und komm in den aufrechten Kniestand."
+   ]
+  }
+ },
+ "pihundred": {
+  "v": "b086d7ba",
+  "pos": "sup",
+  "name": "Die Hundert",
+  "at": [
+   0.4,
+   11.43,
+   "Die Hundert. Streck die Beine schräg nach oben und roll Kopf und Schultern auf. Der Blick geht zum Bauch, die Arme schweben lang neben dir."
+  ],
+  "h": [
+   [
+    12.23,
+    7.01,
+    "Pump die Arme klein und kräftig auf und ab. Fünf Schläge einatmen, fünf Schläge ausatmen."
+   ],
+   [
+    19.64,
+    5.66,
+    "Dein unterer Rücken bleibt auf der Matte. Hebt er ab, streck die Beine höher."
+   ],
+   [
+    25.7,
+    6.2,
+    "Zieh den Bauchnabel sanft nach innen. Die Schultern bleiben weit weg von den Ohren."
+   ],
+   [
+    32.3,
+    4.93,
+    "Wird der Nacken müde, leg den Kopf ab und pump einfach weiter."
+   ],
+   [
+    37.63,
+    6.65,
+    "Atme ruhig weiter. Der Oberkörper bleibt ganz still, nur die Arme bewegen sich."
+   ]
+  ]
+ },
+ "pirollup": {
+  "v": "ac289f31",
+  "pos": "sup",
+  "name": "Aufrollen",
+  "at": [
+   0.4,
+   7.13,
+   "Aufrollen. Leg dich ganz lang hin, die Arme über dem Kopf. Die Rippen sinken in die Matte."
+  ],
+  "h": [
+   [
+    7.93,
+    4.96,
+    "Ausatmen, die Arme zur Decke führen und Wirbel für Wirbel aufrollen."
+   ],
+   [
+    13.29,
+    6.12,
+    "Streck dich mit rundem Rücken über die Beine und roll genauso langsam wieder ab."
+   ],
+   [
+    19.81,
+    4.03,
+    "Arbeite ohne Schwung. Die Fersen bleiben am Boden."
+   ],
+   [
+    24.24,
+    2.98,
+    "Kommst du nicht ganz hoch, beug die Knie ein wenig."
+   ],
+   [
+    27.62,
+    5.2,
+    "Leg beim Abrollen jeden Wirbel einzeln ab, vom Becken bis zum Kopf."
+   ]
+  ]
+ },
+ "picircle": {
+  "v": "4abac21a",
+  "pos": "sup",
+  "name": "Beinkreise",
+  "at": [
+   0.4,
+   9.23,
+   "Beinkreise. Ein Bein liegt lang auf der Matte, das andere streckst du zur Decke. Die Arme liegen ruhig neben dir."
+  ],
+  "h": [
+   [
+    10.03,
+    6.35,
+    "Kreis das Bein über die Mitte, nach unten und außen herum wieder nach oben."
+   ],
+   [
+    16.78,
+    4.69,
+    "Mach den Kreis nur so groß, dass dein Becken ganz still liegt."
+   ],
+   [
+    21.87,
+    2.66,
+    "Und jetzt kreist du in die andere Richtung."
+   ],
+   [
+    24.93,
+    3.12,
+    "Zieht es hinten im Bein, beug das Knie ein wenig."
+   ],
+   [
+    28.45,
+    3.49,
+    "Atme gleichmäßig. Ein Kreis, ein Atemzug."
+   ]
+  ],
+  "side": [
+   32.34,
+   7.05,
+   "Zieh das Bein sanft heran und leg es ab. Jetzt streckst du das andere Bein zur Decke."
+  ],
+  "a": [
+   0,
+   2,
+   1
+  ],
+  "b": [
+   3,
+   2,
+   4
+  ],
+  "rev": 2
+ },
+ "piarcs": {
+  "v": "f3886809",
+  "pos": "sup",
+  "name": "Armbögen",
+  "at": [
+   0.4,
+   8.4,
+   "Armbögen. Heb die Knie im rechten Winkel über die Hüfte. Die Hanteln hältst du senkrecht über den Schultern."
+  ],
+  "h": [
+   [
+    9.2,
+    8.21,
+    "Einatmen und die Arme langsam hinter den Kopf senken. Ausatmen und zurück zur Decke führen."
+   ],
+   [
+    17.81,
+    3.22,
+    "Die Rippen bleiben unten, der Rücken bleibt liegen."
+   ],
+   [
+    21.43,
+    3.36,
+    "Geh nur so weit, wie du die Mitte fest halten kannst."
+   ],
+   [
+    25.19,
+    2.74,
+    "Werden die Beine müde, stell die Füße auf."
+   ],
+   [
+    28.33,
+    3.67,
+    "Die Arme bleiben lang, die Schultern bleiben tief."
+   ]
+  ]
+ },
+ "pisls": {
+  "v": "3604117e",
+  "pos": "sup",
+  "name": "Beinstrecken im Wechsel",
+  "at": [
+   0.4,
+   10.67,
+   "Beinstrecken im Wechsel. Roll Kopf und Schultern auf. Zieh ein Knie zur Brust und streck das andere Bein schräg nach vorn."
+  ],
+  "h": [
+   [
+    11.47,
+    4.87,
+    "Wechsle fließend die Beine. Bei jedem Strecken atmest du aus."
+   ],
+   [
+    16.74,
+    3.78,
+    "Dein Oberkörper bleibt ruhig oben und schaukelt nicht."
+   ],
+   [
+    20.92,
+    4.86,
+    "Streck das Bein nur so tief, dass der untere Rücken liegen bleibt."
+   ],
+   [
+    26.18,
+    2.86,
+    "Die Ellbogen sind weit, der Nacken ist lang."
+   ],
+   [
+    29.44,
+    4.64,
+    "Wird es zu viel, leg den Kopf ab und mach mit den Beinen weiter."
+   ]
+  ]
+ },
+ "pidls": {
+  "v": "e1f3b01c",
+  "pos": "sup",
+  "name": "Arme und Beine strecken",
+  "at": [
+   0.4,
+   10.43,
+   "Arme und Beine strecken. Zieh beide Knie zur Brust und roll Kopf und Schultern auf. Die Hände liegen an den Schienbeinen."
+  ],
+  "h": [
+   [
+    11.23,
+    4.28,
+    "Einatmen und Arme und Beine lang voneinander wegstrecken."
+   ],
+   [
+    15.91,
+    4.58,
+    "Ausatmen, die Arme außen herum kreisen und wieder klein werden."
+   ],
+   [
+    20.89,
+    5.53,
+    "Dein Kopf bleibt immer auf derselben Höhe, auch wenn die Arme nach hinten gehen."
+   ],
+   [
+    26.82,
+    3.51,
+    "Kommst du ins Hohlkreuz, streck die Beine höher."
+   ],
+   [
+    30.73,
+    4.61,
+    "Spür, wie deine Mitte dich hält, wenn du ganz lang wirst."
+   ]
+  ]
+ },
+ "picriss": {
+  "v": "a565a9b7",
+  "pos": "sup",
+  "name": "Drehen im Wechsel",
+  "at": [
+   0.4,
+   11.01,
+   "Drehen im Wechsel. Leg die Fingerspitzen neben den Kopf, die Ellbogen sind weit. Roll Kopf und Schultern auf und heb beide Knie an."
+  ],
+  "h": [
+   [
+    11.81,
+    5.99,
+    "Dreh eine Schulter zum gegenüberliegenden Knie und streck das andere Bein lang."
+   ],
+   [
+    18.2,
+    4.96,
+    "Halt kurz und wechsle langsam über die Mitte zur anderen Seite."
+   ],
+   [
+    23.56,
+    4.41,
+    "Es dreht sich der ganze Brustkorb, nicht nur der Ellbogen."
+   ],
+   [
+    28.37,
+    4.49,
+    "Zieh nicht am Kopf. Er liegt ganz leicht in deinen Händen."
+   ],
+   [
+    33.26,
+    3.1,
+    "Atme bei jeder Drehung aus und lass dir Zeit."
+   ]
+  ]
+ },
+ "pibandpress": {
+  "v": "30890c94",
+  "pos": "sup",
+  "name": "Beine strecken gegen das Band",
+  "at": [
+   0.4,
+   13.54,
+   "Beine strecken gegen das Band. Zieh die Knie über den Bauch und leg das Band um beide Fußsohlen. Wickel es einmal um jeden Fuß, damit es nicht abrutscht."
+  ],
+  "h": [
+   [
+    14.34,
+    4.57,
+    "Ausatmen und die Beine schräg nach oben ins Band strecken."
+   ],
+   [
+    19.31,
+    4.15,
+    "Komm langsam zurück und brems den Zug mit den Beinen."
+   ],
+   [
+    23.86,
+    3.04,
+    "Dein unterer Rücken bleibt die ganze Zeit liegen."
+   ],
+   [
+    27.3,
+    4.63,
+    "Die Ellbogen liegen auf der Matte, die Schultern bleiben schwer."
+   ],
+   [
+    32.33,
+    2.8,
+    "Zieht es im Rücken, streck die Beine höher."
+   ]
+  ]
+ },
+ "piballtap": {
+  "v": "5964e48a",
+  "pos": "sup",
+  "name": "Zehen tippen mit Ball",
+  "at": [
+   0.4,
+   10.37,
+   "Zehen tippen mit Ball. Leg den Ball unter dein Kreuzbein und heb beide Knie über die Hüfte. Die Arme liegen seitlich neben dir."
+  ],
+  "h": [
+   [
+    11.17,
+    7.14,
+    "Ausatmen und einen Fuß langsam Richtung Matte senken. Einatmen, wieder hoch und wechseln."
+   ],
+   [
+    18.71,
+    2.6,
+    "Dein Becken bleibt ganz ruhig auf dem Ball."
+   ],
+   [
+    21.71,
+    4.71,
+    "Senk den Fuß nur so weit, dass du nicht ins Hohlkreuz kommst."
+   ],
+   [
+    26.82,
+    2.3,
+    "Der Winkel im Knie bleibt immer gleich."
+   ],
+   [
+    29.52,
+    3.94,
+    "Die Arme geben dir Halt, die Schultern bleiben locker."
+   ]
+  ]
+ },
+ "piringlower": {
+  "v": "8249c11e",
+  "pos": "sup",
+  "name": "Beine senken mit Ring",
+  "at": [
+   0.4,
+   13.33,
+   "Beine senken mit Ring. Streck die Beine zur Decke und klemm den Ring zwischen die Knöchel. Dann roll Kopf und Schultern auf, die Fingerspitzen liegen neben dem Kopf."
+  ],
+  "h": [
+   [
+    14.13,
+    7.52,
+    "Einatmen, den Ring drücken und die Beine langsam senken. Ausatmen und wieder nach oben."
+   ],
+   [
+    22.05,
+    3.9,
+    "Geh nur so tief, wie dein unterer Rücken liegen bleibt."
+   ],
+   [
+    26.35,
+    2.62,
+    "Der Druck auf den Ring bleibt die ganze Zeit."
+   ],
+   [
+    29.37,
+    4.56,
+    "Leichter wird es mit gebeugten Knien und abgelegtem Kopf."
+   ],
+   [
+    34.33,
+    2.9,
+    "Halt den Nacken lang und zieh nicht am Kopf."
+   ]
+  ]
+ },
+ "piringinner": {
+  "v": "18461d21",
+  "pos": "sup",
+  "name": "Ring drücken mit den Knien",
+  "at": [
+   0.4,
+   9.12,
+   "Ring drücken mit den Knien. Stell die Füße auf und klemm den Ring zwischen die Knie. Die Arme liegen neben dir."
+  ],
+  "h": [
+   [
+    9.92,
+    5.82,
+    "Ausatmen und mit beiden Beinen gleichmäßig drücken. Drei Sekunden halten."
+   ],
+   [
+    16.14,
+    2.68,
+    "Löse langsam, ohne den Ring zu verlieren."
+   ],
+   [
+    19.22,
+    3.86,
+    "Dein Becken bleibt ruhig liegen, das Gesäß bleibt locker."
+   ],
+   [
+    23.48,
+    1.66,
+    "Atme beim Halten weiter."
+   ],
+   [
+    25.54,
+    4.31,
+    "Spür, wie die Innenseiten deiner Oberschenkel arbeiten."
+   ]
+  ]
+ },
+ "piballbridge": {
+  "v": "a6884f8a",
+  "pos": "sup",
+  "name": "Brücke mit Ball",
+  "at": [
+   0.4,
+   9.1,
+   "Brücke mit Ball. Stell die Füße hüftbreit auf und klemm den Ball zwischen die Knie. Die Arme liegen neben dir."
+  ],
+  "h": [
+   [
+    9.9,
+    6.43,
+    "Ausatmen, den Ball leicht drücken und das Becken Wirbel für Wirbel hochrollen."
+   ],
+   [
+    16.73,
+    5.49,
+    "Drück oben zwei Sekunden etwas kräftiger und roll dann langsam ab."
+   ],
+   [
+    22.62,
+    2.76,
+    "Der Druck auf den Ball bleibt die ganze Zeit."
+   ],
+   [
+    25.78,
+    2.22,
+    "Schultern und Nacken bleiben locker."
+   ],
+   [
+    28.4,
+    4.78,
+    "Heb das Becken nur so hoch, dass du nicht ins Hohlkreuz kommst."
+   ]
+  ]
+ },
+ "pibridge": {
+  "v": "96129fd5",
+  "pos": "sup",
+  "name": "Die Schulterbrücke",
+  "at": [
+   0.4,
+   7.91,
+   "Die Schulterbrücke. Stell die Füße hüftbreit auf. Die Arme liegen neben dir, der Nacken ist lang."
+  ],
+  "h": [
+   [
+    8.71,
+    6.6,
+    "Roll das Becken Wirbel für Wirbel hoch, bis Schultern, Hüfte und Knie eine Linie bilden."
+   ],
+   [
+    15.71,
+    5.18,
+    "Streck ein Bein, kick es zur Decke und senk es langsam wieder."
+   ],
+   [
+    21.29,
+    3.87,
+    "Dein Becken bleibt oben und kippt nicht zur Seite."
+   ],
+   [
+    25.56,
+    3.4,
+    "Drück dich fest in den Fuß, der auf dem Boden steht."
+   ],
+   [
+    29.36,
+    5.49,
+    "Ist das zu schwer, bleib in der Brücke, mit beiden Füßen am Boden."
+   ],
+   [
+    35.25,
+    3.1,
+    "Roll von oben nach unten ab, Wirbel für Wirbel."
+   ]
+  ],
+  "side": [
+   38.75,
+   6.74,
+   "Roll langsam ab und lass kurz locker. Gleich kickst du mit dem anderen Bein."
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "b": [
+   3,
+   4,
+   5
+  ]
+ },
+ "piteaser": {
+  "v": "8f90aca1",
+  "pos": "sup",
+  "name": "Der Teaser",
+  "at": [
+   0.4,
+   6.62,
+   "Der Teaser. Streck die Beine schräg nach oben, die Arme liegen lang über dem Kopf."
+  ],
+  "h": [
+   [
+    7.42,
+    6.0,
+    "Ausatmen und mit den Armen voran aufrollen, bis du auf dem Gesäß balancierst."
+   ],
+   [
+    13.82,
+    4.71,
+    "Halt kurz, mach den Rücken lang und roll langsam wieder ab."
+   ],
+   [
+    18.93,
+    4.84,
+    "Die Beine bleiben ruhig in der Luft. Arbeite ganz ohne Schwung."
+   ],
+   [
+    24.17,
+    5.23,
+    "Das ist eine schwere Übung. Mit gebeugten Knien wird sie leichter."
+   ],
+   [
+    29.8,
+    4.26,
+    "Lass dir Zeit. Wenige, saubere Wiederholungen reichen."
+   ]
+  ]
+ },
+ "pirolling": {
+  "v": "09b7aab1",
+  "pos": "sit",
+  "name": "Rollen wie ein Ball",
+  "at": [
+   0.4,
+   11.38,
+   "Rollen wie ein Ball. Setz dich vorn auf die Matte und mach dich klein und rund. Die Hände liegen an den Schienbeinen, die Füße schweben."
+  ],
+  "h": [
+   [
+    12.18,
+    6.39,
+    "Einatmen und zurückrollen. Ausatmen und wieder hoch ins Gleichgewicht."
+   ],
+   [
+    18.97,
+    4.29,
+    "Roll nur bis auf die Schulterblätter, nie auf den Nacken."
+   ],
+   [
+    23.66,
+    5.82,
+    "Deine runde Form bleibt die ganze Zeit gleich. Der Schwung kommt aus dem Bauch."
+   ],
+   [
+    29.88,
+    3.34,
+    "Halt oben kurz inne, ohne die Füße abzusetzen."
+   ],
+   [
+    33.62,
+    4.45,
+    "Das Kinn bleibt nah an der Brust, die Schultern sind locker."
+   ]
+  ]
+ },
+ "pispine": {
+  "v": "944d5063",
+  "pos": "sit",
+  "name": "Die Wirbelsäule dehnen",
+  "at": [
+   0.4,
+   9.08,
+   "Die Wirbelsäule dehnen. Sitz ganz aufrecht, die Beine etwas weiter als hüftbreit. Streck die Arme nach vorn."
+  ],
+  "h": [
+   [
+    9.88,
+    4.67,
+    "Ausatmen und vom Kopf her Wirbel für Wirbel nach vorn rollen."
+   ],
+   [
+    14.95,
+    3.08,
+    "Einatmen und vom Becken her wieder aufrichten."
+   ],
+   [
+    18.43,
+    4.0,
+    "Stell dir vor, du beugst dich über einen großen Ball."
+   ],
+   [
+    22.83,
+    4.35,
+    "Das Becken bleibt senkrecht. Du klappst nicht aus der Hüfte."
+   ],
+   [
+    27.58,
+    3.48,
+    "Fällt dir das Sitzen schwer, beug die Knie ein wenig."
+   ]
+  ]
+ },
+ "pisaw": {
+  "v": "0cc7c8ce",
+  "pos": "sit",
+  "name": "Die Säge",
+  "at": [
+   0.4,
+   6.76,
+   "Die Säge. Öffne die Beine weiter als schulterbreit und streck die Arme zur Seite."
+  ],
+  "h": [
+   [
+    7.56,
+    5.91,
+    "Dreh dich aus der Taille zur Seite und führ die Hand am kleinen Zeh vorbei."
+   ],
+   [
+    13.87,
+    7.65,
+    "Dreimal weich nachfedern und dabei ausatmen. Dann aufrichten und zur anderen Seite."
+   ],
+   [
+    21.92,
+    2.62,
+    "Beide Sitzknochen bleiben schwer am Boden."
+   ],
+   [
+    24.94,
+    5.0,
+    "Erst drehen, dann beugen. Wie weit du kommst, ist nicht wichtig."
+   ],
+   [
+    30.34,
+    3.02,
+    "Richte dich nach jeder Seite wieder ganz lang auf."
+   ]
+  ]
+ },
+ "pibandroll": {
+  "v": "b8e96d75",
+  "pos": "sit",
+  "name": "Abrollen mit Band",
+  "at": [
+   0.4,
+   8.24,
+   "Abrollen mit Band. Streck die Beine aus, leg das Band um die Fußsohlen und halt beide Enden fest."
+  ],
+  "h": [
+   [
+    9.04,
+    5.54,
+    "Ausatmen, das Becken kippen und Wirbel für Wirbel nach hinten abrollen."
+   ],
+   [
+    14.98,
+    5.82,
+    "Roll so weit, wie dein Rücken rund bleibt. Dann komm genauso wieder hoch."
+   ],
+   [
+    21.2,
+    4.06,
+    "Das Band hilft dir nur. Die Arbeit macht dein Bauch."
+   ],
+   [
+    25.66,
+    2.0,
+    "Zieh dich nicht mit den Armen hoch."
+   ],
+   [
+    28.06,
+    3.28,
+    "Die Schultern bleiben tief, der Nacken bleibt lang."
+   ]
+  ]
+ },
+ "pibandrow": {
+  "v": "3badfe05",
+  "pos": "sit",
+  "name": "Rudern mit Band",
+  "at": [
+   0.4,
+   9.03,
+   "Rudern mit Band. Sitz aufrecht mit langen Beinen und leg das Band um die Fußsohlen. Die Arme sind lang."
+  ],
+  "h": [
+   [
+    9.83,
+    4.64,
+    "Ausatmen und die Ellbogen eng am Körper nach hinten ziehen."
+   ],
+   [
+    14.87,
+    6.12,
+    "Zieh die Schulterblätter sanft zusammen und streck die Arme langsam wieder aus."
+   ],
+   [
+    21.39,
+    4.75,
+    "Dein Oberkörper bleibt senkrecht und lehnt sich nicht zurück."
+   ],
+   [
+    26.54,
+    5.43,
+    "Werde mit jedem Zug ein Stück länger, als zöge dich ein Faden nach oben."
+   ],
+   [
+    32.37,
+    3.48,
+    "Fällt dir das Sitzen schwer, beug die Knie ein wenig."
+   ]
+  ]
+ },
+ "piballcurl": {
+  "v": "9d345c0f",
+  "pos": "sit",
+  "name": "Zurücklehnen mit Ball",
+  "at": [
+   0.4,
+   9.62,
+   "Zurücklehnen mit Ball. Stell die Füße auf und leg den Ball hinter deinen unteren Rücken. Die Arme zeigen nach vorn."
+  ],
+  "h": [
+   [
+    10.42,
+    4.2,
+    "Ausatmen, den Bauch einziehen und rund in den Ball lehnen."
+   ],
+   [
+    15.02,
+    5.62,
+    "Geh nur so weit zurück, wie dein Bauch fest bleibt. Dann roll wieder auf."
+   ],
+   [
+    21.04,
+    4.17,
+    "Der Ball stützt dich nur. Halten musst du dich selbst."
+   ],
+   [
+    25.61,
+    2.68,
+    "Die Schultern bleiben weit weg von den Ohren."
+   ],
+   [
+    28.69,
+    4.04,
+    "Je langsamer du wirst, desto mehr arbeitet dein Bauch."
+   ]
+  ]
+ },
+ "piswan": {
+  "v": "0f6a26d0",
+  "pos": "prone",
+  "name": "Der Schwan",
+  "at": [
+   0.4,
+   8.66,
+   "Der Schwan. Leg die Hände neben die Schultern. Die Beine sind lang, das Schambein bleibt auf der Matte."
+  ],
+  "h": [
+   [
+    9.46,
+    5.44,
+    "Einatmen, den Scheitel nach vorn und oben ziehen und die Brust heben."
+   ],
+   [
+    15.3,
+    5.08,
+    "Ausatmen und langsam wieder ablegen, vom Bauch bis zur Stirn."
+   ],
+   [
+    20.78,
+    4.04,
+    "Komm nur so hoch, wie es im unteren Rücken angenehm ist."
+   ],
+   [
+    25.22,
+    4.25,
+    "Die Hände helfen nur wenig. Die Arbeit macht dein Rücken."
+   ],
+   [
+    29.87,
+    4.67,
+    "Die Schultern sinken weg von den Ohren, der Nacken bleibt lang."
+   ]
+  ]
+ },
+ "piswim": {
+  "v": "ed2f0363",
+  "pos": "prone",
+  "name": "Schwimmen",
+  "at": [
+   0.4,
+   9.46,
+   "Schwimmen. Streck Arme und Beine lang aus und heb sie ein kleines Stück vom Boden. Der Blick geht zur Matte."
+  ],
+  "h": [
+   [
+    10.26,
+    5.55,
+    "Wechsle klein und schnell. Rechter Arm und linkes Bein, dann umgekehrt."
+   ],
+   [
+    16.21,
+    3.48,
+    "Werde lang, nicht hoch. Der Bauch bleibt fest."
+   ],
+   [
+    20.09,
+    2.94,
+    "Fünf Wechsel einatmen, fünf Wechsel ausatmen."
+   ],
+   [
+    23.43,
+    4.2,
+    "Dein Nacken bleibt lang, das Gesicht schaut zum Boden."
+   ],
+   [
+    28.03,
+    4.95,
+    "Brauchst du eine Pause, leg kurz ab und steig dann wieder ein."
+   ]
+  ]
+ },
+ "pilegpull": {
+  "v": "87548b43",
+  "pos": "quad",
+  "name": "Beinheben im Stütz",
+  "at": [
+   0.4,
+   10.07,
+   "Beinheben im Stütz. Die Hände stehen unter den Schultern. Streck beide Beine nach hinten, bis dein Körper eine Linie bildet."
+  ],
+  "h": [
+   [
+    10.87,
+    5.44,
+    "Heb ein gestrecktes Bein eine Fußlänge an, setz es leise ab und wechsle."
+   ],
+   [
+    16.71,
+    4.01,
+    "Dein Becken bleibt auf einer Höhe und dreht sich nicht."
+   ],
+   [
+    21.12,
+    3.78,
+    "Sinkst du ins Hohlkreuz, setz die Knie kurz ab."
+   ],
+   [
+    25.3,
+    4.16,
+    "Schieb den Boden kräftig von dir weg, der Nacken bleibt lang."
+   ],
+   [
+    29.86,
+    2.84,
+    "Beim Heben ausatmen, beim Absetzen einatmen."
+   ]
+  ]
+ },
+ "picuffkick": {
+  "v": "2ecbf29a",
+  "pos": "quad",
+  "name": "Beinstrecken im Vierfüßlerstand",
+  "at": [
+   0.4,
+   10.52,
+   "Beinstrecken im Vierfüßlerstand. Die Manschette sitzt über dem Knöchel. Die Hände stehen unter den Schultern, die Knie unter der Hüfte."
+  ],
+  "h": [
+   [
+    11.32,
+    4.36,
+    "Ausatmen und das Bein nach hinten strecken, bis auf Hüfthöhe."
+   ],
+   [
+    16.08,
+    3.66,
+    "Kurz halten und das Knie langsam wieder heranziehen."
+   ],
+   [
+    20.14,
+    4.87,
+    "Heb das Bein nicht höher als die Hüfte, sonst knickt der Rücken ein."
+   ],
+   [
+    25.41,
+    3.92,
+    "Stell dir vor, auf deinem Becken steht ein Glas Wasser."
+   ],
+   [
+    29.73,
+    2.7,
+    "Der Bauch bleibt fest, der Nacken ist lang."
+   ],
+   [
+    32.83,
+    3.12,
+    "Atme ruhig weiter und arbeite ohne Schwung."
+   ]
+  ],
+  "side": [
+   36.35,
+   8.82,
+   "Setz das Knie ab und leg die Manschette um das andere Bein. Dann komm zurück in den Vierfüßlerstand."
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "b": [
+   3,
+   4,
+   5
+  ]
+ },
+ "pisidekick": {
+  "v": "94202f13",
+  "pos": "side",
+  "name": "Beinschwung in Seitlage",
+  "at": [
+   0.4,
+   9.72,
+   "Beinschwung in Seitlage. Der Kopf ruht auf dem unteren Arm, die obere Hand stützt vor dem Bauch. Heb das obere Bein auf Hüfthöhe."
+  ],
+  "h": [
+   [
+    10.52,
+    5.97,
+    "Schwing das Bein nach vorn, feder zweimal nach und zieh es lang nach hinten."
+   ],
+   [
+    16.89,
+    4.04,
+    "Dein Becken bleibt still. Nur das Bein bewegt sich."
+   ],
+   [
+    21.33,
+    4.2,
+    "Nach hinten gehst du nur so weit, bis dein Gesäß arbeitet."
+   ],
+   [
+    25.93,
+    2.28,
+    "Wird es wackelig, mach den Weg kleiner."
+   ],
+   [
+    28.61,
+    4.76,
+    "Beim Schwung nach vorn einatmen, auf dem Weg zurück ausatmen."
+   ],
+   [
+    33.77,
+    2.6,
+    "Die Schultern bleiben ruhig übereinander."
+   ]
+  ],
+  "side": [
+   36.77,
+   4.58,
+   "Leg das Bein ab und roll dich in Ruhe auf die andere Seite."
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "b": [
+   3,
+   4,
+   5
+  ]
+ },
+ "piballside": {
+  "v": "43753980",
+  "pos": "side",
+  "name": "Seitliches Beinheben mit Ball",
+  "at": [
+   0.4,
+   10.67,
+   "Seitliches Beinheben mit Ball. Leg dich ganz lang hin und klemm den Ball zwischen die Unterschenkel. Die obere Hand stützt vor dem Bauch."
+  ],
+  "h": [
+   [
+    11.47,
+    4.84,
+    "Ausatmen, den Ball drücken und beide Beine zusammen anheben."
+   ],
+   [
+    16.71,
+    5.57,
+    "Kurz halten und langsam senken, ohne die Spannung zu verlieren."
+   ],
+   [
+    22.68,
+    3.48,
+    "Schultern, Hüfte und Füße bleiben in einer Linie."
+   ],
+   [
+    26.56,
+    3.12,
+    "Lieber etwas niedriger heben, aber ohne Schwung."
+   ],
+   [
+    30.08,
+    1.98,
+    "Dein Becken kippt nicht nach hinten."
+   ],
+   [
+    32.46,
+    2.56,
+    "Mach dich lang, vom Kopf bis in die Füße."
+   ]
+  ],
+  "side": [
+   35.42,
+   8.24,
+   "Leg die Beine ab und roll dich auf die andere Seite. Der Ball kommt wieder zwischen die Unterschenkel."
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "b": [
+   3,
+   4,
+   5
+  ]
+ },
+ "pibandclam": {
+  "v": "0228f1d3",
+  "pos": "side",
+  "name": "Die Muschel",
+  "at": [
+   0.4,
+   9.76,
+   "Die Muschel. Das Band liegt knapp über den Knien um beide Oberschenkel. Beug Hüfte und Knie, die Fersen liegen aufeinander."
+  ],
+  "h": [
+   [
+    10.56,
+    5.58,
+    "Öffne das obere Knie wie eine Muschel, halt kurz und schließ es langsam."
+   ],
+   [
+    16.54,
+    5.28,
+    "Dein Becken rollt nicht nach hinten. Die Bewegung kommt nur aus der Hüfte."
+   ],
+   [
+    22.22,
+    2.76,
+    "Die Fersen bleiben die ganze Zeit zusammen."
+   ],
+   [
+    25.38,
+    2.5,
+    "Ein kleiner, sauberer Weg reicht völlig."
+   ],
+   [
+    28.28,
+    3.0,
+    "Beim Öffnen ausatmen, beim Schließen einatmen."
+   ],
+   [
+    31.68,
+    3.08,
+    "Der Kopf liegt schwer, die Schultern sind locker."
+   ]
+  ],
+  "side": [
+   35.16,
+   4.5,
+   "Schließ die Knie und roll dich in Ruhe auf die andere Seite."
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "b": [
+   3,
+   4,
+   5
+  ]
+ },
+ "picuffside": {
+  "v": "85c6d862",
+  "pos": "side",
+  "name": "Seitliches Beinheben",
+  "at": [
+   0.4,
+   10.79,
+   "Seitliches Beinheben. Die Manschette sitzt über dem Knöchel am oberen Bein. Mach dich lang, die obere Hand stützt vor dem Bauch."
+  ],
+  "h": [
+   [
+    11.59,
+    5.65,
+    "Ausatmen und das lange Bein heben. Die Fußspitze zeigt nach vorn."
+   ],
+   [
+    17.64,
+    3.42,
+    "Senk es in drei Sekunden wieder, ohne es abzulegen."
+   ],
+   [
+    21.46,
+    3.76,
+    "Dein Becken bleibt senkrecht und kippt nicht nach hinten."
+   ],
+   [
+    25.62,
+    2.46,
+    "Zieh das Bein lang aus der Hüfte heraus."
+   ],
+   [
+    28.48,
+    2.8,
+    "Arbeite ohne Schwung und atme ruhig weiter."
+   ],
+   [
+    31.68,
+    4.08,
+    "Das Bein geht nur so hoch, wie dein Becken still bleibt."
+   ]
+  ],
+  "side": [
+   36.16,
+   8.14,
+   "Setz dich kurz auf und leg die Manschette um das andere Bein. Dann leg dich auf die andere Seite."
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "b": [
+   3,
+   4,
+   5
+  ]
+ },
+ "pihug": {
+  "v": "3893e478",
+  "pos": "kneel",
+  "name": "Den Baum umarmen",
+  "at": [
+   0.4,
+   7.95,
+   "Den Baum umarmen. Nimm die Hanteln und öffne die Arme auf Schulterhöhe, weit und leicht rund."
+  ],
+  "h": [
+   [
+    8.75,
+    6.95,
+    "Ausatmen und die Arme vor der Brust schließen, als würdest du einen dicken Baum umarmen."
+   ],
+   [
+    16.1,
+    2.32,
+    "Einatmen und langsam wieder öffnen."
+   ],
+   [
+    18.82,
+    2.64,
+    "Die Rundung deiner Arme bleibt immer gleich."
+   ],
+   [
+    21.86,
+    3.28,
+    "Die Schultern bleiben tief, der Nacken bleibt lang."
+   ],
+   [
+    25.54,
+    2.74,
+    "Dein Oberkörper bleibt aufrecht und ruhig."
+   ]
+  ]
+ },
+ "piserve": {
+  "v": "e81e08a2",
+  "pos": "kneel",
+  "name": "Das Tablett reichen",
+  "at": [
+   0.4,
+   8.61,
+   "Das Tablett reichen. Nimm die Hanteln. Die Ellbogen liegen an den Rippen, die Handflächen zeigen nach oben."
+  ],
+  "h": [
+   [
+    9.41,
+    7.46,
+    "Streck die Arme nach vorn, als würdest du ein Tablett reichen und öffne sie dann zur Seite."
+   ],
+   [
+    17.27,
+    2.72,
+    "Auf demselben Weg kommst du langsam zurück."
+   ],
+   [
+    20.39,
+    4.54,
+    "Dein Oberkörper bleibt still und lehnt sich nicht zurück."
+   ],
+   [
+    25.33,
+    2.88,
+    "Lieber leicht und langsam als mit Schwung."
+   ],
+   [
+    28.61,
+    3.36,
+    "Beim Strecken ausatmen, beim Zurückkommen einatmen."
+   ]
+  ]
+ },
+ "piringchest": {
+  "v": "a5d0bd8d",
+  "pos": "kneel",
+  "name": "Ring drücken im Kniestand",
+  "at": [
+   0.4,
+   7.87,
+   "Ring drücken im Kniestand. Halt den Ring mit beiden Handflächen vor der Brust. Die Finger sind lang."
+  ],
+  "h": [
+   [
+    8.67,
+    3.42,
+    "Ausatmen und den Ring gleichmäßig zusammendrücken."
+   ],
+   [
+    12.49,
+    3.28,
+    "Zwei Sekunden halten und langsam wieder lösen."
+   ],
+   [
+    16.17,
+    4.35,
+    "Die Schultern bleiben tief, die Ellbogen sind leicht gebeugt."
+   ],
+   [
+    20.92,
+    5.21,
+    "Rippen und Becken bleiben übereinander. Geh nicht ins Hohlkreuz."
+   ],
+   [
+    26.53,
+    1.6,
+    "Atme beim Lösen ruhig ein."
+   ]
+  ]
+ }
+}
