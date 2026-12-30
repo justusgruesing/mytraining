@@ -1,0 +1,421 @@
+const D2R = Math.PI / 180, G = 181, FT = 107;
+const LEN = {lum:24, tho1:16, tho2:14, neck:19, ua:31, fa:29, th:44, sh:43, ft:17, hand:7.5};
+// half-widths of the limb shapes at their two ends
+const RAD = {th:[8, 5.9], sh:[5.7, 3.9], ua:[5.4, 4.2], fa:[4.2, 3.2], hand:[3.4, 3], ft:[3.8, 2.6]};
+const KBHEX = {8:'#EE7BB0', 16:'#F0B400', 24:'#2E9A55'}, KBTEXT = {8:'#22262C', 16:'#22262C', 24:'#fff'};
+const NEAR = [46, 51, 59], FAR = [166, 173, 182];
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const V = {
+  add:(a, b, s = 1) => [a[0] + b[0]*s, a[1] + b[1]*s, a[2] + b[2]*s],
+  sub:(a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+  dot:(a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2],
+  cross:(a, b) => [a[1]*b[2] - a[2]*b[1], a[2]*b[0] - a[0]*b[2], a[0]*b[1] - a[1]*b[0]],
+  len:a => Math.hypot(a[0], a[1], a[2]),
+  scale:(a, s) => [a[0]*s, a[1]*s, a[2]*s],
+  norm:a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0]/l, a[1]/l, a[2]/l]; },
+  lerp:(a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]
+};
+const sdir = (a, b = 0, side = 1) => [Math.sin(a*D2R)*Math.cos(b*D2R), -Math.cos(a*D2R)*Math.cos(b*D2R), side*Math.sin(b*D2R)];
+const yaw = (v, deg) => { const c = Math.cos(deg*D2R), s = Math.sin(deg*D2R); return [v[0]*c - v[2]*s, v[1], v[2]*c + v[0]*s]; };
+const rotAxis = (v, k, ang) => { const c = Math.cos(ang), s = Math.sin(ang); return V.add(V.add(V.scale(v, c), V.cross(k, v), s), k, V.dot(k, v)*(1 - c)); };
+const segDist = (p, a, b) => { const ab = V.sub(b, a), t = clamp(V.dot(V.sub(p, a), ab) / (V.dot(ab, ab) || 1), 0, 1); return V.len(V.sub(p, V.add(a, ab, t))); };
+
+/* Normal range of motion used for the figures (degrees), from published reference tables (AAOS, CDC, DVA):
+   elbow flexion 0-150, no hyperextension; knee flexion 0-150, no hyperextension; shoulder flexion 0-180, extension 0-50,
+   abduction 0-180, adduction across the body 0-45; hip flexion 0-130 (AAOS average about 128, reached with the knee bent), extension 0-25, abduction 0-45, adduction 0-25;
+   ankle dorsiflexion 0-20 (up to about 40 when loaded in a squat), plantarflexion 0-50; neck flexion and extension 0-45. */
+const ROM = {shOver:10, elbow:150, knee:150, shExt:50, shCross:45, hipFlex:130, hipExt:25, hipAbd:45, hipAdd:25, dorsi:40, plantar:50, neck:45, kneeAlign:12};
+function ik3(a, target, l1, l2, hint, maxFlex = 179){
+  const dv = V.sub(target, a); let d = V.len(dv) || .001; const u = V.scale(dv, 1/d);
+  const dMin = Math.sqrt(l1*l1 + l2*l2 - 2*l1*l2*Math.cos((180 - maxFlex)*D2R));
+  d = clamp(d, Math.max(Math.abs(l1 - l2) + .01, dMin), l1 + l2 - .01);
+  const aa = (l1*l1 - l2*l2 + d*d) / (2*d), h = Math.sqrt(Math.max(0, l1*l1 - aa*aa));
+  let n = V.sub(hint, V.scale(u, V.dot(hint, u)));
+  if (V.len(n) < 1e-4) n = Math.abs(u[1]) < .9 ? V.sub([0,1,0], V.scale(u, u[1])) : [1,0,0];
+  n = V.norm(n);
+  return {mid:V.add(V.add(a, u, aa), n, h), end:V.add(a, u, d)};
+}
+
+/* ---------- skeleton ---------- */
+function normLimb(x){
+  const base = {s1:x.s ? x.s[0] : 1, s2:x.s ? x.s[1] : 1, ft:x.ft ?? FT, fy:x.fy ?? 0, fs:x.fs ?? 1};
+  if (x.ik) return Object.assign(base, {ik:x.ik.slice(), k:(x.k || [1,0,0]).slice()});
+  if (x.D1) return Object.assign(base, {D1:x.D1, D2:x.D2});
+  return Object.assign(base, {a:x.a.slice(), b:x.b ? x.b.slice() : [0,0]});
+}
+// llean: extra sideways bend of the upper body against the pelvis (lean tilts both)
+const SCAL = ['t', 'lean', 'llean', 'tw', 'ptw', 'roll', 'proll', 'h', 'hy', 'hl', 'bend'];
+const DEF = {t:0, lean:0, llean:0, tw:0, ptw:0, roll:0, proll:0, h:0, hy:0, hl:0, bend:0};
+const torsoDir = (t, lean) => V.norm([Math.sin(t*D2R)*Math.cos(lean*D2R), -Math.cos(t*D2R)*Math.cos(lean*D2R), Math.sin(lean*D2R)]);
+const ortho = (v, d) => V.norm(V.sub(v, V.scale(d, V.dot(v, d))));
+
+// arm with shoulder girdle and obstacle avoidance; state keeps the elbow swivel smooth between frames
+const AVOID = {on:true, head:14.5, neck:8};
+// shoulders about twice as wide as the head, as in adults
+const SHW = 18;
+function solveArm(J, side, A, state){
+  const key = side > 0 ? 'R' : 'L', B = J.B;
+  let sh = V.add(J.sc, B.Ls, SHW*side);
+  const l1 = LEN.ua*A.s1, l2 = LEN.fa*A.s2;
+  const base = (shoulder) => {
+    if (A.ik) return ik3(shoulder, A.ik, l1, l2, A.k, ROM.elbow);
+    const m = V.add(shoulder, A.D1 || sdir(A.a[0], A.b[0], side), l1);
+    return {mid:m, end:V.add(m, A.D2 || sdir(A.a[1], A.b[1], side), l2)};
+  };
+  let r = base(sh);
+  // shoulder girdle: raising the arm lifts the shoulder a little and draws it in
+  const up = clamp(-V.norm(V.sub(r.mid, sh))[1], 0, 1);
+  sh = V.add(V.add(sh, [0, -1, 0], 3.6*up), B.Ls, -.8*up*side);
+  r = base(sh);
+  if (A.ik && AVOID.on){
+    // keep the hand outside the head, then swivel the elbow around the shoulder-hand axis until arm clears head and neck
+    const obs = [{c:J.head, r:AVOID.head}, {c:V.lerp(J.sc, J.head, .5), r:AVOID.neck}];
+    const clear = (m, e) => Math.min(...obs.map(o => Math.min(segDist(o.c, sh, m) - o.r, segDist(o.c, m, e) - o.r)));
+    const axis = V.norm(V.sub(r.end, sh)), rel = V.sub(r.mid, sh);
+    const at = ang => V.add(sh, rotAxis(rel, axis, ang));
+    // among elbow positions that clear head and neck, take the one closest to last frame's elbow (smooth),
+    // with a pull back toward the natural, hinted position; if none clears, take the one with most room
+    const prev = state && state['e' + key] ? state['e' + key] : r.mid;
+    // cost: stay near the intended elbow and last frame's elbow; penalties for touching head or neck and for
+    // lifting the upper arm back past vertical (beyond normal shoulder flexion and abduction)
+    const upT = B.d, over = m => { const u = V.norm(V.sub(m, sh)), fw = V.dot(u, B.Fw), upc = V.dot(u, upT);
+      return upc > 0 && fw < 0 ? Math.atan2(-fw, upc) / D2R : 0; };
+    const score = m => { const c = clear(m, r.end);
+      return V.len(V.sub(m, r.mid)) + .35*V.len(V.sub(m, prev)) + 10*Math.max(0, .3 - c) + .8*Math.max(0, over(m) - ROM.shOver); };
+    let m = r.mid, cost = Infinity;
+    for (let i = 0; i < 72; i++){ const q = at(i*5*D2R), k = score(q); if (k < cost){ cost = k; m = q; } }
+    if (state && state['e' + key]){
+      // ease the elbow toward its new place, staying on the circle it can reach
+      const c0 = V.add(sh, axis, V.dot(rel, axis)), rad = V.len(V.sub(r.mid, c0));
+      let v = V.sub(V.lerp(prev, m, .45), c0); v = V.sub(v, V.scale(axis, V.dot(v, axis)));
+      const ms = V.add(c0, V.norm(v), rad);
+      if (V.len(v) > .01 && clear(ms, r.end) >= Math.min(0, clear(m, r.end)) - .3 && over(ms) <= Math.max(ROM.shOver, over(m))) m = ms;
+    }
+    if (state) state['e' + key] = m;
+    r = {mid:m, end:r.end};
+  }
+  const hd = V.norm(V.sub(r.end, r.mid));
+  return {sh, el:r.mid, ha:r.end, fin:V.add(r.end, hd, LEN.hand)};
+}
+
+function joints3(P, state){
+  const dL = torsoDir(P.t - P.bend*.5, P.lean), dT = torsoDir(P.t + P.bend*.5, P.lean + P.llean);
+  // roll turns shoulders (roll) or pelvis (proll) about the body's long axis: positive lifts the right side when lying on the back
+  let Lp = ortho(yaw([0, 0, 1], P.ptw), dL); if (P.proll) Lp = rotAxis(Lp, dL, -P.proll*D2R);
+  let Ls = ortho(yaw([0, 0, 1], P.tw), dT); if (P.roll) Ls = rotAxis(Ls, dT, -P.roll*D2R);
+  const B = {d:dT, Ls, Lp, Fw:V.norm(V.cross(Ls, dT)), Fp:V.norm(V.cross(Lp, dL))};
+  const S0 = P.hip, S1 = V.add(S0, dL, LEN.lum), S2 = V.add(S1, dT, LEN.tho1), S3 = V.add(S2, dT, LEN.tho2);
+  const J = {B, hip:S0, spine:[S0, S1, S2, S3], sc:S3};
+  J.head = V.add(S3, V.norm(yaw(sdir(P.h, P.lean + P.llean + P.hl), P.tw*.5 + P.hy)), LEN.neck);
+  J.noseDir = V.norm(yaw(sdir(P.h + 90, 0), P.tw*.6 + P.hy));
+  for (const [s, side] of [['R', 1], ['L', -1]]){
+    const arm = solveArm(J, side, P['a'+s], state);
+    J['sh'+s] = arm.sh; J['el'+s] = arm.el; J['ha'+s] = arm.ha; J['fi'+s] = arm.fin;
+    const Lg = P['l'+s], hp = V.add(S0, Lp, 8*side), l1 = LEN.th*Lg.s1, l2 = LEN.sh*Lg.s2;
+    let kn, an;
+    if (Lg.ik){ const r = ik3(hp, Lg.ik, l1, l2, Lg.k, ROM.knee); kn = r.mid; an = r.end; }
+    else { kn = V.add(hp, Lg.D1 || sdir(Lg.a[0], Lg.b[0], side), l1); an = V.add(kn, Lg.D2 || sdir(Lg.a[1], Lg.b[1], side), l2); }
+    const fd = V.norm(yaw(sdir(Lg.ft, 0), side*Lg.fy));
+    Object.assign(J, {['hp'+s]:hp, ['kn'+s]:kn, ['an'+s]:an, ['to'+s]:V.add(an, fd, LEN.ft*Lg.fs), ['he'+s]:V.add(an, fd, -4.5*Lg.fs)});
+  }
+  return J;
+}
+
+/* ---------- key poses and spline motion ---------- */
+function makePose(f){
+  const P = {hip:f.hip.slice(), label:f.label, hold:f.hold ?? 0, dur:f.dur ?? .8,
+    bells:(f.bells || []).map(b => ({h:b.h, w:b.w, d:V.norm(b.d || [0,1,0])}))};
+  for (const k of SCAL) P[k] = f[k] ?? DEF[k];
+  for (const k of ['aR','aL','lR','lL']) P[k] = normLimb(f[k]);
+  return P;
+}
+function prepare(ex){
+  const frames = ex.frames.map(makePose);
+  // a limb keeps its target-based (IK) form only if every key pose gives a target; otherwise it turns by direction
+  const modes = {};
+  for (const k of ['aR','aL','lR','lL']) modes[k] = frames.every(f => f[k].ik) ? 'ik' : 'dir';
+  for (const P of frames){
+    const J = joints3(P, null);
+    for (const [s] of [['R'], ['L']]){
+      const sets = [['a'+s, J['sh'+s], J['el'+s], J['ha'+s]], ['l'+s, J['hp'+s], J['kn'+s], J['an'+s]]];
+      for (const [k, r, m, e] of sets){
+        const L = P[k];
+        L.D1 = V.norm(V.sub(m, r)); L.D2 = V.norm(V.sub(e, m));
+        if (modes[k] === 'ik'){ const ax = V.norm(V.sub(e, r)); L.k = V.sub(V.sub(m, r), V.scale(ax, V.dot(V.sub(m, r), ax))); }
+        else { delete L.ik; }
+      }
+    }
+  }
+  return {frames, modes};
+}
+// Catmull-Rom blend of four key poses
+function blend(Q, w, modes){
+  const sum = get => { const v0 = get(Q[0]); if (Array.isArray(v0)){ const o = [0, 0, 0]; Q.forEach((q, i) => { const v = get(q); o[0] += v[0]*w[i]; o[1] += v[1]*w[i]; o[2] += v[2]*w[i]; }); return o; } return Q.reduce((a, q, i) => a + get(q)*w[i], 0); };
+  const P = {hip:sum(q => q.hip)};
+  for (const k of SCAL) P[k] = sum(q => q[k]);
+  for (const k of ['aR','aL','lR','lL']){
+    const L = {s1:sum(q => q[k].s1), s2:sum(q => q[k].s2), ft:sum(q => q[k].ft), fy:sum(q => q[k].fy), fs:sum(q => q[k].fs)};
+    if (modes[k] === 'ik'){ L.ik = sum(q => q[k].ik); L.k = sum(q => q[k].k); }
+    else { L.D1 = V.norm(sum(q => q[k].D1)); L.D2 = V.norm(sum(q => q[k].D2)); }
+    P[k] = L;
+  }
+  P.bells = Q[1].bells.map((b, i) => ({h:b.h, w:b.w, d:V.norm(sum(q => (q.bells[i] || b).d))}));
+  return P;
+}
+const crw = u => [(-u*u*u + 2*u*u - u)/2, (3*u*u*u - 5*u*u + 2)/2, (-3*u*u*u + 4*u*u + u)/2, (u*u*u - u*u)/2];
+// time warp: key poses with a hold come to a stop, the others are passed through at speed
+const warp = (u, s0, s1) => s0 && s1 ? u*u*(3 - 2*u) : s0 ? u*u*(2 - u) : s1 ? 1 - (1 - u)*(1 - u)*(1 + u) : u;
+
+/* ---------- drawing helpers ---------- */
+const mix = k => `rgb(${NEAR.map((c, i) => Math.round(lerp(c, FAR[i], k))).join(',')})`;
+const f2 = v => v[0].toFixed(2) + ',' + v[1].toFixed(2);
+const a2 = (p, v, s) => [p[0] + v[0]*s, p[1] + v[1]*s];
+function capsule(P, Q, r1, r2){
+  const dx = Q[0] - P[0], dy = Q[1] - P[1], L = Math.hypot(dx, dy);
+  if (L < .05){ const r = Math.max(r1, r2); return `M${f2([P[0] - r, P[1]])}A${r} ${r} 0 1 0 ${f2([P[0] + r, P[1]])}A${r} ${r} 0 1 0 ${f2([P[0] - r, P[1]])}Z`; }
+  const u = [dx/L, dy/L], n = [-u[1], u[0]], k1 = .5523*r1, k2 = .5523*r2;
+  const a = a2(P, n, r1), b = a2(Q, n, r2), m2 = a2(Q, u, r2), c = a2(Q, n, -r2), d = a2(P, n, -r1), m1 = a2(P, u, -r1);
+  return `M${f2(a)}L${f2(b)}C${f2(a2(b, u, k2))} ${f2(a2(m2, n, k2))} ${f2(m2)}C${f2(a2(m2, n, -k2))} ${f2(a2(c, u, k2))} ${f2(c)}L${f2(d)}C${f2(a2(d, u, -k1))} ${f2(a2(m1, n, -k1))} ${f2(m1)}C${f2(a2(m1, n, k1))} ${f2(a2(a, u, -k1))} ${f2(a)}Z`;
+}
+// outline along the two long sides only, starting a little away from the joint, so that a limb has no seam at the elbow or knee
+function sides(P, Q, r1, r2){
+  const dx = Q[0] - P[0], dy = Q[1] - P[1], L = Math.hypot(dx, dy);
+  if (L < r1) return '';
+  const u = [dx/L, dy/L], n = [-u[1], u[0]], o = Math.min(L*.4, r1*.8), ro = lerp(r1, r2, o/L);
+  const s = a2(P, u, o);
+  return `M${f2(a2(s, n, ro))}L${f2(a2(Q, n, r2))}M${f2(a2(s, n, -ro))}L${f2(a2(Q, n, -r2))}`;
+}
+// smooth closed curve through points (Catmull-Rom to cubic Bezier)
+function smooth(pts){
+  const n = pts.length; let d = `M${f2(pts[0])}`;
+  for (let i = 0; i < n; i++){
+    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+    const c1 = [p1[0] + (p2[0] - p0[0])/6, p1[1] + (p2[1] - p0[1])/6], c2 = [p2[0] - (p3[0] - p1[0])/6, p2[1] - (p3[1] - p1[1])/6];
+    d += `C${f2(c1)} ${f2(c2)} ${f2(p2)}`;
+  }
+  return d + 'Z';
+}
+
+let FIGN = 0;
+class Fig3 {
+  constructor(svg, opts = {}){
+    this.id = 'f' + (FIGN++);
+    svg.setAttribute('viewBox', '0 -42 240 234');
+    this.defs = el('defs', {}, svg);
+    const g = el('g', {}, svg);
+    // a mat on the floor: X range and half width; seen from the side it is a thin strip whose length follows the rotation
+    if (opts.mat){ this.matR = Object.assign({x0:14, x1:226, w:32}, opts.mat === true ? {} : opts.mat); this.mat = el('rect', {y:182.5, height:5.5, rx:2.5, class:'mat'}, g); }
+    // walking: dashed marks on the ground that slide by
+    if (opts.walk) this.ticks = el('line', {x1:6, y1:191, x2:234, y2:191, class:'tick'}, g);
+    this.shadow = el('ellipse', {cx:120, cy:187, rx:30, ry:3.2, class:'shadow'}, g);
+    el('line', {x1:6, y1:188.2, x2:234, y2:188.2, class:'ground'}, g);
+    this.layer = el('g', {}, g);
+    this.items = []; this.it = {}; this.state = {};
+    const grad = name => {
+      const lg = el('linearGradient', {id:this.id + name, gradientUnits:'userSpaceOnUse'}, this.defs);
+      return {lg, s0:el('stop', {offset:'0'}, lg), s1:el('stop', {offset:'1'}, lg)};
+    };
+    // a limb segment; the distal one carries the hand or the foot
+    const seg = (name, end) => {
+      const grp = el('g', {}), ol = el('path', {class:'p3-ol'}, grp), gr = grad(name), fill = el('path', {fill:`url(#${this.id}${name})`}, grp);
+      const it = {grp, ol, fill, gr, z:0};
+      if (end){ it.endO = el('path', {class:'p3-ol'}, grp); it.end = el('path', {}, grp); }
+      this.it[name] = it; this.items.push(it);
+    };
+    for (const s of ['R', 'L']){ seg('th'+s); seg('sh'+s, true); seg('ua'+s); seg('fa'+s, true); }
+    const tg = el('g', {});
+    this.torsoO = el('path', {class:'p3-ol p3-olt'}, tg);
+    this.torso = el('path', {class:'nearf'}, tg);
+    this.neck = el('line', {class:'ln near', 'stroke-width':8.5}, tg);
+    this.it.torso = {grp:tg, z:0}; this.items.push(this.it.torso);
+    const hg = el('g', {});
+    this.headO = el('circle', {r:12.7, fill:'var(--paper)'}, hg);
+    this.head = el('circle', {r:11, class:'nearf'}, hg);
+    this.nose = el('circle', {r:2.6, class:'nearf'}, hg);
+    this.it.head = {grp:hg, z:0}; this.items.push(this.it.head);
+    this.bells = []; this.order = '';
+    // bands: each end is a fixed point [x, y, z] or a joint name such as 'haR'
+    // fixed objects such as an anchor, a door frame or a padded bar: capsules between two 3D points;
+    // with fade they turn see-through while they stand between you and the figure
+    this.props = (opts.props || []).map(p => { const grp = el('g', {}), ol = el('path', {class:'p3-ol'}, grp), body = el('path', {class:p.cls || 'anchor'}, grp);
+      const it = Object.assign({grp, ol, body, z:0}, p); this.items.push(it); return it; });
+    this.bands = (opts.band || []).map(ends => { const ln = el('line', {class:'band'}); const it = {grp:ln, ln, ends, z:0}; this.items.push(it); return it; });
+  }
+  bell(i, w){
+    if (!this.bells[i]){
+      const grp = el('g', {}), handle = el('path', {class:'kb-h'}, grp), r = 7.2 + w*.16;
+      const body = el('circle', {r:r.toFixed(2), fill:KBHEX[w], stroke:'rgba(0,0,0,.18)', 'stroke-width':1}, grp);
+      const txt = el('text', {class:'kb-t', fill:KBTEXT[w]}, grp); txt.textContent = w;
+      this.bells[i] = {grp, handle, body, txt, r, z:0}; this.items.push(this.bells[i]);
+    }
+    return this.bells[i];
+  }
+  draw(P, theta){
+    const c = Math.cos(theta*D2R), s = Math.sin(theta*D2R);
+    const pr = p => [120 + (p[0] - 120)*c - p[2]*s, p[1]];
+    const dp = p => (p[0] - 120)*s + p[2]*c;
+    const pv = v => [v[0]*c - v[2]*s, v[1]];
+    const dv = v => v[0]*s + v[2]*c;
+    const dot2 = (a, b) => a[0]*b[0] + a[1]*b[1];
+    const J = joints3(P, this.state), zT = dp(V.lerp(J.spine[1], J.spine[2], .5));
+    // like the 2D figures: the side of the body that faces you is dark, the side turned away is light
+    const facing = {R:dv(J.B.Ls), L:-dv(J.B.Ls)}, facingLeg = {R:dv(J.B.Lp), L:-dv(J.B.Lp)};
+    const tone = f => mix(clamp(-f*1.15, 0, 1));
+    const limb = (name, a, b, r, end, endR) => {
+      const it = this.it[name], A = pr(a), Bp = pr(b), za = dp(a), zb = dp(b), side = name.slice(-1);
+      const col = tone(/^(th|sh)/.test(name) ? facingLeg[side] : facing[side]);
+      it.ol.setAttribute('d', sides(A, Bp, r[0], r[1]));
+      it.fill.setAttribute('d', capsule(A, Bp, r[0], r[1]));
+      const g = it.gr; g.lg.setAttribute('x1', A[0].toFixed(2)); g.lg.setAttribute('y1', A[1].toFixed(2)); g.lg.setAttribute('x2', Bp[0].toFixed(2)); g.lg.setAttribute('y2', Bp[1].toFixed(2));
+      g.s0.setAttribute('stop-color', col); g.s1.setAttribute('stop-color', col);
+      it.z = (za + zb) / 2;
+      if (end){
+        const E0 = pr(end[0]), E1 = pr(end[1]), dpath = capsule(E0, E1, endR[0], endR[1]);
+        it.endO.setAttribute('d', dpath); it.end.setAttribute('d', dpath); it.end.setAttribute('fill', col);
+      }
+    };
+    for (const k of ['R', 'L']){
+      limb('th'+k, J['hp'+k], J['kn'+k], RAD.th);
+      limb('sh'+k, J['kn'+k], J['an'+k], RAD.sh, [J['he'+k], J['to'+k]], RAD.ft);
+      limb('ua'+k, J['sh'+k], J['el'+k], RAD.ua);
+      limb('fa'+k, J['el'+k], J['ha'+k], RAD.fa, [J['ha'+k], J['fi'+k]], RAD.hand);
+    }
+    // torso: elliptical cross-sections along the spine, joined into one smooth outline
+    const B = J.B, sp = J.spine.map(pr);
+    const W = [[12.5, 9.5, B.Lp, B.Fp], [11, 8.5, V.norm(V.lerp(B.Lp, B.Ls, .5)), V.norm(V.lerp(B.Fp, B.Fw, .5))], [16, 10.5, B.Ls, B.Fw], [18.5, 9.5, B.Ls, B.Fw]];
+    const left = [], right = [];
+    sp.forEach((q, i) => {
+      const a = sp[Math.max(0, i - 1)], b = sp[Math.min(3, i + 1)];
+      let u = [b[0] - a[0], b[1] - a[1]]; const ul = Math.hypot(u[0], u[1]) || 1; u = [u[0]/ul, u[1]/ul];
+      const p = [-u[1], u[0]], [w, d, L, F] = W[i];
+      const hw = Math.max(5, Math.hypot(w*dot2(pv(L), p), d*dot2(pv(F), p)));
+      left.push(a2(q, p, hw)); right.push(a2(q, p, -hw));
+      if (i === 0) this.uBot = u; if (i === 3) this.uTop = u;
+    });
+    const top = a2(sp[3], this.uTop, 3.5), bot = a2(sp[0], this.uBot, -7);
+    const outline = [bot, ...left, top, ...right.slice().reverse()];
+    const d = smooth(outline);
+    this.torso.setAttribute('d', d); this.torsoO.setAttribute('d', d);
+    const hd = pr(J.head), sc = sp[3];
+    this.neck.setAttribute('x1', sc[0].toFixed(2)); this.neck.setAttribute('y1', sc[1].toFixed(2));
+    this.neck.setAttribute('x2', hd[0].toFixed(2)); this.neck.setAttribute('y2', hd[1].toFixed(2));
+    this.it.torso.z = zT - 3;
+    for (const e of [this.head, this.headO]){ e.setAttribute('cx', hd[0].toFixed(2)); e.setAttribute('cy', hd[1].toFixed(2)); }
+    const n3 = V.add(J.head, J.noseDir, 10.4), n2 = pr(n3);
+    this.nose.style.display = dp(n3) > dp(J.head) - 5 && Math.hypot(n2[0] - hd[0], n2[1] - hd[1]) > 3 ? '' : 'none';
+    this.nose.setAttribute('cx', n2[0].toFixed(2)); this.nose.setAttribute('cy', n2[1].toFixed(2));
+    this.it.head.z = dp(J.head) + 1;
+    P.bells.forEach((bs, i) => {
+      const Bl = this.bell(i, bs.w), hand3 = bs.h === 'R' ? J.haR : bs.h === 'L' ? J.haL : V.lerp(J.haR, J.haL, .5);
+      const c3 = V.add(hand3, bs.d, Bl.r + 5), C = pr(c3), H = pr(hand3);
+      let v = [C[0] - H[0], C[1] - H[1]]; const vl = Math.hypot(v[0], v[1]);
+      v = vl < 1 ? [0, -1] : [v[0]/vl, v[1]/vl];
+      const q = [-v[1], v[0]], hw = Bl.r*.66;
+      const A1 = a2(a2(C, v, -Bl.r*.55), q, hw), D1 = a2(a2(C, v, -Bl.r*.55), q, -hw);
+      const C1 = a2(a2(H, v, -3.6), q, hw*1.15), C2 = a2(a2(H, v, -3.6), q, -hw*1.15);
+      Bl.handle.setAttribute('d', `M${f2(A1)}C${f2(C1)} ${f2(C2)} ${f2(D1)}`);
+      Bl.body.setAttribute('cx', C[0].toFixed(2)); Bl.body.setAttribute('cy', C[1].toFixed(2));
+      Bl.txt.setAttribute('x', C[0].toFixed(2)); Bl.txt.setAttribute('y', (C[1] + .4).toFixed(2));
+      Bl.z = dp(c3) + .5;
+    });
+    for (const p of this.props){
+      const A = pr(p.a), Bq = pr(p.b), dpath = capsule(A, Bq, p.r, p.r);
+      p.body.setAttribute('d', dpath); p.ol.setAttribute('d', sides(A, Bq, p.r, p.r));
+      p.z = (dp(p.a) + dp(p.b))/2 + (p.dz || 0);
+      p.grp.setAttribute('opacity', p.fade && p.z > 45 ? '.22' : '1');
+    }
+    for (const b of this.bands){
+      const [A, Bq] = b.ends.map(e => typeof e === 'string' ? J[e] : e), a = pr(A), q = pr(Bq);
+      b.ln.setAttribute('x1', a[0].toFixed(2)); b.ln.setAttribute('y1', a[1].toFixed(2)); b.ln.setAttribute('x2', q[0].toFixed(2)); b.ln.setAttribute('y2', q[1].toFixed(2));
+      b.ln.setAttribute('stroke-width', clamp(6 - Math.hypot(q[0] - a[0], q[1] - a[1])/30, 2.4, 5).toFixed(2));
+      b.z = (dp(A) + dp(Bq))/2 + .3;
+    }
+    if (this.mat){
+      const m = this.matR, xs2 = [[m.x0, -m.w], [m.x0, m.w], [m.x1, -m.w], [m.x1, m.w]].map(([x, z]) => 120 + (x - 120)*c - z*s);
+      const lo2 = Math.min(...xs2), hi2 = Math.max(...xs2);
+      this.mat.setAttribute('x', lo2.toFixed(1)); this.mat.setAttribute('width', (hi2 - lo2).toFixed(1));
+    }
+    const xs = ['hip', 'anR', 'anL', 'toR', 'toL', 'heR', 'heL', 'head'].map(k => pr(J[k])[0]);
+    const lo = Math.min(...xs), hi = Math.max(...xs);
+    this.shadow.setAttribute('cx', ((lo + hi)/2).toFixed(1)); this.shadow.setAttribute('rx', Math.max(26, (hi - lo)/2 + 8).toFixed(1));
+    const sorted = this.items.slice().sort((a, b) => a.z - b.z);
+    const key = sorted.map(x => this.items.indexOf(x)).join(',');
+    if (key !== this.order){ this.order = key; sorted.forEach(x => this.layer.appendChild(x.grp)); }
+  }
+}
+
+/* ---------- exercises ---------- */
+const foot = (side, x = 121, z = 16, fy = 12) => ({ik:[x, G, z*side], k:[Math.cos(fy*D2R), 0, side*Math.sin(fy*D2R)], ft:FT, fy});
+const goblet = (hip, t) => {
+  const d = [Math.sin(t*D2R), -Math.cos(t*D2R), 0], fw = [Math.cos(t*D2R), Math.sin(t*D2R), 0];
+  const sc = V.add(hip, d, LEN.lum + LEN.tho1 + LEN.tho2), c = V.add(V.add(sc, fw, 15), d, -15);
+  return {aR:{ik:[c[0], c[1], 4], k:[0, 1, .45]}, aL:{ik:[c[0], c[1], -4], k:[0, 1, -.45]}};
+};
+// halo, keyed every 45 degrees of the bell's way around the head (0 = in front, 90 = right side, 180 = behind).
+// Right hand and right elbow are authored; the left side mirrors them (left at angle a = right at -a).
+// Hands are interpolated in cylinder coordinates around the head axis, so they travel around the head, never through it.
+// Elbow keys follow the technique: low in front, out to the side, pointing up behind the head, and the far
+// elbow rises past the ear so its forearm passes over the top of the head.
+const HAXIS = [122, 0];
+const HK = {
+  hR:[[139, 36, 4.5], [135, 29, 15], [123, 11, 19], [112, 11, 16], [105, 16, 4.5], [110, 8, -7], [122, 4, -12], [133, 20, -11]],
+  eR:[[130, 60, 24], [136, 48, 32], [138, 26, 34], [128, 6, 30], [122, 2, 17], [122, 2, 16], [123, 2, 16], [142, 16, 12]]
+};
+const mirK = keys => keys.map((_, i) => { const q = keys[(keys.length - i) % keys.length]; return [q[0], q[1], -q[2]]; });
+const toCyl = keys => { let last = -Infinity;
+  return keys.map(([x, y, z]) => { let az = Math.atan2(z, x - HAXIS[0]) / D2R; while (az < last) az += 360; last = az; return [Math.hypot(x - HAXIS[0], z - HAXIS[1]), az, y]; }); };
+HK.hL = mirK(HK.hR); HK.eL = mirK(HK.eR);
+const HC = {R:toCyl(HK.hR), L:toCyl(HK.hL)};
+const ringV = (keys, a, unwrap) => { const n = keys.length, x = (a / (2*Math.PI)) * n, i = Math.floor(x), u = x - i, w = crw(u);
+  return [0, 1, 2].map(c => [-1, 0, 1, 2].reduce((acc, o, j) => { const k = i + o, q = ((k % n) + n) % n; let v = keys[q][c];
+    if (unwrap && c === 1) v += 360*Math.floor(k / n); return acc + v*w[j]; }, 0)); };
+const cyl = ([r, az, y]) => [HAXIS[0] + r*Math.cos(az*D2R), y, HAXIS[1] + r*Math.sin(az*D2R)];
+const HALO = {tilt:12, roll:7};
+const haloPose = phase => {
+  const a = phase*2*Math.PI;
+  const hR = cyl(ringV(HC.R, a, true)), hL = cyl(ringV(HC.L, a, true));
+  const eR = ringV(HK.eR, a), eL = ringV(HK.eL, a), sh = side => [120, 35, (SHW - 1)*side];
+  // the bell continues the forearms: bottom up while the forearms point up in front, hanging while they point down behind
+  const d = V.norm(V.add(V.norm(V.sub(hR, eR)), V.norm(V.sub(hL, eL))));
+  return makePose({hip:[120, 94.6, 0], lR:foot(1, 121, 13), lL:foot(-1, 121, 13),
+    h:HALO.tilt*(1 - Math.cos(a))/2, hl:-HALO.roll*Math.sin(a),
+    aR:{ik:hR, k:V.sub(eR, sh(1))}, aL:{ik:hL, k:V.sub(eL, sh(-1))},
+    bells:[{h:'B', w:8, d}]});
+};
+const haloLabel = phase => { const g = phase*360;
+  return g < 35 || g >= 325 ? 'Die Glocke mit dem Boden nach oben vor dem Gesicht' : g < 140 ? 'Rechts am Kopf vorbei: der linke Oberarm geht ans linke Ohr, der Unterarm über den Kopf'
+    : g < 220 ? 'Hinter dem Kopf hängt die Glocke umgedreht, beide Ellbogen zeigen nach oben' : 'Links am Kopf vorbei: der rechte Unterarm geht über den Kopf, dann zurück nach vorn'; };
+
+
+/* ---------- joint-angle report, used by the tests ---------- */
+function romReport(J){
+  const deg = x => x / D2R, ang = (a, b) => deg(Math.acos(clamp(V.dot(V.norm(a), V.norm(b)), -1, 1)));
+  const B = J.B, downT = V.scale(B.d, -1), downP = V.scale(V.norm(V.sub(J.spine[1], J.spine[0])), -1), o = {};
+  for (const [s, side] of [['R', 1], ['L', -1]]){
+    const ua = V.sub(J['el'+s], J['sh'+s]), fa = V.sub(J['ha'+s], J['el'+s]), th = V.sub(J['kn'+s], J['hp'+s]), sh = V.sub(J['an'+s], J['kn'+s]);
+    const ft = V.sub(J['to'+s], J['an'+s]), u = V.norm(ua), t = V.norm(th);
+    o['elbow'+s] = ang(ua, fa); o['knee'+s] = ang(th, sh);
+    const out = V.dot(u, V.scale(B.Ls, side)), fw = V.dot(u, B.Fw), dn = V.dot(u, downT);
+    // backward angles count only while the arm swings mostly forward and back, not when it is lifted out to the side
+    const sag = Math.hypot(fw, dn) > .5;
+    o['shExt'+s] = sag && fw < 0 && dn > 0 ? deg(Math.atan2(-fw, dn)) : 0;
+    o['shCross'+s] = out < 0 && Math.abs(fw) > .2 ? deg(Math.asin(-out)) : 0;
+    o['shOver'+s] = sag && dn < 0 && fw < 0 ? deg(Math.atan2(-fw, -dn)) : 0;
+    o['handHead'+s] = -V.len(V.sub(J['ha'+s], J.head));
+    const Lp = V.scale(B.Lp, side), Fp = B.Fp;
+    o['hipFlex'+s] = deg(Math.atan2(V.dot(t, Fp), V.dot(t, V.scale(downP, 1))));
+    o['hipAbd'+s] = deg(Math.asin(clamp(V.dot(t, Lp), -1, 1)));
+    o['dorsi'+s] = 90 - ang(ft, V.scale(sh, -1));
+    const tn = V.norm(th), perp = v => V.sub(v, V.scale(tn, V.dot(v, tn)));
+    // a knee only bends backward: the shin moves to the side of the leg opposite the toes
+    o['kneeRev'+s] = o['knee'+s] > 10 && V.dot(V.cross(th, sh), B.Lp) < 0 ? o['knee'+s] : 0;
+    // hands must stay outside the trunk
+    o['handTorso'+s] = 8 - Math.min(...[0, 1, 2].map(i => segDist(J['ha'+s], J.spine[i], J.spine[i + 1])));
+    const n = V.cross(th, sh);
+    o['kneeAlign'+s] = o['knee'+s] > 20 && J['he'+s][1] > G + 1 && J['to'+s][1] > G + 1 ? deg(Math.asin(clamp(Math.abs(V.dot(V.norm(n), V.norm([ft[0], 0, ft[2]]))), 0, 1))) : 0;
+  }
+  return o;
+}

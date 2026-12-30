@@ -39,9 +39,13 @@ mytraining/
 ├── manifest.webmanifest  Name, Farben und Symbole für „Zum Home-Bildschirm“
 ├── icons/                App-Symbol als SVG (Vorlage) und als PNG in den Größen, die iOS und Android brauchen
 ├── prototyp-3d.html      alte, eigenständige Testseite der 3D-Figuren (Goblet Squat, Halo, Skater Jumps); nicht Teil der App
+├── tools/                Hilfsprogramme: Quellen der 3D-Figuren, Build-Skript, Gelenkcheck, App-Tests, Symbol-Generator
 ├── README.md             diese Beschreibung
+├── .gitignore            hält die Ergebnisse der Hilfsprogramme (tools/out/) aus dem Repository
 └── .nojekyll             sagt GitHub Pages, dass die Dateien ohne Umwandlung ausgeliefert werden
 ```
+
+Die App braucht `tools/` nicht. Wer die 3D-Figuren ändern oder die App prüfen will, findet in [`tools/README.md`](tools/README.md) die Anleitung.
 
 ### index.html
 
@@ -68,7 +72,7 @@ Die Animationen sind **keine eigenen Dateien** und weder Videos noch GIFs. Sie s
 Jede Animation ist eine kurze Liste von **Schlüsselpositionen**. Das Programm rechnet die Bewegung dazwischen weich aus und prüft dabei die Gelenkwinkel. Pro Übung gibt es zwei Fassungen:
 
 - **2D-Figur:** im Eintrag der Übung in `EX`, Feld `anim.frames`. Die Gelenke sind dort als Winkel in der Bildebene angegeben, meist von der Seite gesehen.
-- **3D-Figur:** im Objekt `A3`, im Abschnitt `3D key poses per exercise`, zum Beispiel `A3.goblet`. Hat eine Übung einen Eintrag in `A3`, zeigt die App die 3D-Figur, sonst die 2D-Figur.
+- **3D-Figur:** im Objekt `A3`, im Abschnitt `3D key poses per exercise`, zum Beispiel `A3.goblet`. Hat eine Übung einen Eintrag in `A3`, zeigt die App die 3D-Figur, sonst die 2D-Figur. Die gut lesbare Quelle dafür ist `tools/3d/exercises3d.js`; `tools/build3d.py` setzt sie in `index.html` ein.
 
 So sieht eine 3D-Animation aus:
 

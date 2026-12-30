@@ -1,0 +1,12 @@
+/* 3D figures */
+.fig.f3{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.fig.f3.dragging{cursor:grabbing}
+.fig .p3-ol{fill:none;stroke:var(--paper);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.fig .p3-olt{fill:var(--paper);stroke-width:3.6}
+.fig .door3{fill:var(--rule)}
+.fig .pad3{fill:#4A515B}
+.views3{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.vw{font:600 13px/1 var(--text);padding:6px 10px;border-radius:999px;border:1.5px solid var(--rule);background:transparent;color:var(--iron-2);cursor:pointer}
+.vw[aria-pressed="true"]{background:var(--iron);border-color:var(--iron);color:var(--paper)}
+.hint3{font-size:13px;line-height:1.35;color:var(--iron-2);margin:6px 0 0}
+@media (pointer: coarse){ .vw{padding:9px 12px;font-size:14px} }
