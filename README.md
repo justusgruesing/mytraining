@@ -6,7 +6,7 @@ Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Sechs Reiter:
 - **Kalender:** Trainingstage eintragen, auch mehrere Workouts an einem Tag; jedes Workout hat eine eigene Farbe. Zu jedem Eintrag gehören die Übungen des Workouts mit deinen Werten für Sätze, Wiederholungen und Gewicht. Du hakst ab, was du gemacht hast, änderst Werte, tauschst Übungen oder nimmst weitere dazu
 - **Statistik:** Trainingshäufigkeit pro Woche oder Monat, Planerfüllung, Sätze pro Muskelgruppe und wann jede zuletzt trainiert wurde, Fortschritt je Übung (Gewicht und Wiederholungen als Linie); Zeitraum oben 4 Wochen, 3 Monate, 12 Monate oder gesamt, beim Fortschritt getrennt davon 1 Monat, 3 Monate, 12 Monate oder gesamt
 - **Übungen:** 36 Kraft- und 9 Mobility-Übungen mit animierten Figuren und Muskelkarten, das eigene Gewicht und die eigenen Sätze × Wiederholungen pro Übung einstellbar; alle als drehbare 3D-Figuren (waagerecht ziehen oder Blickwinkel antippen)
-- **Sprung:** 9 Sprungübungen für Schnell- und Sprungkraft, mit Hinweisen zu Umfang, Pausen und Steigerung
+- **Sprung:** 11 Sprungübungen für Schnell- und Sprungkraft, mit Hinweisen zu Umfang, Pausen und Steigerung
 - **Infos:** eigene Glocken einstellen („Meine Glocken“), Steigerung und Tipps
 
 ## Installieren
@@ -59,7 +59,7 @@ Alles, was die App ausmacht, steht in dieser einen Datei: Aussehen, Inhalte, Ani
 
 | Abschnitt | Inhalt |
 |---|---|
-| `data` | `MUSCLES` (Muskelnamen), `GROUPS` (Kategorien und Filter) und `EX`, die Liste aller 54 Übungen mit Name, Gruppe, Glocken, Sätzen, Hauptmuskeln, Ausführungshinweisen und der flachen 2D-Animation |
+| `data` | `MUSCLES` (Muskelnamen), `GROUPS` (Kategorien und Filter) und `EX`, die Liste aller 56 Übungen mit Name, Gruppe, Glocken, Sätzen, Hauptmuskeln, Ausführungshinweisen und der flachen 2D-Animation |
 | `kinematics`, `figure renderer`, `animation controller` | Motor der flachen 2D-Figuren: Gelenke berechnen, Figur zeichnen, abspielen |
 | `3D figures (drag to rotate)` | Motor der drehbaren 3D-Figuren, gekapselt in `P3D` (siehe unten) |
 | `body map` | die Muskelkarte vorn und hinten als SVG-Pfade |
@@ -73,7 +73,7 @@ Die Animationen sind **keine eigenen Dateien** und weder Videos noch GIFs. Sie s
 Jede Animation ist eine kurze Liste von **Schlüsselpositionen**. Das Programm rechnet die Bewegung dazwischen weich aus und prüft dabei die Gelenkwinkel. Pro Übung gibt es zwei Fassungen:
 
 - **2D-Figur (Rückfall):** im Eintrag der Übung in `EX`, Feld `anim.frames`. Die Gelenke sind dort als Winkel in der Bildebene angegeben, meist von der Seite gesehen. Die App zeigt sie nur noch, wenn zu einer Übung keine 3D-Figur existiert.
-- **3D-Figur:** im Objekt `A3`, im Abschnitt `3D key poses per exercise`, zum Beispiel `A3.goblet`. Inzwischen haben alle 54 Übungen einen Eintrag; hätte eine Übung keinen, zeigte die App die 2D-Figur. Die gut lesbare Quelle dafür ist `tools/3d/exercises3d.js`; `tools/build3d.py` setzt sie in `index.html` ein.
+- **3D-Figur:** im Objekt `A3`, im Abschnitt `3D key poses per exercise`, zum Beispiel `A3.goblet`. Inzwischen haben alle 56 Übungen einen Eintrag; hätte eine Übung keinen, zeigte die App die 2D-Figur. Die gut lesbare Quelle dafür ist `tools/3d/exercises3d.js`; `tools/build3d.py` setzt sie in `index.html` ein.
 
 So sieht eine 3D-Animation aus:
 
@@ -100,7 +100,7 @@ A3.goblet = {theta:35, frames:[
 | `hold`, `dur` | wie lange die Position gehalten wird und wie lange der Weg zur nächsten dauert, in Sekunden |
 | `label` | der Text unter der Figur |
 
-Hilfsfunktionen wie `stand()`, `foot()`, `both()` oder `goblet()` stehen direkt über den Übungen. Matte, Bänder, Türrahmen oder das Fersenpolster beim Nordic Curl stehen als `mat`, `band` und `props` im Eintrag der Übung.
+Hilfsfunktionen wie `stand()`, `foot()`, `both()` oder `goblet()` stehen direkt über den Übungen. Matte, Bänder, Türrahmen oder das Fersenpolster beim Nordic Curl stehen als `mat`, `band` und `props` im Eintrag der Übung. `props` kennt Stangen und Polster (zwei Punkte `a` und `b` mit Radius `r`), eine Kiste (`box:[x0, x1, y0, y1, z0, z1]`, Box Jump) und eine flache Scheibe (`disc`, Ausfallschritt mit Kniehub).
 
 ### Der 3D-Motor (`P3D`)
 

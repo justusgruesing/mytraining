@@ -5,6 +5,8 @@
 .fig .p3-olt{fill:var(--paper);stroke-width:3.6}
 .fig .door3{fill:var(--rule)}
 .fig .pad3{fill:#4A515B}
+.fig .box3{fill:#D8C3A0;stroke:#B89F78;stroke-width:1;stroke-linejoin:round}
+.fig .box3s{fill:#C6AC82;stroke:#B89F78;stroke-width:1;stroke-linejoin:round}
 .views3{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .vw{font:600 13px/1 var(--text);padding:6px 10px;border-radius:999px;border:1.5px solid var(--rule);background:transparent;color:var(--iron-2);cursor:pointer}
 .vw[aria-pressed="true"]{background:var(--iron);border-color:var(--iron);color:var(--paper)}

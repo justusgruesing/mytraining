@@ -544,6 +544,21 @@ A3.cmj = {theta:30, angles:true, frames:[
   {...LAND([105, 120, 0], 32), h:18, aR:swing(125), aL:swing(129), bells:[], hold:.55, dur:.7, label:'Leise landen: Hüfte zurück, Knie über den Zehen'}
 ]};
 
+// box jump: up with both legs, down one foot at a time. The box is about 40 cm high; BT is the ankle height on top of it
+const BT = G - 40, onBox = (x = 146) => ({lR:{...foot(1, x, 12, 10), ik:[x, BT, 12]}, lL:{...foot(-1, x, 12, 10), ik:[x, BT, -12]}});
+A3.boxjump = {theta:35, angles:true, props:[{box:[124, 186, 148.2, 188.2, -28, 28]}],
+  note:'Dreh auf „Seite“: Dann siehst du, dass die Landung auf der Kiste genauso tief ist wie das Ausholen davor. Herunter steigst du einen Fuß nach dem anderen.', frames:[
+  {hip:[82, 94.6, 0], ...stand(82, 12, 10), aR:swing(24, 4), aL:swing(28, 4), bells:[], hold:.3, dur:.3, label:'Eine Fußlänge vor der Kiste stehen, die Arme oben'},
+  {hip:[66, 119, 0], t:36, h:18, ...stand(82, 12, 10), aR:swing(224), aL:swing(228), bells:[], hold:.05, dur:.22, label:'Arme nach unten reißen und in eine halbe Hocke fallen'},
+  {hip:[88, 88, 0], t:10, h:4, ...toes(83, 172, 11), aR:swing(70), aL:swing(74), bells:[], hold:0, dur:.2, label:'Ohne Pause mit beiden Beinen abspringen'},
+  {hip:[113, 62, 0], t:18, h:8, lR:{ik:[124, 122, 12], k:[1, -.2, .1], ft:118}, lL:{ik:[123, 123, -12], k:[1, -.2, -.1], ft:118}, aR:swing(78), aL:swing(82), bells:[], hold:0, dur:.22, label:'In der Luft die Knie anziehen'},
+  {hip:[130, 80, 0], t:36, h:18, ...onBox(), aR:swing(104), aL:swing(108), bells:[], hold:.6, dur:.5, label:'Mit beiden Füßen ganz auf der Kiste landen, in derselben halben Hocke'},
+  {hip:[146, 54.6, 0], ...onBox(), aR:swing(176, 4), aL:swing(180, 4), bells:[], hold:.25, dur:.55, label:'Auf der Kiste aufrichten'},
+  {hip:[133, 63, 0], t:16, h:12, lL:onBox().lL, lR:{ik:[113, 132, 12], k:[1, 0, .1], ft:128}, aR:swing(160), aL:swing(166), bells:[], hold:0, dur:.4, label:'Einen Fuß nach hinten von der Kiste nehmen'},
+  {hip:[107, 102, 0], t:26, h:18, lL:onBox().lL, lR:{ik:[82, 177, 12], k:[1, 0, .1], ft:122}, aR:swing(150), aL:swing(156), bells:[], hold:0, dur:.4, label:'Heruntersteigen, erst der eine Fuß'},
+  {hip:[88, 96, 0], t:10, h:6, lR:foot(1, 82, 12, 10), lL:{ik:[102, 136, -12], k:[1, 0, -.1], ft:128}, aR:swing(170), aL:swing(174), bells:[], hold:0, dur:.4, label:'Dann der andere, und neu ansetzen'}
+]};
+
 A3.tuckjump = {theta:30, angles:true, frames:[
   {...CMJ_START, hold:.3, dur:.4, label:'Aufrecht, hüftbreit'},
   {...LAND([104, 121, 0], 34), h:20, aR:swing(222), aL:swing(226), bells:[], hold:0, dur:.2, label:'Kurz ausholen'},
@@ -572,6 +587,22 @@ A3.splitjump = {theta:35, angles:true, pingpong:true, frames:[
    label:'Explosiv hochspringen und die Beine in der Luft wechseln'},
   {hip:[104, 130, 0], t:4, h:4, lL:{ik:[140, G, -11], k:[1, 0, -.1], ft:FT}, lR:{ik:[58, 169, 11], k:[0, 1, 0], ft:165}, aR:swing(150), aL:swing(206), bells:[], hold:.2, dur:.3,
    label:'In der umgekehrten Schrittstellung weich landen'}
+]};
+
+// deficit lunge to knee drive: the right foot stays on a flat plate, the left leg swings from the lunge into the knee lift
+const PT = G - 6, onPlate = (ft = FT, x = 128, y = PT) => ({ik:[x, y, 9], k:[1, 0, .1], ft});
+A3.kneedrive = {theta:35, angles:true, props:[{disc:{c:[134, 6], r:23, y0:182.2, y1:188.2}, dz:-6}],
+  note:'Die Scheibe unter dem vorderen Fuß ist etwa 5 cm hoch. Ohne Erhöhung ist die Übung leichter und genauso richtig.', frames:[
+  {hip:[96, 128, 0], t:8, h:4, lR:onPlate(), lL:{ik:[50, 169, -11], k:[0, 1, 0], fa:-15}, aR:{a:[214, 128], b:[8, 4]}, aL:{a:[142, 48], b:[8, 4]}, bells:[], hold:.3, dur:.32,
+   label:'Ausfallschritt nach hinten, der vordere Fuß steht flach auf der Erhöhung'},
+  {hip:[119, 96, 0], t:10, h:4, lR:onPlate(), lL:{a:[176, 238], b:[0, 0], fa:34}, aR:{a:[186, 104], b:[8, 4]}, aL:{a:[184, 98], b:[8, 4]}, bells:[], hold:0, dur:.2,
+   label:'Explosiv über das vordere Bein hochdrücken'},
+  {hip:[128, 72, 0], t:2, h:0, lR:onPlate(138, 128, 157), lL:{a:[84, 176], b:[0, 0], fa:8}, aR:{a:[142, 48], b:[8, 4]}, aL:{a:[214, 128], b:[8, 4]}, bells:[], hold:.06, dur:.26,
+   label:'Das hintere Knie hochreißen, das Standbein streckt sich bis in die Zehen und hebt ab'},
+  {hip:[125, 91, 0], t:5, h:2, lR:onPlate(), lL:{a:[104, 184], b:[0, 0], fa:8}, aR:{a:[156, 66], b:[8, 4]}, aL:{a:[204, 118], b:[8, 4]}, bells:[], hold:.12, dur:.3,
+   label:'Weich auf demselben Fuß landen'},
+  {hip:[112, 107, 0], t:8, h:4, lR:onPlate(), lL:{ik:[78, 164, -11], k:[0, 1, 0], fa:14}, aR:{a:[188, 100], b:[8, 4]}, aL:{a:[172, 84], b:[8, 4]}, bells:[], hold:0, dur:.32,
+   label:'Das Bein direkt wieder nach hinten in den Ausfallschritt führen'}
 ]};
 
 // single leg hop on the right leg; the left knee stays bent

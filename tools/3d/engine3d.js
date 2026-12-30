@@ -255,8 +255,9 @@ class Fig3 {
     // bands: each end is a fixed point [x, y, z] or a joint name such as 'haR'
     // fixed objects such as an anchor, a door frame or a padded bar: capsules between two 3D points;
     // with fade they turn see-through while they stand between you and the figure
-    this.props = (opts.props || []).map(p => { const grp = el('g', {}), ol = el('path', {class:'p3-ol'}, grp), body = el('path', {class:p.cls || 'anchor'}, grp);
-      const it = Object.assign({grp, ol, body, z:0}, p); this.items.push(it); return it; });
+    // box:[x0, x1, y0, y1, z0, z1] is a crate with shaded sides, disc:{c:[x, z], r, y0, y1} a flat plate on the floor
+    this.props = (opts.props || []).map(p => { const grp = el('g', {}), ol = el('path', {class:'p3-ol'}, grp), body = el('path', {class:p.cls || (p.box ? 'box3' : p.disc ? 'pad3' : 'anchor')}, grp);
+      const it = Object.assign({grp, ol, body, z:0}, p); if (p.box) it.side = el('path', {class:'box3s'}, grp); this.items.push(it); return it; });
     this.bands = (opts.band || []).map(ends => { const ln = el('line', {class:'band'}); const it = {grp:ln, ln, ends, z:0}; this.items.push(it); return it; });
   }
   bell(i, w){
@@ -353,6 +354,22 @@ class Fig3 {
       Bl.z = dp(c3) + .5;
     });
     for (const p of this.props){
+      if (p.box){
+        // the two upright faces turned toward the camera; the camera is level, so the top is seen edge-on
+        const [x0, x1, y0, y1, z0, z1] = p.box, zf = c >= 0 ? z1 : z0, xf = s >= 0 ? x1 : x0;
+        const face = (a, b) => 'M' + [[a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]]].map(v => f2(pr(v))).join('L') + 'Z';
+        const front = face([x0, zf], [x1, zf]), side = face([xf, z0], [xf, z1]);
+        SA(p.body, 'd', front); SA(p.side, 'd', side); SA(p.ol, 'd', front + side);
+        p.z = dp([(x0 + x1)/2, (y0 + y1)/2, (z0 + z1)/2]) + (p.dz || 0);
+        continue;
+      }
+      if (p.disc){
+        const D = p.disc, m = pr([D.c[0], D.y0, D.c[1]]), h = D.y1 - D.y0, rr = Math.min(2, h/2), l = m[0] - D.r, w = 2*D.r;
+        const d = `M${(l + rr).toFixed(1)} ${D.y0}h${w - 2*rr}q${rr} 0 ${rr} ${rr}v${h - 2*rr}q0 ${rr} ${-rr} ${rr}h${2*rr - w}q${-rr} 0 ${-rr} ${-rr}v${2*rr - h}q0 ${-rr} ${rr} ${-rr}Z`;
+        SA(p.body, 'd', d); SA(p.ol, 'd', d);
+        p.z = dp([D.c[0], D.y0, D.c[1]]) + (p.dz || 0);
+        continue;
+      }
       const A = pr(p.a), Bq = pr(p.b), dpath = capsule(A, Bq, p.r, p.r);
       SA(p.body, 'd', dpath); SA(p.ol, 'd', sides(A, Bq, p.r, p.r));
       p.z = (dp(p.a) + dp(p.b))/2 + (p.dz || 0);

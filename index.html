@@ -529,6 +529,8 @@ span.lg-main{cursor:default}
 .fig .p3-olt{fill:var(--paper);stroke-width:3.6}
 .fig .door3{fill:var(--rule)}
 .fig .pad3{fill:#4A515B}
+.fig .box3{fill:#D8C3A0;stroke:#B89F78;stroke-width:1;stroke-linejoin:round}
+.fig .box3s{fill:#C6AC82;stroke:#B89F78;stroke-width:1;stroke-linejoin:round}
 .views3{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .vw{font:600 13px/1 var(--text);padding:6px 10px;border-radius:999px;border:1.5px solid var(--rule);background:transparent;color:var(--iron-2);cursor:pointer}
 .vw[aria-pressed="true"]{background:var(--iron);border-color:var(--iron);color:var(--paper)}
@@ -602,7 +604,7 @@ span.lg-main{cursor:default}
 <div class="tabpanel" id="tab-sprung" data-tab="sprung" hidden>
 <section class="wrap" id="sprung">
   <h2>Sprungkraft</h2>
-  <p class="plyo-lede">Sprungtraining, auch Plyometrie genannt, macht dich explosiver: Du lernst, die Spannung aus dem Ausholen ohne Verzögerung in den Absprung zu bringen. Für Beachvolleyball heißt das höher am Block und im Angriff und schnellere erste Schritte in der Abwehr. Die neun Übungen unten bauen aufeinander auf. Workout E im Plan fasst sie zu einer Einheit von etwa 30 Minuten zusammen, mit Nordic und Reverse Nordic zum Schluss, die die Knie und die Oberschenkelrückseite für das viele Springen kräftigen.</p>
+  <p class="plyo-lede">Sprungtraining, auch Plyometrie genannt, macht dich explosiver: Du lernst, die Spannung aus dem Ausholen ohne Verzögerung in den Absprung zu bringen. Für Beachvolleyball heißt das höher am Block und im Angriff und schnellere erste Schritte in der Abwehr. Unten findest du elf Übungen. Workout E im Plan macht aus sechs davon eine Einheit von etwa 30 Minuten, mit Nordic und Reverse Nordic zum Schluss, die die Knie und die Oberschenkelrückseite für das viele Springen kräftigen. Die anderen tauschst du über „Plan bearbeiten“ ein.</p>
   <div class="plyo-rules">
     <div><h3>Wie oft</h3><p>Zwei Einheiten pro Woche mit 48 bis 72 Stunden Abstand. Ein Beachtraining mit vielen Sprüngen zählt mit: In Wochen mit viel Spielbetrieb reicht eine Einheit, und am Tag vor einem Turnier springst du nicht.</p></div>
     <div><h3>Wie viel</h3><p>Gezählt werden Bodenkontakte, also jede Landung. Für den Einstieg sind 80 bis 100 pro Einheit genug; Workout E hat etwa 95. Erst nach einigen Wochen auf 100 bis 120 steigern.</p></div>
@@ -612,9 +614,9 @@ span.lg-main{cursor:default}
   <div class="plyo-steps">
     <h3>So steigerst du</h3>
     <ol>
-      <li><strong>Woche 1–2:</strong> Snap Down, Pogo Jumps, Squat Jump und Strecksprung. Erst muss die Landung sitzen.</li>
+      <li><strong>Woche 1–2:</strong> Snap Down, Pogo Jumps, Squat Jump und Strecksprung. Erst muss die Landung sitzen. Hast du eine stabile, niedrige Kiste, passen auch Box Jumps: Du landest weiter oben, das schont Knie und Sprunggelenke.</li>
       <li><strong>Woche 3–6:</strong> Workout E, so wie es im Plan steht, mit Standweitsprung, Skater Jumps und einbeinigen Sprüngen.</li>
-      <li><strong>Ab Woche 7:</strong> Hocksprung statt Pogo Jumps, Wechselsprung statt Snap Down und je Übung ein Satz mehr, bis etwa 120 Kontakte.</li>
+      <li><strong>Ab Woche 7:</strong> Hocksprung statt Pogo Jumps, Wechselsprung oder Ausfallschritt mit Kniehub statt Snap Down und je Übung ein Satz mehr, bis etwa 120 Kontakte.</li>
     </ol>
     <p class="muted">Schmerzt es unterhalb der Kniescheibe oder an der Achillessehne, setz die Sprünge aus, bis es weg ist; das sind die typischen Überlastungsstellen beim Springen.</p>
   </div>
@@ -1466,6 +1468,21 @@ const EX = [
    F({hip:[121,70], t:2, h:-2, ...legsUp(121,154,160), aN:[28,28], aF:[32,32], hold:.06, dur:.28, label:'In der Luft: Körper lang, Arme oben'}),
    F({hip:[105,120], t:32, h:18, ...legsIK(120), aN:[125,125], aF:[129,129], hold:.55, dur:.7, label:'Leise landen: Hüfte zurück, Knie über den Zehen'})
  ]}},
+{id:'boxjump', name:'Box Jump (Kastensprung)', group:'plyo', focus:'Explosiver Absprung, sanfte Landung',
+ bells:[], equip:'box', dose:'3–4 × 5',
+ prim:['quads','glutes','calves'], sec:['hamstrings','abs'],
+ cues:['Etwa eine Fußlänge vor einer stabilen Kiste stehen, die Arme nach oben nehmen.',
+   'Die Arme nach unten reißen, in eine viertel bis halbe Hocke fallen und ohne Pause mit beiden Beinen abspringen.',
+   'Mit beiden Füßen ganz auf der Kiste landen, ungefähr so tief gebeugt wie beim Ausholen. Dann aufrichten.',
+   'Einen Fuß nach dem anderen heruntersteigen, nicht herunterspringen.'],
+ warn:'Nimm nur etwas, das nicht kippt und nicht wegrutscht, also keinen Stuhl. Fang niedrig an, 20 bis 30 cm reichen. Landest du viel tiefer in der Hocke, als du abgesprungen bist, ist die Kiste zu hoch: Dann ziehst du nur die Beine an, statt höher zu springen.',
+ anim:{frames:[
+   F({hip:[82,94.6], ...legsIK(82), aN:[24,24], aF:[28,28], hold:.3, dur:.4, label:'Vor der Kiste stehen, die Arme oben'}),
+   F({hip:[66,119], t:36, h:18, ...legsIK(82), aN:[224,224], aF:[228,228], hold:.05, dur:.22, label:'Arme nach unten reißen und in eine halbe Hocke fallen'}),
+   F({hip:[113,62], t:18, h:8, lN:{ik:[124,122],k:[1,-.2],ft:118}, lF:{ik:[123,123],k:[1,-.2],ft:118}, aN:[78,78], aF:[82,82], hold:0, dur:.25, label:'Mit beiden Beinen abspringen, die Knie anziehen'}),
+   F({hip:[130,80], t:36, h:18, lN:{ik:[146,141],k:[1,0],ft:FT}, lF:{ik:[146,141],k:[1,0],ft:FT}, aN:[104,104], aF:[108,108], hold:.6, dur:.5, label:'Auf der Kiste landen, in derselben halben Hocke'}),
+   F({hip:[146,54.6], lN:{ik:[146,141],k:[1,0],ft:FT}, lF:{ik:[146,141],k:[1,0],ft:FT}, hold:.3, dur:1, label:'Aufrichten, dann einzeln heruntersteigen'})
+ ]}},
 {id:'tuckjump', name:'Hocksprung (Tuck Jump)', group:'plyo', focus:'Explosivität, Körperspannung',
  bells:[], dose:'3 × 4',
  prim:['quads','glutes','abs'], sec:['calves','hamstrings'],
@@ -1527,6 +1544,19 @@ const EX = [
    F({hip:[104,130], t:4, h:4, lF:{ik:[140,G],k:[1,0],ft:FT}, lN:{ik:[58,176],k:[0,1],ft:115}, aN:[150,150], aF:[206,206], hold:.2, dur:.3,
       label:'In der umgekehrten Schrittstellung weich landen'})
  ]}},
+{id:'kneedrive', name:'Ausfallschritt mit Kniehub (Deficit Lunge)', group:'plyo', focus:'Einbeiniger Absprung und Antritt',
+ bells:[], equip:'plate', dose:'2–3 × 5 pro Seite',
+ prim:['quads','glutes'], sec:['hamstrings','calves','abs'],
+ cues:['Den vorderen Fuß flach auf eine feste Erhöhung von 5 bis 10 cm stellen, etwa eine Gewichtsscheibe.',
+   'Mit dem anderen Bein nach hinten in den Ausfallschritt gehen, bis das Knie knapp über dem Boden ist.',
+   'Explosiv über das vordere Bein hochdrücken, das hintere Knie nach vorn oben reißen und kurz abheben. Die Arme schwingen gegengleich mit, wie beim Sprint.',
+   'Weich auf demselben Fuß landen und direkt in den nächsten Ausfallschritt gehen. Erst nach allen Wiederholungen die Seite wechseln.'],
+ warn:'Das vordere Knie bleibt über dem Fuß, und du drückst dich aus dem vorderen Bein hoch, nicht vom hinteren Fuß ab. Leichter: ohne Erhöhung am Boden, oder aus einer kurzen Schrittstellung ohne den tiefen Ausfallschritt nur das Knie hochreißen.',
+ anim:{frames:[
+   F({hip:[96,128], t:8, h:4, lN:{ik:[128,175],k:[1,0],ft:FT}, lF:{ik:[50,176],k:[0,1],ft:115}, aN:[214,128], aF:[142,48], hold:.3, dur:.35, label:'Ausfallschritt nach hinten, der vordere Fuß steht erhöht'}),
+   F({hip:[128,72], t:2, lN:{ik:[128,157],k:[1,0],ft:150}, lF:{a:[84,176],ft:110}, aN:[142,48], aF:[214,128], hold:.06, dur:.3, label:'Hochdrücken, das hintere Knie hochreißen und kurz abheben'}),
+   F({hip:[125,91], t:5, lN:{ik:[128,175],k:[1,0],ft:FT}, lF:{a:[104,184],ft:110}, aN:[156,66], aF:[204,118], hold:.12, dur:.6, label:'Weich landen und direkt zurück in den Ausfallschritt'})
+ ]}},
 {id:'singlehop', name:'Einbeiniger Sprung (Single Leg Hop)', group:'plyo', focus:'Einbeinige Kraft und Stabilität',
  bells:[], dose:'2 × 4 pro Seite',
  prim:['quads','glutes','calves'], sec:['hamstrings','adductors','abs'],
@@ -1556,9 +1586,11 @@ const el = (tag, attrs = {}, parent) => {
 function kbIcon(w, size = 16){
   return `<svg width="${size}" height="${Math.round(size*1.08)}" viewBox="0 0 24 26" aria-hidden="true"><path d="M6.5 11 C5 5 8 2.2 12 2.2 C16 2.2 19 5 17.5 11" fill="none" stroke="#3A3F47" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="16" r="8.6" fill="${KBHEX[w]}"/><rect x="7" y="23" width="10" height="2.4" rx="1" fill="${KBHEX[w]}"/></svg>`;
 }
-const EQ = {mat:'Matte', band:'Band'};
+const EQ = {mat:'Matte', band:'Band', box:'Kiste', plate:'Flache Erhöhung'};
 function eqIcon(t, size = 16){
   if (t === 'mat') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="10" width="15" height="7" rx="1.5" fill="#9AA79E"/><circle cx="18" cy="13.5" r="5" fill="#7C897F"/><circle cx="18" cy="13.5" r="1.8" fill="#C3CCC5"/></svg>`;
+  if (t === 'box') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v14H3z" fill="#D8C3A0"/><path d="M15 6l6-2v13l-6 3z" fill="#B89F78"/><path d="M3 6l6-2h12l-6 2z" fill="#E8D9BE"/></svg>`;
+  if (t === 'plate') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12.5v3c0 2.2 4.5 4 10 4s10-1.8 10-4v-3z" fill="#4A515B"/><ellipse cx="12" cy="12.5" rx="10" ry="4" fill="#7A828D"/></svg>`;
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.5" ry="6" fill="none" stroke="#D9622B" stroke-width="3.2"/></svg>`;
 }
 const gearTag = (g, size = 16) => typeof g === 'number'
@@ -2051,8 +2083,9 @@ class Fig3 {
     // bands: each end is a fixed point [x, y, z] or a joint name such as 'haR'
     // fixed objects such as an anchor, a door frame or a padded bar: capsules between two 3D points;
     // with fade they turn see-through while they stand between you and the figure
-    this.props = (opts.props || []).map(p => { const grp = el('g', {}), ol = el('path', {class:'p3-ol'}, grp), body = el('path', {class:p.cls || 'anchor'}, grp);
-      const it = Object.assign({grp, ol, body, z:0}, p); this.items.push(it); return it; });
+    // box:[x0, x1, y0, y1, z0, z1] is a crate with shaded sides, disc:{c:[x, z], r, y0, y1} a flat plate on the floor
+    this.props = (opts.props || []).map(p => { const grp = el('g', {}), ol = el('path', {class:'p3-ol'}, grp), body = el('path', {class:p.cls || (p.box ? 'box3' : p.disc ? 'pad3' : 'anchor')}, grp);
+      const it = Object.assign({grp, ol, body, z:0}, p); if (p.box) it.side = el('path', {class:'box3s'}, grp); this.items.push(it); return it; });
     this.bands = (opts.band || []).map(ends => { const ln = el('line', {class:'band'}); const it = {grp:ln, ln, ends, z:0}; this.items.push(it); return it; });
   }
   bell(i, w){
@@ -2149,6 +2182,22 @@ class Fig3 {
       Bl.z = dp(c3) + .5;
     });
     for (const p of this.props){
+      if (p.box){
+        // the two upright faces turned toward the camera; the camera is level, so the top is seen edge-on
+        const [x0, x1, y0, y1, z0, z1] = p.box, zf = c >= 0 ? z1 : z0, xf = s >= 0 ? x1 : x0;
+        const face = (a, b) => 'M' + [[a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]]].map(v => f2(pr(v))).join('L') + 'Z';
+        const front = face([x0, zf], [x1, zf]), side = face([xf, z0], [xf, z1]);
+        SA(p.body, 'd', front); SA(p.side, 'd', side); SA(p.ol, 'd', front + side);
+        p.z = dp([(x0 + x1)/2, (y0 + y1)/2, (z0 + z1)/2]) + (p.dz || 0);
+        continue;
+      }
+      if (p.disc){
+        const D = p.disc, m = pr([D.c[0], D.y0, D.c[1]]), h = D.y1 - D.y0, rr = Math.min(2, h/2), l = m[0] - D.r, w = 2*D.r;
+        const d = `M${(l + rr).toFixed(1)} ${D.y0}h${w - 2*rr}q${rr} 0 ${rr} ${rr}v${h - 2*rr}q0 ${rr} ${-rr} ${rr}h${2*rr - w}q${-rr} 0 ${-rr} ${-rr}v${2*rr - h}q0 ${-rr} ${rr} ${-rr}Z`;
+        SA(p.body, 'd', d); SA(p.ol, 'd', d);
+        p.z = dp([D.c[0], D.y0, D.c[1]]) + (p.dz || 0);
+        continue;
+      }
       const A = pr(p.a), Bq = pr(p.b), dpath = capsule(A, Bq, p.r, p.r);
       SA(p.body, 'd', dpath); SA(p.ol, 'd', sides(A, Bq, p.r, p.r));
       p.z = (dp(p.a) + dp(p.b))/2 + (p.dz || 0);
@@ -2800,6 +2849,21 @@ A3.cmj = {theta:30, angles:true, frames:[
   {...LAND([105, 120, 0], 32), h:18, aR:swing(125), aL:swing(129), bells:[], hold:.55, dur:.7, label:'Leise landen: Hüfte zurück, Knie über den Zehen'}
 ]};
 
+// box jump: up with both legs, down one foot at a time. The box is about 40 cm high; BT is the ankle height on top of it
+const BT = G - 40, onBox = (x = 146) => ({lR:{...foot(1, x, 12, 10), ik:[x, BT, 12]}, lL:{...foot(-1, x, 12, 10), ik:[x, BT, -12]}});
+A3.boxjump = {theta:35, angles:true, props:[{box:[124, 186, 148.2, 188.2, -28, 28]}],
+  note:'Dreh auf „Seite“: Dann siehst du, dass die Landung auf der Kiste genauso tief ist wie das Ausholen davor. Herunter steigst du einen Fuß nach dem anderen.', frames:[
+  {hip:[82, 94.6, 0], ...stand(82, 12, 10), aR:swing(24, 4), aL:swing(28, 4), bells:[], hold:.3, dur:.3, label:'Eine Fußlänge vor der Kiste stehen, die Arme oben'},
+  {hip:[66, 119, 0], t:36, h:18, ...stand(82, 12, 10), aR:swing(224), aL:swing(228), bells:[], hold:.05, dur:.22, label:'Arme nach unten reißen und in eine halbe Hocke fallen'},
+  {hip:[88, 88, 0], t:10, h:4, ...toes(83, 172, 11), aR:swing(70), aL:swing(74), bells:[], hold:0, dur:.2, label:'Ohne Pause mit beiden Beinen abspringen'},
+  {hip:[113, 62, 0], t:18, h:8, lR:{ik:[124, 122, 12], k:[1, -.2, .1], ft:118}, lL:{ik:[123, 123, -12], k:[1, -.2, -.1], ft:118}, aR:swing(78), aL:swing(82), bells:[], hold:0, dur:.22, label:'In der Luft die Knie anziehen'},
+  {hip:[130, 80, 0], t:36, h:18, ...onBox(), aR:swing(104), aL:swing(108), bells:[], hold:.6, dur:.5, label:'Mit beiden Füßen ganz auf der Kiste landen, in derselben halben Hocke'},
+  {hip:[146, 54.6, 0], ...onBox(), aR:swing(176, 4), aL:swing(180, 4), bells:[], hold:.25, dur:.55, label:'Auf der Kiste aufrichten'},
+  {hip:[133, 63, 0], t:16, h:12, lL:onBox().lL, lR:{ik:[113, 132, 12], k:[1, 0, .1], ft:128}, aR:swing(160), aL:swing(166), bells:[], hold:0, dur:.4, label:'Einen Fuß nach hinten von der Kiste nehmen'},
+  {hip:[107, 102, 0], t:26, h:18, lL:onBox().lL, lR:{ik:[82, 177, 12], k:[1, 0, .1], ft:122}, aR:swing(150), aL:swing(156), bells:[], hold:0, dur:.4, label:'Heruntersteigen, erst der eine Fuß'},
+  {hip:[88, 96, 0], t:10, h:6, lR:foot(1, 82, 12, 10), lL:{ik:[102, 136, -12], k:[1, 0, -.1], ft:128}, aR:swing(170), aL:swing(174), bells:[], hold:0, dur:.4, label:'Dann der andere, und neu ansetzen'}
+]};
+
 A3.tuckjump = {theta:30, angles:true, frames:[
   {...CMJ_START, hold:.3, dur:.4, label:'Aufrecht, hüftbreit'},
   {...LAND([104, 121, 0], 34), h:20, aR:swing(222), aL:swing(226), bells:[], hold:0, dur:.2, label:'Kurz ausholen'},
@@ -2828,6 +2892,22 @@ A3.splitjump = {theta:35, angles:true, pingpong:true, frames:[
    label:'Explosiv hochspringen und die Beine in der Luft wechseln'},
   {hip:[104, 130, 0], t:4, h:4, lL:{ik:[140, G, -11], k:[1, 0, -.1], ft:FT}, lR:{ik:[58, 169, 11], k:[0, 1, 0], ft:165}, aR:swing(150), aL:swing(206), bells:[], hold:.2, dur:.3,
    label:'In der umgekehrten Schrittstellung weich landen'}
+]};
+
+// deficit lunge to knee drive: the right foot stays on a flat plate, the left leg swings from the lunge into the knee lift
+const PT = G - 6, onPlate = (ft = FT, x = 128, y = PT) => ({ik:[x, y, 9], k:[1, 0, .1], ft});
+A3.kneedrive = {theta:35, angles:true, props:[{disc:{c:[134, 6], r:23, y0:182.2, y1:188.2}, dz:-6}],
+  note:'Die Scheibe unter dem vorderen Fuß ist etwa 5 cm hoch. Ohne Erhöhung ist die Übung leichter und genauso richtig.', frames:[
+  {hip:[96, 128, 0], t:8, h:4, lR:onPlate(), lL:{ik:[50, 169, -11], k:[0, 1, 0], fa:-15}, aR:{a:[214, 128], b:[8, 4]}, aL:{a:[142, 48], b:[8, 4]}, bells:[], hold:.3, dur:.32,
+   label:'Ausfallschritt nach hinten, der vordere Fuß steht flach auf der Erhöhung'},
+  {hip:[119, 96, 0], t:10, h:4, lR:onPlate(), lL:{a:[176, 238], b:[0, 0], fa:34}, aR:{a:[186, 104], b:[8, 4]}, aL:{a:[184, 98], b:[8, 4]}, bells:[], hold:0, dur:.2,
+   label:'Explosiv über das vordere Bein hochdrücken'},
+  {hip:[128, 72, 0], t:2, h:0, lR:onPlate(138, 128, 157), lL:{a:[84, 176], b:[0, 0], fa:8}, aR:{a:[142, 48], b:[8, 4]}, aL:{a:[214, 128], b:[8, 4]}, bells:[], hold:.06, dur:.26,
+   label:'Das hintere Knie hochreißen, das Standbein streckt sich bis in die Zehen und hebt ab'},
+  {hip:[125, 91, 0], t:5, h:2, lR:onPlate(), lL:{a:[104, 184], b:[0, 0], fa:8}, aR:{a:[156, 66], b:[8, 4]}, aL:{a:[204, 118], b:[8, 4]}, bells:[], hold:.12, dur:.3,
+   label:'Weich auf demselben Fuß landen'},
+  {hip:[112, 107, 0], t:8, h:4, lR:onPlate(), lL:{ik:[78, 164, -11], k:[0, 1, 0], fa:14}, aR:{a:[188, 100], b:[8, 4]}, aL:{a:[172, 84], b:[8, 4]}, bells:[], hold:0, dur:.32,
+   label:'Das Bein direkt wieder nach hinten in den Ausfallschritt führen'}
 ]};
 
 // single leg hop on the right leg; the left knee stays bent
