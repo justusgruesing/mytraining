@@ -51,6 +51,13 @@ with sync_playwright() as p:
     z = Dev(b, 'none', server=False); z.tab('infos'); ok('without server: card hidden, nothing sent', not z.p.is_visible('#syncCard') and not z.sent); z.c.close()
     if future: print('note: too early in the month, days are partly in the future; run again later'); sys.exit(0)
 
+    # the tour explains the sync as soon as there is a storage
+    z = Dev(b, 'tour'); z.tab('infos'); ok('with server: card is shown, still nothing sent', z.p.is_visible('#syncCard') and not z.sent); z.p.click('#tourParts [data-p=infos]'); T = []
+    for _ in range(9):
+        if not z.p.locator('#tourTitle').count(): break
+        T.append(z.p.inner_text('#tourTitle')); z.p.keyboard.press('ArrowRight'); z.p.wait_for_timeout(350)
+    ok('tour shows the sync', 'Auf mehreren Geräten' in T, T); z.c.close()
+
     # 1) code: form, typing errors, two kinds
     a = Dev(b, 'iPhone', {'mytraining-log-v1':{D[1]:'A', D[3]:'B'}, 'mytraining-sessions-v1':{D[1]:SESS(16)}})
     r = a.p.evaluate("""async () => { const T = __SYNC.test, s = crypto.getRandomValues(new Uint8Array(13)), c = await T.toCode(1, s), k = await T.keysOfCode(c), v = await T.keysOfCode(k.look);

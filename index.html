@@ -5889,7 +5889,7 @@ const ALL = [
   {p:'plan', el:'#planTools', t:'Plan anpassen und teilen', x:'Mit „Plan bearbeiten“ tauschst du Übungen, änderst die Reihenfolge, legst eigene Workouts an und gibst ihnen feste Tage. „Plan teilen“ gibt nur den Plan weiter, nicht deinen Kalender.'},
   {p:'kalender', el:'#cal .cal-grid', t:'Training eintragen', x:'Tipp auf einen Tag und wähl dein Workout. Die Übungen sind schon abgehakt. Lief etwas anders, änderst du dort Sätze, Wiederholungen, Gewicht oder die Übung.'},
   {p:'kalender', el:'#cal .cal-grid', t:'Training verschieben', x:'Am falschen Tag eingetragen? Halt das Training gedrückt und zieh es auf den richtigen Tag.'},
-  {p:'kalender', el:'.cal-tools', t:'Daten sichern', x:'Deine Einträge liegen nur auf diesem Gerät. Leg deshalb ab und zu eine Sicherung an. Mit „Importieren“ spielst du sie wieder ein, auch auf einem anderen Gerät.'},
+  {p:'kalender', el:'.cal-tools', t:'Daten sichern', x:'Leg ab und zu eine Sicherung deiner Einträge an, zum Beispiel vor einem Gerätewechsel. Mit „Importieren“ spielst du sie wieder ein, auch auf einem anderen Gerät.'},
   {p:'statistik', when:() => !has(), el:'#statistik-body .st-card', t:'Deine Auswertung', x:'Sobald du Trainings einträgst, siehst du hier, wie oft du trainierst, welche Muskeln dran waren und wie sich deine Übungen entwickeln.'},
   {p:'statistik', when:has, el:() => [q('#statistik-body .st-range'), q('.st-tiles')], t:'Wie oft du trainierst', x:'Oben stellst du den Zeitraum ein. Die Kacheln zeigen deine Trainings und wie viel vom Plan du schaffst, darunter folgt der Verlauf.'},
   {p:'statistik', use:true, el:'.b3', t:'Dein Körper in 3D', x:() => 'Je dunkler ein Muskel, desto mehr Sätze hat er bekommen. Probier es aus: Zieh den Körper zur Seite, um ihn zu drehen.' + (has() ? ' Tipp auf einen Muskel, um seine Werte zu sehen.' : '')},
@@ -5903,6 +5903,7 @@ const ALL = [
   {p:'sprung', el:'#sprung .plyo-rules', t:'Sprungkraft', x:'Erst die Regeln, wie oft und wie viel du springst, darunter die Sprungübungen. Im Standardplan sind sie Workout E.'},
   {p:'infos', el:'#bellSet', t:'Meine Glocken', x:'Tipp an, welche Kettlebells du hast. Die App schlägt dann nur Gewichte vor, die bei dir stehen.'},
   {p:'infos', el:'#profCard', t:'Profile für mehrere Personen', x:'Nutzt ihr das Gerät zu mehreren, legst du hier für jede Person ein Profil an. Jedes hat seinen eigenen Plan und Kalender.'},
+  {p:'infos', when:() => Sync.on, el:'#syncCard', t:'Auf mehreren Geräten', x:'Mit einem Code hältst du dein Training auf iPhone und iPad gleich. Ein zweiter Code ist nur zum Ansehen, zum Beispiel für Freunde.'},
   {p:'infos', el:'#tourCard', t:'Geschafft', x:'Den Rundgang findest du jederzeit hier, auch für einzelne Bereiche. Viel Spaß beim Training!'}
 ];
 let list = [], i = 0, box = null, hole, card, shields, opened = null, from = null, timers = [];
@@ -6099,10 +6100,10 @@ return {act, render, sheet:sheetHTML, close, fail, foot, create, go, label, get 
 // the server (cloudflare/worker.js) only keeps a sealed parcel and its version number.
 // What is compared is not the whole profile but its parts: plan, bells, name and every single day. Each part carries the time of
 // its last change, and the later one wins. So two devices can be used offline in parallel, and deleting a day travels as well.
-const SYNC_URL = '';      // address of the storage; as long as it is empty the app shows nothing about the sync
+const SYNC_URL = 'https://mytraining-sync.justus-gruesing.workers.dev';      // address of the storage; if it is empty the app shows nothing about the sync
 const Sync = (() => {
 const SKEY = 'mytraining-sync-v1', box = keyStore(pKey(SKEY)), enc = new TextEncoder(), dec = new TextDecoder();
-let url = SYNC_URL; if (location.hostname === 'localhost') try { url = localStorage.getItem('mytraining-sync-url') || url; } catch(e){}
+let url = SYNC_URL; if (location.hostname === 'localhost') try { url = localStorage.getItem('mytraining-sync-url'); } catch(e){ url = ''; }      // tests never use the real storage
 const on = !!(url && window.crypto && crypto.subtle && window.fetch);
 let S = null, K = null, state = '', busy = null, again = false, timer = 0, wait = 0, tries = 0, note = '';
 

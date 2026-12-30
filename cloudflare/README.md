@@ -22,7 +22,7 @@ Grenzen gegen Missbrauch stehen oben in `worker.js`: höchstens 400 Profile und 
    - Root directory: `cloudflare`
    - Build command: leer
    - Deploy command: `npx wrangler deploy`
-4. Die Adresse, die danach erscheint (`https://mytraining-sync.….workers.dev`), in `index.html` bei `SYNC_URL` eintragen. Erst dann zeigt die App unter Infos die Karte „Auf mehreren Geräten“.
+4. Die Adresse, die danach erscheint (`https://mytraining-sync.….workers.dev`), in `index.html` bei `SYNC_URL` eintragen (erledigt). Erst damit zeigt die App unter Infos die Karte „Auf mehreren Geräten“.
 
 Danach veröffentlicht Cloudflare jede Änderung in diesem Ordner von selbst.
 
@@ -34,7 +34,7 @@ npx wrangler dev --config cloudflare/wrangler.jsonc --local --port 8787 --var "O
 python3 tools/test_sync.py
 ```
 
-Auf `localhost` nimmt die App die Adresse aus `localStorage['mytraining-sync-url']`; der Test setzt sie selbst. Die echte Datenbank ist dabei nicht beteiligt.
+Auf `localhost` nimmt die App die Adresse nur aus `localStorage['mytraining-sync-url']`; der Test setzt sie selbst. Die echte Datenbank ist dabei nicht beteiligt.
 
 ## Schnittstelle
 
