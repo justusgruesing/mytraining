@@ -1,9 +1,10 @@
 // Pose inspector without a browser: prints joint positions and joint angles for every key position of a 3D exercise.
-// Handy while tuning a pose in tools/3d/exercises3d.js.
+// Handy while tuning a pose in tools/3d/exercises3d.js or machines3d.js.
 //   node tools/poses.js goblet
 const fs = require('fs');
 global.document = {createElementNS:() => ({setAttribute(){}, appendChild(){}})};
 const src = fs.readFileSync(__dirname + '/3d/engine3d.js', 'utf8') + '\n' + fs.readFileSync(__dirname + '/3d/exercises3d.js', 'utf8') +
+  '\n' + fs.readFileSync(__dirname + '/3d/machines3d.js', 'utf8') +
   '\nmodule.exports = {A3, joints3, romReport, prepare, V};';
 const m = {exports:{}}; new Function('module', 'require', src)(m, require);
 const {A3, joints3, romReport, prepare} = m.exports;

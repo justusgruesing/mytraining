@@ -7,13 +7,15 @@ Für die App selbst ist dieser Ordner nicht nötig: Sie läuft allein aus `index
 | Datei | Wozu |
 |---|---|
 | `3d/engine3d.js` | 3D-Motor: Skelett, Gelenkgrenzen (`ROM`), Ausweichen der Arme um Kopf und Hals, weiche Bewegung zwischen den Positionen, Zeichnen als SVG, Matte, Bänder, feste Gegenstände |
-| `3d/exercises3d.js` | die Schlüsselpositionen aller 3D-Übungen (`A3.swing`, `A3.goblet` …) und ihre Hilfsfunktionen |
+| `3d/exercises3d.js` | die Schlüsselpositionen der Übungen (`A3.swing`, `A3.goblet` …) und ihre Hilfsfunktionen |
+| `3d/machines3d.js` | die Trainingsgeräte: Positionen der Figur und die Teile der Geräte (Sitz, Lehne, Hebel, Gewichtsblock) |
 | `3d/player3d.js` | Abspielen in den Übungskarten: Positionsknöpfe, Blickwinkel, Ziehen zum Drehen |
 | `3d/style3d.css` | Aussehen der Blickwinkel-Knöpfe und der 3D-Figur |
 | `build3d.py` | setzt die vier Dateien aus `3d/` in `index.html` ein |
 | `poses.js` | zeigt ohne Browser Gelenkpositionen und -winkel jeder Position einer Übung |
 | `check_joints.py` | Gelenkcheck aller 3D-Übungen, Bild für Bild |
 | `check_smooth.py` | findet ruckelnde Stellen in einer Animation |
+| `test_machines.py` | prüft den Reiter Geräte: Gewichtseingabe in kg, Plan, Kalender, Statistik, Sicherung und die Breite der sieben Reiter (Exit-Code 1 bei Fehlern) |
 | `test_stats_log.py` | prüft Sätze × Wiederholungen, Trainingsdetails im Kalender, die Statistik und Sicherung mit Details (Exit-Code 1 bei Fehlern) |
 | `check_perf.py` | misst in einem iPad-großen Fenster, wie oft und wie lange beim Scrollen Figuren gezeichnet werden |
 | `check_3d_ui.py` | prüft die Bedienung der 3D-Figuren in der App |
@@ -46,7 +48,7 @@ Eine andere Adresse gibst du über `MYTRAINING_URL` an, einen anderen Browser ü
 
 ## So änderst du eine 3D-Figur
 
-1. Die Positionen in `tools/3d/exercises3d.js` anpassen. Eine neue Übung bekommt einen Eintrag `A3.<id>` mit derselben `id` wie in der Übungsliste `EX` in `index.html`. Die App zeigt dann automatisch die 3D-Figur statt der 2D-Figur.
+1. Die Positionen in `tools/3d/exercises3d.js` anpassen, bei Geräten in `tools/3d/machines3d.js`. Eine neue Übung bekommt einen Eintrag `A3.<id>` mit derselben `id` wie in der Übungsliste `EX` in `index.html`. Die App zeigt dann automatisch die 3D-Figur statt der 2D-Figur.
 2. Mit `node tools/poses.js <id>` die Gelenkwinkel jeder Position ansehen.
 3. Mit `python3 tools/build3d.py` die Quellen in `index.html` einsetzen.
 4. Mit `python3 tools/check_joints.py` prüfen, ob alle Übungen innerhalb der Gelenkgrenzen bleiben. Bei einer Überschreitung endet das Programm mit einem Fehler. Mit `-v` zeigt es alle Messwerte.

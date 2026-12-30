@@ -257,7 +257,10 @@ class Fig3 {
     // with fade they turn see-through while they stand between you and the figure
     // box:[x0, x1, y0, y1, z0, z1] is a crate with shaded sides, disc:{c:[x, z], r, y0, y1} a flat plate on the floor
     this.props = (opts.props || []).map(p => { const grp = el('g', {}), ol = el('path', {class:'p3-ol'}, grp), body = el('path', {class:p.cls || (p.box ? 'box3' : p.disc ? 'pad3' : 'anchor')}, grp);
-      const it = Object.assign({grp, ol, body, z:0}, p); if (p.box) it.side = el('path', {class:'box3s'}, grp); this.items.push(it); return it; });
+      const it = Object.assign({grp, ol, body, z:0}, p); if (p.box) it.side = el('path', {class:'box3s'}, grp);
+      // prism: a convex outline [[x, y], …] seen from the side, w:[z0, z1] wide; its sides and its top get their own shade
+      if (p.prism){ it.side = el('path', {class:(p.cls || 'm-fr') + ' m-side'}, grp); it.topf = el('path', {class:(p.cls || 'm-fr') + ' m-top'}, grp); }
+      this.items.push(it); return it; });
     this.bands = (opts.band || []).map(ends => { const ln = el('line', {class:'band'}); const it = {grp:ln, ln, ends, z:0}; this.items.push(it); return it; });
   }
   bell(i, w){
@@ -353,7 +356,27 @@ class Fig3 {
       SA(Bl.txt, 'x', C[0].toFixed(2)); SA(Bl.txt, 'y', (C[1] + .4).toFixed(2));
       Bl.z = dp(c3) + .5;
     });
+    // ends and outlines of an object can be functions of the joints: machine parts then follow the hands or feet
+    const at = e => typeof e === 'function' ? e(J) : typeof e === 'string' ? J[e] : e;
+    const veil = p => SA(p.grp, 'opacity', p.fade && (p.ref ? dp0(p.ref) : p.z) > (p.fade === true ? 45 : p.fade) ? '.22' : '1');   // ref: one point that decides for all parts of a group
     for (const p of this.props){
+      if (p.prism){
+        const Q = at(p.prism), [w0, w1] = p.w, n = Q.length, face = v => 'M' + v.map(q => f2(pr(q))).join('L') + 'Z';
+        const cx = Q.reduce((a, q) => a + q[0], 0)/n, cy = Q.reduce((a, q) => a + q[1], 0)/n, zn = c >= 0 ? w1 : w0;
+        let sd = '', tp = '';
+        for (let i = 0; i < n; i++){
+          const a = Q[i], b = Q[(i + 1) % n]; let nx = b[1] - a[1], ny = a[0] - b[0]; const ln = Math.hypot(nx, ny) || 1; nx /= ln; ny /= ln;
+          if (nx*((a[0] + b[0])/2 - cx) + ny*((a[1] + b[1])/2 - cy) < 0){ nx = -nx; ny = -ny; }
+          if (dv([nx, ny, 0]) < .01) continue;
+          const d = face([[a[0], a[1], w0], [b[0], b[1], w0], [b[0], b[1], w1], [a[0], a[1], w1]]);
+          if (ny < -.6) tp += d; else sd += d;
+        }
+        const cap = Math.abs(c*cp) > .02 ? face(Q.map(q => [q[0], q[1], zn])) : '';
+        SA(p.body, 'd', cap); SA(p.side, 'd', sd); SA(p.topf, 'd', tp);
+        SA(p.ol, 'd', 'M' + hull(Q.flatMap(q => [pr([q[0], q[1], w0]), pr([q[0], q[1], w1])])).map(f2).join('L') + 'Z');
+        p.z = dp([cx, cy, (w0 + w1)/2]) + (p.dz || 0); veil(p);
+        continue;
+      }
       if (p.box){
         // the two upright faces turned toward the camera; the camera is level, so the top is seen edge-on
         const [x0, x1, y0, y1, z0, z1] = p.box, zf = c >= 0 ? z1 : z0, xf = s >= 0 ? x1 : x0;
@@ -370,10 +393,9 @@ class Fig3 {
         p.z = dp([D.c[0], D.y0, D.c[1]]) + (p.dz || 0);
         continue;
       }
-      const A = pr(p.a), Bq = pr(p.b), dpath = capsule(A, Bq, p.r, p.r);
+      const a3 = at(p.a), b3 = at(p.b), A = pr(a3), Bq = pr(b3), dpath = capsule(A, Bq, p.r, p.r);
       SA(p.body, 'd', dpath); SA(p.ol, 'd', sides(A, Bq, p.r, p.r));
-      p.z = (dp(p.a) + dp(p.b))/2 + (p.dz || 0);
-      SA(p.grp, 'opacity', p.fade && p.z > 45 ? '.22' : '1');
+      p.z = (dp(a3) + dp(b3))/2 + (p.dz || 0); veil(p);
     }
     for (const b of this.bands){
       const [A, Bq] = b.ends.map(e => typeof e === 'string' ? J[e] : e), a = pr(A), q = pr(Bq);

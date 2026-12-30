@@ -5,6 +5,19 @@
 .fig .p3-olt{fill:var(--paper);stroke-width:3.6}
 .fig .door3{fill:var(--rule)}
 .fig .pad3{fill:#4A515B}
+.fig .m-fr{fill:#C6CBC7}
+.fig .m-fr.m-side{fill:#B3B9B5}
+.fig .m-fr.m-top{fill:#D8DCD8}
+.fig .m-pa{fill:#8FA6C2}
+.fig .m-pa.m-side{fill:#7A92AF}
+.fig .m-pa.m-top{fill:#A8BBD2}
+.fig .m-st{fill:#5C646D}
+.fig .m-st.m-side{fill:#4B525A}
+.fig .m-st.m-top{fill:#6E7680}
+.fig .m-mv{fill:#D9622B}
+.fig .m-mv.m-side{fill:#BC5122}
+.fig .m-mv.m-top{fill:#E57B49}
+.fig .m-cab{fill:#3A3F47}
 .fig .box3{fill:#D8C3A0;stroke:#B89F78;stroke-width:1;stroke-linejoin:round}
 .fig .box3s{fill:#C6AC82;stroke:#B89F78;stroke-width:1;stroke-linejoin:round}
 .views3{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}

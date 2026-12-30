@@ -14,7 +14,7 @@ async def main():
         errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         await pg.goto(URL + "#uebungen"); await pg.wait_for_timeout(700)
         r = {}
-        r['3d cards'] = await pg.evaluate("[...document.querySelectorAll('#exlist svg.f3, #plyolist svg.f3')].map(s => s.closest('.ex').id.slice(3))")
+        r['3d cards'] = await pg.evaluate("[...document.querySelectorAll('#exlist svg.f3, #plyolist svg.f3, #machlist svg.f3')].map(s => s.closest('.ex').id.slice(3))")
         r['steps'] = await pg.evaluate("Object.fromEntries(['swing','tgu','clean','halo','press'].map(id => [id, document.querySelectorAll('#ex-' + id + ' .step').length]))")
         await pg.click('#ex-swing .vw[data-th="90"]'); await pg.wait_for_timeout(800)
         r['after Vorn'] = await pg.evaluate("(() => { const p = __P3D.players().find(x => x.ex.id === 'swing' && !x.root.closest('.xp')); return [Math.round(p.theta), document.querySelector('#ex-swing .vw[data-th=\"90\"]').getAttribute('aria-pressed')]; })()")
