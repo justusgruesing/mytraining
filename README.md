@@ -42,7 +42,7 @@ mytraining/
 ├── manifest.webmanifest  Name, Farben und Symbole für „Zum Home-Bildschirm“
 ├── icons/                App-Symbol als SVG (Vorlage) und als PNG in den Größen, die iOS und Android brauchen
 ├── prototyp-3d.html      alte, eigenständige Testseite der 3D-Figuren (Goblet Squat, Halo, Skater Jumps); nicht Teil der App
-├── prototyp-muskeln.html Prototyp: drehbares Muskelmodell, eingefärbt nach Sätzen pro Woche; Link im Reiter Statistik
+├── prototyp-muskeln.html Prototyp: drehbarer Körper, eingefärbt nach Sätzen pro Woche; Link im Reiter Statistik
 ├── tools/                Hilfsprogramme: Quellen der 3D-Figuren und des Muskelmodells, Build-Skripte, Gelenkcheck, App-Tests, Symbol-Generator
 ├── README.md             diese Beschreibung
 ├── .gitignore            hält die Ergebnisse der Hilfsprogramme (tools/out/) aus dem Repository
@@ -71,11 +71,11 @@ Alles, was die App ausmacht, steht in dieser einen Datei: Aussehen, Inhalte, Ani
 
 ### prototyp-muskeln.html
 
-Eine eigene Seite, die den Körper als 3D-Modell zeigt (WebGL, ohne fremde Bibliothek, Modell und Schriften sind eingebettet). Jede der 16 Muskelgruppen ist danach gefärbt, wie viele Sätze sie im gewählten Zeitraum pro Woche bekommen hat: von Blau (0) über Violett (5), Pink (10) und Orange (20) bis Gelb (40 und mehr). Sätze als Hauptmuskel zählen ganz, unterstützende halb.
+Eine eigene Seite, die den Körper als 3D-Modell zeigt (WebGL, ohne fremde Bibliothek, Modell und Schriften sind eingebettet). Jede der 16 Muskelgruppen ist danach gefärbt, wie viele Sätze sie im gewählten Zeitraum pro Woche bekommen hat: je dunkler das Violett, desto mehr (Stufen: 0, bis 5, bis 10, bis 20, bis 30, mehr). Grau heißt gar nicht trainiert. Sätze als Hauptmuskel zählen ganz, unterstützende halb.
 
 Die Zahlen rechnet die App aus: Beim Öffnen des Reiters Statistik legt `saveMuscleSnap()` die Sätze je Training und Muskelgruppe unter `mytraining-muskeln-v1` im Speicher des Geräts ab, und die Seite liest sie dort. So zählen beide gleich. Ohne eigene Trainings zeigt die Seite Beispieldaten und sagt das auch. Geändert wird die Seite in `tools/muscles/`, siehe [`tools/README.md`](tools/README.md).
 
-**Quelle des Modells:** BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International ([Lizenz](https://creativecommons.org/licenses/by/4.0/)). Das Modell ist verändert: vereinfacht, aus der rechten Körperhälfte gespiegelt, in Muskelgruppen eingeteilt, und die Sehnenplatten über Bauch und unterem Rücken sind geöffnet. Breiter Rückenmuskel und gerader Bauchmuskel fehlen in der aktuellen Version 4.0 und stammen aus Version 3.0. Die benutzte [Kopie](https://github.com/Kevin-Mattheus-Moerman/BodyParts3D) nennt dafür noch die frühere Lizenz [CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en). Wer `tools/muscles/model.txt` weiterverwendet, sollte deshalb die Quelle nennen und das Ergebnis unter gleichen Bedingungen weitergeben.
+**Quelle des Modells:** BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International ([Lizenz](https://creativecommons.org/licenses/by/4.0/)). Das Modell ist stark verändert: Die Anatomie bestimmt nur noch, wo welche Muskelgruppe liegt. Gezeigt wird eine glatte, gespiegelte Körperform mit 16 weichen Feldern und hellen Fugen, passend zur flachen Muskelkarte der App. Breiter Rückenmuskel und gerader Bauchmuskel fehlen in der aktuellen Version 4.0 und stammen aus Version 3.0. Die benutzte [Kopie](https://github.com/Kevin-Mattheus-Moerman/BodyParts3D) nennt dafür noch die frühere Lizenz [CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en). Wer `tools/muscles/model.txt` weiterverwendet, sollte deshalb die Quelle nennen und das Ergebnis unter gleichen Bedingungen weitergeben.
 
 ### Wo die Animationen liegen und welcher Dateityp sie sind
 

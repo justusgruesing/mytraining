@@ -3,8 +3,9 @@
   python3 -m http.server 8765 --bind 127.0.0.1 &
   python3 tools/test_muscles3d.py
 """
-import datetime, json, math, sys
+import datetime, io, json, math, sys
 from common import URL, launch_args, out
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 errors = []; done = []
@@ -48,8 +49,8 @@ with sync_playwright() as p:
     pg.evaluate("window.scrollTo({top:0, behavior:'instant'})"); box = pg.locator('#cv').bounding_box(); cx, cy = box['x'] + box['width']/2, box['y'] + box['height']*.5
     pg.click('[data-a="0"]'); pg.wait_for_timeout(150); pg.mouse.move(cx, cy); pg.mouse.down(); [pg.mouse.move(cx + i*10, cy) for i in range(1, 13)]; pg.mouse.up(); pg.wait_for_timeout(100)
     ang = pg.evaluate('__MK.state.ang'); ok('dragging to the right turns the body to the right', .4 < ang < 1.6, f'{math.degrees(ang):.0f} degrees'); ok('dragging selects nothing', pg.evaluate('__MK.state.sel') is None)
-    pg.click('[data-a="180"]'); pg.wait_for_timeout(200); ok('button Hinten', abs(abs(pg.evaluate('__MK.state.ang')) - math.pi) < .01 and pg.get_attribute('[data-a="180"]', 'aria-pressed') == 'true')
-    pg.focus('#cv'); pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(200); ok('arrow key turns', abs(abs(pg.evaluate('__MK.state.ang')) - math.pi*7/8) < .01)
+    pg.click('[data-a="180"]'); pg.wait_for_timeout(700); ok('button Hinten', abs(abs(pg.evaluate('__MK.state.ang')) - math.pi) < .01 and pg.get_attribute('[data-a="180"]', 'aria-pressed') == 'true')
+    pg.focus('#cv'); pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(700); ok('arrow key turns', abs(abs(pg.evaluate('__MK.state.ang')) - math.pi*7/8) < .01)
 
     # 5) tapping: each place on the body belongs to the right muscle group
     pg.click('[data-z="all"]'); pg.wait_for_timeout(200); H = box['height']; PX = H/1.86
@@ -59,9 +60,18 @@ with sync_playwright() as p:
              (180, .09, 1.15, 'lats'), (180, .03, 1.35, 'upperback'), (180, .02, 1.48, 'traps'), (180, .08, .90, 'glutes'), (180, .09, .62, 'hamstrings'), (180, .09, .38, 'calves'), (180, .035, 1.03, 'erectors'), (180, .185, 1.22, 'triceps'), (0, 0, 1.62, None), (0, .1, .25, None)]
     for deg, x, y, want in spots:
         got = [tap(deg, s*x, y) for s in (1, -1)]; ok(f'{want} at {deg} degrees', all(g and g['group'] == want for g in got), str(got[0]) if not all(g and g['group'] == want for g in got) else '')
+    # the colour on the body is the colour in the legend, and more sets are never lighter
+    pg.click('#src button >> nth=1'); pg.wait_for_timeout(200); far = []; box2 = pg.locator('#cv').bounding_box()      # the note about the example moves the page down
+    for deg, x, y, want in spots:
+        if want and want not in ('adductors', 'erectors'):
+            pg.evaluate(f'__MK.set({math.radians(deg)})'); im = Image.open(io.BytesIO(pg.screenshot())).convert('RGB'); dpr = im.width/1100
+            px = im.getpixel((int((cx + x*PX)*dpr), int((box2['y'] + H/2 - (y - .865)*PX)*dpr))); rgb = [int(v) for v in pg.evaluate("m => getComputedStyle(document.querySelector(`#rows [data-m=${m}] i`)).backgroundColor", want)[4:-1].split(',')]
+            if max(abs(a_ - b_) for a_, b_ in zip(px, rgb)) > 34: far.append((want, px, rgb))
+    ok('colour on the body matches the legend', not far, str(far)); pg.click('#src button >> nth=0')
+    lum = [sum(int(v)*w for v, w in zip(c_[4:-1].split(','), (.3, .59, .11))) for c_ in pg.evaluate("[...document.querySelectorAll('#steps i')].map(i => getComputedStyle(i).backgroundColor)")]; ok('legend gets darker step by step', lum == sorted(lum, reverse=True) and len(lum) == 6)
     ok('beside the body is nothing', tap(0, .5, 1.6) is None)
-    pg.evaluate('__MK.set(0)'); pg.mouse.click(cx + .07*PX, box['y'] + H/2 - (1.33 - .865)*PX); ok('tap shows the muscle', 'Brust' in pg.inner_text('#info') and pg.is_visible('#mark'), pg.inner_text('#info').replace('\n', ' / ')); pg.screenshot(path=out('muscles3d_tap.png'))
-    pg.click('#rows button[data-m=calves]'); pg.wait_for_timeout(250); ok('list turns the body to the muscle', abs(abs(pg.evaluate('__MK.state.ang')) - math.pi) < .01 and pg.evaluate('__MK.state.sel') == 'calves')
+    pg.evaluate('__MK.set(0)'); pg.mouse.click(cx + .07*PX, box['y'] + H/2 - (1.33 - .865)*PX); ok('tap shows the muscle', 'Brust' in pg.inner_text('#info') and pg.locator('#steps .on').count() == 1, pg.inner_text('#info').replace('\n', ' / ')); pg.screenshot(path=out('muscles3d_tap.png'))
+    pg.click('#rows button[data-m=calves]'); pg.wait_for_timeout(700); ok('list turns the body to the muscle', abs(abs(pg.evaluate('__MK.state.ang')) - math.pi) < .01 and pg.evaluate('__MK.state.sel') == 'calves')
     pg.click('#back'); pg.wait_for_selector('#stMus', state='attached'); ok('back to the statistics', pg.is_visible('#tab-statistik'))
     ok('no errors', not er, str(er)); c.close()
 

@@ -5453,7 +5453,7 @@ function renderMuscles(win, list, weeks){
   box.innerHTML = `<div class="st-mus">
       <div class="st-body">${bodyMap([], [], 'Muskelkarte: wann jede Muskelgruppe zuletzt als Hauptmuskel trainiert wurde', fill)}
         ${legendHTML([...RECENT.map(([, c, l]) => [c, l]), ['#D8DCD6', 'noch nicht']])}<p class="st-cap">Zuletzt als Hauptmuskel trainiert</p>
-        <a class="chip st-3d" href="prototyp-muskeln.html">Körper in 3D drehen</a><p class="st-cap">Prototyp: zeigt farbig, wie oft jeder Muskel dran war</p></div>
+        <a class="chip st-3d" href="prototyp-muskeln.html">Körper in 3D drehen</a><p class="st-cap">Prototyp: Je dunkler ein Muskel, desto öfter war er dran</p></div>
       <div>${legendHTML([[C_MAIN, 'Sätze als Hauptmuskel'], [C_SUP, 'Sätze unterstützend']])}<ul class="mlist">${rows}</ul>
         ${tableHTML(['Muskelgruppe', 'Sätze als Hauptmuskel', 'pro Woche', 'Sätze unterstützend', 'Zuletzt als Hauptmuskel'], ids.map(m => [esc(MUSCLES[m]), M[m].main, de(M[m].main / weeks), M[m].sup, M[m].last ? fmtLong(dOf(M[m].last)) : '–']))}</div>
     </div>`;

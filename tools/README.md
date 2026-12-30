@@ -68,11 +68,11 @@ Eine andere Adresse gibst du über `MYTRAINING_URL` an, einen anderen Browser ü
 
 ## So änderst du den 3D-Muskelprototyp
 
-1. Aussehen, Farbskala oder Bedienung in `tools/muscles/page.html` ändern. Die Farben stehen in `STOPS`, die Werte dazu in `TICK`.
+1. Aussehen, Farbskala oder Bedienung in `tools/muscles/page.html` ändern. Die Farbstufen und ihre Grenzen stehen in `STEPS`.
 2. Mit `python3 tools/muscles/build.py` die Seite neu zusammensetzen; `--check` meldet nur, ob sie aktuell ist.
 3. Mit `python3 tools/test_muscles3d.py` prüfen.
 
-Das Modell selbst brauchst du dafür nicht neu zu erzeugen. Soll ein Muskel in eine andere Gruppe, ändere die Tabelle `MUSCLES` in `prepare_model.py` und starte es wie dort beschrieben. Es braucht die Rohdaten (rund 70 MB, nicht in diesem Repository) und die Pakete numpy, scipy, scikit-image, trimesh, embreex und fast-simplification. Die Daten stammen aus BodyParts3D 4.0; breiter Rückenmuskel und gerader Bauchmuskel fehlen dort und kommen aus Version 3.0 desselben Projekts.
+Das Modell selbst brauchst du dafür nicht neu zu erzeugen. Soll ein Muskel in eine andere Gruppe, ändere die Tabelle `MUSCLES` in `prepare_model.py` und starte es wie dort beschrieben. Wie weich der Körper aussieht, steuern `SOFT` (Glättung), `GROOVE` (Tiefe der Fugen) und `ROUNDS` (Glätte der Ränder) am Anfang der Datei. Es braucht die Rohdaten (rund 70 MB, nicht in diesem Repository) und die Pakete numpy, scipy, scikit-image, trimesh, embreex und fast-simplification. Die Daten stammen aus BodyParts3D 4.0; breiter Rückenmuskel und gerader Bauchmuskel fehlen dort und kommen aus Version 3.0 desselben Projekts.
 
 ## Was `build3d.py` nicht anfasst
 
