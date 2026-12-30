@@ -84,7 +84,7 @@ Die 16 Muskelgruppen sind nach Sätzen pro Woche gefärbt: je dunkler das Violet
 
 ### Der Rundgang
 
-Der Abschnitt `guided tour` (Objekt `Tour`) führt durch alle Reiter. Die Schritte stehen in der Liste `ALL`: Reiter (`p`), gezeigte Stelle (`el`), Überschrift (`t`) und Text (`x`), dazu wahlweise `use` (darf ausprobiert werden), `when` (nur unter einer Bedingung, zum Beispiel wenn es schon Trainings gibt) und `open` (klappt die erste Übung im Plan auf). Kommt eine Funktion in die App, genügt hier eine neue Zeile. Der Rundgang ändert keine Daten; wer die App zum ersten Mal öffnet, bekommt ihn im Plan einmal angeboten.
+Der Abschnitt `guided tour` (Objekt `Tour`) führt durch alle Reiter. Die Schritte stehen in der Liste `ALL`: Reiter (`p`), gezeigte Stelle (`el`), Überschrift (`t`) und Text (`x`), dazu wahlweise `use` (darf ausprobiert werden), `when` (nur unter einer Bedingung, zum Beispiel wenn es schon Trainings gibt), `open` (klappt die erste Übung im Plan auf) und `f` (gehört zusätzlich zum kurzen Rundgang „Freunde“, in dieser Reihenfolge). Kommt eine Funktion in die App, genügt hier eine neue Zeile. Der Rundgang ändert keine Daten; wer die App zum ersten Mal öffnet, bekommt ihn im Plan einmal angeboten.
 
 ### Wo die Animationen liegen und welcher Dateityp sie sind
 

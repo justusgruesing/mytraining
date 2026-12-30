@@ -61,6 +61,18 @@ with sync_playwright() as p:
     # 0) without a storage there is no friends feature, and the plan is shared as a file as before
     z = Dev(b, 'none', server=False); z.tab('infos'); ok('without server: nothing to see, nothing sent', not z.p.is_visible('#frCard') and not z.sent); z.c.close()
 
+    # the tour explains the friends: as a part of its own and within the whole tour; TOUR walks through and notes tab, title and whether the shown place is visible
+    TOUR = '''() => { const c = document.querySelector('.tour-card').getBoundingClientRect(), h = document.querySelector('.tour-hole').getBoundingClientRect(); return {tab:document.querySelector('.tabbar [aria-current]').dataset.tab, t:document.querySelector('#tourTitle').textContent, x:document.querySelector('#tourText').textContent, ok:c.top >= 0 && c.bottom <= innerHeight + 1 && h.width > 20 && h.top >= -8 && h.bottom <= innerHeight + 8 && (h.bottom <= c.top + 1 || h.top >= c.bottom - 1 || h.right <= c.left + 1 || h.left >= c.right - 1)}; }'''
+    def tour(d, sel, shot=None):
+        d.tab('infos'); keep = d.me() + json.dumps(d.fr()); d.p.click(sel); V = []
+        while d.p.locator('.tour-card').count() and len(V) < 45:
+            d.p.wait_for_timeout(900); V.append(d.p.evaluate(TOUR))
+            if shot: d.p.screenshot(path=out(f'{shot}_{len(V)}.png'))
+            d.p.click('.tour-nav button >> nth=1')
+        return V, d.me() + json.dumps(d.fr()) == keep and d.p.is_visible('#tab-infos')
+    PATH = [('infos', 'Mit Freunden verbinden'), ('infos', 'Was Freunde sehen'), ('statistik', 'Statistik deiner Freunde'), ('plan', 'Plan teilen')]
+    z = Dev(b, 'new', {'mytraining-tour-v1':'1'}); V, same = tour(z, '#tourParts [data-p=freunde]', 'tour_fr'); ok('tour about friends, nobody connected yet', [(v['tab'], v['t']) for v in V] == PATH and all(v['ok'] for v in V) and same and 'Sobald du' in V[2]['x'], V); V, same = tour(z, '#frCard [data-p=freunde]'); ok('also from the card', len(V) == 4 and same); z.c.close()
+
     # 1) invitation
     a = Dev(b, 'Justus', {**training(16, 2), 'mytraining-bells-v1':[8, 16, 24]}); f = Dev(b, 'Alex', training(24, 3, ('goblet', 'press')))
     ok('nobody there yet: no switch in the statistics', (a.tab('statistik') or True) and not a.p.is_visible('#stWho') and not a.sent); a.tab('infos'); a.p.click('[data-act=fr-inv]'); a.p.click('[data-act=fr-make]'); ok('asks for the own name', 'deinen Namen' in a.err()); a.close()
@@ -80,6 +92,8 @@ with sync_playwright() as p:
     f.p.click('[data-act=st-range][data-r="3m"]'); f.p.click('[data-act=st-mrange][data-r="365"]'); f.p.click('[data-act=st-prange][data-r="12m"]'); f.p.select_option('[data-act=st-ex]', 'press'); ok('periods, exercise and muscles work there too', a.tiles() == f.tiles(), (a.tiles(), f.tiles())); a.p.screenshot(path=out('friends_stats.png'), full_page=True)
     a.p.click('.mrow[aria-pressed=true]'); a.p.click('[data-act=st-range][data-r="4w"]'); a.p.click('[data-act=st-mrange][data-r="28"]'); a.p.click('[data-act=st-prange][data-r="3m"]'); a.who(0); ok('back to the own numbers, own data unchanged', a.tiles()[:2] == mine[:2] and a.me() == before[0])
     f.mark(day(1), 'E'); f.p.wait_for_function('!__FR.state.timer && !__FR.state.busy', timeout=9000); a.visit(); ok('a new training of the friend arrives by itself', 'E' in a.doc()['st']['log'].get(day(1), ''))
+
+    V, same = tour(a, '#tourParts [data-p=freunde]', 'tour_fr2'); ok('tour about friends, with a friend', [(v['tab'], v['t']) for v in V] == PATH and all(v['ok'] for v in V) and same and 'Hier wechselst du' in V[2]['x'], V); a.who(1); V, same = tour(a, '#tourCard .tourgo'); ok('whole tour with friends', len(V) == 27 and all(t in [v['t'] for v in V] for _, t in PATH) and same and [v['t'] for v in V if not v['ok']] in ([], ['Willkommen bei mytraining']), [(v['t'], v['ok']) for v in V])
 
     # 3) what is shared
     f.tab('infos'); f.p.click('[data-act=fr-edit]'); f.p.check('[name=frSh][value="1"]'); f.p.click('[data-act=fr-save]'); f.visit(); a.visit(); d = a.doc(); ok('without weights: they are not even sent', all(not x['kg'] for s in d['st']['sess'].values() for w in s.values() for x in w['items']) and not d['st']['plan']['weights'] and len(d['st']['log']) > 10); a.who(1); ok('and it says so', 'teilt keine Gewichte' in a.p.inner_text('#stProg') and ' kg' not in a.p.inner_text('#stProg'), a.p.inner_text('#stProg'))
@@ -127,7 +141,7 @@ with sync_playwright() as p:
     for _ in range(9):
         if not a.p.locator('#tourTitle').count(): break
         T.append(a.p.inner_text('#tourTitle')); a.p.keyboard.press('ArrowRight'); a.p.wait_for_timeout(350)
-    ok('tour shows the friends', 'Freunde' in T, T)
+    ok('tour shows the friends', 'Mit Freunden verbinden' in T, T)
     for d in (a, f, i, k, t, g): d.tab('infos'); ok(f'{d.name}: no errors, nothing too wide', not d.er and d.p.evaluate('document.documentElement.scrollWidth') <= 390, d.er)
     b.close()
 print(f'{len(done) - len(errors)} of {len(done)} checks passed'); sys.exit(bool(errors))

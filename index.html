@@ -5933,16 +5933,18 @@ function goTo(id){
 // It only looks: nothing is entered or changed. Whatever it opens on the way is closed again.
 const Tour = (() => {
 const SEEN = 'mytraining-tour-v1', q = x => document.querySelector(x), nav = q('.tabbar'), has = () => sessionList().length > 0;
-const PARTS = {start:'Überblick', plan:'Plan', kalender:'Kalender', statistik:'Statistik', uebungen:'Übungen', geraete:'Geräte', sprung:'Sprung', infos:'Infos'};
+const PARTS = {start:'Überblick', plan:'Plan', kalender:'Kalender', statistik:'Statistik', uebungen:'Übungen', geraete:'Geräte', sprung:'Sprung', infos:'Infos'}, friends = () => Friends.list().length > 0;
 const firstEx = () => [...document.querySelectorAll('#planTables details.pi')].find(d => !d.closest('#warm')), card1 = (list, part) => { const e = [...document.querySelectorAll(list + ' .ex')].find(x => x.offsetHeight); return e ? part.map(p => e.querySelector(p)) : []; };
-// p: tab, el: what to show (selector or function), t: title, x: text, use: may be tried out, when: only then, open: opens the first exercise of the plan
+// p: tab, el: what to show (selector or function), t: title, x: text, use: may be tried out, when: only then, open: opens the first exercise of the plan,
+// f: also part of the short tour about friends, in this order
 const ALL = [
   {p:'start', t:'Willkommen bei mytraining', x:'Dieser Rundgang führt dich einmal durch die App und zeigt dir, wo du was findest. Du kannst jederzeit aufhören. An deinen Daten ändert sich nichts.'},
   {p:'start', el:'.tabbar', t:'Sieben Bereiche', x:'Über diese Leiste wechselst du den Bereich. Der Rundgang geht sie jetzt der Reihe nach durch.'},
   {p:'plan', el:'#week', t:'Deine Woche', x:'Hier siehst du, an welchem Tag welches Workout dran ist. Jedes Workout hat einen Buchstaben und eine eigene Farbe.'},
   {p:'plan', el:() => { const d = firstEx(); return d ? [d.querySelector('summary')] : []; }, t:'Übung aufklappen', x:'Unter der Woche stehen die Workouts mit ihren Übungen. Tipp auf eine Übung, dann klappt sie auf und zeigt Animation, Muskeln und Hinweise.'},
   {p:'plan', open:true, el:() => { const d = firstEx(); return d ? [...d.querySelectorAll('.xp-text .wsel')] : []; }, t:'Gewicht, Sätze, Wiederholungen', x:'In der aufgeklappten Übung stellst du dein Gewicht und deine Vorgabe ein. Das gilt überall in der App, auch die Figur zeigt dein Gewicht.'},
-  {p:'plan', el:'#planTools', t:'Plan anpassen und teilen', x:'Mit „Plan bearbeiten“ tauschst du Übungen, änderst die Reihenfolge, legst eigene Workouts an und gibst ihnen feste Tage. „Plan teilen“ gibt nur den Plan weiter, nicht deinen Kalender.'},
+  {p:'plan', el:'#planTools', t:'Plan anpassen', x:'Mit „Plan bearbeiten“ tauschst du Übungen, änderst die Reihenfolge, legst eigene Workouts an und gibst ihnen feste Tage.'},
+  {p:'plan', f:4, el:'#planTools [data-act=share]', t:'Plan teilen', x:() => Friends.on ? 'Hier schickst du deinen Plan an einen Freund. Er sieht eine Vorschau und kann ihn übernehmen oder ablehnen. Deine Gewichte und dein Kalender gehen nicht mit.' : 'Damit gibst du nur den Plan als Datei weiter, nicht deinen Kalender.'},
   {p:'kalender', el:'#cal .cal-grid', t:'Training eintragen', x:'Tipp auf einen Tag und wähl dein Workout. Die Übungen sind schon abgehakt. Lief etwas anders, änderst du dort Sätze, Wiederholungen, Gewicht oder die Übung.'},
   {p:'kalender', el:'#cal .cal-grid', t:'Training verschieben', x:'Am falschen Tag eingetragen? Halt das Training gedrückt und zieh es auf den richtigen Tag.'},
   {p:'kalender', el:'.cal-tools', t:'Daten sichern', x:'Leg ab und zu eine Sicherung deiner Einträge an, zum Beispiel vor einem Gerätewechsel. Mit „Importieren“ spielst du sie wieder ein, auch auf einem anderen Gerät.'},
@@ -5951,13 +5953,15 @@ const ALL = [
   {p:'statistik', use:true, el:'.b3', t:'Dein Körper in 3D', x:() => 'Je dunkler ein Muskel, desto mehr Sätze hat er bekommen. Probier es aus: Zieh den Körper zur Seite, um ihn zu drehen.' + (has() ? ' Tipp auf einen Muskel, um seine Werte zu sehen.' : '')},
   {p:'statistik', when:has, el:() => [q('.st-minfo'), q('.mhead'), q('.mlist li')], t:'Was kam zu kurz?', x:'Hier stehen die Muskeln, die am wenigsten dran waren. Auch die Liste darunter beginnt mit den seltensten.'},
   {p:'statistik', when:has, el:() => { const c = q('#stProg .st-ctl'); return c ? [c] : [q('#stProg')]; }, t:'Fortschritt je Übung', x:'Wähl eine Übung und einen Zeitraum. Das Diagramm darunter zeigt, wie sich Gewicht und Wiederholungen entwickeln.'},
+  {p:'statistik', f:3, when:() => Friends.on, el:() => [q(friends() ? '#stWho' : '#stTitle')], t:'Statistik deiner Freunde', x:() => friends() ? 'Hier wechselst du zwischen dir und deinen Freunden. Darunter erscheinen dann ihre Zahlen, auch am 3D-Körper.' : 'Sobald du mit jemandem verbunden bist, erscheinen hier eure Namen. Tipp auf deinen Freund, dann siehst du seine Zahlen, auch am 3D-Körper.'},
   {p:'uebungen', el:'#chips', t:'Übungen für zu Hause', x:'Hier findest du alle Übungen mit Kettlebell, Band, Matte und eigenem Körpergewicht, dazu Mobility. Mit diesen Knöpfen filterst du sie.'},
   {p:'uebungen', use:true, el:() => card1('#exlist', ['.ex-fig svg', '.ctrl']), t:'Figuren von allen Seiten', x:'Zieh waagerecht über die Figur, um sie zu drehen. Die Nummern springen zu den einzelnen Positionen, „Pause“ hält die Figur an.'},
   {p:'uebungen', el:() => card1('#exlist', ['.ex-body']), t:'Welche Muskeln arbeiten', x:'Dunkelviolett sind die Hauptmuskeln, hellviolett die unterstützenden.'},
   {p:'geraete', el:'#gymchips', t:'Übungen fürs Studio', x:'Maschinen, Kabelturm, Kurzhantel, Langhantel und Landmine. Hier filterst du nach Gerät.'},
   {p:'geraete', el:() => card1('#machlist', ['.wsel']), t:'Gewicht als Zahl', x:'Bei den Geräten trägst du dein Gewicht in Kilogramm ein, mit Plus und Minus oder direkt als Zahl.'},
   {p:'sprung', el:'#sprung .plyo-rules', t:'Sprungkraft', x:'Erst die Regeln, wie oft und wie viel du springst, darunter die Sprungübungen. Im Standardplan sind sie Workout E.'},
-  {p:'infos', when:() => Friends.on, el:'#frCard', t:'Freunde', x:'Lade Freunde mit einem Code ein. Ihr seht gegenseitig eure Statistik und könnt euch Trainingspläne schicken.'},
+  {p:'infos', f:1, when:() => Friends.on, el:() => [q('[data-act=fr-inv]'), q('[data-act=fr-join]')], t:'Mit Freunden verbinden', x:'„Freund einladen“ gibt dir einen Code für genau eine Person. Hat dich jemand eingeladen, fügst du seine Nachricht unter „Einladung annehmen“ ein.'},
+  {p:'infos', f:2, when:() => Friends.on, el:() => [q(friends() ? '#frCard .pr-list' : '#frCard')], t:'Was Freunde sehen', x:() => 'Du entscheidest für jeden Freund: Statistik mit Gewichten, ohne Gewichte oder nichts. ' + (friends() ? 'Unter „Mehr“ änderst du das oder beendest die Verbindung.' : 'Das wählst du beim Verbinden und kannst es später ändern.')},
   {p:'infos', el:'#bellSet', t:'Meine Glocken', x:'Tipp an, welche Kettlebells du hast. Die App schlägt dann nur Gewichte vor, die bei dir stehen.'},
   {p:'infos', el:'#profCard', t:'Profile für mehrere Personen', x:'Nutzt ihr das Gerät zu mehreren, legst du hier für jede Person ein Profil an. Jedes hat seinen eigenen Plan und Kalender.'},
   {p:'infos', when:() => Sync.on, el:'#syncCard', t:'Auf mehreren Geräten', x:'Mit einem Code hältst du dein Training auf deinen eigenen Geräten gleich, zum Beispiel auf iPhone und iPad.'},
@@ -6017,7 +6021,7 @@ function start(part){
   if (box) return;
   if (editing){ editing = false; renderPlan(); }
   if (stWho) showWho(null);
-  list = ALL.filter(s => (!part || s.p === part) && (!s.when || s.when())); from = {tab:curTab, y:scrollY, focus:document.activeElement};
+  list = ALL.filter(s => (!part || (part === 'freunde' ? s.f : s.p === part)) && (!s.when || s.when())); if (part === 'freunde') list.sort((a, b) => a.f - b.f); from = {tab:curTab, y:scrollY, focus:document.activeElement};
   seen();
   box = document.createElement('div'); box.className = 'tour';
   box.innerHTML = '<div class="tour-shield"></div>'.repeat(5) + `<div class="tour-hole"></div><div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourText"><div class="tour-top"><span class="tour-where"></span><button type="button">Beenden</button></div><div class="tour-prog"><i></i></div><h3 id="tourTitle"></h3><p id="tourText"></p><div class="tour-nav"><button type="button">Zurück</button><button type="button">Weiter</button></div></div>`;
@@ -6496,7 +6500,7 @@ function render(){
   const L = live().sort(([, a], [, c]) => (a.inv ? 1 : 0) - (c.inv ? 1 : 0) || a.at - c.at);
   card.innerHTML = `<h3>Freunde</h3><p>Verbinde dich mit einem Freund: Ihr seht gegenseitig eure Statistik und könnt euch Trainingspläne schicken. Was jemand von dir sieht, bestimmst du für jeden einzeln.</p>
     ${L.length ? `<ul class="pr-list">${L.map(([id, e]) => { const p = waiting.find(x => x.id === id); return `<li class="fr-li">${e.inv ? '<span class="av wait" aria-hidden="true">?</span>' : Prof.av({name:e.n, c:hue(e)})}<span class="pr-t"><span class="pr-name">${e.inv ? 'Offene Einladung' : esc(show(e))}</span><small>${esc(lineOf(id, e))}</small></span><span class="fr-b">${e.inv ? (lost.has(id) ? '' : b('fr-code', id, 'Code zeigen')) + b('fr-back', id, lost.has(id) ? 'Entfernen' : 'Zurückziehen') : (p ? b('fr-plan', id, 'Plan ansehen', 'tlink', ` data-o="${p.o.id}"`) : b('fr-stat', id, 'Statistik')) + b('fr-edit', id, 'Mehr', 'tlink', ` aria-label="Mehr zu ${escA(show(e))}"`)}</span></li>`; }).join('')}</ul>` : ''}
-    <div class="pr-acts"><button type="button" class="tbtn" data-act="fr-inv">Freund einladen</button><button type="button" class="tbtn" data-act="fr-join">Einladung annehmen</button></div><p class="pr-msg" role="status">${esc(note || (L.length && state === 'net' ? 'Keine Verbindung. Neues von deinen Freunden kommt, sobald du online bist.' : state === 'full' ? 'Der Speicher auf dem Server ist voll.' : ''))}</p>`;
+    <div class="pr-acts"><button type="button" class="tbtn" data-act="fr-inv">Freund einladen</button><button type="button" class="tbtn" data-act="fr-join">Einladung annehmen</button><button type="button" class="tlink" data-act="tour" data-p="freunde">Kurz erklärt</button></div><p class="pr-msg" role="status">${esc(note || (L.length && state === 'net' ? 'Keine Verbindung. Neues von deinen Freunden kommt, sobald du online bist.' : state === 'full' ? 'Der Speicher auf dem Server ist voll.' : ''))}</p>`;
 }
 const SHARE = [[2, 'Statistik mit Gewichten', 'Trainingstage, Übungen, Sätze, Wiederholungen, Gewichte und dein Plan'], [1, 'Statistik ohne Gewichte', 'Dasselbe, nur ohne die Kilogramm'], [0, 'Nichts', 'Pläne könnt ihr euch trotzdem schicken']];
 const shareField = (who, cur) => `<fieldset class="pf"><legend>${who} sieht von dir</legend>${SHARE.map(([v, t, d]) => `<label class="opt"><input type="radio" name="frSh" value="${v}"${v === cur ? ' checked' : ''}><span>${t}<small>${d}</small></span></label>`).join('')}</fieldset>`;
@@ -6606,7 +6610,8 @@ function fromLink(){
   toCard(); joinSheet(); $('#frIn').value = m[1]; lookUp(m[1], $('[data-act=fr-look]'));
 }
 function start(){
-  addEventListener('hashchange', fromLink); fromLink(); render(); if (!on) return; onShare = changed; soon(Sync.linked ? 1500 : 50);
+  addEventListener('hashchange', fromLink); fromLink(); render(); if (!on) return; onShare = changed;
+  $('#tourParts').insertAdjacentHTML('beforeend', '<button type="button" class="chip" data-act="tour" data-p="freunde">Freunde</button>'); soon(Sync.linked ? 1500 : 50);
   document.addEventListener('visibilitychange', () => { if (document.hidden){ if (timer) run(); } else if (Date.now() - last > 20000) soon(Sync.linked ? 1200 : 100); });
   addEventListener('online', () => soon(Sync.linked ? 1500 : 100));
   setInterval(() => { if (!document.hidden && !busy && Date.now() - last > (stWho && curTab === 'statistik' || curTab === 'infos' && live().some(([i, e]) => e.inv || !(C[i] || {}).doc) ? 20000 : 180000)) run(); }, 5000);
