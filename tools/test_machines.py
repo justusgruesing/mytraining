@@ -1,6 +1,6 @@
 """Test für den Reiter Geräte.
 
-Prüft: Maschinen, Langhantel und Landmine mit 3D-Figur im eigenen Reiter, den Filter dort, Gewicht in kg per Knopf und per Tastatur, eigenes Workout im Plan,
+Prüft: Maschinen, Kabelturm, Kurzhantel, Langhantel und Landmine mit 3D-Figur im eigenen Reiter, den Filter dort, Gewicht in kg per Knopf und per Tastatur, eigenes Workout im Plan,
 Eintrag im Kalender, Statistik, und dass Glocken-Einstellung, Sicherung und Import die Gerätegewichte nicht verändern.
 Bricht mit Exit-Code 1 ab, wenn etwas nicht stimmt.
 
@@ -17,6 +17,8 @@ from playwright.async_api import async_playwright
 
 fails = []
 IDS = ['legpress', 'legext', 'legcurl', 'adductor', 'abductor', 'latpull', 'rowmachine', 'chestpress', 'butterfly', 'shoulderpress']
+CABLE = ['cablepush', 'cablecurl', 'cableface', 'cablefly', 'cablerow', 'cablepullover', 'cablelateral', 'cablechop', 'pallof', 'cablekick']
+DB = ['dbbench', 'dbincline', 'dbfly', 'dbpress', 'dblateral', 'dbreverse', 'dbrow', 'dbcurl', 'dbskull', 'dbsplit', 'dbrdl']
 BAR = ['bbsquat', 'bbdeadlift', 'bbrdl', 'bblunge', 'bbrow', 'bbbench', 'bbpress']
 LM = ['lmpress', 'lmrow', 'lmsquat', 'lmlunge', 'lmrotation']
 
@@ -42,8 +44,11 @@ async def main():
         # 1) tab and cards
         await pg.click('.tabbar a[data-tab=geraete]'); await pg.wait_for_timeout(300)
         grp = await pg.evaluate("Object.fromEntries([...document.querySelectorAll('#machlist .grp')].map(g => [g.dataset.grp, [...g.querySelectorAll('.ex')].map(e => e.id.slice(3))]))")
-        check('Drei Abschnitte: Maschinen, Langhantel, Landmine', grp == {'geraet': IDS, 'langhantel': BAR, 'landmine': LM}, {k: len(v) for k, v in grp.items()})
-        n = len(IDS + BAR + LM)
+        check('Fünf Abschnitte in der richtigen Reihenfolge', list(grp) == ['geraet', 'kabel', 'kurzhantel', 'langhantel', 'landmine'] and grp == {'geraet': IDS, 'kabel': CABLE, 'kurzhantel': DB, 'langhantel': BAR, 'landmine': LM}, {k: len(v) for k, v in grp.items()})
+        n = len(IDS + CABLE + DB + BAR + LM)
+        dup = await pg.evaluate("(l => l.filter((x, i) => l.indexOf(x) !== i))(__KB.EX.map(e => e.id))")
+        check('Jede Kennung nur einmal, 100 Übungen', not dup and await pg.evaluate('__KB.EX.length') == 100, dup or '')
+        check('Zu jeder Übung gehört genau eine 3D-Figur', await pg.evaluate("__KB.EX.every(e => __P3D.A3[e.id]) && Object.keys(__P3D.A3).length === __KB.EX.length"))
         check('Alle mit 3D-Figur', await pg.locator('#machlist svg.f3').count() == n, n)
         check('Nicht in der Übungsliste', await pg.locator('#exlist [data-group=geraet], #exlist [data-group=langhantel], #exlist [data-group=landmine]').count() == 0)
         check('Kein Filterknopf dafür in Übungen', await pg.locator('#chips [data-g=geraet], #chips [data-g=langhantel], #chips [data-g=landmine]').count() == 0)
@@ -54,6 +59,8 @@ async def main():
         check('Schwimmer steht bei Mobility', await pg.locator('#exlist [data-grp=mobil] #ex-swimmer svg.f3').count() == 1)
         check('Langhantel zählt die Stange mit', 'mit Stange' in await pg.inner_text('#ex-bbsquat .wsel') and 'mit Stange' not in await pg.inner_text('#ex-latpull .wsel'))
         await pg.click('#ex-bbsquat .kgf button[data-d="1"]')
+        lab = {e: await pg.inner_text(f'#ex-{e} .wsel-lab') for e in ('dbbench', 'dbrow', 'cablefly', 'cablerow')}
+        check('Gewicht pro Hantel und pro Seite', lab == {'dbbench': 'Dein Gewicht pro Hantel', 'dbrow': 'Dein Gewicht', 'cablefly': 'Dein Gewicht pro Seite', 'cablerow': 'Dein Gewicht'}, lab)
         check('Langhantel in 2,5-kg-Schritten', await pg.input_value('#ex-bbsquat .kg-in') == '42,5')
 
         # 2) weight on the card: buttons, typing with a comma, nonsense, lower limit

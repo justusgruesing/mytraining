@@ -48,8 +48,10 @@ A3.bbrow = {theta:35, props:barbell(inHands(0, 3.5)), frames:[
   {hip:[99, 106, 0], t:58, h:48, ...stand(121, 14, 8), ...two([121, 106.5, 27], [-1, -.2, .5]), bells:[], hold:.4, dur:1.2, label:'Die Stange zum Bauchnabel ziehen, die Ellbogen nach hinten'}
 ]};
 
+// a flat bench from x0 to x1, its top at height y
+const flatBench = (x0, x1, y = 147, w = 12) => [slab([[x0, y], [x1, y], [x1, y + 6], [x0, y + 6]], w), ...[x0 + 14, x1 - 10].map(x => rod([x, y + 8, 0], [x, 186, 0], 3, 'm-fr', {dz:-4}))];
 const BPH = [96, 136, 0], bpLegs = {lR:{ik:[146, G, 17], k:[1, -1, .15], ft:FT, fy:10}, lL:{ik:[146, G, -17], k:[1, -1, -.15], ft:FT, fy:10}};
-A3.bbbench = {theta:35, props:[slab([[24, 147], [106, 147], [106, 153], [24, 153]], 12), rod([38, 155, 0], [38, 186, 0], 3, 'm-fr', {dz:-4}), rod([96, 155, 0], [96, 186, 0], 3, 'm-fr', {dz:-4}),
+A3.bbbench = {theta:35, props:[...flatBench(24, 106),
     ...[-48, 48].flatMap(z => [rod([27, 186, z], [27, 72, z], 2.4), rod([27, 86, z], [36, 86, z], 2)]), rod([27, 186, -48], [27, 186, 48], 2.4), ...barbell(inHands(0, -3))], frames:[
   {hip:BPH, t:270, h:270, ...bpLegs, ...two([46, 76, 31], [.3, 1, 1]), bells:[], hold:.3, dur:1.2, label:'Die Arme gestreckt über den Schultern, Schulterblätter zusammen'},
   {hip:BPH, t:270, h:270, ...bpLegs, ...two([58, 121, 36], [.25, 1, .7]), bells:[], hold:.25, dur:.9, label:'Kontrolliert zur unteren Brust, die Ellbogen schräg am Körper'}
@@ -72,7 +74,7 @@ const landmine = (P, at, outer = false) => {
   return [slab([[P[0] - 9, 182], [P[0] + 9, 182], [P[0] + 9, 188], [P[0] - 9, 188]], 10, 'm-fr', {dz:-6}), rod([P[0], 182, 0], [P[0], 180, 0], 4.4, 'm-fr', {dz:-4}),
     ...bars(6, () => P, along(-48)), ...bars(3, along(-48), along(core)),
     ...bars(outer ? 1 : 2, along(core), along(kg => outer ? 13 + end(kg) : 3)),   // split at the plates, so that they cover the part behind them
-    ...plateParts(onBar, (J, kg, d) => along(outer ? 9 + d*tight(kg) : -24 - d)(J, kg), () => .78)];
+    ...plateParts(onBar, (J, kg, d) => along(outer ? 9 + d*tight(kg) : -24 - d)(J, kg), () => outer ? .66 : .78)];
 };
 const both3 = J => mid(J.haR, J.haL);
 const atChest = (x, y) => two([x, y, 3.5], [.1, 1, .5]);
@@ -85,7 +87,7 @@ A3.lmpress = {theta:35, mat:{x0:30, x1:168, w:30}, props:landmine([230, 183, 0],
 const LRH = [110, 106, 0];
 A3.lmrow = {theta:35, props:[...landmine([14, 184, 0], both3, true), rod(J => off(both3(J), 0, 0, -8), J => off(both3(J), 0, 0, 8), 2.4, 'm-mv')], note:'Die Stange läuft zwischen den Beinen nach hinten zum Gelenk. Am besten geht es mit einem engen V-Griff um die Stange.', frames:[
   {hip:LRH, t:60, h:50, ...stand(131, 22, 10), ...two([152, 136, 5], [-.6, .2, 1]), bells:[], hold:.3, dur:.8, label:'Über der Stange stehen, vorgebeugt, die Arme lang'},
-  {hip:LRH, t:58, h:48, ...stand(131, 22, 10), ...two([138, 107, 5], [-1, -.1, .5]), bells:[], hold:.4, dur:1.2, label:'Den Griff zum Bauch ziehen, die Ellbogen eng am Körper'}
+  {hip:LRH, t:58, h:48, ...stand(131, 22, 10), ...two([143.3, 113.8, 5], [-1, -.1, .5]), bells:[], hold:.4, dur:1.2, label:'Den Griff zum Bauch ziehen, die Ellbogen eng am Körper'}
 ]};
 
 A3.lmsquat = {theta:35, props:landmine([228, 182, 0], both3), note:'Die Stange zieht dich beim Absenken ein Stück nach hinten. Das macht es leichter, aufrecht zu bleiben.', frames:[

@@ -6,9 +6,9 @@ Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Sieben Reiter:
 - **Kalender:** Trainingstage eintragen, auch mehrere Workouts an einem Tag; jedes Workout hat eine eigene Farbe. Zu jedem Eintrag gehören die Übungen des Workouts mit deinen Werten für Sätze, Wiederholungen und Gewicht. Du hakst ab, was du gemacht hast, änderst Werte, tauschst Übungen oder nimmst weitere dazu Falsch eingetragen? Training gedrückt halten und auf den richtigen Tag ziehen; Sätze, Gewichte und Haken ziehen mit um. In einen anderen Monat geht es im Tag über „Auf anderen Tag verschieben“
 - **Statistik:** Trainingshäufigkeit pro Woche oder Monat, Planerfüllung, Sätze pro Muskelgruppe und wann jede zuletzt trainiert wurde, Fortschritt je Übung (Gewicht und Wiederholungen als Linie); Zeitraum oben 4 Wochen, 3 Monate, 12 Monate oder gesamt, beim Fortschritt getrennt davon 1 Monat, 3 Monate, 12 Monate oder gesamt
 - **Übungen:** 36 Kraft- und 10 Mobility-Übungen mit animierten Figuren und Muskelkarten, das eigene Gewicht und die eigenen Sätze × Wiederholungen pro Übung einstellbar; alle als drehbare 3D-Figuren (waagerecht ziehen oder Blickwinkel antippen)
-- **Geräte:** 22 Übungen fürs Fitnessstudio mit frei einstellbarem Gewicht in kg und einem Filter nach Gerät: 10 Maschinen (Beinpresse, Beinstrecker, Beinbeuger, Adduktoren, Abduktoren, Latzug, Rudermaschine, Brustpresse, Butterfly, Schulterpresse), 7 mit der Langhantel (Kniebeuge, Kreuzheben, rumänisches Kreuzheben, Ausfallschritt, vorgebeugtes Rudern, Bankdrücken, Schulterdrücken) und 5 an der Landmine (Press, Rudern, Kniebeuge, Ausfallschritt, Rotation)
+- **Geräte:** 43 Übungen fürs Fitnessstudio mit frei einstellbarem Gewicht in kg und einem Filter nach Gerät: 10 Maschinen (Beinpresse, Beinstrecker, Beinbeuger, Adduktoren, Abduktoren, Latzug, Rudermaschine, Brustpresse, Butterfly, Schulterpresse), 10 am Kabelturm (Trizepsdrücken, Bizepscurl, Face Pull, Fliegende, Rudern, Überzug, Seitheben, Holzhacker, Pallof Press, Kickback), 11 mit der Kurzhantel (Bankdrücken flach und schräg, Fliegende, Schulterdrücken, Seitheben, Reverse Flys, Rudern, Bizepscurl, Skull Crusher, Bulgarian Split Squat, rumänisches Kreuzheben), 7 mit der Langhantel (Kniebeuge, Kreuzheben, rumänisches Kreuzheben, Ausfallschritt, vorgebeugtes Rudern, Bankdrücken, Schulterdrücken) und 5 an der Landmine (Press, Rudern, Kniebeuge, Ausfallschritt, Rotation)
 - **Sprung:** 11 Sprungübungen für Schnell- und Sprungkraft, mit Hinweisen zu Umfang, Pausen und Steigerung
-- **Gewicht an der Figur:** Die Figur zeigt das Gewicht, das du bei der Übung wählst: Kettlebells wechseln Farbe, Größe und Zahl, auf Langhantel, Landmine und Beinpresse liegen die passenden Scheiben, und am Gewichtsstapel der Maschinen steht die Zahl. Bei Langhantel und Landmine steht darunter, welche Scheiben du brauchst
+- **Gewicht an der Figur:** Die Figur zeigt das Gewicht, das du bei der Übung wählst: Kettlebells wechseln Farbe, Größe und Zahl, auf Langhantel, Landmine und Beinpresse liegen die passenden Scheiben, Kurzhanteln werden größer und tragen die Zahl, und am Gewichtsstapel von Maschinen und Kabelturm steht sie auch. Bei Langhantel und Landmine steht darunter, welche Scheiben du brauchst
 - **Infos:** eigene Glocken einstellen („Meine Glocken“), Steigerung und Tipps
 
 ## Installieren
@@ -61,8 +61,8 @@ Alles, was die App ausmacht, steht in dieser einen Datei: Aussehen, Inhalte, Ani
 
 | Abschnitt | Inhalt |
 |---|---|
-| `data` | `MUSCLES` (Muskelnamen), `GROUPS` (Kategorien und Filter) und `EX`, die Liste aller 79 Übungen mit Name, Gruppe, Glocken, Sätzen, Hauptmuskeln, Ausführungshinweisen und der flachen 2D-Animation |
-| `kinematics`, `figure renderer`, `animation controller` | Motor der flachen 2D-Figuren: Gelenke berechnen, Figur zeichnen, abspielen |
+| `data` | `MUSCLES` (Muskelnamen), `GROUPS` (Kategorien und Filter) und `EX`, die Liste aller 100 Übungen mit Name, Gruppe, Glocken, Sätzen, Hauptmuskeln, Ausführungshinweisen und der flachen 2D-Animation |
+| `kinematics`, `figure renderer`, `animation controller` | Motor der flachen 2D-Figuren: Gelenke berechnen, Figur zeichnen, abspielen. Hier entstehen auch alle Figuren: die des sichtbaren Reiters sofort (`makeTab`), die übrigen kurz danach in kleinen Portionen (`makeRest`) |
 | `3D figures (drag to rotate)` | Motor der drehbaren 3D-Figuren, gekapselt in `P3D` (siehe unten) |
 | `body map` | die Muskelkarte vorn und hinten als SVG-Pfade |
 | `build page` | baut aus `EX` die Übungskarten |
@@ -75,7 +75,7 @@ Die Animationen sind **keine eigenen Dateien** und weder Videos noch GIFs. Sie s
 Jede Animation ist eine kurze Liste von **Schlüsselpositionen**. Das Programm rechnet die Bewegung dazwischen weich aus und prüft dabei die Gelenkwinkel. Pro Übung gibt es zwei Fassungen:
 
 - **2D-Figur (Rückfall):** im Eintrag der Übung in `EX`, Feld `anim.frames`. Die Gelenke sind dort als Winkel in der Bildebene angegeben, meist von der Seite gesehen. Die App zeigt sie nur noch, wenn zu einer Übung keine 3D-Figur existiert.
-- **3D-Figur:** im Objekt `A3`, im Abschnitt `3D key poses per exercise`, zum Beispiel `A3.goblet`. Inzwischen haben alle 79 Übungen einen Eintrag, die Maschinen in der Datei `machines3d.js`, Langhantel, Landmine und der Schwimmer in `barbell3d.js`; hätte eine Übung keinen, zeigte die App die 2D-Figur. Die gut lesbare Quelle dafür ist `tools/3d/exercises3d.js`; `tools/build3d.py` setzt sie in `index.html` ein.
+- **3D-Figur:** im Objekt `A3`, im Abschnitt `3D key poses per exercise`, zum Beispiel `A3.goblet`. Inzwischen haben alle 100 Übungen einen Eintrag, die Maschinen in der Datei `machines3d.js`, Langhantel, Landmine und der Schwimmer in `barbell3d.js`, der Kabelturm in `cable3d.js`, die Kurzhanteln in `dumbbell3d.js`; hätte eine Übung keinen, zeigte die App die 2D-Figur. Die gut lesbare Quelle dafür ist `tools/3d/exercises3d.js`; `tools/build3d.py` setzt sie in `index.html` ein.
 
 So sieht eine 3D-Animation aus:
 
@@ -112,7 +112,7 @@ Hilfsfunktionen wie `stand()`, `foot()`, `both()` oder `goblet()` stehen direkt 
 - Teile von Geräten bekommen das Gewicht als zweiten Wert (`(J, kg) => …`). `on(kg)` legt fest, ob ein Teil da ist, `r` und `tint` dürfen vom Gewicht abhängen, `num(kg)` schreibt eine Zahl auf ein `prism`. `platesFor(kg)` in `machines3d.js` teilt ein Gewicht in Scheiben von 20 bis 1,25 kg auf.
 - Sit-up, Dead Bug und Seitstütz haben unter `loaded` eigene Positionen mit Gewicht. Sie brauchen gleich viele Positionen mit denselben Zeiten wie `frames`.
 
-Bei Maschinen, Langhantel und Landmine steht in `EX` statt der Glocken das Feld `mach:{kg, step, bar}`: das Startgewicht, die Schrittweite der Knöpfe und ob die Stange im Gewicht mitzählt. Das eigene Gewicht landet wie bei den Kettlebells in `weights`, darf aber jede Zahl bis 500 kg sein, auf Viertelkilo genau. Die Einstellung „Meine Glocken“ und der Import lassen es unverändert.
+Bei allen Übungen im Reiter Geräte steht in `EX` statt der Glocken das Feld `mach:{kg, step, bar, n, per}`: das Startgewicht, die Schrittweite der Knöpfe, ob die Stange im Gewicht mitzählt, und bei zwei Hanteln oder zwei Kabeln `n:2` mit dem Zusatz `per` („pro Hantel“, „pro Seite“). Das Gewicht gilt dann für eine davon und erscheint als „2 × 14 kg“. Das eigene Gewicht landet wie bei den Kettlebells in `weights`, darf aber jede Zahl bis 500 kg sein, auf Viertelkilo genau. Die Einstellung „Meine Glocken“ und der Import lassen es unverändert.
 
 ### Der 3D-Motor (`P3D`)
 

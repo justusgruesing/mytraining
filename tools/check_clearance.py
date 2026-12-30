@@ -1,7 +1,8 @@
 """Prüft, ob Stangen durch den Körper gehen.
 
-Geht jede Übung mit Langhantel oder Landmine und die Butterflymaschine in kleinen Schritten durch und misst den Abstand der Stange zu Rumpf, Kopf, Hals, Oberschenkeln, Schienbeinen,
-Füßen, Armen und den Abstand der Scheiben zu den Beinen. Die Hände dürfen die Stange berühren. Werte unter 0 heißen: Die Stange steckt so viele Zentimeter im Körper.
+Geht jede Übung mit Langhantel, Landmine, Kabelturm oder Kurzhantel und die Butterflymaschine in kleinen Schritten durch und misst den Abstand der Stangen,
+Griffe und Kabel zu Rumpf, Kopf, Hals, Oberschenkeln, Schienbeinen,
+Füßen, Armen und den Abstand der Scheiben und Kurzhanteln zu Beinen, Armen, Rumpf und Kopf. Die Hände dürfen die Stange berühren. Werte unter 0 heißen: Die Stange steckt so viele Zentimeter im Körper.
 Bricht mit Exit-Code 1 ab, wenn etwas tiefer als 0,6 steckt.
 
   python3 tools/check_clearance.py            alle Übungen
@@ -29,7 +30,7 @@ JS = """ids => { const P3 = __P3D, V = P3.V, R = P3.RAD, out = {}, lerp = (a, b,
     const e = (f, J) => typeof f === 'function' ? f(J, kg) : typeof f === 'string' ? J[f] : f, n = Math.ceil(p.total*30);
     for (let i = 0; i <= n; i++){ const t = p.total*i/n, J = P3.joints3(p.poseAt(t).P, st), T = +(i/n).toFixed(2);
       for (const q of p.fig3.props){ if (q.on && !q.on(kg)) continue;
-        if (q.cls === 'm-mv' && q.a){ const a = e(q.a, J), b = e(q.b, J), r = q.r; put('Rumpf', trunk(J, a, b, r), T); put('Kopf', gap(a, b, r, J.head, J.head, 11, 11), T); put('Hals', gap(a, b, r, J.sc, J.head, 4.3, 4.3), T);
+        if (q.a && !q.over && (q.cls === 'm-mv' || q.cls === 'm-cab' && q.bar)){ const a = e(q.a, J), b = e(q.b, J), r = q.r; put('Rumpf', trunk(J, a, b, r), T); put('Kopf', gap(a, b, r, J.head, J.head, 11, 11), T); put('Hals', gap(a, b, r, J.sc, J.head, 4.3, 4.3), T);
           for (const s of ['R', 'L']){ put('Oberschenkel', gap(a, b, r, J['hp'+s], J['kn'+s], ...R.th), T); put('Schienbein', gap(a, b, r, J['kn'+s], J['an'+s], ...R.sh), T); put('Fuß', gap(a, b, r, J['he'+s], J['to'+s], ...R.ft), T);
             put('Oberarm', gap(a, b, r, J['sh'+s], J['el'+s], ...R.ua), T); put('Unterarm', gap(a, b, r, J['el'+s], V.lerp(J['el'+s], J['ha'+s], .7), ...R.fa), T);
             if (q.grip) put('Hand neben der Stange', 4 - Math.max(0, gap(a, b, 0, J['ha'+s], J['fi'+s], 0, 0)), T); } }
@@ -37,6 +38,8 @@ JS = """ids => { const P3 = __P3D, V = P3.V, R = P3.RAD, out = {}, lerp = (a, b,
           const pts = [['Oberschenkel', 'hp', 'kn', R.th], ['Schienbein', 'kn', 'an', R.sh], ['Fuß', 'he', 'to', R.ft], ['Oberarm', 'sh', 'el', R.ua], ['Unterarm', 'el', 'ha', R.fa]];
           const cyl = (c, r) => { const d = V.sub(c, a), h = V.dot(d, ax), rad = V.len(V.sub(d, V.scale(ax, h))), dh = Math.max(-h, h - L), dr = rad - rr; return (dh > 0 && dr > 0 ? Math.hypot(dh, dr) : Math.max(dh, dr)) - r; };
           put('Scheibe–Kopf', cyl(J.head, 11), T);
+          const u = V.norm(V.cross(ax, Math.abs(ax[1]) < .9 ? [0, 1, 0] : [1, 0, 0])), w = V.cross(ax, u);
+          for (const c of [a, b]) for (let k = 0; k < 12; k++){ const f = k/6*Math.PI, pt = V.add(V.add(c, u, rr*Math.cos(f)), w, rr*Math.sin(f)); put('Scheibe–Rumpf', trunk(J, pt, pt, 0), T); }
           for (const s of ['R', 'L']) for (const [nm, x, y, rd] of pts) for (let k = 0; k <= 12; k++) put('Scheibe–' + nm, cyl(V.lerp(J[x+s], J[y+s], k/12), lerp(rd[0], rd[1], k/12)), T); } } }
     out[p.ex.id] = res; }
   return out; }"""
@@ -49,7 +52,7 @@ async def main():
         pg = await b.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto(URL); await pg.wait_for_timeout(500)
-        ids = args or await pg.evaluate("[...document.querySelectorAll('[data-group=langhantel], [data-group=landmine], #ex-butterfly')].map(e => e.id.slice(3)).filter(Boolean)")
+        ids = args or await pg.evaluate("[...document.querySelectorAll('[data-group=langhantel], [data-group=landmine], [data-group=kabel], [data-group=kurzhantel], #ex-butterfly')].map(e => e.id.slice(3)).filter(Boolean)")
         r = await pg.evaluate(JS, ids); bad = 0
         for k, v in r.items():
             over = {m: x for m, x in v.items() if x[0] < -ALLOW}

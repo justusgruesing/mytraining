@@ -285,11 +285,11 @@ class Fig3 {
       Object.assign(it, {grp, ol, body, z:0}); if (p.box) it.side = el('path', {class:'box3s'}, grp);
       // prism: a convex outline [[x, y], …] seen from the side, w:[z0, z1] wide; its sides and its top get their own shade
       if (p.prism){ it.side = el('path', {class:(p.cls || 'm-fr') + ' m-side'}, grp); it.topf = el('path', {class:(p.cls || 'm-fr') + ' m-top'}, grp); }
-      // num(kg): a number on it, as an item of its own in front of the posts at z = ±rail
-      if (p.num){ it.txt = el('text', {class:'m-num'}); it.lab = {grp:it.txt, z:0}; this.items.push(it.lab); }
+      // num(kg): a number on it, as an item of its own in front of the posts at z = ±rail (or x = ±railX) from its middle
+      if (p.num && !p.cyl){ it.txt = el('text', {class:'m-num'}); it.lab = {grp:it.txt, z:0}; this.items.push(it.lab); }
       // cyl: a flat round plate between the two points of its axis, with a hub on the side facing you
       if (p.cyl){ if (p.tint) body.removeAttribute('class');
-        it.side = el('path', p.tint ? {} : {class:(p.cls || 'm-fr') + ' m-side'}); grp.insertBefore(it.side, body); it.hub = el('path', p.tint ? {} : {class:'m-hub'}, grp); }
+        it.side = el('path', p.tint ? {} : {class:(p.cls || 'm-fr') + ' m-side'}); grp.insertBefore(it.side, body); it.hub = el('path', p.tint ? {} : {class:'m-hub'}, grp); if (p.num) it.txt = el('text', {class:'d-num'}, grp); }
       this.items.push(it); };
     // parts that only appear at some weights (on) are created when they are needed for the first time
     this.build = build; this.props = (opts.props || []).map(p => { const it = Object.assign({}, p); if (!p.on) build(it); return it; });
@@ -315,15 +315,15 @@ class Fig3 {
   // always covers the bar.
   weave(J){
     const parts = Object.values(this.it).filter(x => x.seg), raise = [];
-    const bars = this.props.filter(p => p.bar && p.seg);
+    const on = p => !p.on || p._on, bars = this.props.filter(p => p.bar && p.seg && !p.cyl && on(p));
     const holds = s => bars.some(p => segDist(V.lerp(J['ha'+s], J['fi'+s], .5), p.seg[4], p.seg[5]) < 5.5), held = {faR:holds('R'), faL:holds('L')};
-    for (const p of bars){
-      const [A, Bq, za, zb, a3, b3] = p.seg, rules = [];
+    const place = (p, grip) => {
+      const [A, Bq, za, zb, a3, b3] = p.seg, rules = [], pr0 = p.rr || p.r;
       for (const x of parts){
         const s = x === this.it.faR ? 'R' : x === this.it.faL ? 'L' : '';
-        if (s && held['fa'+s]){ if (segDist(V.lerp(J['ha'+s], J['fi'+s], .5), a3, b3) < 9) raise.push([x, p]); continue; }
+        if (grip && s && held['fa'+s]){ if (segDist(V.lerp(J['ha'+s], J['fi'+s], .5), a3, b3) < 9) raise.push([x, p]); continue; }
         for (const [C, D, zc, zd, r0, r1] of x.seg){
-          const [d, u, v] = near2(A, Bq, C, D); if (d > lerp(r0, r1, v) + p.r + 1.6) continue;
+          const [d, u, v] = near2(A, Bq, C, D); if (d > lerp(r0, r1, v) + pr0 + 1.6) continue;
           const df = lerp(za, zb, u) - lerp(zc, zd, v); if (Math.abs(df) > .5) rules.push([df, x.z]);
         }
       }
@@ -331,8 +331,13 @@ class Fig3 {
       rules.sort((m, n) => Math.abs(n[0]) - Math.abs(m[0])); let lo = -Infinity, hi = Infinity;
       for (const [df, z] of rules){ if (df > 0){ if (z < hi) lo = Math.max(lo, z); } else if (z > lo) hi = Math.min(hi, z); }
       if (p.z <= lo) p.z = hi < Infinity ? (lo + hi)/2 : lo + .1; else if (p.z >= hi) p.z = lo > -Infinity ? (lo + hi)/2 : hi - .1;
-    }
+    };
+    for (const p of bars) place(p, true);
     for (const [x, p] of raise) if (x.z <= p.z) x.z = p.z + .05;
+    // the heads of a dumbbell: one lies in front of the hand, the other behind it
+    for (const p of this.props) if (p.bar && p.seg && p.cyl && on(p)) place(p, false);
+    // over: a part that wraps around a limb, such as an ankle strap
+    for (const p of this.props) if (p.over) p.z = this.it[p.over].z + .04;
   }
   draw(P, theta){
     const c = Math.cos(theta*D2R), s = Math.sin(theta*D2R);
@@ -428,13 +433,16 @@ class Fig3 {
     const at = e => typeof e === 'function' ? e(J, load) : typeof e === 'string' ? J[e] : e;
     const veil = p => SA(p.grp, 'opacity', p.fade && (p.ref ? dp0(p.ref) : p.z) > (p.fade === true ? 45 : p.fade) ? '.22' : '1');   // ref: one point that decides for all parts of a group
     for (const p of this.props){
-      if (p.on){ const v = p.on(load); if (v && !p.grp) this.build(p); if (p.grp) SA(p.grp, 'display', v ? 'inline' : 'none'); if (!v) continue; }
+      if (p.on){ const v = p.on(load); if (v && !p.grp) this.build(p); if (p.grp) SA(p.grp, 'display', v ? 'inline' : 'none'); p._on = v; if (!v) continue; }
       if (p.cyl){
         const a = at(p.cyl[0]), b = at(p.cyl[1]), ax = V.norm(V.sub(b, a)), u = V.norm(V.cross(ax, Math.abs(ax[1]) < .9 ? [0, 1, 0] : [1, 0, 0])), v = V.cross(ax, u), face = dv(ax);
         const ring = (c3, r) => Array.from({length:24}, (_, i) => { const q = i/12*Math.PI; return pr(V.add(V.add(c3, u, r*Math.cos(q)), v, r*Math.sin(q))); });
         const path = P2 => 'M' + P2.map(f2).join('L') + 'Z', R = of(p.r), rim = path(hull(ring(a, R).concat(ring(b, R)))), near = face > 0 ? b : a, show = Math.abs(face) > .02;
         if (p.tint){ const t = p.tint(load); SA(p.body, 'fill', t[0]); SA(p.side, 'fill', t[1]); SA(p.hub, 'fill', t[2]); }
-        SA(p.side, 'd', rim); SA(p.ol, 'd', rim); SA(p.body, 'd', show ? path(ring(near, R)) : ''); SA(p.hub, 'd', show ? path(ring(near, Math.min(R*.45, 5.5))) : '');
+        SA(p.side, 'd', rim); SA(p.ol, 'd', rim); SA(p.body, 'd', show ? path(ring(near, R)) : ''); SA(p.hub, 'd', show ? path(ring(near, p.num ? R*.78 : Math.min(R*.45, 5.5))) : '');
+        // num on a round plate: written on the face at b, while that face is turned toward you
+        if (p.num){ const on = face > .5, m = pr(b), t = on ? p.num(load) : ''; if (p.txt.textContent !== t) p.txt.textContent = t; if (on){ SA(p.txt, 'x', m[0].toFixed(2)); SA(p.txt, 'y', (m[1] + .3).toFixed(2)); SA(p.txt, 'font-size', Math.min(8.5, R*(t.length > 2 ? .8 : 1.1)).toFixed(1)); } }
+        if (p.bar){ p.rr = R; p.seg = [pr(a), pr(b), dp(a), dp(b), a, b]; }
         p.z = dp(V.lerp(a, b, .5)) + (p.dz || 0); veil(p);
         continue;
       }
@@ -454,7 +462,7 @@ class Fig3 {
         SA(p.ol, 'd', 'M' + hull(Q.flatMap(q => [pr([q[0], q[1], w0]), pr([q[0], q[1], w1])])).map(f2).join('L') + 'Z');
         p.z = dp([cx, cy, (w0 + w1)/2]) + (p.dz || 0); veil(p);
         if (p.num){   // centred on the part that the nearer post leaves free
-          const m = pr([cx, cy, 0]), H = Math.max(...Q.flatMap(q => [w0, w1].map(z => Math.abs(pr([q[0], q[1], z])[0] - m[0])))), n = [cx, cy, zn > 0 ? p.rail : -p.rail], dx = pr(n)[0] - m[0], k = dx > 0 ? -1 : 1, t = p.num(load);
+          const cz = (w0 + w1)/2, m = pr([cx, cy, cz]), H = Math.max(...Q.flatMap(q => [w0, w1].map(z => Math.abs(pr([q[0], q[1], z])[0] - m[0])))), n = p.railX ? [cx + (s >= 0 ? p.railX : -p.railX), cy, cz] : [cx, cy, cz + (c >= 0 ? p.rail : -p.rail)], dx = pr(n)[0] - m[0], k = dx > 0 ? -1 : 1, t = p.num(load);
           SA(p.txt, 'x', (m[0] + (Math.abs(dx) < H + 2.2 ? (dx + k*2.2 + k*H)/2 : 0)).toFixed(2)); SA(p.txt, 'y', (m[1] + .3).toFixed(2)); if (p.txt.textContent !== t) p.txt.textContent = t;
           p.lab.z = dp(n) + (p.dz || 0) + .5; SA(p.txt, 'opacity', p.grp.getAttribute('opacity') || '1');
         }

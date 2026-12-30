@@ -1,7 +1,7 @@
 """Test: die Figuren zeigen das gewählte Gewicht.
 
 Prüft: Glocken wechseln Farbe, Größe und Zahl auf der Karte und im Trainingsplan, zwei Glocken beim Gorilla Row, eigene Glocken-Auswahl, Scheiben auf
-Langhantel, Landmine und Beinpresse, Zahl und Höhe im Gewichtsstapel, andere Haltung bei Sit-up, Dead Bug und Seitstütz mit Gewicht, und dass alles nach dem
+Langhantel, Landmine und Beinpresse, Größe und Zahl der Kurzhanteln, Zahl und Höhe im Gewichtsstapel, andere Haltung bei Sit-up, Dead Bug und Seitstütz mit Gewicht, und dass alles nach dem
 Neuladen stimmt. Bricht mit Exit-Code 1 ab, wenn etwas nicht stimmt.
 
   python3 tools/test_figure_weight.py
@@ -108,7 +108,15 @@ async def main():
             check(f'Stapel zeigt {v} kg', f['num'] == str(v).replace('.', ','), f['num'])
         check('Mehr Gewicht: höherer Block', h[20] < h[52.5] < h[90], h)
         nums = await pg.evaluate("[...document.querySelectorAll('#machlist .ex')].filter(e => e.querySelector('.m-num')).map(e => [e.id.slice(3), e.querySelector('.m-num').textContent, e.querySelector('.kg-in').value])")
-        check('Zahl im Stapel = eingestelltes Gewicht, alle Maschinen', len(nums) == 9 and all(a == c for _, a, c in nums), nums)
+        check('Zahl im Stapel = eingestelltes Gewicht, alle Maschinen', len(nums) == 19 and all(a == c for _, a, c in nums), nums)
+
+        q = "(() => { const p = __P3D.players().find(p => p.ex.id === '%s'), h = p.fig3.props.filter(q => q.cyl && q.num); return {n:h.length, r:+h[0].rr.toFixed(2), t:[...new Set(h.map(q => q.txt.textContent).filter(Boolean))]}; })()"
+        r = {}
+        for ex, n in (('dbbench', 4), ('dbrow', 2)):
+            for v in (4, 12.5, 30):
+                await kg(ex, v); x = await pg.evaluate(q % ex); r[v] = x['r']
+                check(f'{ex}: Kurzhantel mit {v} kg', x['n'] == n and x['t'] == [str(v).replace('.', ',')], x)
+            check(f'{ex}: schwerere Hantel ist größer', r[4] < r[12.5] < r[30], r)
 
         # 5) the same exercise in the plan panel: starts with the chosen weight and follows it, both ways
         await tab('uebungen'); await only('goblet', 16); await tab('plan')
