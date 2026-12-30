@@ -88,6 +88,7 @@ A3.goblet = {theta:35, frames:[
 | Feld | Bedeutung |
 |---|---|
 | `theta` | Blickwinkel beim Start: 0 von der Seite, 90 von vorn |
+| `pitch` | optional: Blick leicht von oben, in Grad, für Übungen am Boden wie das 90/90 |
 | `hip` | Position der Hüfte als `[x, y, z]`: x nach vorn, y nach unten, z zur rechten Körperseite; der Boden liegt bei y ≈ 188 |
 | `t`, `lean`, `bend`, `roll`, `tw` | Oberkörper: vor- und zurückneigen, seitlich neigen, Rücken rund oder hohl, um die Längsachse drehen, Schultern verdrehen |
 | `h` | Neigung des Kopfes |

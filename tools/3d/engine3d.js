@@ -41,7 +41,8 @@ function ik3(a, target, l1, l2, hint, maxFlex = 179){
 
 /* ---------- skeleton ---------- */
 function normLimb(x){
-  const base = {s1:x.s ? x.s[0] : 1, s2:x.s ? x.s[1] : 1, ft:x.ft ?? FT, fy:x.fy ?? 0, fs:x.fs ?? 1};
+  // fa: the foot follows the shin, fa degrees pointed beyond a right angle (instead of the absolute angles ft and fy)
+  const base = {s1:x.s ? x.s[0] : 1, s2:x.s ? x.s[1] : 1, ft:x.ft ?? FT, fy:x.fy ?? 0, fs:x.fs ?? 1, fa:x.fa ?? null};
   if (x.ik) return Object.assign(base, {ik:x.ik.slice(), k:(x.k || [1,0,0]).slice()});
   if (x.D1) return Object.assign(base, {D1:x.D1, D2:x.D2});
   return Object.assign(base, {a:x.a.slice(), b:x.b ? x.b.slice() : [0,0]});
@@ -118,7 +119,11 @@ function joints3(P, state){
     let kn, an;
     if (Lg.ik){ const r = ik3(hp, Lg.ik, l1, l2, Lg.k, ROM.knee); kn = r.mid; an = r.end; }
     else { kn = V.add(hp, Lg.D1 || sdir(Lg.a[0], Lg.b[0], side), l1); an = V.add(kn, Lg.D2 || sdir(Lg.a[1], Lg.b[1], side), l2); }
-    const fd = V.norm(yaw(sdir(Lg.ft, 0), side*Lg.fy));
+    let fd = V.norm(yaw(sdir(Lg.ft, 0), side*Lg.fy));
+    if (Lg.fa != null){
+      const sh = V.norm(V.sub(an, kn)), n = V.cross(V.sub(kn, hp), sh);
+      if (V.len(n) > 1e-3){ const front = V.norm(V.cross(sh, V.norm(n))); fd = V.norm(V.add(V.scale(front, Math.cos(Lg.fa*D2R)), sh, Math.sin(Lg.fa*D2R))); }
+    }
     Object.assign(J, {['hp'+s]:hp, ['kn'+s]:kn, ['an'+s]:an, ['to'+s]:V.add(an, fd, LEN.ft*Lg.fs), ['he'+s]:V.add(an, fd, -4.5*Lg.fs)});
   }
   return J;
@@ -157,7 +162,8 @@ function blend(Q, w, modes){
   const P = {hip:sum(q => q.hip)};
   for (const k of SCAL) P[k] = sum(q => q[k]);
   for (const k of ['aR','aL','lR','lL']){
-    const L = {s1:sum(q => q[k].s1), s2:sum(q => q[k].s2), ft:sum(q => q[k].ft), fy:sum(q => q[k].fy), fs:sum(q => q[k].fs)};
+    const L = {s1:sum(q => q[k].s1), s2:sum(q => q[k].s2), ft:sum(q => q[k].ft), fy:sum(q => q[k].fy), fs:sum(q => q[k].fs),
+      fa:Q[1][k].fa == null ? null : sum(q => q[k].fa ?? Q[1][k].fa)};
     if (modes[k] === 'ik'){ L.ik = sum(q => q[k].ik); L.k = sum(q => q[k].k); }
     else { L.D1 = V.norm(sum(q => q[k].D1)); L.D2 = V.norm(sum(q => q[k].D2)); }
     P[k] = L;
@@ -207,11 +213,13 @@ class Fig3 {
     this.defs = el('defs', {}, svg);
     const g = el('g', {}, svg);
     // a mat on the floor: X range and half width; seen from the side it is a thin strip whose length follows the rotation
-    if (opts.mat){ this.matR = Object.assign({x0:14, x1:226, w:32}, opts.mat === true ? {} : opts.mat); this.mat = el('rect', {y:182.5, height:5.5, rx:2.5, class:'mat'}, g); }
+    if (opts.mat){ this.matR = Object.assign({x0:14, x1:226, w:32}, opts.mat === true ? {} : opts.mat); this.mat = el(opts.pitch ? 'path' : 'rect', opts.pitch ? {class:'mat', 'stroke-linejoin':'round'} : {y:182.5, height:5.5, rx:2.5, class:'mat'}, g); }
     // walking: dashed marks on the ground that slide by
     if (opts.walk) this.ticks = el('line', {x1:6, y1:191, x2:234, y2:191, class:'tick'}, g);
     this.shadow = el('ellipse', {cx:120, cy:187, rx:30, ry:3.2, class:'shadow'}, g);
-    el('line', {x1:6, y1:188.2, x2:234, y2:188.2, class:'ground'}, g);
+    // pitch: the camera looks down at the floor by this many degrees (for exercises on the floor); then the floor is shown by the mat alone
+    this.pitch = opts.pitch || 0;
+    if (!this.pitch) el('line', {x1:6, y1:188.2, x2:234, y2:188.2, class:'ground'}, g);
     this.layer = el('g', {}, g);
     this.items = []; this.it = {}; this.state = {};
     const grad = name => {
@@ -255,10 +263,13 @@ class Fig3 {
   }
   draw(P, theta){
     const c = Math.cos(theta*D2R), s = Math.sin(theta*D2R);
-    const pr = p => [120 + (p[0] - 120)*c - p[2]*s, p[1]];
-    const dp = p => (p[0] - 120)*s + p[2]*c;
-    const pv = v => [v[0]*c - v[2]*s, v[1]];
-    const dv = v => v[0]*s + v[2]*c;
+    // orthographic camera orbiting the vertical axis, tilted down by pitch around the floor line (y 188), picture lifted to stay in view
+    const ph = this.pitch*D2R, cp = Math.cos(ph), sn = Math.sin(ph), CY = 188, OY = -70*sn;
+    const dp0 = p => (p[0] - 120)*s + p[2]*c;
+    const pr = p => [120 + (p[0] - 120)*c - p[2]*s, CY + OY + (p[1] - CY)*cp + dp0(p)*sn];
+    const dp = p => dp0(p)*cp + (CY - p[1])*sn;
+    const pv = v => [v[0]*c - v[2]*s, v[1]*cp + (v[0]*s + v[2]*c)*sn];
+    const dv = v => (v[0]*s + v[2]*c)*cp - v[1]*sn;
     const dot2 = (a, b) => a[0]*b[0] + a[1]*b[1];
     const J = joints3(P, this.state), zT = dp(V.lerp(J.spine[1], J.spine[2], .5));
     // like the 2D figures: the side of the body that faces you is dark, the side turned away is light
@@ -333,7 +344,10 @@ class Fig3 {
       b.ln.setAttribute('stroke-width', clamp(6 - Math.hypot(q[0] - a[0], q[1] - a[1])/30, 2.4, 5).toFixed(2));
       b.z = (dp(A) + dp(Bq))/2 + .3;
     }
-    if (this.mat){
+    if (this.mat && this.pitch){
+      const m = this.matR, q = [[m.x0, -m.w], [m.x1, -m.w], [m.x1, m.w], [m.x0, m.w]].map(([x, z]) => pr([x, 182.5, z]));
+      this.mat.setAttribute('d', 'M' + q.map(f2).join('L') + 'Z');
+    } else if (this.mat){
       const m = this.matR, xs2 = [[m.x0, -m.w], [m.x0, m.w], [m.x1, -m.w], [m.x1, m.w]].map(([x, z]) => 120 + (x - 120)*c - z*s);
       const lo2 = Math.min(...xs2), hi2 = Math.max(...xs2);
       this.mat.setAttribute('x', lo2.toFixed(1)); this.mat.setAttribute('width', (hi2 - lo2).toFixed(1));
@@ -341,6 +355,7 @@ class Fig3 {
     const xs = ['hip', 'anR', 'anL', 'toR', 'toL', 'heR', 'heL', 'head'].map(k => pr(J[k])[0]);
     const lo = Math.min(...xs), hi = Math.max(...xs);
     this.shadow.setAttribute('cx', ((lo + hi)/2).toFixed(1)); this.shadow.setAttribute('rx', Math.max(26, (hi - lo)/2 + 8).toFixed(1));
+    if (this.pitch){ const sc0 = pr([J.hip[0], 187, J.hip[2]]); this.shadow.setAttribute('cy', sc0[1].toFixed(1)); this.shadow.setAttribute('ry', (3.2 + 30*sn).toFixed(1)); }
     const sorted = this.items.slice().sort((a, b) => a.z - b.z);
     const key = sorted.map(x => this.items.indexOf(x)).join(',');
     if (key !== this.order){ this.order = key; sorted.forEach(x => this.layer.appendChild(x.grp)); }
@@ -407,11 +422,14 @@ function romReport(J){
     o['handHead'+s] = -V.len(V.sub(J['ha'+s], J.head));
     const Lp = V.scale(B.Lp, side), Fp = B.Fp;
     o['hipFlex'+s] = deg(Math.atan2(V.dot(t, Fp), V.dot(t, V.scale(downP, 1))));
-    o['hipAbd'+s] = deg(Math.asin(clamp(V.dot(t, Lp), -1, 1)));
+    // sideways in the frontal plane; with the thigh well forward (sitting, kneeling) the hip rotates instead, so it is not counted
+    o['hipAbd'+s] = Math.abs(V.dot(t, Fp)) < .5 && V.dot(t, downP) > .5 ? deg(Math.atan2(V.dot(t, Lp), V.dot(t, downP))) : 0;
     o['dorsi'+s] = 90 - ang(ft, V.scale(sh, -1));
     const tn = V.norm(th), perp = v => V.sub(v, V.scale(tn, V.dot(v, tn)));
     // a knee only bends backward: the shin moves to the side of the leg opposite the toes
-    o['kneeRev'+s] = o['knee'+s] > 10 && V.dot(V.cross(th, sh), B.Lp) < 0 ? o['knee'+s] : 0;
+    // the toes point to the front of the shin: a foot on the back side means the knee bends the wrong way (or the foot is turned)
+    const hn = V.cross(th, sh), front = V.len(hn) > 1e-3 ? V.cross(V.norm(sh), V.norm(hn)) : null;
+    o['kneeRev'+s] = o['knee'+s] > 10 && front && V.dot(front, ft) < 0 ? o['knee'+s] : 0;
     // hands must stay outside the trunk
     o['handTorso'+s] = 8 - Math.min(...[0, 1, 2].map(i => segDist(J['ha'+s], J.spine[i], J.spine[i + 1])));
     const n = V.cross(th, sh);

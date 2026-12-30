@@ -113,9 +113,14 @@ A3.crosslunge = {theta:60, pingpong:true, note:'Die Übung heißt auch Curtsy Lu
 
 /* Turkish get-up: right hand holds the bell. Lying on the back the body points to -X (head toward screen left in the side view). */
 const TGU_BELL = {h:'R', w:8, d:bellD(195)};
-const upR = (hip, t, roll = 0, lean = 0, llean = 0, tw = 0) => {
+// where the right shoulder is for a given torso (same arguments as upR)
+const shoulderR = (hip, t, roll = 0, lean = 0, llean = 0, tw = 0, bend = 0) => {
+  const dL = torsoDir(t - bend*.5, lean), dT = torsoDir(t + bend*.5, lean + llean); let Ls = ortho(yaw([0, 0, 1], tw), dT); if (roll) Ls = rotAxis(Ls, dT, -roll*D2R);
+  return V.add(V.add(V.add(hip, dL, LEN.lum), dT, LEN.tho1 + LEN.tho2), Ls, SHW);
+};
+const upR = (hip, t, roll = 0, lean = 0, llean = 0, tw = 0, bend = 0) => {
   // straight up above the right shoulder, whatever the torso does
-  const dL = torsoDir(t, lean), dT = torsoDir(t, lean + llean); let Ls = ortho(yaw([0, 0, 1], tw), dT); if (roll) Ls = rotAxis(Ls, dT, -roll*D2R);
+  const dL = torsoDir(t - bend*.5, lean), dT = torsoDir(t + bend*.5, lean + llean); let Ls = ortho(yaw([0, 0, 1], tw), dT); if (roll) Ls = rotAxis(Ls, dT, -roll*D2R);
   const sh = V.add(V.add(V.add(hip, dL, LEN.lum), dT, LEN.tho1 + LEN.tho2), Ls, SHW);
   return {ik:[sh[0], sh[1] - 66, sh[2]], k:[1, 0, 0]};
 };
@@ -339,4 +344,109 @@ A3.carry = {theta:30, walk:true, steps:false, frames:[
    bells:[{h:'R', w:24, d:[0, 1, 0]}], hold:0, dur:.38, label:'Aufrecht gehen, Schultern waagerecht'},
   {hip:[120, 93.8, 0], t:2, lR:walkLeg([172, 205], 120), lL:walkLeg([178, 180], FT), aR:{a:[180, 180], b:[5, 5]}, aL:{a:[180, 178], b:[6, 6]},
    bells:[{h:'R', w:24, d:[0, 1, 0]}], hold:0, dur:.38, label:'Aufrecht gehen, Schultern waagerecht'}
+]};
+
+/* ---------------- exercises 33 to 42 ---------------- */
+// both hands on one bell around a centre point, g to each side
+const hands = (c, g = 4.5, k = [0, 1, .3]) => ({aR:{ik:[c[0], c[1], c[2] + g], k:[k[0], k[1], k[2]]}, aL:{ik:[c[0], c[1], c[2] - g], k:[k[0], k[1], -k[2]]}});
+// half kneeling on the mat: right foot in front, left knee down
+const HALFK = {lR:{ik:[164, GM, 12], k:[1, 0, .1], ft:FT}, lL:{a:[180, 278], b:[0, 0], ft:228, fs:.6}};
+
+A3.woodchop = {theta:55, mat:{x0:40, x1:200, w:34}, pingpong:true,
+  note:'Dreh auf „Vorn“: Dann siehst du die Diagonale von der Hüfte des knienden Beins bis über die andere Schulter, während die Hüfte nach vorn zeigt. Die Übung heißt auch Half-Kneeling Chop.', frames:[
+  {hip:[120, 134, 0], t:8, tw:-35, h:12, hy:-30, ...HALFK, ...hands([128, 124, -26], 4.5, [-.3, 1, .4]),
+   bells:[{h:'B', w:8, d:V.norm([0, 1, -.25])}], hold:.3, dur:.5, label:'Halb kniend, die Glocke mit gestreckten Armen neben der Hüfte des hinteren Beins'},
+  {hip:[120, 134, 0], tw:0, ...HALFK, ...hands([168, 84, 0], 4.5, [0, 1, .4]),
+   bells:[{h:'B', w:8, d:V.norm([.6, .8, 0])}], hold:0, dur:.5, label:'Mit langen Armen diagonal vor der Brust vorbei'},
+  {hip:[120, 134, 0], t:-10, tw:30, h:-18, hy:25, ...HALFK, ...hands([125, 36, 14], 4.5, [.3, .4, .8]),
+   bells:[{h:'B', w:8, d:V.norm([.15, -.85, .5])}], hold:.35, dur:.5, label:'Bis über die andere Schulter, der Oberkörper dreht mit'}
+]};
+
+A3.situp = {theta:30, mat:true, frames:[
+  {...LIE3, h:282, aR:{a:[62, 62], b:[2, 2]}, aL:{a:[62, 62], b:[2, 2]}, bells:[], hold:.3, dur:.9, label:'Rückenlage, Arme Richtung Knie'},
+  {...LIE3, t:357, bend:26, h:380, aR:{a:[98, 98], b:[2, 2]}, aL:{a:[98, 98], b:[2, 2]}, bells:[], hold:.35, dur:.9, label:'Wirbel für Wirbel hochrollen, oben kurz halten'}
+]};
+
+const TWIST_SEAT = {hip:[110, 173, 0], t:-40, lR:{ik:[170, GM - 2, 12], k:[0, -1, .2], ft:70}, lL:{ik:[170, GM - 2, -12], k:[0, -1, -.2], ft:70}};
+A3.russiantwist = {theta:60, mat:true, pingpong:true,
+  note:'Dreh auf „Vorn“: Dann siehst du, wie Oberkörper und Glocke zur Seite drehen, während die Knie ruhig bleiben.', frames:[
+  {...TWIST_SEAT, tw:55, lean:6, h:-30, hy:35, aR:{ik:[112, 159, 28], k:[-.3, .5, 1]}, aL:{ik:[112, 159, 19], k:[.3, .5, -1]},
+   bells:[{h:'B', w:8, d:[0, 1, 0]}], hold:.25, dur:.7, label:'Zur einen Seite drehen, die Glocke fast am Boden'},
+  {...TWIST_SEAT, h:-30, ...hands(V.add(V.add(V.add([110, 173, 0], torsoDir(-40, 0), 42), [Math.cos(-40*D2R), Math.sin(-40*D2R), 0], 24), [0, 0, 0], 0), 4.5, [0, 1, .5]),
+   bells:[{h:'B', w:8, d:[0, 1, 0]}], hold:.05, dur:.7, label:'Durch die Mitte, der Rücken bleibt lang'},
+  {...TWIST_SEAT, tw:-55, lean:-6, h:-30, hy:-35, aR:{ik:[112, 159, -19], k:[.3, .5, 1]}, aL:{ik:[112, 159, -28], k:[-.3, .5, -1]},
+   bells:[{h:'B', w:8, d:[0, 1, 0]}], hold:.25, dur:.7, label:'Zur anderen Seite drehen'}
+]};
+
+const DB3 = {hip:[140, 173, 0], t:270, h:276, aR:{a:[0, 0], b:[0, 0]}, aL:{a:[0, 0], b:[0, 0]},
+  lR:{a:[0, 90], b:[0, 0], ft:20}, lL:{a:[0, 90], b:[0, 0], ft:20}, bells:[]};
+A3.deadbug = {theta:30, mat:true, frames:[
+  {...DB3, hold:.3, dur:.9, label:'Arme senkrecht, Knie über der Hüfte'},
+  {...DB3, aL:{a:[274, 274], b:[0, 0]}, lR:{a:[84, 84], b:[0, 0], ft:30}, hold:.35, dur:.9, label:'Gegenüberliegenden Arm und Bein strecken'},
+  {...DB3, hold:.3, dur:.9, label:'Zurück zur Mitte'},
+  {...DB3, aR:{a:[274, 274], b:[0, 0]}, lL:{a:[84, 84], b:[0, 0], ft:30}, hold:.35, dur:.9, label:'Andere Seite'}
+]};
+
+// side plank on the left forearm: the body is turned on its left side, the chest faces you in the side view
+const SIDE = (hip, t) => ({hip, t, roll:-90, proll:-90, h:t, hl:0,
+  aL:{ik:tor(hip, t, 0, 48, 29), k:[0, 1, 0]}, aR:{a:[0, 0], b:[0, 0]},
+  lL:{ik:[40, 178, 0], k:[0, 0, 1], ft:90, fy:-90}, lR:{ik:[36, 168, 0], k:[0, 0, 1], ft:90, fy:90}, bells:[]});
+A3.sideplank = {theta:20, mat:{x0:20, x1:215, w:34},
+  note:'Dreh die Figur: Von hinten siehst du, dass Schulter, Hüfte und Füße in einer Linie liegen, wenn die Hüfte oben ist.', frames:[
+  Object.assign(SIDE([126, 163, 0], 64), {hold:.35, dur:.8, label:'Unterarm unter der Schulter, Hüfte unten'}),
+  Object.assign(SIDE([123, 149, 0], 72), {hold:.45, dur:.8, label:'Hüfte hoch, bis der Körper eine Linie bildet'})
+]};
+
+// on all fours: knees under the hip, hands under the shoulders
+const QUAD3 = {hip:[92, 133, 0], t:81, h:100, ...kneel(180), aR:{ik:[148, 179, 18], k:[-1, 0, .2]}, aL:{ik:[148, 179, -18], k:[-1, 0, -.2]}, bells:[]};
+A3.catcow = {theta:30, mat:{x0:20, x1:200, w:32}, frames:[
+  {...QUAD3, hold:.35, dur:1.1, label:'Vierfüßlerstand: Hände unter den Schultern, Knie unter der Hüfte'},
+  {...QUAD3, hip:[92, 132, 0], t:80, bend:-24, h:60, hold:.5, dur:1.3, label:'Kuh: einatmen, der Bauch sinkt, die Brust geht nach vorn'},
+  {...QUAD3, hip:[92, 131, 0], t:82, bend:26, h:152, hold:.5, dur:1.1, label:'Katze: ausatmen, Rücken rund, Kinn zur Brust'}
+]};
+
+A3.threadneedle = {theta:55, mat:{x0:20, x1:200, w:40}, pingpong:true,
+  note:'Dreh auf „Vorn“: Dann siehst du, wie der Arm erst zur Decke aufdreht und dann unter dem Körper zur anderen Seite durchfädelt.', frames:[
+  {...QUAD3, t:80, roll:-80, h:70, hl:-30, aR:{...upR([92, 133, 0], 80, -80), k:[-1, 0, .2]}, hold:.45, dur:.9, label:'Arm zur Decke aufdrehen, der Blick folgt der Hand'},
+  {...QUAD3, t:80, roll:-40, h:85, hl:-15, aR:{ik:V.add(shoulderR([92, 133, 0], 80, -40), [2, -8, 56]), k:[-1, 0, .2]}, hold:0, dur:.9, label:'Den Arm seitlich öffnen und schließen'},
+  {...QUAD3, aR:{ik:[146, 172, 16], k:[-1, 0, .2]}, hold:0, dur:.9, label:'Die Hand kommt unter die Schulter zurück'},
+  {...QUAD3, hip:[92, 134, 0], t:88, roll:32, h:128, hl:20, aR:{ik:[132, 178, -40], k:[-1, 0, .2]}, hold:.5, dur:1.1,
+   label:'Arm unter dem Körper durchfädeln, die Schulter sinkt zur Matte'}
+]};
+
+// deep lunge: front shin upright, lower back at about 25 degrees, the upper back rounded down toward the floor
+const WGS_HIP = [98, 144, 0], WGS_T = 55, WGS_B = 60;
+const WGS3 = {hip:WGS_HIP, t:WGS_T, bend:WGS_B, h:85, lR:{ik:[146, GM, 16], k:[1, 0, .2], ft:FT}, lL:{ik:[24, 171, -10], k:[0, 1, 0], ft:150},
+  aR:{ik:[142, 179, 3], k:[-1, 0, .2]}, aL:{ik:[138, 179, -14], k:[-1, 0, -.2]}, bells:[]};
+const wgsArm = (roll, off) => ({ik:V.add(shoulderR(WGS_HIP, WGS_T, roll, 0, 0, 0, WGS_B), off), k:[-1, 0, .2]});
+A3.wgs = {theta:45, mat:{x0:10, x1:215, w:34},
+  note:'Dreh auf „Vorn“: Beim Aufdrehen öffnet sich der Oberkörper zur Seite des vorderen Beins, die andere Hand bleibt am Boden.', frames:[
+  {...WGS3, hold:.4, dur:.9, label:'Großer Ausfallschritt, beide Hände innen neben dem vorderen Fuß'},
+  {...WGS3, hip:[97, 146, 0], t:58, bend:62, h:105, aR:{ik:[146, 166, 10], k:[-1, .3, .2]}, hold:.5, dur:.9, label:'Ellbogen innen Richtung Knöchel sinken lassen'},
+  {...WGS3, hold:0, dur:.7, label:'Die Hand zurück auf den Boden'},
+  {...WGS3, roll:-40, h:60, hl:-20, aR:wgsArm(-40, [4, -6, 57]), hold:0, dur:.7, label:'Den Arm seitlich öffnen'},
+  {...WGS3, roll:-80, h:30, hl:-35, aR:{...upR(WGS_HIP, WGS_T, -80, 0, 0, 0, WGS_B), k:[-1, 0, .2]}, hold:.55, dur:.7, label:'Arm zur Decke aufdrehen, der Blick folgt der Hand'},
+  {...WGS3, roll:-40, h:60, hl:-20, aR:wgsArm(-40, [4, -6, 57]), hold:0, dur:.7, label:'Den Arm seitlich zurückführen'}
+]};
+
+// 90/90: the feet stay wide in front, the knees fall to one side and over the middle to the other
+const SEAT = {hip:[110, 173, 0], t:-12, h:-6, aR:{ik:[84, 179, 20], k:[1, 0, .3]}, aL:{ik:[84, 179, -20], k:[1, 0, -.3]}, bells:[]};
+const leg90 = (side, pole) => ({ik:[160, 180, 28*side], k:pole, fa:15});
+A3.hip9090 = {theta:60, pitch:32, mat:{x0:50, x1:200, w:60}, pingpong:true,
+  note:'Diese Figur ist leicht von oben gezeigt, damit du die Beine am Boden siehst. Die Füße bleiben weit auseinander stehen, die Knie fallen zur einen Seite und drehen über die Mitte zur anderen.', frames:[
+  {...SEAT, lR:leg90(1, [0, .1, 1]), lL:leg90(-1, [0, .1, 1]), hold:.45, dur:1, label:'Beide Knie zur einen Seite: vorn und hinten ein rechter Winkel'},
+  {...SEAT, lR:leg90(1, [0, -1, .1]), lL:leg90(-1, [0, -1, -.1]), hold:.05, dur:1, label:'Die Knie über die Mitte drehen, die Füße bleiben stehen'},
+  {...SEAT, lR:leg90(1, [0, .1, -1]), lL:leg90(-1, [0, .1, -1]), hold:.45, dur:1, label:'Zur anderen Seite ablegen, der Oberkörper bleibt aufrecht'}
+]};
+
+// right knee down (the side that stretches), left foot in front
+const HKS3 = {lL:{ik:[146, GM, -12], k:[1, 0, -.1], ft:FT}, aL:{a:[178, 172], b:[4, 2]}, bells:[]};
+A3.hipflexor = {theta:20, mat:{x0:40, x1:200, w:32}, pingpong:true,
+  note:'Das hintere, kniende Bein ist das rechte: Auf dieser Seite dehnt sich die Hüfte. Dreh auf „Vorn“, um die leichte Seitneigung zu sehen.', frames:[
+  {hip:[104, 134, 0], ...HKS3, lR:{a:[180, 278], b:[0, 0], ft:228, fs:.6}, aR:{a:[182, 176], b:[4, 2]}, hold:.45, dur:.8,
+   label:'Halbkniestand, den Po des hinteren Beins anspannen'},
+  {hip:[110, 135, 0], t:-2, h:-3, ...HKS3, lR:{a:[188, 278], b:[0, 0], ft:228, fs:.6}, aR:{a:[90, 86], b:[2, 0]}, hold:0, dur:.8,
+   label:'Becken aufrichten, den Arm nach vorn oben führen'},
+  {hip:[115, 136, 0], t:-5, llean:-10, h:-6, ...HKS3, lR:{a:[195, 278], b:[0, 0], ft:228, fs:.6}, aR:{a:[352, 352], b:[-8, -8]}, hold:.8, dur:1,
+   label:'Hüfte nach vorn schieben, Arm hoch: es zieht vorn in der Leiste'}
 ]};
