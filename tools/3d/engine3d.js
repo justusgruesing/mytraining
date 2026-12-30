@@ -141,7 +141,8 @@ function prepare(ex){
   const frames = ex.frames.map(makePose);
   // a limb keeps its target-based (IK) form only if every key pose gives a target; otherwise it turns by direction
   const modes = {};
-  for (const k of ['aR','aL','lR','lL']) modes[k] = frames.every(f => f[k].ik) ? 'ik' : 'dir';
+  // with ex.angles, limbs given as angles in every key pose blend their angles (like the 2D figures), so a swing can go the long way round
+  for (const k of ['aR','aL','lR','lL']) modes[k] = frames.every(f => f[k].ik) ? 'ik' : ex.angles && frames.every(f => f[k].a) ? 'ang' : 'dir';
   for (const P of frames){
     const J = joints3(P, null);
     for (const [s] of [['R'], ['L']]){
@@ -150,6 +151,7 @@ function prepare(ex){
         const L = P[k];
         L.D1 = V.norm(V.sub(m, r)); L.D2 = V.norm(V.sub(e, m));
         if (modes[k] === 'ik'){ const ax = V.norm(V.sub(e, r)); L.k = V.sub(V.sub(m, r), V.scale(ax, V.dot(V.sub(m, r), ax))); }
+        else if (modes[k] === 'ang'){ delete L.D1; delete L.D2; }
         else { delete L.ik; }
       }
     }
@@ -165,6 +167,7 @@ function blend(Q, w, modes){
     const L = {s1:sum(q => q[k].s1), s2:sum(q => q[k].s2), ft:sum(q => q[k].ft), fy:sum(q => q[k].fy), fs:sum(q => q[k].fs),
       fa:Q[1][k].fa == null ? null : sum(q => q[k].fa ?? Q[1][k].fa)};
     if (modes[k] === 'ik'){ L.ik = sum(q => q[k].ik); L.k = sum(q => q[k].k); }
+    else if (modes[k] === 'ang'){ L.a = [sum(q => q[k].a[0]), sum(q => q[k].a[1])]; L.b = [sum(q => q[k].b[0]), sum(q => q[k].b[1])]; }
     else { L.D1 = V.norm(sum(q => q[k].D1)); L.D2 = V.norm(sum(q => q[k].D2)); }
     P[k] = L;
   }

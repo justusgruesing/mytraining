@@ -450,3 +450,135 @@ A3.hipflexor = {theta:20, mat:{x0:40, x1:200, w:32}, pingpong:true,
   {hip:[115, 136, 0], t:-5, llean:-10, h:-6, ...HKS3, lR:{a:[195, 278], b:[0, 0], ft:228, fs:.6}, aR:{a:[352, 352], b:[-8, -8]}, hold:.8, dur:1,
    label:'Hüfte nach vorn schieben, Arm hoch: es zieht vorn in der Leiste'}
 ]};
+
+/* ---------------- exercises 43 to 54 ---------------- */
+// the torso's frame for a pose: shoulder centre, shoulder axis (to the right), spine direction, chest direction
+const frameAt = (hip, t, roll = 0, lean = 0, llean = 0, tw = 0, bend = 0) => {
+  const dL = torsoDir(t - bend*.5, lean), dT = torsoDir(t + bend*.5, lean + llean);
+  let Ls = ortho(yaw([0, 0, 1], tw), dT); if (roll) Ls = rotAxis(Ls, dT, -roll*D2R);
+  const sc = V.add(V.add(hip, dL, LEN.lum), dT, LEN.tho1 + LEN.tho2);
+  return {sc, Ls, dT, Fw:V.norm(V.cross(Ls, dT)), shR:V.add(sc, Ls, SHW), shL:V.add(sc, Ls, -SHW)};
+};
+// standing on the balls of the feet
+const toes = (x = 121, y = 172, z = 11, ft = 135) => ({lR:{ik:[x, y, z], k:[1, 0, .15], ft}, lL:{ik:[x - 1, y + 1, -z], k:[1, 0, -.15], ft}});
+// hands on the hips, elbows out
+const hipsHands = (hip, t) => ({aR:{ik:tor(hip, t, 2, 6, 15), k:[-.3, 0, 1]}, aL:{ik:tor(hip, t, 2, 6, -15), k:[-.3, 0, -1]}});
+const swing = (a, b = 6) => ({a:[a, a], b:[b, b]});
+
+// ankle mobilisation: right foot in front, left knee on the mat, hands on the front knee
+const ANK = {lR:{ik:[146, GM, 12], k:[1, 0, .1], ft:FT}, bells:[]};
+A3.ankle = {theta:25, mat:{x0:40, x1:210, w:32}, pingpong:true, frames:[
+  {hip:[104, 134, 0], t:20, h:22, ...ANK, lL:{a:[185.3, 278], b:[0, 0], ft:228, fs:.6},
+   aR:{ik:[150, 130, 19], k:[-.2, 1, .5]}, aL:{ik:[149, 131, 6], k:[-.2, 1, -.5]}, hold:.4, dur:1, label:'Halbkniestand, das Schienbein senkrecht, Hände am Knie'},
+  {hip:[127, 141, 0], t:22, h:24, ...ANK, lL:{a:[214.4, 278], b:[0, 0], ft:228, fs:.6},
+   aR:{ik:[172, 140, 19], k:[-.2, 1, .5]}, aL:{ik:[171, 141, 6], k:[-.2, 1, -.5]}, hold:.6, dur:1, label:'Knie weit über die Zehen schieben, die Ferse bleibt unten'}
+]};
+
+// deep goblet squat, the hips shift from side to side
+A3.pry = {theta:70, pingpong:true,
+  note:'Dreh auf „Vorn“: Dann siehst du, wie die Hüfte zur Seite wandert und die Ellbogen die Knie nach außen drücken.', frames:[
+  Object.assign({hip:[100, 150, 10], t:24, lean:6, bend:6, h:12, ...stand(121, 20, 20), bells:[{h:'B', w:16, d:[0, 1, 0]}], hold:.4, dur:1.1,
+    label:'Hüfte zur einen Seite schieben, der Ellbogen drückt das Knie nach außen'}, GOB([100, 150, 10], 28)),
+  Object.assign({hip:[100, 150, 0], t:24, bend:6, h:12, ...stand(121, 20, 20), bells:[{h:'B', w:16, d:[0, 1, 0]}], hold:.3, dur:1.1,
+    label:'Tief in der Goblet-Hocke, die Ellbogen innen an den Knien'}, GOB([100, 150, 0], 28)),
+  Object.assign({hip:[100, 150, -10], t:24, lean:-6, bend:6, h:12, ...stand(121, 20, 20), bells:[{h:'B', w:16, d:[0, 1, 0]}], hold:.4, dur:1.1,
+    label:'Zur anderen Seite schieben'}, GOB([100, 150, -10], 28))
+]};
+
+// shoulder pass-through with a wide grip; the arms swing over the head to behind the hips
+A3.passthrough = {theta:40, angles:true, pingpong:true, band:[['haR', 'haL']], allow:{shOver:90, shExt:90},
+  note:'Mit weitem Griff gehen die Schultern hier bewusst an ihre Grenze. Geh nur so weit nach hinten, wie es ohne Schmerz geht, und greif lieber breiter.', frames:[
+  {hip:[120, 94.6, 0], ...stand(121, 12, 8), aR:swing(164, 38), aL:swing(164, 38), bells:[], hold:.35, dur:1, label:'Band weit greifen, die Arme gestreckt vor der Hüfte'},
+  {hip:[120, 94.6, 0], ...stand(121, 12, 8), aR:swing(-4, 40), aL:swing(-4, 40), bells:[], hold:.15, dur:1, label:'Mit gestreckten Armen über den Kopf'},
+  {hip:[120, 94.6, 0], t:3, h:4, ...stand(121, 12, 8), aR:swing(-158, 38), aL:swing(-158, 38), bells:[], hold:.4, dur:1, label:'Weiter nach hinten, bis die Hände hinter dem Po sind'}
+]};
+
+// hip airplane on the right leg; the arms are spread like wings and turn with the upper body
+const wings = (hip, t, roll, lift = 0) => { const f = frameAt(hip, t, roll); const up = V.scale(f.dT, -1);
+  return {aR:{ik:V.add(f.shR, f.Ls, 64), k:[0, 1, 0]},
+          aL:{ik:V.add(f.shL, f.Ls, -64), k:[0, 1, 0]}}; };
+const AIR3 = {hip:[114, 99, 0], t:84, h:96, lR:{ik:[120, G, 8], k:[1, 0, .1], ft:FT}, bells:[]};
+A3.hipairplane = {theta:35,
+  note:'Dreh die Figur: Beim Aufdrehen hebt sich die Hüfte des freien Beins zur Decke, beim Eindrehen senkt sie sich zum Standbein. Die ausgebreiteten Arme zeigen die Drehung des Oberkörpers.', frames:[
+  {hip:[120, 94.6, 0], lR:{ik:[120, G, 8], k:[1, 0, .1], ft:FT}, lL:{a:[200, 232], b:[0, 0], fa:30, fs:.8}, aR:{a:[180, 176], b:[6, 4]}, aL:{a:[184, 180], b:[6, 4]}, bells:[],
+   hold:.3, dur:1, label:'Auf einem Bein stehen, das Standbein leicht gebeugt'},
+  {...AIR3, lL:{a:[272, 274], b:[0, 0], fa:30, fs:.7}, ...wings([114, 99, 0], 84, 0), hold:.45, dur:1, label:'Nach vorn neigen, das freie Bein nach hinten: ein waagerechtes T'},
+  {...AIR3, t:82, roll:-40, proll:-40, h:64, hl:-20, lL:{a:[282, 284], b:[14, 14], fa:30, fs:.7}, ...wings([114, 99, 0], 82, -40), hold:.6, dur:1.2,
+   label:'Becken und Oberkörper zur Seite des freien Beins aufdrehen'},
+  {...AIR3, t:86, roll:30, proll:28, h:118, hl:15, lL:{a:[264, 262], b:[-8, -8], fa:30, fs:.7}, ...wings([114, 99, 0], 86, 30), hold:.6, dur:1.2,
+   label:'Zum Standbein hin eindrehen, dann aufrichten'}
+]};
+
+/* jumps: the arms swing by angle (angles:true), so they can swing down in front and up, as in the 2D figures */
+const LAND = (hip, t) => ({hip, t, h:t*.6, ...stand(120, 12, 12)});
+A3.snapdown = {theta:30, angles:true, frames:[
+  {hip:[121, 88, 0], h:-4, ...toes(121, 172), aR:swing(2, 4), aL:swing(6, 4), bells:[], hold:.45, dur:.24, label:'Auf den Zehenspitzen, die Arme gestreckt über dem Kopf'},
+  {...LAND([104, 122, 0], 36), h:20, aR:swing(218, 8), aL:swing(222, 8), bells:[], hold:1, dur:.8, label:'Blitzschnell in die Landeposition: Hüfte zurück, Arme nach hinten, halten'}
+]};
+
+A3.pogo = {theta:30, angles:true, pingpong:true, frames:[
+  {hip:[120, 91, 0], ...toes(120, 176, 10, 146), aR:{a:[196, 150], b:[6, 4]}, aL:{a:[200, 154], b:[6, 4]}, bells:[], hold:0, dur:.17,
+   label:'Kurzer Bodenkontakt auf dem Ballen, die Knie fast gestreckt'},
+  {hip:[120, 77, 0], ...toes(120, 162, 10, 148), aR:{a:[192, 146], b:[6, 4]}, aL:{a:[196, 150], b:[6, 4]}, bells:[], hold:0, dur:.17,
+   label:'Aus den Fußgelenken nach oben federn'}
+]};
+
+A3.squatjump = {theta:30, frames:[
+  {...LAND([102, 124, 0], 36), h:20, ...hipsHands([102, 124, 0], 36), bells:[], hold:1, dur:.25, label:'Halbe Hocke, Hände an der Hüfte: 2 Sekunden still halten'},
+  {hip:[121, 88, 0], t:4, ...toes(121, 172), ...hipsHands([121, 88, 0], 4), bells:[], hold:0, dur:.22, label:'Ohne auszuholen explosiv nach oben springen'},
+  {hip:[121, 64, 0], t:2, ...toes(121, 148, 10, 138), ...hipsHands([121, 64, 0], 2), bells:[], hold:.06, dur:.3, label:'In der Luft: der Körper ist lang'},
+  {...LAND([104, 121, 0], 32), h:18, ...hipsHands([104, 121, 0], 32), bells:[], hold:.3, dur:.6, label:'Weich landen, wieder in die Hocke und halten'}
+]};
+
+const CMJ_START = {hip:[120, 94.6, 0], ...stand(120, 12, 10), aR:{a:[178, 174], b:[6, 4]}, aL:{a:[182, 178], b:[6, 4]}, bells:[]};
+A3.cmj = {theta:30, angles:true, frames:[
+  {...CMJ_START, hold:.35, dur:.45, label:'Aufrecht, hüftbreit, die Arme locker'},
+  {...LAND([104, 121, 0], 34), h:20, aR:swing(222), aL:swing(226), bells:[], hold:0, dur:.2, label:'Schnell ausholen: Hüfte zurück, Arme nach hinten'},
+  {hip:[121, 88, 0], t:4, ...toes(121, 172), aR:swing(40), aL:swing(44), bells:[], hold:0, dur:.22, label:'Explosiv strecken, die Arme schwingen nach oben'},
+  {hip:[121, 70, 0], t:2, h:-2, ...toes(121, 154, 10, 138), aR:swing(28), aL:swing(32), bells:[], hold:.06, dur:.28, label:'In der Luft: Körper lang, Arme oben'},
+  {...LAND([105, 120, 0], 32), h:18, aR:swing(125), aL:swing(129), bells:[], hold:.55, dur:.7, label:'Leise landen: Hüfte zurück, Knie über den Zehen'}
+]};
+
+A3.tuckjump = {theta:30, angles:true, frames:[
+  {...CMJ_START, hold:.3, dur:.4, label:'Aufrecht, hüftbreit'},
+  {...LAND([104, 121, 0], 34), h:20, aR:swing(222), aL:swing(226), bells:[], hold:0, dur:.2, label:'Kurz ausholen'},
+  {hip:[121, 88, 0], t:4, ...toes(121, 172), aR:swing(40), aL:swing(44), bells:[], hold:0, dur:.2, label:'Explosiv abspringen'},
+  {hip:[121, 64, 0], t:10, h:6, lR:{a:[82, 178], b:[4, 0], ft:128}, lL:{a:[86, 182], b:[4, 0], ft:128}, aR:{a:[120, 30], b:[16, 4]}, aL:{a:[124, 32], b:[16, 4]}, bells:[], hold:.06, dur:.24,
+   label:'Oben die Knie schnell zur Brust ziehen'},
+  {...LAND([105, 120, 0], 32), h:18, aR:swing(125), aL:swing(129), bells:[], hold:.5, dur:.55, label:'Beine strecken und weich landen'}
+]};
+
+A3.broadjump = {theta:30, angles:true, frames:[
+  {hip:[56, 94.6, 0], ...stand(56, 12, 10), aR:swing(6, 4), aL:swing(10, 4), bells:[], hold:.25, dur:.45, label:'Hüftbreit stehen, die Arme oben'},
+  {hip:[40, 121, 0], t:38, h:22, ...stand(56, 12, 10), aR:swing(228), aL:swing(232), bells:[], hold:.05, dur:.25, label:'Schwungvoll ausholen: Arme nach hinten, Hüfte zurück'},
+  {hip:[74, 96, 0], t:28, h:24, lR:{ik:[48, 172, 10], k:[1, 0, .1], ft:150}, lL:{ik:[46, 173, -10], k:[1, 0, -.1], ft:150}, aR:swing(52), aL:swing(56), bells:[], hold:0, dur:.25,
+   label:'Explosiv nach vorn oben abspringen, die Arme schwingen mit'},
+  {hip:[110, 90, 0], t:22, h:16, lR:{ik:[138, 150, 10], k:[1, -.4, .1], ft:120}, lL:{ik:[140, 152, -10], k:[1, -.4, -.1], ft:120}, aR:swing(70), aL:swing(74), bells:[], hold:0, dur:.3,
+   label:'Die Knie für die Landung nach vorn bringen'},
+  {hip:[138, 126, 0], t:36, h:22, ...stand(154, 12, 10), aR:swing(108), aL:swing(112), bells:[], hold:.6, dur:.45, label:'Weich in der Hocke landen und halten'},
+  {hip:[154, 94.6, 0], ...stand(154, 12, 10), aR:swing(178, 4), aL:swing(182, 4), bells:[], hold:.15, dur:1.1, label:'Zurückgehen und neu ansetzen'}
+]};
+
+// split jump: right foot in front, then the legs switch in the air
+A3.splitjump = {theta:35, angles:true, pingpong:true, frames:[
+  {hip:[104, 130, 0], t:4, h:4, lR:{ik:[140, G, 11], k:[1, 0, .1], ft:FT}, lL:{ik:[58, 169, -11], k:[0, 1, 0], ft:165}, aR:swing(206), aL:swing(150), bells:[], hold:.2, dur:.3,
+   label:'Ausfallschritt, das hintere Knie knapp über dem Boden'},
+  {hip:[104, 84, 0], t:2, h:2, lR:{ik:[112, 166, 11], k:[1, 0, .1], ft:150}, lL:{ik:[96, 166, -11], k:[1, 0, -.1], ft:150}, aR:swing(178), aL:swing(178), bells:[], hold:0, dur:.3,
+   label:'Explosiv hochspringen und die Beine in der Luft wechseln'},
+  {hip:[104, 130, 0], t:4, h:4, lL:{ik:[140, G, -11], k:[1, 0, -.1], ft:FT}, lR:{ik:[58, 169, 11], k:[0, 1, 0], ft:165}, aR:swing(150), aL:swing(206), bells:[], hold:.2, dur:.3,
+   label:'In der umgekehrten Schrittstellung weich landen'}
+]};
+
+// single leg hop on the right leg; the left knee stays bent
+A3.singlehop = {theta:30, angles:true, frames:[
+  {hip:[120, 94.6, 0], lR:foot(1, 120, 9, 8), lL:{a:[172, 262], b:[0, 0], fa:30, fs:.6}, aR:{a:[178, 172], b:[6, 4]}, aL:{a:[182, 176], b:[6, 4]}, bells:[],
+   hold:.3, dur:.4, label:'Auf einem Bein stehen, das andere locker angewinkelt'},
+  {hip:[106, 119, 0], t:30, h:18, lR:foot(1, 120, 9, 8), lL:{a:[196, 276], b:[0, 0], fa:30, fs:.6}, aR:swing(222), aL:swing(226), bells:[], hold:0, dur:.2,
+   label:'Kurz ausholen, die Arme nach hinten'},
+  {hip:[121, 89, 0], t:4, lR:{ik:[121, 173, 9], k:[1, 0, .1], ft:140}, lL:{a:[150, 246], b:[0, 0], fa:30, fs:.6}, aR:swing(38), aL:swing(42), bells:[], hold:0, dur:.22,
+   label:'Auf einem Bein explosiv abspringen'},
+  {hip:[121, 70, 0], t:2, lR:{ik:[121, 154, 9], k:[1, 0, .1], ft:143}, lL:{a:[150, 240], b:[0, 0], fa:30, fs:.6}, aR:swing(28), aL:swing(32), bells:[], hold:.05, dur:.3,
+   label:'In der Luft: Körper lang'},
+  {hip:[107, 118, 0], t:28, h:16, lR:foot(1, 120, 9, 8), lL:{a:[196, 276], b:[0, 0], fa:30, fs:.6}, aR:swing(118), aL:swing(122), bells:[], hold:.9, dur:.6,
+   label:'Auf demselben Bein landen und 2 Sekunden stabil halten'}
+]};

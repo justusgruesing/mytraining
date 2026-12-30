@@ -32,7 +32,7 @@ async def main():
               prev2 = prev; prev = pts.map(q => q.slice());
               for (const s of ['R','L']){ const d = Math.min(sd(J.head, J['sh'+s], J['el'+s]), sd(J.head, J['el'+s], J['ha'+s])); if (d < head){ head = d; headAt = (t % pl.total).toFixed(2) + s; } }
             }
-            const L = P3.ROM, lim = {kneeRev:0, handTorso:0, shOver:L.shOver, handHead:-14.4, elbow:L.elbow, knee:L.knee, shExt:L.shExt, shCross:L.shCross, hipFlex:L.hipFlex, hipExt:L.hipExt, hipAbd:L.hipAbd, hipAdd:L.hipAdd, dorsi:L.dorsi, plantar:L.plantar, kneeAlign:L.kneeAlign};
+            const L = P3.ROM, lim = {kneeRev:0, handTorso:0, shOver:L.shOver, handHead:-14.4, elbow:L.elbow, knee:L.knee, shExt:L.shExt, shCross:L.shCross, hipFlex:L.hipFlex, hipExt:L.hipExt, hipAbd:L.hipAbd, hipAdd:L.hipAdd, dorsi:L.dorsi, plantar:L.plantar, kneeAlign:L.kneeAlign}; Object.assign(lim, (P3.A3[pl.ex.id] || {}).allow || {});
             const rep = {}; for (const k in lim) rep[k] = mx[k].toFixed(1) + '/' + lim[k] + (mx[k] > lim[k] + .5 ? ' !! @' + at[k] : '');
             rep.armToHead = head.toFixed(1) + (head < 14 ? ' !! @' + headAt : ''); rep.maxAccel = acc.toFixed(2);
             out[pl.ex.id] = rep;

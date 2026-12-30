@@ -4,7 +4,7 @@ Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Fünf Reiter:
 
 - **Plan:** Trainingsplan mit drei Workouts pro Woche, einer Mobility- und einer Sprungkraft-Einheit, direkt in der App bearbeitbar
 - **Kalender:** Trainingstage eintragen, auch mehrere Workouts an einem Tag; jedes Workout hat eine eigene Farbe
-- **Übungen:** 36 Kraft- und 9 Mobility-Übungen mit animierten Figuren und Muskelkarten, das eigene Gewicht pro Übung einstellbar; ein wachsender Teil davon als drehbare 3D-Figuren (waagerecht ziehen oder Blickwinkel antippen)
+- **Übungen:** 36 Kraft- und 9 Mobility-Übungen mit animierten Figuren und Muskelkarten, das eigene Gewicht pro Übung einstellbar; alle als drehbare 3D-Figuren (waagerecht ziehen oder Blickwinkel antippen)
 - **Sprung:** 9 Sprungübungen für Schnell- und Sprungkraft, mit Hinweisen zu Umfang, Pausen und Steigerung
 - **Infos:** eigene Glocken einstellen („Meine Glocken“), Steigerung und Tipps
 
@@ -71,8 +71,8 @@ Die Animationen sind **keine eigenen Dateien** und weder Videos noch GIFs. Sie s
 
 Jede Animation ist eine kurze Liste von **Schlüsselpositionen**. Das Programm rechnet die Bewegung dazwischen weich aus und prüft dabei die Gelenkwinkel. Pro Übung gibt es zwei Fassungen:
 
-- **2D-Figur:** im Eintrag der Übung in `EX`, Feld `anim.frames`. Die Gelenke sind dort als Winkel in der Bildebene angegeben, meist von der Seite gesehen.
-- **3D-Figur:** im Objekt `A3`, im Abschnitt `3D key poses per exercise`, zum Beispiel `A3.goblet`. Hat eine Übung einen Eintrag in `A3`, zeigt die App die 3D-Figur, sonst die 2D-Figur. Die gut lesbare Quelle dafür ist `tools/3d/exercises3d.js`; `tools/build3d.py` setzt sie in `index.html` ein.
+- **2D-Figur (Rückfall):** im Eintrag der Übung in `EX`, Feld `anim.frames`. Die Gelenke sind dort als Winkel in der Bildebene angegeben, meist von der Seite gesehen. Die App zeigt sie nur noch, wenn zu einer Übung keine 3D-Figur existiert.
+- **3D-Figur:** im Objekt `A3`, im Abschnitt `3D key poses per exercise`, zum Beispiel `A3.goblet`. Inzwischen haben alle 54 Übungen einen Eintrag; hätte eine Übung keinen, zeigte die App die 2D-Figur. Die gut lesbare Quelle dafür ist `tools/3d/exercises3d.js`; `tools/build3d.py` setzt sie in `index.html` ein.
 
 So sieht eine 3D-Animation aus:
 
@@ -88,6 +88,8 @@ A3.goblet = {theta:35, frames:[
 | Feld | Bedeutung |
 |---|---|
 | `theta` | Blickwinkel beim Start: 0 von der Seite, 90 von vorn |
+| `angles` | optional: Arme und Beine, die als Winkel angegeben sind, schwingen über die Winkel statt auf kürzestem Weg (für Sprünge und große Armschwünge) |
+| `allow` | optional: begründete Ausnahme von einer Gelenkgrenze im Gelenkcheck, zum Beispiel beim Schulter-Durchzug |
 | `pitch` | optional: Blick leicht von oben, in Grad, für Übungen am Boden wie das 90/90 |
 | `hip` | Position der Hüfte als `[x, y, z]`: x nach vorn, y nach unten, z zur rechten Körperseite; der Boden liegt bei y ≈ 188 |
 | `t`, `lean`, `bend`, `roll`, `tw` | Oberkörper: vor- und zurückneigen, seitlich neigen, Rücken rund oder hohl, um die Längsachse drehen, Schultern verdrehen |
