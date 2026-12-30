@@ -30,6 +30,8 @@ Für die App selbst ist dieser Ordner nicht nötig: Sie läuft allein aus `index
 | `test_weights_share_backup.py` | App-Test: Gewichte, „Meine Glocken“, Teilen, Sichern, Importieren |
 | `test_mobility_plan.py` | App-Test: Mobility, Filter, Workout D, Übernahme in eigene Pläne |
 | `test_calendar_plyo.py` | App-Test: Reiter Sprung, Workout E, mehrere Workouts pro Tag im Kalender |
+| `muscles/` | der 3D-Muskelprototyp: `page.html` (Seite), `model.txt` (gepacktes Modell), `build.py` (setzt beides zu `prototyp-muskeln.html` zusammen), `prepare_model.py` (erzeugt das Modell) |
+| `test_muscles3d.py` | prüft den Muskelprototyp: gleiche Sätze wie in der Statistik, Zeiträume, Drehen mit Maus, Finger und Tasten, Antippen aller 16 Muskelgruppen (Exit-Code 1 bei Fehlern) |
 | `test_calendar_move.py` | prüft das Verschieben eines Trainings mit Maus und Finger, Rückgängig und den Weg in einen anderen Monat (Exit-Code 1 bei Fehlern) |
 | `icons/make_icons.py` | erzeugt das App-Symbol in allen Größen in `icons/` |
 | `common.py` | gemeinsame Einstellungen: Adresse der App, Browser, Ausgabeordner |
@@ -63,6 +65,14 @@ Eine andere Adresse gibst du über `MYTRAINING_URL` an, einen anderen Browser ü
 6. Vor dem Hochladen `python3 tools/build3d.py --release` ausführen. Das zählt den Cache-Namen in `sw.js` hoch, damit installierte Apps „Neu laden“ anzeigen.
 
 `python3 tools/build3d.py --check` meldet, ob `index.html` noch zu den Dateien in `3d/` passt.
+
+## So änderst du den 3D-Muskelprototyp
+
+1. Aussehen, Farbskala oder Bedienung in `tools/muscles/page.html` ändern. Die Farben stehen in `STOPS`, die Werte dazu in `TICK`.
+2. Mit `python3 tools/muscles/build.py` die Seite neu zusammensetzen; `--check` meldet nur, ob sie aktuell ist.
+3. Mit `python3 tools/test_muscles3d.py` prüfen.
+
+Das Modell selbst brauchst du dafür nicht neu zu erzeugen. Soll ein Muskel in eine andere Gruppe, ändere die Tabelle `MUSCLES` in `prepare_model.py` und starte es wie dort beschrieben. Es braucht die Rohdaten (rund 70 MB, nicht in diesem Repository) und die Pakete numpy, scipy, scikit-image, trimesh, embreex und fast-simplification. Die Daten stammen aus BodyParts3D 4.0; breiter Rückenmuskel und gerader Bauchmuskel fehlen dort und kommen aus Version 3.0 desselben Projekts.
 
 ## Was `build3d.py` nicht anfasst
 

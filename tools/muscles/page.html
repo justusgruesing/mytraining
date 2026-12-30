@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muskelkarte in 3D (Prototyp)</title>
+<meta name="description" content="Drehbares Muskelmodell, eingefärbt danach, wie oft jede Muskelgruppe trainiert wurde">
+<meta name="theme-color" content="#ECEEEA">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<!-- built by tools/muscles/build.py from tools/muscles/page.html and model.txt; edit those files, not this one -->
+<style>
+/*FONTS*/
+:root{--chalk:#ECEEEA;--paper:#FAFAF8;--iron:#22262C;--iron-2:#5A616B;--rule:#D2D6D0;--display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--text:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--chalk);color:var(--iron);font:400 16px/1.5 var(--text);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-8px 0 -4px;color:var(--iron);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+.back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+h1{font:800 34px/1 var(--display);margin:0 0 6px;letter-spacing:.005em}
+h2{font:800 23px/1.1 var(--display);margin:0 0 4px}
+p{margin:0}
+.lead{max-width:62ch;color:var(--iron-2);margin-bottom:14px}
+.ex{border:1.5px dashed var(--iron-2);border-radius:6px;padding:9px 13px;margin:0 0 14px;max-width:76ch;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 15px/1 var(--text);font-stretch:95%;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--iron);background:transparent;color:var(--iron);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.chip[aria-pressed="true"]{background:var(--iron);color:var(--paper)}
+@media (hover:hover){.chip:hover:not([aria-pressed="true"]){background:color-mix(in srgb,var(--iron) 10%,transparent)}}
+:focus-visible{outline:3px solid #2D6CD2;outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:10px 26px;margin-bottom:12px}
+.main{display:grid;gap:18px}
+.stage{scroll-margin-top:calc(10px + env(safe-area-inset-top));position:relative;background:var(--paper);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.gl{position:relative;height:clamp(330px,56svh,680px);background:radial-gradient(90% 70% at 50% 42%,#FFFFFF 0,#F4F5F2 58%,#E6E9E3 100%)}
+canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;outline-offset:-4px}
+canvas.drag{cursor:grabbing}
+.tag{position:absolute;left:14px;top:11px;max-width:36%;font-size:14px;line-height:1.25;pointer-events:none}
+.tag b{display:block;font:800 21px/1.05 var(--display);margin-bottom:3px;hyphens:auto}
+.nogl{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 14px;padding:10px 12px;border-top:1px solid var(--rule)}
+.seg{display:flex;border:1.5px solid var(--iron);border-radius:999px;overflow:hidden}
+.seg button{font:600 14px/1 var(--text);font-stretch:92%;min-height:38px;padding:0 13px;border:0;border-left:1px solid var(--rule);background:transparent;color:var(--iron);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--iron);color:var(--paper);border-color:var(--iron)}
+.seg button:focus-visible{outline-offset:-4px}
+.scale{padding:12px 14px 12px;border-top:1px solid var(--rule)}
+.scale .t{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:600}
+.ramp{position:relative;height:16px;border-radius:4px;margin:7px 0 5px}
+.ramp i{position:absolute;top:-5px;bottom:-5px;width:4px;margin-left:-2px;border-radius:2px;background:var(--iron);box-shadow:0 0 0 2px var(--paper);transition:left .25s}
+.ticks{position:relative;height:18px;font-size:13px;color:var(--iron-2);font-variant-numeric:tabular-nums}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.scale .n{font-size:13px;color:var(--iron-2);margin-top:4px;display:flex;align-items:center;gap:7px}
+.scale .n i{flex:none;width:14px;height:14px;border-radius:3px;background:#CFD2CC}
+.info{background:var(--iron);color:var(--paper);border-radius:6px;padding:14px 16px;min-height:112px}
+.info h2{display:flex;align-items:center;gap:9px}
+.info h2 i{flex:none;width:18px;height:18px;border-radius:4px;box-shadow:0 0 0 2px var(--paper)}
+.info p{color:#D9DCE0;font-size:15px}
+.info b{color:#fff}
+.list{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:16px 8px 8px}
+.list>h2,.list>p{padding:0 8px}
+.list>p{font-size:15px;color:var(--iron-2);margin-bottom:8px}
+ol{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:18px minmax(0,1fr) 54px 104px;align-items:center;gap:10px;width:100%;min-height:44px;padding:5px 8px;border:0;border-top:1px solid var(--rule);background:transparent;color:inherit;font:400 15.5px/1.25 var(--text);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.row.head{cursor:default;border-top:0;min-height:30px;font-size:13px;color:var(--iron-2);align-items:end}
+.row i{width:18px;height:18px;border-radius:4px}
+.row .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.row .d{font-size:14px;color:var(--iron-2)}
+.row.head .v{font-weight:400}.row.head .d{font-size:13px}
+.row[aria-pressed="true"]{background:var(--chalk);box-shadow:inset 4px 0 0 var(--iron)}
+@media (hover:hover){button.row:hover{background:var(--chalk)}}
+.foot{margin-top:20px;font-size:14px;color:var(--iron-2);max-width:76ch}
+.foot p+p{margin-top:8px}
+.foot a{color:inherit}
+@media (max-width:480px){
+  .chips{gap:6px}.chip{padding:0 11px;font-size:14px}
+  .bar{padding:10px;gap:8px;flex-wrap:nowrap}.seg button{padding:0 9px;font-size:13.5px;min-height:40px}
+}
+@media (min-width:860px){
+  h1{font-size:42px}
+  .main{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:start}
+  .left{position:sticky;top:12px}
+  .gl{height:clamp(420px,calc(100svh - 370px),700px)}
+}
+@media (prefers-reduced-motion:reduce){.ramp i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" id="back" href="./#statistik" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg>Zur Statistik</a>
+  <h1>Muskelkarte in 3D</h1>
+  <p class="lead">Prototyp: Die Farbe zeigt, wie viele Sätze jede Muskelgruppe pro Woche bekommen hat. Blau heißt selten, gelb heißt oft.</p>
+  <p class="ex" id="ex" hidden></p>
+  <div class="top">
+    <div class="chips" id="range" role="group" aria-label="Zeitraum"></div>
+    <div class="chips" id="src" role="group" aria-label="Daten" hidden></div>
+  </div>
+  <div class="main">
+    <div class="left">
+      <div class="stage">
+        <div class="gl"><canvas id="cv" tabindex="0" role="img" aria-label="Drehbares Muskelmodell. Mit den Pfeiltasten nach links und rechts drehen. Alle Werte stehen auch in der Liste."></canvas><p class="tag" id="tag" aria-hidden="true" hidden></p><p class="nogl" id="nogl" hidden></p></div>
+        <div class="bar">
+          <div class="seg" id="views" role="group" aria-label="Ansicht"><button type="button" data-a="0">Vorn</button><button type="button" data-a="90">Seite</button><button type="button" data-a="180">Hinten</button></div>
+          <div class="seg" id="zooms" role="group" aria-label="Ausschnitt"><button type="button" data-z="all">Ganz</button><button type="button" data-z="up">Oben</button><button type="button" data-z="low">Unten</button></div>
+        </div>
+        <div class="scale">
+          <div class="t"><span>Sätze pro Woche</span></div>
+          <div class="ramp" id="ramp"><i id="mark" hidden></i></div>
+          <div class="ticks" id="ticks" aria-hidden="true"></div>
+          <p class="n"><i></i>Grau: zählt zu keiner der 16 Muskelgruppen</p>
+        </div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="info" id="info" aria-live="polite"></div>
+      <div class="list" style="margin-top:18px">
+        <h2>Von selten nach oft</h2>
+        <p>Oben stehen die Muskeln, die zuletzt am wenigsten dran waren. Tipp auf eine Zeile, um den Muskel am Körper zu sehen.</p>
+        <div class="row head" aria-hidden="true"><span></span><span>Muskelgruppe</span><span class="v">Sätze pro Woche</span><span class="d">Zuletzt als Hauptmuskel</span></div>
+        <ol id="rows"></ol>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <p>So wird gezählt: Sätze als Hauptmuskel zählen ganz, Sätze unterstützend zählen halb. Mobility-Übungen zählen nicht mit. Gezählt wird je Muskelgruppe, links und rechts zusammen.</p>
+    <p>Muskelmodell: BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="noopener">CC Attribution 4.0 International</a>. Breiter Rückenmuskel und gerader Bauchmuskel aus der älteren Version 3.0 (<a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" rel="noopener">CC BY-SA 2.1 Japan</a>). Für diese Seite vereinfacht, gespiegelt und eingefärbt; Sehnenplatten über Bauch und unterem Rücken sind geöffnet, damit die Muskeln darunter sichtbar sind.</p>
+  </div>
+</div>
+<script id="model" type="text/plain">/*MODEL*/</script>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- data: sets per muscle group, worked out by the app and stored on this device ---------- */
+const NAMES = {traps:'Trapez (Nacken)', delts:'Schultern', chest:'Brust', biceps:'Bizeps', triceps:'Trizeps', forearms:'Unterarme und Griff', abs:'gerade Bauchmuskeln', obliques:'seitliche Bauchmuskeln', lats:'breiter Rückenmuskel', upperback:'oberer Rücken', erectors:'unterer Rücken', glutes:'Gesäß', quads:'Oberschenkel vorn', hamstrings:'Oberschenkel hinten', adductors:'Oberschenkel innen', calves:'Waden'};
+const IDS = Object.keys(NAMES), RANGES = [[7, '7 Tage'], [14, '14 Tage'], [28, '4 Wochen'], [91, '3 Monate']];
+const day = (n = 0) => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate() - n); };
+const key = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const diff = (k, t) => { const [y, m, d] = k.split('-').map(Number); return Math.round((t - new Date(y, m - 1, d)) / 864e5); };
+const de = v => v.toLocaleString('de-DE', {maximumFractionDigits: v < 10 ? 1 : 0});
+const ago = n => n <= 0 ? 'heute' : n === 1 ? 'gestern' : n < 60 ? `vor ${n} Tagen` : `vor ${Math.round(n / 7)} Wochen`;
+function own(){
+  let j = null; try { j = JSON.parse(localStorage.getItem('mytraining-muskeln-v1') || 'null'); } catch(e){}
+  const s = j && Array.isArray(j.s) ? j.s.filter(x => Array.isArray(x) && /^\d{4}-\d\d-\d\d$/.test(x[0]) && x[1] && typeof x[1] === 'object') : [];
+  return s.length ? s.sort((a, b) => a[0] < b[0] ? -1 : 1) : null;
+}
+// example: workout A every Monday, B every Thursday, C every third Saturday, with the exercises of the plan the app starts with
+const EXAMPLE = (() => {
+  const W = {
+    A:{glutes:[11,0],upperback:[6,9],delts:[6,6],lats:[6,5],quads:[6,5],hamstrings:[5,0],abs:[3,17],triceps:[3,3],chest:[3,0],forearms:[0,11],erectors:[0,11],biceps:[0,9],adductors:[0,6],obliques:[0,6],traps:[0,6]},
+    B:{glutes:[9,8],delts:[9,8],obliques:[8,9],abs:[3,17],upperback:[3,17],traps:[3,9],hamstrings:[3,5],quads:[3,3],triceps:[3,3],lats:[3,0],biceps:[0,9],forearms:[0,9],erectors:[0,9],adductors:[0,5]},
+    C:{glutes:[9,3],hamstrings:[9,0],abs:[6,17],lats:[6,6],obliques:[6,6],chest:[6,0],triceps:[5,3],delts:[3,11],forearms:[3,11],upperback:[3,3],quads:[3,0],biceps:[2,3],erectors:[0,18],traps:[0,9],adductors:[0,6],calves:[0,3]}};
+  const out = [];
+  for (let i = 95; i >= 0; i--){ const d = day(i), w = d.getDay(), k = w === 1 ? 'A' : w === 4 ? 'B' : w === 6 && Math.floor(i / 7) % 3 === 1 ? 'C' : ''; if (k) out.push([key(d), W[k]]); }
+  return out;
+})();
+const mine = own();
+let useMine = !!mine, range = 28, sel = null, hit = null, S = {};
+function count(){
+  const list = useMine ? mine : EXAMPLE, today = day(), from = key(day(range - 1)), t = key(today);
+  const since = Math.min(range, Math.max(7, diff(list[0][0], today) + 1)), weeks = since / 7;      // somebody who only started last week is not measured against a month
+  S = {weeks, n:list.filter(x => x[0] >= from && x[0] <= t).length};
+  for (const m of IDS) S[m] = {main:0, sup:0, times:0, last:null, lastSup:null};
+  for (const [d, M] of list) if (d <= t) for (const m of IDS){
+    const v = M[m]; if (!v) continue;
+    if (d >= from){ S[m].main += v[0]; S[m].sup += v[1]; S[m].times++; }
+    if (v[0]) S[m].last = d; else if (v[1]) S[m].lastSup = d;
+  }
+  for (const m of IDS) S[m].v = (S[m].main + S[m].sup / 2) / weeks;
+}
+
+/* ---------- colour: one scale from dark blue to light yellow, evenly mixed in OKLab ---------- */
+const STOPS = ['#1B45A6', '#7D3FB8', '#CC3D80', '#EA6B38', '#EBB020'], TICK = [[0, 0], [5, .25], [10, .5], [20, .75], [40, 1]];      // every colour stands on a mark; the steps double, so differences stay visible with little and with much training
+const toLin = c => c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4), toS = c => c <= .0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - .055;
+const lab = h => { const [r, g, b] = [1, 3, 5].map(i => toLin(parseInt(h.slice(i, i + 2), 16) / 255));
+  const l = Math.cbrt(.4122214708*r + .5363325363*g + .0514459929*b), m = Math.cbrt(.2119034982*r + .6806995451*g + .1073969566*b), s = Math.cbrt(.0883024619*r + .2817188376*g + .6299787005*b);
+  return [.2104542553*l + .793617785*m - .0040720468*s, 1.9779984951*l - 2.428592205*m + .4505937099*s, .0259921*l + .7827717662*m - .808675766*s]; };
+const rgb = ([L, a, b]) => { const l = (L + .3963377774*a + .2158037573*b) ** 3, m = (L - .1055613458*a - .0638541728*b) ** 3, s = (L - .0894841775*a - 1.291485548*b) ** 3;
+  return [4.0767416621*l - 3.3077115913*m + .2309699292*s, -1.2684380046*l + 2.6097574011*m - .3413193965*s, -.0041960863*l - .7034186147*m + 1.707614701*s].map(c => Math.min(1, Math.max(0, c))); };      // linear light
+const LABS = STOPS.map(lab), hex = c => '#' + c.map(v => Math.round(toS(v) * 255).toString(16).padStart(2, '0')).join('');
+const at = p => { const x = Math.min(1, Math.max(0, p)) * (LABS.length - 1), i = Math.min(LABS.length - 2, Math.floor(x)), f = x - i; return rgb(LABS[i].map((c, k) => c + (LABS[i + 1][k] - c) * f)); };
+const place = v => { for (let i = 1; i < TICK.length; i++) if (v <= TICK[i][0]) return TICK[i - 1][1] + (v - TICK[i - 1][0]) / (TICK[i][0] - TICK[i - 1][0]) * (TICK[i][1] - TICK[i - 1][1]); return 1; };
+const GREY = [.62, .64, .60];
+
+/* ---------- model: unpack ---------- */
+function inflate(src, size){      // raw deflate, small and without a library, because older iPads lack DecompressionStream
+  const out = new Uint8Array(size); let o = 0, p = 0, bit = 0, nb = 0;
+  const bits = n => { while (nb < n){ bit |= src[p++] << nb; nb += 8; } const v = bit & (1 << n) - 1; bit >>>= n; nb -= n; return v; };
+  const tree = L => { const c = new Uint16Array(16), of = new Uint16Array(16), s = new Uint16Array(L.length); for (const l of L) c[l]++; c[0] = 0; for (let i = 1; i < 16; i++) of[i] = of[i - 1] + c[i - 1]; L.forEach((l, i) => { if (l) s[of[l]++] = i; }); return {c, s}; };
+  const read = t => { let code = 0, first = 0, i = 0; for (let l = 1; l < 16; l++){ code |= bits(1); const n = t.c[l]; if (code - n < first) return t.s[i + code - first]; i += n; first = first + n << 1; code <<= 1; } throw Error('model'); };
+  const LB = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258], LE = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+  const DB = [1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577], OR = [16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+  for (let end = 0; !end;){
+    end = bits(1); const type = bits(2); let lt, dt;
+    if (type === 0){ bit = nb = 0; const n = src[p] | src[p + 1] << 8; p += 4; out.set(src.subarray(p, p + n), o); p += n; o += n; continue; }
+    if (type === 1){ const L = Array(288).fill(8, 0, 144).fill(9, 144, 256).fill(7, 256, 280).fill(8, 280); lt = tree(L); dt = tree(Array(30).fill(5)); }
+    else { const hl = bits(5) + 257, hd = bits(5) + 1, hc = bits(4) + 4, C = Array(19).fill(0), L = []; for (let i = 0; i < hc; i++) C[OR[i]] = bits(3); const ct = tree(C);
+      while (L.length < hl + hd){ const s = read(ct); if (s < 16) L.push(s); else { const v = s === 16 ? L[L.length - 1] : 0; let n = s === 16 ? 3 + bits(2) : s === 17 ? 3 + bits(3) : 11 + bits(7); while (n--) L.push(v); } }
+      lt = tree(L.slice(0, hl)); dt = tree(L.slice(hl)); }
+    for (;;){ const s = read(lt); if (s < 256) out[o++] = s; else if (s === 256) break; else { const n = LB[s - 257] + bits(LE[s - 257]), d = read(dt), q = DB[d] + bits(d < 4 ? 0 : (d >> 1) - 1); for (let i = 0; i < n; i++, o++) out[o] = out[o - q]; } }
+  }
+  return out.subarray(0, o);
+}
+function unpack(){
+  const [head, b64] = $('model').textContent.trim().split('\n'), H = JSON.parse(head), bin = atob(b64), src = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) src[i] = bin.charCodeAt(i);
+  const raw = inflate(src, H.n * 18 + H.t * 9), n = H.n; let p = 0;
+  const num = () => { let v = 0, s = 0, b; do { b = raw[p++]; v |= (b & 127) << s; s += 7; } while (b > 127); return v; };
+  const col = (A, o, step) => { let a = 0; for (let i = 0; i < n; i++){ const z = num(); a += z & 1 ? -(z + 1 >> 1) : z >> 1; A[o + i * step] = a; } };
+  const pos = new Int16Array(n * 3), oct = new Int8Array(n * 2), ao = new Uint8Array(n), id = new Uint8Array(n), idx = new Uint16Array(H.t * 3);
+  for (let c = 0; c < 3; c++) col(pos, c, 3); for (let c = 0; c < 2; c++) col(oct, c, 2); col(ao, 0, 1); col(id, 0, 1);
+  for (let i = 0, hi = -1; i < idx.length; i++){ const v = hi + 1 - num(); idx[i] = v; if (v > hi) hi = v; }
+  // one record per point: position (3 x int16), group, shade, normal (4 x int8)
+  const buf = new ArrayBuffer(n * 12), i16 = new Int16Array(buf), i8 = new Int8Array(buf), u8 = new Uint8Array(buf);
+  for (let i = 0; i < n; i++){
+    for (let c = 0; c < 3; c++) i16[i * 6 + c] = pos[i * 3 + c];
+    u8[i * 12 + 6] = H.groups[id[i]]; u8[i * 12 + 7] = ao[i];
+    let x = oct[i * 2] / 127, z = oct[i * 2 + 1] / 127; const y = 1 - Math.abs(x) - Math.abs(z);
+    if (y < 0){ const X = x; x = (1 - Math.abs(z)) * (x >= 0 ? 1 : -1); z = (1 - Math.abs(X)) * (z >= 0 ? 1 : -1); }
+    const l = Math.hypot(x, y, z) || 1; i8[i * 12 + 8] = Math.round(x / l * 127); i8[i * 12 + 9] = Math.round(y / l * 127); i8[i * 12 + 10] = Math.round(z / l * 127);
+  }
+  return {H, pos, id, idx, buf};
+}
+
+/* ---------- drawing ---------- */
+const cv = $('cv'), VS = `
+attribute vec3 p; attribute vec2 g; attribute vec3 n; uniform mat4 m; uniform mat3 r; uniform mediump float mir; uniform float q; uniform vec4 col[17];
+varying vec3 N; varying vec4 C; varying float A;
+void main(){ vec3 s = vec3(mir, 1., 1.); gl_Position = m * vec4(p * s / q, 1.); N = r * (n * s); C = col[int(g.x + .5)]; A = g.y / 255.; }`, FS = `
+precision mediump float; varying vec3 N; varying vec4 C; varying float A; uniform mediump float mir;
+void main(){
+  vec3 n = normalize(N); if ((gl_FrontFacing ? 1. : -1.) * mir < 0.) n = -n;
+  float key = max(0., dot(n, normalize(vec3(-.42, .55, .78)))), fill = max(0., dot(n, normalize(vec3(.8, .1, .5)))), sky = .5 + .5 * n.y;
+  float ao = mix(.22, 1., smoothstep(.05, .95, A));
+  float light = (.36 + .16 * sky + .56 * key + .17 * fill) * ao;
+  float rim = pow(1. - max(0., n.z), 3.) * .10;
+  vec3 h = normalize(vec3(-.42, .55, 1.78)); float shine = pow(max(0., dot(n, h)), 26.) * .055 * ao;
+  vec3 c = C.rgb * light + rim * C.rgb + shine;
+  gl_FragColor = vec4(pow(clamp(c, 0., 1.), vec3(1. / 2.2)), 1.);
+}`, FVS = `attribute vec2 p; uniform mat4 m; varying vec2 u; void main(){ u = p; gl_Position = m * vec4(p.x * .42, 0.002, p.y * .30, 1.); }`,
+FFS = `precision mediump float; varying vec2 u; void main(){ float d = 1. - smoothstep(0., 1., length(u)); gl_FragColor = vec4(0., 0., 0., d * d * .34); }`;
+const FRAMES = {all:[.865, 1.86, .74], up:[1.275, .98, .74], low:[.50, 1.12, .52]}, FOV = 18 * Math.PI / 180, TILT = 5 * Math.PI / 180;
+let gl = null, M = null, pr = null, fl = null, ready = false;
+let ang = reduce ? 0 : -.75, vel = 0, frame = 'all', cam = FRAMES.all.slice(), colNow = null, colTo = null, anim = null, raf = 0, last = 0, mat = null, rot = null;
+const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; };
+function program(vs, fs, names){
+  const p = gl.createProgram();
+  for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]){ const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS) && !gl.isContextLost()) throw Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); }
+  names.forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw Error(gl.getProgramInfoLog(p));
+  const u = {}; return {p, u:n => u[n] || (u[n] = gl.getUniformLocation(p, n))};
+}
+function setup(){
+  pr = program(VS, FS, ['p', 'g', 'n']); fl = program(FVS, FFS, ['p']);
+  const b = (t, d) => { const o = gl.createBuffer(); gl.bindBuffer(t, o); gl.bufferData(t, d, gl.STATIC_DRAW); return o; };
+  pr.v = b(gl.ARRAY_BUFFER, M.buf); pr.i = b(gl.ELEMENT_ARRAY_BUFFER, M.idx); fl.v = b(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]));
+  gl.enable(gl.DEPTH_TEST); ready = true;
+}
+function matrices(){
+  const w = cv.width, h = cv.height, as = w / h, [cy, H, W] = cam, need = Math.max(H, W / as), dist = need / 2 / Math.tan(FOV / 2) + .12, f = 1 / Math.tan(FOV / 2), near = dist - 1, far = dist + 1;
+  const P = new Float32Array([f / as, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0]);
+  const c = Math.cos(ang), s = Math.sin(ang), C = Math.cos(TILT), Z = Math.sin(TILT);
+  const R = [c, s * Z, -s * C, 0, 0, C, Z, 0, s, -c * Z, c * C, 0], t = [0, -cy, .012], T = [0, 1, 2].map(r => R[r] * t[0] + R[4 + r] * t[1] + R[8 + r] * t[2]);      // turn round the vertical axis, then look down a little
+  const V = new Float32Array([...R, T[0], T[1], T[2] - dist, 1]);
+  rot = new Float32Array([R[0], R[1], R[2], R[4], R[5], R[6], R[8], R[9], R[10]]); mat = {VP:mul(P, V), V, f, as};
+}
+function draw(){
+  if (!ready || gl.isContextLost()) return;
+  matrices(); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+  gl.useProgram(fl.p); gl.uniformMatrix4fv(fl.u('m'), false, mat.VP); gl.bindBuffer(gl.ARRAY_BUFFER, fl.v); gl.disableVertexAttribArray(1); gl.disableVertexAttribArray(2); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  gl.depthMask(true); gl.disable(gl.BLEND);
+  gl.useProgram(pr.p); gl.uniformMatrix4fv(pr.u('m'), false, mat.VP); gl.uniformMatrix3fv(pr.u('r'), false, rot); gl.uniform1f(pr.u('q'), M.H.q); gl.uniform4fv(pr.u('col[0]'), colNow);
+  gl.bindBuffer(gl.ARRAY_BUFFER, pr.v); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, pr.i); for (const i of [0, 1, 2]) gl.enableVertexAttribArray(i);
+  gl.vertexAttribPointer(0, 3, gl.SHORT, false, 12, 0); gl.vertexAttribPointer(1, 2, gl.UNSIGNED_BYTE, false, 12, 6); gl.vertexAttribPointer(2, 3, gl.BYTE, true, 12, 8);
+  for (const s of [1, -1]){ gl.uniform1f(pr.u('mir'), s); gl.drawElements(gl.TRIANGLES, M.idx.length, gl.UNSIGNED_SHORT, 0); }
+}
+// draws only while something moves
+function wake(){ if (!raf) raf = requestAnimationFrame(tick); }
+function tick(t){
+  raf = 0; const dt = Math.min(50, last ? t - last : 16); last = t; let more = false;
+  if (anim){
+    const p = Math.min(1, (t - (anim.t0 ??= t)) / anim.ms), e = 1 - Math.pow(1 - p, 3);
+    if (anim.a) ang = anim.a[0] + (anim.a[1] - anim.a[0]) * e; if (anim.c) cam = anim.c[0].map((v, i) => v + (anim.c[1][i] - v) * e);
+    if (p < 1) more = true; else { anim = null; ang = wrap(ang); }
+  } else if (vel && !drag){ ang += vel * dt; vel *= Math.exp(-dt / 260); if (Math.abs(vel) < 4e-5) vel = 0; else more = true; }
+  if (colTo){ const k = reduce ? 1 : 1 - Math.exp(-dt / 70); let d = 0; for (let i = 0; i < colNow.length; i++){ const x = colTo[i] - colNow[i]; d = Math.max(d, Math.abs(x)); colNow[i] += x * k; } if (d < .002){ colNow.set(colTo); colTo = null; } else more = true; }
+  draw(); marks(); if (more) wake(); else last = 0;
+}
+const wrap = a => { a %= 2 * Math.PI; return a > Math.PI ? a - 2 * Math.PI : a <= -Math.PI ? a + 2 * Math.PI : a; };
+function go(a, z, ms = 520){
+  const n = {ms: reduce ? 1 : ms}; vel = 0;
+  if (a != null) n.a = [ang, ang + wrap(a - ang)]; else if (anim && anim.a) n.a = [ang, anim.a[1]];
+  if (z){ frame = z; n.c = [cam.slice(), FRAMES[z]]; } else if (anim && anim.c) n.c = [cam.slice(), anim.c[1]];
+  anim = n; wake();
+}
+function paint(){
+  const c = new Float32Array(17 * 4);
+  for (let i = 0; i < 17; i++){
+    const m = i ? M.H.keys[i - 1] : null; let v = m ? at(place(S[m].v)) : GREY;
+    if (sel && m !== sel) v = v.map((x, k) => x * .22 + .78 * [.70, .72, .68][k]);      // everything else steps back, a trace of its colour stays
+    c.set([...v, 1], i * 4);
+  }
+  if (!colNow) colNow = c; else colTo = c; if (ready) wake();
+}
+function size(){
+  const d = Math.min(2.5, devicePixelRatio || 1), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
+  if (w && h && (cv.width !== w || cv.height !== h)){ cv.width = w; cv.height = h; if (ready) draw(); }
+}
+
+/* ---------- which muscle is under the finger: a ray through all triangles of both halves ---------- */
+function pick(x, y){
+  const r = cv.getBoundingClientRect(), {V, f, as} = mat, nx = ((x - r.left) / r.width * 2 - 1) * as / f, ny = (1 - (y - r.top) / r.height * 2) / f, q = M.H.q;
+  const back = v => [0, 1, 2].map(i => V[i * 4] * v[0] + V[i * 4 + 1] * v[1] + V[i * 4 + 2] * v[2]), D = back([nx, ny, -1]), O = back([-V[12], -V[13], -V[14]]);
+  let best = Infinity, id = -1;
+  for (const s of [1, -1]){
+    const ox = O[0] * s, oy = O[1], oz = O[2], dx = D[0] * s, dy = D[1], dz = D[2];
+    for (let i = 0; i < M.idx.length; i += 3){
+      const a = M.idx[i] * 3, b = M.idx[i + 1] * 3, c = M.idx[i + 2] * 3, P = M.pos, ax = P[a] / q, ay = P[a + 1] / q, az = P[a + 2] / q;
+      const ex = P[b] / q - ax, ey = P[b + 1] / q - ay, ez = P[b + 2] / q - az, gx = P[c] / q - ax, gy = P[c + 1] / q - ay, gz = P[c + 2] / q - az;
+      const px = dy * gz - dz * gy, py = dz * gx - dx * gz, pz = dx * gy - dy * gx, det = ex * px + ey * py + ez * pz; if (Math.abs(det) < 1e-12) continue;
+      const tx = ox - ax, ty = oy - ay, tz = oz - az, u = (tx * px + ty * py + tz * pz) / det; if (u < 0 || u > 1) continue;
+      const kx = ty * ez - tz * ey, ky = tz * ex - tx * ez, kz = tx * ey - ty * ex, v = (dx * kx + dy * ky + dz * kz) / det; if (v < 0 || u + v > 1) continue;
+      const t = (gx * kx + gy * ky + gz * kz) / det; if (t > 0 && t < best){ best = t; id = M.id[M.idx[i]]; }
+    }
+  }
+  return id < 0 ? null : {group: M.H.groups[id] ? M.H.keys[M.H.groups[id] - 1] : null, name: M.H.names[id]};
+}
+
+/* ---------- turning by hand ---------- */
+let drag = null;
+cv.addEventListener('pointerdown', e => {
+  if (!ready || drag || e.button > 0) return;
+  drag = {id:e.pointerId, x:e.clientX, y:e.clientY, lx:e.clientX, lt:e.timeStamp, moved:false, v:0}; anim = null; vel = 0;
+  try { cv.setPointerCapture(e.pointerId); } catch(_){}
+});
+cv.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+  if (!drag.moved){ drag.moved = true; drag.lx = e.clientX; drag.lt = e.timeStamp; cv.classList.add('drag'); return; }
+  const k = Math.PI * 1.25 / Math.min(520, cv.clientWidth), d = (e.clientX - drag.lx) * k, dt = Math.max(1, e.timeStamp - drag.lt);
+  ang = wrap(ang + d); drag.v = drag.v * .6 + d / dt * .4; drag.lx = e.clientX; drag.lt = e.timeStamp; wake();
+});
+function up(e){
+  if (!drag || e.pointerId !== drag.id) return; const g = drag; drag = null; cv.classList.remove('drag');
+  if (e.type === 'pointercancel') return;
+  if (g.moved){ if (!reduce && e.timeStamp - g.lt < 60) vel = Math.max(-.012, Math.min(.012, g.v)); wake(); return; }
+  const h = pick(e.clientX, e.clientY);
+  if (h && h.group) choose(h.group === sel && hit && hit.name === h.name ? null : h.group, h); else choose(null, h);
+}
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+cv.addEventListener('keydown', e => { const d = {ArrowLeft:-1, ArrowRight:1}[e.key]; if (d && ready){ e.preventDefault(); go((anim && anim.a ? anim.a[1] : ang) + d * Math.PI / 8, null, 260); } else if (e.key === 'Escape') choose(null); });
+
+/* ---------- page ---------- */
+const HOME = {traps:180, delts:25, chest:0, biceps:0, triceps:180, forearms:0, abs:0, obliques:40, lats:180, upperback:180, erectors:180, glutes:180, quads:0, hamstrings:180, adductors:0, calves:180}, LEGS = ['quads', 'hamstrings', 'adductors', 'calves'];
+function choose(m, h, turn){
+  sel = m; hit = h || null; paint(); info(); rows();
+  if (m && turn && ready){ const low = LEGS.includes(m), z = frame === 'up' && low || frame === 'low' && !low && m !== 'glutes' ? 'all' : null; go(HOME[m] * Math.PI / 180, z); }
+}
+const lastTxt = m => S[m].last ? ago(diff(S[m].last, day())) : S[m].lastSup ? 'nur unterstützend' : 'noch nicht';
+const order = () => IDS.slice().sort((a, b) => S[a].v - S[b].v || (S[a].last || '').localeCompare(S[b].last || '') || NAMES[a].localeCompare(NAMES[b], 'de'));
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const sets = n => `${n} ${n === 1 ? 'Satz' : 'Sätze'}`;
+function info(){
+  const box = $('info'); box.replaceChildren();
+  const line = parts => { const p = el('p'); for (const x of parts) p.append(typeof x === 'string' ? x : el('b', '', x[0])); box.append(p); };
+  if (!sel){
+    if (hit){ box.append(el('h2', '', 'Nicht gezählt')); line(['Diese Stelle gehört zu keiner der 16 Muskelgruppen, die die App zählt.']); return; }
+    const low = order().slice(0, 3);
+    box.append(el('h2', '', 'Am wenigsten dran')); line([[NAMES[low[0]]], ', ', [NAMES[low[1]]], ' und ', [NAMES[low[2]]], '.']);
+    line(['Zieh den Körper zur Seite, um ihn zu drehen. Tipp auf einen Muskel, um seine Werte zu sehen.']); return;
+  }
+  const s = S[sel], h = el('h2'), i = el('i'); i.style.background = hex(at(place(s.v))); h.append(i, NAMES[sel]); box.append(h);
+  if (hit && hit.name && hit.name.toLowerCase() !== NAMES[sel].toLowerCase() && NAMES[sel] !== 'gerade Bauchmuskeln') line([`Angetippt: ${hit.name}`]);
+  line([[`${de(s.v)} Sätze pro Woche`]]);
+  line([s.times ? `In ${range === 7 ? '7 Tagen' : RANGES.find(r => r[0] === range)[1].replace(/Tage$/, 'Tagen').replace('Monate', 'Monaten')}: ${sets(s.main)} als Hauptmuskel und ${sets(s.sup)} unterstützend, in ${s.times} von ${S.n} Trainings` : 'In diesem Zeitraum nicht trainiert']);
+  line([s.last ? `Zuletzt als Hauptmuskel ${lastTxt(sel)}` : s.lastSup ? `Bisher nur unterstützend, zuletzt ${ago(diff(s.lastSup, day()))}` : 'Noch nie trainiert']);
+}
+function rows(){
+  const ol = $('rows'), act = document.activeElement, keep = act && act.dataset ? act.dataset.m : null;
+  ol.replaceChildren(...order().map(m => {
+    const li = el('li'), b = el('button', 'row'), i = el('i'); b.type = 'button'; b.dataset.m = m; b.setAttribute('aria-pressed', m === sel); i.style.background = hex(at(place(S[m].v)));
+    b.append(i, el('span', '', NAMES[m]), el('span', 'v', de(S[m].v)), el('span', 'd', lastTxt(m))); li.append(b); return li;
+  }));
+  if (keep){ const b = ol.querySelector(`[data-m="${keep}"]`); if (b) b.focus({preventScroll:true}); }
+  const tag = $('tag'); tag.hidden = !sel; if (sel) tag.replaceChildren(el('b', '', NAMES[sel]), `${de(S[sel].v)} Sätze pro Woche`);
+  const mk = $('mark'); mk.hidden = !sel; if (sel) mk.style.left = place(S[sel].v) * 100 + '%';
+}
+function marks(){
+  const a = Math.abs(wrap(anim && anim.a ? anim.a[1] : ang)) * 180 / Math.PI;
+  for (const b of $('views').children) b.setAttribute('aria-pressed', Math.abs(a - b.dataset.a) < 12);
+  for (const b of $('zooms').children) b.setAttribute('aria-pressed', b.dataset.z === frame);
+}
+function chips(box, list, cur, f){ box.replaceChildren(...list.map(([v, t]) => { const b = el('button', 'chip', t); b.type = 'button'; b.setAttribute('aria-pressed', v === cur()); b.onclick = () => { f(v); for (const c of box.children) c.setAttribute('aria-pressed', c === b); refresh(); }; return b; })); }
+function refresh(){
+  count(); if (ready) paint(); info(); rows();
+  $('ex').hidden = useMine; if (!useMine) $('ex').textContent = mine ? 'Du siehst Beispieldaten, nicht deine eigenen Trainings.' : 'Du siehst Beispieldaten. Deine eigenen Trainings erscheinen hier, wenn du diese Seite in der App über den Reiter Statistik öffnest.';
+}
+chips($('range'), RANGES, () => range, v => { range = v; });
+if (mine){ $('src').hidden = false; chips($('src'), [[true, 'Meine Trainings'], [false, 'Beispiel']], () => useMine, v => { useMine = v; }); }
+if (/^https?:$/.test(location.protocol) && window.top === window) $('back').hidden = false;
+$('ramp').style.background = `linear-gradient(90deg,${Array.from({length:17}, (_, i) => hex(at(i / 16)) + ' ' + i / 16 * 100 + '%').join(',')})`;
+$('ticks').replaceChildren(...TICK.map(([v, p], i) => { const s = el('span', '', i === 0 ? '0' : i === TICK.length - 1 ? v + '+' : String(v)); s.style.left = p * 100 + '%'; return s; }));
+$('views').onclick = e => { const b = e.target.closest('button'); if (b){ let a = +b.dataset.a * Math.PI / 180; if (b.dataset.a === '90') a = wrap(ang) < 0 ? -a : a; go(a); } };
+$('zooms').onclick = e => { const b = e.target.closest('button'); if (b) go(null, b.dataset.z); };
+$('rows').onclick = e => { const b = e.target.closest('button'); if (!b) return; choose(b.dataset.m === sel ? null : b.dataset.m, null, true);
+  const r = cv.getBoundingClientRect(); if (sel && (r.top < -r.height * .25 || r.bottom > innerHeight + r.height * .25)) cv.closest('.stage').scrollIntoView({block:'start', behavior: reduce ? 'auto' : 'smooth'}); };
+refresh();
+
+function fail(t){ $('nogl').textContent = t; $('nogl').hidden = false; cv.hidden = true; for (const id of ['views', 'zooms']) for (const b of $(id).children) b.disabled = true; }
+try {
+  gl = cv.getContext('webgl', {antialias:true, alpha:true, premultipliedAlpha:true, powerPreference:'low-power'});
+  if (!gl) fail('Dieser Browser kann die 3D-Ansicht nicht zeigen. Alle Werte stehen in der Liste.');
+  else {
+    M = unpack(); paint(); setup(); size();
+    cv.addEventListener('webglcontextlost', e => { e.preventDefault(); ready = false; }); cv.addEventListener('webglcontextrestored', () => { setup(); wake(); });
+    new ResizeObserver(size).observe(cv);
+    if (!reduce) go(0, null, 1100); else wake();      // one short turn at the start shows that the body can be moved
+  }
+} catch(e){ console.error(e); fail('Das 3D-Modell konnte nicht geladen werden. Alle Werte stehen in der Liste.'); }
+window.__MK = {pick, get state(){ return {ang, vel, frame, cam, sel, S, ready, tris: M ? M.idx.length / 3 : 0}; }, set(a){ anim = null; vel = 0; ang = a; draw(); }};
+})();
+</script>
+</body>
+</html>

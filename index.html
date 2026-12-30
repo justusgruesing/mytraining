@@ -487,6 +487,8 @@ span.lg-main{cursor:default}
 .st-sub{color:var(--iron-2);font-size:14.5px;margin:0 0 12px;max-width:72ch}
 .st-note,.st-cap{color:var(--iron-2);font-size:13.5px;margin:10px 0 0}
 .st-cap{margin-top:2px}
+.st-3d{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;text-decoration:none}
+.st-3d+.st-cap{margin-top:8px}
 .st-empty{color:var(--iron-2);margin:0}
 .st-h4{font:650 15.5px/1.3 var(--text);margin:16px 0 4px}
 .st-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--iron-2);margin:2px 0 8px}
@@ -634,8 +636,8 @@ span.lg-main{cursor:default}
 <div class="tabpanel" id="tab-uebungen" data-tab="uebungen" hidden>
 <section id="uebungen">
   <div class="wrap">
-    <h2>46 Übungen für den ganzen Körper</h2>
-    <p class="muted" style="max-width:68ch">36 Kraftübungen, davon 25 mit Kettlebell, sechs auf der Matte und fünf mit dem Widerstandsband, dazu zehn Mobility-Übungen für Wirbelsäule, Hüfte, Schultern und Sprunggelenke. Maschinen, Langhantel und Landmine fürs Fitnessstudio findest du im Reiter Geräte, die Sprungübungen im Reiter Sprung. Jede Figur zeigt den Ablauf dreidimensional: Die dir zugewandte Körperseite ist dunkel, die abgewandte hell. Du drehst eine Figur, indem du waagerecht über sie ziehst oder auf „Seite“, „Schräg“, „Vorn“, „Hinten“ oder „Rundum“ tippst. Mit den Nummern springst du zu einzelnen Positionen. Rechts siehst du, welche Muskeln arbeiten, bei den Mobility-Übungen, welche gedehnt und bewegt werden. Unter „Dein Gewicht“ stellst du ein, mit welcher Glocke du die Übung machst; das gilt auch im Trainingsplan.</p>
+    <h2><span id="exTotal">53</span> Übungen für den ganzen Körper</h2>
+    <p class="muted" style="max-width:68ch"><span id="exStrength">43</span> Kraftübungen mit Kettlebell, mit dem Widerstandsband, auf der Matte oder nur mit deinem Körpergewicht, dazu <span id="exMob">10</span> Mobility-Übungen für Wirbelsäule, Hüfte, Schultern und Sprunggelenke. Maschinen, Kabelturm, Kurzhantel, Langhantel und Landmine fürs Fitnessstudio findest du im Reiter Geräte, die Sprungübungen im Reiter Sprung. Jede Figur zeigt den Ablauf dreidimensional: Die dir zugewandte Körperseite ist dunkel, die abgewandte hell. Du drehst eine Figur, indem du waagerecht über sie ziehst oder auf „Seite“, „Schräg“, „Vorn“, „Hinten“ oder „Rundum“ tippst. Mit den Nummern springst du zu einzelnen Positionen. Rechts siehst du, welche Muskeln arbeiten, bei den Mobility-Übungen, welche gedehnt und bewegt werden. Unter „Dein Gewicht“ stellst du ein, mit welcher Glocke du die Übung machst; das gilt auch im Trainingsplan.</p>
   </div>
   <div class="filterbar">
     <div class="wrap">
@@ -5216,6 +5218,10 @@ calEl.addEventListener('contextmenu', ev => { if (drag && !drag.mouse) ev.preven
 calEl.addEventListener('click', ev => { if (dropClick && ev.target.closest('.cd')){ dropClick = false; ev.preventDefault(); ev.stopPropagation(); } }, true);
 
 /* ---------- statistics ---------- */
+{ // the numbers in the introduction of the tab Übungen follow the list
+  const home = EX.filter(e => !e.mach && e.group !== 'plyo'), mob = home.filter(e => e.group === 'mobil').length, put = (id, n) => { const el = document.getElementById(id); if (el) el.textContent = n; };
+  put('exTotal', home.length); put('exStrength', home.length - mob); put('exMob', mob);
+}
 const stBox = document.getElementById('statistik-body');
 let stRange = '4w', stEx = null, stPRange = '3m';
 const RANGES = [['4w', '4 Wochen'], ['3m', '3 Monate'], ['12m', '12 Monate'], ['all', 'Gesamt']];
@@ -5355,6 +5361,15 @@ function muscleStats(list, win){
   }
   return M;
 }
+// prototyp-muskeln.html (the 3D body) is a page of its own. It gets the sets per training and muscle group from here, so both count the same way.
+const snapStore = keyStore('mytraining-muskeln-v1');
+function saveMuscleSnap(list){
+  snapStore.set({v:1, s:list.map(x => {
+    const M = muscleStats([x], {s:''}), m = {};
+    for (const k of Object.keys(M)) if (M[k].main || M[k].sup) m[k] = [M[k].main, M[k].sup];
+    return [x.d, m];
+  })});
+}
 function progressData(list){
   const E = {};
   for (const s of list){
@@ -5374,6 +5389,7 @@ function renderStatsTab(){
   if (!stBox || stBox.closest('.tabpanel').hidden) return;
   hideTip();
   const win = stWindow(), list = sessionList(), inR = list.filter(s => s.d >= win.s);
+  saveMuscleSnap(list);
   const chips = '<p class="st-rlab">Zeitraum für Häufigkeit und Muskelgruppen</p>' + rangeChips('st-range', RANGES, stRange, 'Zeitraum für Häufigkeit und Muskelgruppen');
   if (!list.length){
     stBox.innerHTML = chips + '<div class="st-card"><p class="st-empty">Noch keine Trainings eingetragen. Trag im Kalender ein, was du gemacht hast, dann füllt sich diese Seite.</p></div>';
@@ -5436,7 +5452,8 @@ function renderMuscles(win, list, weeks){
   }).join('');
   box.innerHTML = `<div class="st-mus">
       <div class="st-body">${bodyMap([], [], 'Muskelkarte: wann jede Muskelgruppe zuletzt als Hauptmuskel trainiert wurde', fill)}
-        ${legendHTML([...RECENT.map(([, c, l]) => [c, l]), ['#D8DCD6', 'noch nicht']])}<p class="st-cap">Zuletzt als Hauptmuskel trainiert</p></div>
+        ${legendHTML([...RECENT.map(([, c, l]) => [c, l]), ['#D8DCD6', 'noch nicht']])}<p class="st-cap">Zuletzt als Hauptmuskel trainiert</p>
+        <a class="chip st-3d" href="prototyp-muskeln.html">Körper in 3D drehen</a><p class="st-cap">Prototyp: zeigt farbig, wie oft jeder Muskel dran war</p></div>
       <div>${legendHTML([[C_MAIN, 'Sätze als Hauptmuskel'], [C_SUP, 'Sätze unterstützend']])}<ul class="mlist">${rows}</ul>
         ${tableHTML(['Muskelgruppe', 'Sätze als Hauptmuskel', 'pro Woche', 'Sätze unterstützend', 'Zuletzt als Hauptmuskel'], ids.map(m => [esc(MUSCLES[m]), M[m].main, de(M[m].main / weeks), M[m].sup, M[m].last ? fmtLong(dOf(M[m].last)) : '–']))}</div>
     </div>`;
