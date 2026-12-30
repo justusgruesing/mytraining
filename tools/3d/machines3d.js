@@ -66,7 +66,7 @@ const sled = (along, up) => J => { const a = mid(J.anR, J.anL); return V.add(V.a
 const sledPlate = J => [[7.6, 27], [7.6, -15], [13, -15], [13, 27]].map(([p, q]) => { const v = sled(p, q)(J); return [v[0], v[1]]; });
 A3.legpress = {theta:35, props:[backrest(LPH, LPT, -2, 78, 16), slab([[86, 160], [112, 155], [114, 162], [88, 168]], 16), rod([48, 138, 0], [48, 186, 0], 3, 'm-fr', {dz:-6}), rod([98, 168, 0], [98, 186, 0], 3, 'm-fr', {dz:-6}),
     ...[-26, 26].flatMap(z => [rod([110, 164, z], [204, 70, z], 2.4), rod([110, 164, z], [110, 186, z], 2.4), rod([204, 70, z], [204, 186, z], 2.4, 'm-fr', {fade:58, ref:[204, 0, 0]})]), rod([204, 70, -26], [204, 70, 26], 2.4, 'm-fr', {fade:58, ref:[204, 0, 0]}),
-    slab(sledPlate, 24, 'm-mv', {fade:37, ref:[160, 0, 0]}), ...[-1, 1].map(k => rod(J => off(sled(24, -2)(J), 0, 0, 29*k), J => off(sled(24, -2)(J), 0, 0, 33*k), 11, 'm-st')),
+    slab(sledPlate, 24, 'm-mv', {fade:37, ref:[160, 0, 0]}), ...[-1, 1].map(k => ({cyl:[J => off(sled(24, -2)(J), 0, 0, 29*k), J => off(sled(24, -2)(J), 0, 0, 35*k)], r:13, cls:'m-st'})),
     rod(J => off(sled(24, -2)(J), 0, 0, -30), J => off(sled(24, -2)(J), 0, 0, 30), 2.2, 'm-mv', {dz:-8}),
     ...[-1, 1].map(k => rod([80, 152, 25*k], [92, 152, 25*k], 2.4))],
   note:'Dreh auf „Seite“: Dann siehst du, wie weit du die Knie beugst. Das Becken bleibt dabei am Polster.', frames:[

@@ -1,6 +1,6 @@
 // mytraining – offline cache. Serves the saved copy first and refreshes it in the background,
 // so a new version shows up the next time the app is opened.
-const CACHE = 'mytraining-v16';
+const CACHE = 'mytraining-v17';
 const ASSETS = [
   './',
   './index.html',

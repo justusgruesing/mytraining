@@ -93,6 +93,8 @@ svg.fig{contain:layout paint}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
 
 /* ---------- exercises ---------- */
+@media (max-width: 480px){ #gymchips{flex-wrap:wrap;overflow:visible;margin-left:0;margin-right:0;padding:0;gap:6px} #gymchips .chip{padding:9px 10px;font-size:14.5px} }
+.group-note{max-width:68ch;color:var(--iron-2);margin:4px 0 14px}
 .group-title{font-family:var(--display);font-weight:800;font-size:40px;margin:46px 0 4px}
 .ex{display:grid;grid-template-columns:300px minmax(0,1fr) 236px;grid-template-areas:"fig name body" "fig text body";grid-template-rows:auto 1fr;column-gap:34px;row-gap:0;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:26px 28px;margin-top:16px;scroll-margin-top:80px}
 .ex[hidden]{display:none}
@@ -552,6 +554,7 @@ span.lg-main{cursor:default}
 .fig .m-mv{fill:#D9622B}
 .fig .m-mv.m-side{fill:#BC5122}
 .fig .m-mv.m-top{fill:#E57B49}
+.fig .m-hub{fill:#8B939B}
 .fig .m-cab{fill:#3A3F47}
 .fig .box3{fill:#D8C3A0;stroke:#B89F78;stroke-width:1;stroke-linejoin:round}
 .fig .box3s{fill:#C6AC82;stroke:#B89F78;stroke-width:1;stroke-linejoin:round}
@@ -609,8 +612,8 @@ span.lg-main{cursor:default}
 <div class="tabpanel" id="tab-uebungen" data-tab="uebungen" hidden>
 <section id="uebungen">
   <div class="wrap">
-    <h2>45 Übungen für den ganzen Körper</h2>
-    <p class="muted" style="max-width:68ch">36 Kraftübungen, davon 25 mit Kettlebell, sechs auf der Matte und fünf mit dem Widerstandsband, dazu neun Mobility-Übungen für Wirbelsäule, Hüfte, Schultern und Sprunggelenke. Geräte fürs Fitnessstudio findest du im Reiter Geräte, die Sprungübungen im Reiter Sprung. Jede Figur zeigt den Ablauf dreidimensional: Die dir zugewandte Körperseite ist dunkel, die abgewandte hell. Du drehst eine Figur, indem du waagerecht über sie ziehst oder auf „Seite“, „Schräg“, „Vorn“, „Hinten“ oder „Rundum“ tippst. Mit den Nummern springst du zu einzelnen Positionen. Rechts siehst du, welche Muskeln arbeiten, bei den Mobility-Übungen, welche gedehnt und bewegt werden. Unter „Dein Gewicht“ stellst du ein, mit welcher Glocke du die Übung machst; das gilt auch im Trainingsplan.</p>
+    <h2>46 Übungen für den ganzen Körper</h2>
+    <p class="muted" style="max-width:68ch">36 Kraftübungen, davon 25 mit Kettlebell, sechs auf der Matte und fünf mit dem Widerstandsband, dazu zehn Mobility-Übungen für Wirbelsäule, Hüfte, Schultern und Sprunggelenke. Maschinen, Langhantel und Landmine fürs Fitnessstudio findest du im Reiter Geräte, die Sprungübungen im Reiter Sprung. Jede Figur zeigt den Ablauf dreidimensional: Die dir zugewandte Körperseite ist dunkel, die abgewandte hell. Du drehst eine Figur, indem du waagerecht über sie ziehst oder auf „Seite“, „Schräg“, „Vorn“, „Hinten“ oder „Rundum“ tippst. Mit den Nummern springst du zu einzelnen Positionen. Rechts siehst du, welche Muskeln arbeiten, bei den Mobility-Übungen, welche gedehnt und bewegt werden. Unter „Dein Gewicht“ stellst du ein, mit welcher Glocke du die Übung machst; das gilt auch im Trainingsplan.</p>
   </div>
   <div class="filterbar">
     <div class="wrap">
@@ -627,12 +630,12 @@ span.lg-main{cursor:default}
 </div>
 <div class="tabpanel" id="tab-geraete" data-tab="geraete" hidden>
 <section class="wrap" id="geraete">
-  <h2>Gerätetraining</h2>
-  <p class="plyo-lede">Für Tage im Fitnessstudio: neun klassische Kraftgeräte, von der Beinpresse bis zum Latzug. Das Gerät führt die Bewegung. Deshalb lernst du sie schnell und kannst dich ganz auf den Zielmuskel konzentrieren. In den Figuren ist der Teil orange, den du bewegst.</p>
+  <h2>Training im Studio</h2>
+  <p class="plyo-lede">Für Tage im Fitnessstudio: neun Maschinen, sieben Übungen mit der Langhantel und fünf an der Landmine. Maschinen führen die Bewegung, deshalb lernst du sie schnell. Mit der freien Langhantel arbeiten mehr Muskeln mit, dafür braucht die Technik mehr Übung. In den Figuren ist der Teil orange, den du bewegst.</p>
   <div class="plyo-rules">
     <div><h3>Gerät einstellen</h3><p>Zuerst der Sitz, dann das Gewicht. An Beinstrecker und Beinbeuger liegt die Drehachse auf Höhe deiner Knie, an Brustpresse und Rudermaschine sind die Griffe auf Brusthöhe. Merk dir die Nummer der Einstellung.</p></div>
     <div><h3>Gewicht finden</h3><p>Die Startgewichte in der App sind nur Platzhalter. Such dir eins, mit dem du alle Wiederholungen sauber schaffst und am Ende noch etwa zwei übrig hättest, und trag es bei der Übung ein. Vergleich nur am selben Gerät: Jeder Hersteller übersetzt anders.</p></div>
-    <div><h3>Tempo</h3><p>Zügig drücken oder ziehen, kurz halten und in zwei bis drei Sekunden zurück. Die Platten setzen zwischen den Wiederholungen nicht ab.</p></div>
+    <div><h3>Tempo</h3><p>Zügig drücken oder ziehen, kurz halten und in zwei bis drei Sekunden zurück. An Maschinen setzen die Platten zwischen den Wiederholungen nicht ab.</p></div>
     <div><h3>Steigern</h3><p>Schaffst du in allen Sätzen das obere Ende, zum Beispiel 3 × 12, nimmst du die nächste Stufe und fängst wieder unten an. Den Verlauf siehst du im Reiter Statistik.</p></div>
   </div>
   <div class="plyo-steps">
@@ -641,7 +644,8 @@ span.lg-main{cursor:default}
   </div>
 </section>
 <section class="wrap plyo-list">
-  <h2 class="plyo-h">Die Geräte</h2>
+  <h2 class="plyo-h">Die Übungen</h2>
+  <div class="chips" role="group" aria-label="Nach Gerät filtern" id="gymchips"></div>
   <div id="machlist"></div>
 </section>
 </div>
@@ -673,7 +677,7 @@ span.lg-main{cursor:default}
 <div class="tabpanel" id="tab-infos" data-tab="infos" hidden>
 <header class="wrap">
   <h1>mytraining</h1>
-  <p class="lede">Ein paar Kettlebells, eine Matte und ein Widerstandsband: Damit trainierst du zu Hause den ganzen Körper. Hier stellst du ein, welche Glocken du hast, und siehst, welche Glocke wofür ist. Die 45 Übungen findest du im Reiter Übungen, die Geräte fürs Fitnessstudio im Reiter Geräte, die Sprungübungen im Reiter Sprung, deinen Trainingsplan im Reiter Plan.</p>
+  <p class="lede">Ein paar Kettlebells, eine Matte und ein Widerstandsband: Damit trainierst du zu Hause den ganzen Körper. Hier stellst du ein, welche Glocken du hast, und siehst, welche Glocke wofür ist. Die 46 Übungen findest du im Reiter Übungen, Maschinen, Langhantel und Landmine im Reiter Geräte, die Sprungübungen im Reiter Sprung, deinen Trainingsplan im Reiter Plan.</p>
   <div class="bellset" id="bellSet"></div>
 
   <div class="rack" id="rack" aria-hidden="true"></div>
@@ -770,10 +774,18 @@ const GROUPS = [
   {id:'rumpf', name:'Rumpf', muscles:['abs','obliques']},
   {id:'mobil', name:'Mobility', muscles:[]},
   {id:'plyo', name:'Sprungkraft', muscles:[]},
-  {id:'geraet', name:'Geräte', muscles:[]}
+  {id:'geraet', name:'Maschinen', muscles:[]},
+  {id:'langhantel', name:'Langhantel', muscles:[]},
+  {id:'landmine', name:'Landmine', muscles:[]}
 ];
+// the three sections of the tab Geräte
+const GYM = ['geraet', 'langhantel', 'landmine'];
+const GROUP_NOTE = {
+  langhantel:'Die Grundübungen mit der freien Stange. Dein Gewicht zählt die Stange immer mit, sie wiegt meist 20 kg. Sichere die Scheiben mit Verschlüssen, und stell bei Kniebeuge und Bankdrücken die Sicherungsstangen im Rack ein.',
+  landmine:'Ein Ende der Langhantel steckt in einem drehbaren Gelenk am Boden, du bewegst das andere Ende im Bogen. Das führt die Bewegung und schont Schultern und Rücken. Auch hier zählt die Stange beim Gewicht mit.'
+};
 // groups with a tab of their own; the tab Übungen leaves them out
-const OWN_TAB = ['plyo', 'geraet'];
+const OWN_TAB = ['plyo', ...GYM];
 
 /* ---- pose helpers ---- */
 const FT = 107, G = 181;
@@ -1448,6 +1460,13 @@ const EX = [
  ]}},
 
 /* ---------------- Mobility: Hip Airplane ---------------- */
+{id:'swimmer', name:'Schwimmer (Bauchlage)', group:'mobil', equip:'mat', focus:'Schultern, oberer Rücken',
+ bells:[], dose:'2 × 6–8',
+ prim:['delts','upperback'], sec:['chest','lats'],
+ cues:['Auf dem Bauch liegen, die Stirn knapp über der Matte, die Arme lang über dem Kopf. Die Hände leicht anheben.',
+   'Die gestreckten Arme in einem weiten Halbkreis zur Seite und weiter Richtung Hüfte führen. Die Handflächen drehen dabei nach oben.',
+   'Die Hände auf den unteren Rücken legen, kurz halten und auf demselben Weg zurück nach vorn.'],
+ warn:'Langsam arbeiten und die Hände möglichst nie ablegen. Die Bewegung kommt aus den Schultern: Der Kopf bleibt in Verlängerung der Wirbelsäule, und du gehst nicht ins Hohlkreuz. Geht es nicht ohne Ausweichen, mach den Bogen kleiner.'},
 {id:'hipairplane', name:'Hip Airplane', group:'mobil', focus:'Hüftrotation, Gleichgewicht',
  bells:[], dose:'2 × 5 pro Seite, langsam',
  prim:['glutes'], sec:['hamstrings','adductors','obliques','abs'],
@@ -1684,7 +1703,95 @@ const EX = [
  cues:['Den Sitz so einstellen, dass die Griffe neben den Schultern starten, etwa auf Kinnhöhe.',
    'Den Bauch anspannen und die Griffe nach oben drücken, bis die Arme fast gestreckt sind.',
    'Kontrolliert zurück, die Ellbogen bleiben unter den Händen.'],
- warn:'Kein Hohlkreuz: Der Rücken bleibt an der Lehne. Zwickt es in der Schulter, nimm den engeren Griff mit den Handflächen zueinander oder starte etwas höher.'}
+ warn:'Kein Hohlkreuz: Der Rücken bleibt an der Lehne. Zwickt es in der Schulter, nimm den engeren Griff mit den Handflächen zueinander oder starte etwas höher.'},
+/* ---------------- Langhantel ----------------
+   mach.bar: the weight counts the bar (usually 20 kg) */
+{id:'bbsquat', name:'Kniebeuge mit Langhantel (Back Squat)', group:'langhantel', focus:'Beine und Gesäß, ganzer Körper',
+ bells:[], mach:{kg:40, step:2.5, bar:true}, dose:'3 × 5–8',
+ prim:['quads','glutes'], sec:['hamstrings','adductors','erectors','abs'],
+ cues:['Die Stange liegt auf dem oberen Rücken, nicht auf dem Nacken. Die Hände etwas breiter als die Schultern, zwei kurze Schritte aus dem Rack.',
+   'Tief in den Bauch einatmen, den Rumpf anspannen und zwischen die Fersen absitzen. Die Knie zeigen über die Zehen.',
+   'So tief, wie der Rücken gerade bleibt, dann über den ganzen Fuß hochdrücken und oben ausatmen.'],
+ warn:'Stell die Sicherungsstangen im Rack knapp unter deine tiefste Position. Hebt sich die Ferse oder rundet sich der untere Rücken, geh weniger tief oder nimm weniger Gewicht.'},
+{id:'bbdeadlift', name:'Kreuzheben mit Langhantel', group:'langhantel', focus:'Rückseite, Griffkraft',
+ bells:[], mach:{kg:60, step:2.5, bar:true}, dose:'3 × 5',
+ prim:['glutes','hamstrings','erectors'], sec:['quads','lats','traps','forearms'],
+ cues:['Hüftbreit stehen, die Stange über der Fußmitte, etwa zwei Fingerbreit vor den Schienbeinen. Schulterbreit greifen.',
+   'Brust raus, Rücken gerade, die Arme lang. Spannung aufbauen, bis die Stange fast abhebt.',
+   'Den Boden wegdrücken. Die Stange gleitet dicht an den Beinen hoch, Hüfte und Knie strecken sich gemeinsam.',
+   'Oben aufrecht stehen, ohne dich zurückzulehnen, und kontrolliert absetzen.'],
+ warn:'Der Rücken bleibt vom ersten bis zum letzten Zentimeter gerade. Rundet er sich, ist es zu schwer. Sind die Scheiben kleiner als üblich, leg die Stange auf Blöcke, damit du nicht zu tief starten musst.'},
+{id:'bbrdl', name:'Rumänisches Kreuzheben mit Langhantel', group:'langhantel', focus:'Hinterer Oberschenkel, Hüftbeuge',
+ bells:[], mach:{kg:40, step:2.5, bar:true}, dose:'3 × 8–10',
+ prim:['hamstrings','glutes'], sec:['erectors','lats','forearms'],
+ cues:['Aufrecht stehen, die Stange vor den Oberschenkeln, die Knie leicht gebeugt.',
+   'Die Hüfte weit nach hinten schieben. Die Stange gleitet an den Beinen nach unten, bis es hinten im Oberschenkel zieht.',
+   'Die Hüfte nach vorn bringen und wieder aufrichten.'],
+ warn:'Anders als beim Kreuzheben wird die Stange nicht abgesetzt, und die Knie beugen sich unterwegs kaum. Bei den meisten ist kurz unter dem Knie Schluss.'},
+{id:'bblunge', name:'Ausfallschritt mit Langhantel', group:'langhantel', focus:'Beine einzeln, Gleichgewicht',
+ bells:[], mach:{kg:30, step:2.5, bar:true}, dose:'3 × 6–8 pro Seite',
+ prim:['quads','glutes'], sec:['hamstrings','adductors','abs'],
+ cues:['Die Stange liegt auf dem oberen Rücken, die Füße stehen hüftbreit.',
+   'Mit einem Bein nach hinten steigen und absenken, bis das hintere Knie knapp über dem Boden ist.',
+   'Über das vordere Bein hochdrücken und das hintere wieder heranstellen.'],
+ warn:'Die Füße bleiben hüftbreit wie auf zwei Schienen, sonst kippelst du. Fang mit der leeren Stange an: Das Gleichgewicht ist hier schwerer als das Gewicht.'},
+{id:'bbrow', name:'Vorgebeugtes Rudern mit Langhantel', group:'langhantel', focus:'Rücken, Haltung',
+ bells:[], mach:{kg:40, step:2.5, bar:true}, dose:'3 × 8–10',
+ prim:['lats','upperback'], sec:['biceps','erectors','delts','forearms'],
+ cues:['Hüfte nach hinten, die Knie leicht gebeugt, der Oberkörper weit vorgebeugt mit geradem Rücken. Die Arme hängen lang.',
+   'Die Stange zum Bauchnabel ziehen, die Ellbogen gehen nach hinten, die Schulterblätter zusammen.',
+   'Kurz halten und langsam wieder ablassen.'],
+ warn:'Der Oberkörper bleibt still. Musst du dich beim Ziehen aufrichten, ist es zu schwer. Ermüdet der untere Rücken zuerst, setz zwischen den Wiederholungen ab.'},
+{id:'bbbench', name:'Bankdrücken', group:'langhantel', focus:'Brust, Drücken',
+ bells:[], mach:{kg:40, step:2.5, bar:true}, dose:'3 × 6–8',
+ prim:['chest'], sec:['triceps','delts'],
+ cues:['Die Augen unter der Stange, die Füße fest am Boden, die Schulterblätter nach hinten unten ziehen.',
+   'Die Stange kontrolliert zur unteren Brust führen, die Ellbogen etwa 45 Grad vom Körper entfernt.',
+   'Kurz berühren, dann nach oben und leicht Richtung Kopf drücken.'],
+ warn:'Trainier schwer nur mit Sicherungsstangen oder jemandem, der hilft. Den Daumen immer um die Stange legen. Die Schultern bleiben auf der Bank, auch oben.'},
+{id:'bbpress', name:'Schulterdrücken mit Langhantel', group:'langhantel', focus:'Schultern, Rumpf',
+ bells:[], mach:{kg:25, step:2.5, bar:true}, dose:'3 × 6–8',
+ prim:['delts'], sec:['triceps','traps','abs'],
+ cues:['Die Stange liegt auf Höhe der Schlüsselbeine, die Hände knapp breiter als die Schultern, die Ellbogen leicht davor.',
+   'Gesäß und Bauch anspannen und die Stange dicht am Gesicht vorbei nach oben drücken.',
+   'Oben den Kopf wieder nach vorn nehmen, sodass die Stange über der Fußmitte steht. Kontrolliert zurück.'],
+ warn:'Nimm das Kinn zurück, statt die Stange um das Gesicht herum zu führen. Kein Hohlkreuz: Musst du dich weit zurücklehnen, ist es zu schwer.'},
+/* ---------------- Landmine ---------------- */
+{id:'lmpress', name:'Landmine Press (halbkniend)', group:'landmine', focus:'Schulter und Rumpf, schonend über Kopf',
+ bells:[], mach:{kg:30, step:2.5, bar:true}, equip:'mat', dose:'3 × 8–10 pro Seite',
+ prim:['delts','chest'], sec:['triceps','abs','obliques'],
+ cues:['Halbkniend vor der Landmine, das Knie auf der Seite des drückenden Arms ist am Boden. Das Ende der Stange liegt vor der Schulter.',
+   'Rumpf und Gesäß anspannen und die Stange schräg nach vorn oben drücken.',
+   'Am Ende leicht in die Stange lehnen, die Schulter nach vorn schieben, dann langsam zurück.'],
+ warn:'Die Hüfte bleibt gerade und dreht nicht mit. Durch den schrägen Weg ist die Übung oft auch dann angenehm, wenn Drücken senkrecht über Kopf in der Schulter zwickt.'},
+{id:'lmrow', name:'Landmine-Rudern (T-Bar Row)', group:'landmine', focus:'Rücken, starker Zug',
+ bells:[], mach:{kg:40, step:2.5, bar:true}, dose:'3 × 8–10',
+ prim:['lats','upperback'], sec:['biceps','erectors','forearms'],
+ cues:['Breitbeinig über der Stange stehen, das Gelenk hinter dir. Einen engen Griff unter der Stange einhängen oder sie direkt vor den Scheiben fassen.',
+   'Hüfte nach hinten, Rücken gerade. Den Griff zum Bauch ziehen, die Ellbogen eng am Körper.',
+   'Kurz halten und die Arme langsam wieder lang werden lassen.'],
+ warn:'Nimm lieber mehrere kleine Scheiben als eine große, sonst stoßen sie zu früh an die Brust. Der Oberkörper bleibt still.'},
+{id:'lmsquat', name:'Landmine-Kniebeuge', group:'landmine', focus:'Beine, aufrechte Haltung',
+ bells:[], mach:{kg:35, step:2.5, bar:true}, dose:'3 × 8–12',
+ prim:['quads','glutes'], sec:['adductors','abs','hamstrings'],
+ cues:['Das Ende der Stange mit beiden Händen vor der Brust halten, die Füße etwas breiter als die Hüfte.',
+   'Leicht in die Stange lehnen und nach hinten unten absitzen, die Brust bleibt oben.',
+   'Über den ganzen Fuß wieder hochdrücken.'],
+ warn:'Die Ellbogen bleiben nah am Körper. Weil die Stange dich führt, ist das ein guter Einstieg, bevor du mit der freien Langhantel beugst.'},
+{id:'lmlunge', name:'Landmine-Ausfallschritt rückwärts', group:'landmine', focus:'Beine einzeln, mit Halt',
+ bells:[], mach:{kg:30, step:2.5, bar:true}, dose:'3 × 8 pro Seite',
+ prim:['quads','glutes'], sec:['hamstrings','adductors','abs'],
+ cues:['Das Ende der Stange mit beiden Händen vor der Brust halten.',
+   'Mit einem Bein nach hinten steigen und absenken, bis das hintere Knie knapp über dem Boden ist.',
+   'Über das vordere Bein hochdrücken und zurück in den Stand.'],
+ warn:'Das vordere Knie bleibt über dem Fuß und kippt nicht nach innen. Die Stange gibt dir Halt, deshalb ist die Übung leichter zu balancieren als mit der Langhantel auf dem Rücken.'},
+{id:'lmrotation', name:'Landmine-Rotation', group:'landmine', focus:'Rumpf, Drehkraft fürs Schlagen',
+ bells:[], mach:{kg:25, step:2.5, bar:true}, dose:'3 × 6 pro Seite',
+ prim:['obliques','abs'], sec:['delts','glutes'],
+ cues:['Schulterbreit stehen, das Ende der Stange mit beiden Händen und fast gestreckten Armen vor dem Kopf halten.',
+   'Die Stange im Bogen neben eine Hüfte führen. Rumpf und Hüfte drehen mit, der hintere Fuß darf mitdrehen.',
+   'Dort abbremsen und mit Kraft aus Hüfte und Rumpf über die Mitte zur anderen Seite.'],
+ warn:'Beginn mit der leeren Stange oder sehr wenig Gewicht. Die Kraft kommt aus Hüfte und Rumpf, nicht aus den Armen, und der untere Rücken verdreht sich nicht allein.'}
 ];
 
 
@@ -2201,6 +2308,8 @@ class Fig3 {
       const it = Object.assign({grp, ol, body, z:0}, p); if (p.box) it.side = el('path', {class:'box3s'}, grp);
       // prism: a convex outline [[x, y], …] seen from the side, w:[z0, z1] wide; its sides and its top get their own shade
       if (p.prism){ it.side = el('path', {class:(p.cls || 'm-fr') + ' m-side'}, grp); it.topf = el('path', {class:(p.cls || 'm-fr') + ' m-top'}, grp); }
+      // cyl: a flat round plate between the two points of its axis, with a hub on the side facing you
+      if (p.cyl){ it.side = el('path', {class:(p.cls || 'm-fr') + ' m-side'}); grp.insertBefore(it.side, body); it.hub = el('path', {class:'m-hub'}, grp); }
       this.items.push(it); return it; });
     this.bands = (opts.band || []).map(ends => { const ln = el('line', {class:'band'}); const it = {grp:ln, ln, ends, z:0}; this.items.push(it); return it; });
   }
@@ -2301,6 +2410,14 @@ class Fig3 {
     const at = e => typeof e === 'function' ? e(J) : typeof e === 'string' ? J[e] : e;
     const veil = p => SA(p.grp, 'opacity', p.fade && (p.ref ? dp0(p.ref) : p.z) > (p.fade === true ? 45 : p.fade) ? '.22' : '1');   // ref: one point that decides for all parts of a group
     for (const p of this.props){
+      if (p.cyl){
+        const a = at(p.cyl[0]), b = at(p.cyl[1]), ax = V.norm(V.sub(b, a)), u = V.norm(V.cross(ax, Math.abs(ax[1]) < .9 ? [0, 1, 0] : [1, 0, 0])), v = V.cross(ax, u), face = dv(ax);
+        const ring = (c3, r) => Array.from({length:24}, (_, i) => { const q = i/12*Math.PI; return pr(V.add(V.add(c3, u, r*Math.cos(q)), v, r*Math.sin(q))); });
+        const path = P2 => 'M' + P2.map(f2).join('L') + 'Z', rim = path(hull(ring(a, p.r).concat(ring(b, p.r)))), near = face > 0 ? b : a, show = Math.abs(face) > .02;
+        SA(p.side, 'd', rim); SA(p.ol, 'd', rim); SA(p.body, 'd', show ? path(ring(near, p.r)) : ''); SA(p.hub, 'd', show ? path(ring(near, p.r*.3)) : '');
+        p.z = dp(V.lerp(a, b, .5)) + (p.dz || 0); veil(p);
+        continue;
+      }
       if (p.prism){
         const Q = at(p.prism), [w0, w1] = p.w, n = Q.length, face = v => 'M' + v.map(q => f2(pr(q))).join('L') + 'Z';
         const cx = Q.reduce((a, q) => a + q[0], 0)/n, cy = Q.reduce((a, q) => a + q[1], 0)/n, zn = c >= 0 ? w1 : w0;
@@ -3127,7 +3244,7 @@ const sled = (along, up) => J => { const a = mid(J.anR, J.anL); return V.add(V.a
 const sledPlate = J => [[7.6, 27], [7.6, -15], [13, -15], [13, 27]].map(([p, q]) => { const v = sled(p, q)(J); return [v[0], v[1]]; });
 A3.legpress = {theta:35, props:[backrest(LPH, LPT, -2, 78, 16), slab([[86, 160], [112, 155], [114, 162], [88, 168]], 16), rod([48, 138, 0], [48, 186, 0], 3, 'm-fr', {dz:-6}), rod([98, 168, 0], [98, 186, 0], 3, 'm-fr', {dz:-6}),
     ...[-26, 26].flatMap(z => [rod([110, 164, z], [204, 70, z], 2.4), rod([110, 164, z], [110, 186, z], 2.4), rod([204, 70, z], [204, 186, z], 2.4, 'm-fr', {fade:58, ref:[204, 0, 0]})]), rod([204, 70, -26], [204, 70, 26], 2.4, 'm-fr', {fade:58, ref:[204, 0, 0]}),
-    slab(sledPlate, 24, 'm-mv', {fade:37, ref:[160, 0, 0]}), ...[-1, 1].map(k => rod(J => off(sled(24, -2)(J), 0, 0, 29*k), J => off(sled(24, -2)(J), 0, 0, 33*k), 11, 'm-st')),
+    slab(sledPlate, 24, 'm-mv', {fade:37, ref:[160, 0, 0]}), ...[-1, 1].map(k => ({cyl:[J => off(sled(24, -2)(J), 0, 0, 29*k), J => off(sled(24, -2)(J), 0, 0, 35*k)], r:13, cls:'m-st'})),
     rod(J => off(sled(24, -2)(J), 0, 0, -30), J => off(sled(24, -2)(J), 0, 0, 30), 2.2, 'm-mv', {dz:-8}),
     ...[-1, 1].map(k => rod([80, 152, 25*k], [92, 152, 25*k], 2.4))],
   note:'Dreh auf „Seite“: Dann siehst du, wie weit du die Knie beugst. Das Becken bleibt dabei am Polster.', frames:[
@@ -3168,6 +3285,116 @@ A3.adductor = {theta:60, props:[...ADSEAT, ...kneePads(1), ...stack(46, J => (42
 A3.abductor = {theta:60, props:[...ADSEAT, ...kneePads(-1), ...stack(46, J => (spread(J) - 4)*1.2)], note:'Von vorn siehst du die Bewegung am besten.', frames:[
   {hip:ADH, t:-8, h:-3, ...openLegs(4), ...adHands, bells:[], hold:.3, dur:1, label:'Die Knie zusammen, die Polster außen an den Knien'},
   {hip:ADH, t:-8, h:-3, ...openLegs(38), ...adHands, bells:[], hold:.5, dur:1.7, label:'Die Knie nach außen drücken und kurz halten'}
+]};
+
+/* ---------- barbell ---------- */
+// The bar always runs from left to right; at(J) gives its middle. The near plate turns see-through in the side view,
+// where it would hide the figure.
+const barbell = (at, r = 20) => [
+  ...[[-76, -15], [-15, 15], [15, 76]].map(([a, b]) => rod(J => off(at(J), 0, 0, a), J => off(at(J), 0, 0, b), 1.9, 'm-mv')),
+  ...[-1, 1].map(k => ({cyl:[J => off(at(J), 0, 0, 60*k), J => off(at(J), 0, 0, 66*k)], r, cls:'m-st', fade:56, ref:[120, 0, 63*k]}))];
+const inHands = (dx, dy) => J => off(mid(J.haR, J.haL), dx, dy);
+// bar on the upper back, hands beside the shoulders
+const onBack = (hip, t) => { const b = tor(hip, t, -12, 47); return two([b[0], b[1], 35], [-.35, 1, .3]); };
+const hang = (x, y, z = 25) => two([x, y, z], [-.3, 0, 1]);
+
+A3.bbsquat = {theta:35, props:barbell(inHands(0, 0)), note:'Dreh auf „Seite“: Dann siehst du, dass die Stange über der Mitte der Füße auf und ab geht.', frames:[
+  {hip:[118, 94.6, 0], t:5, h:3, ...stand(120, 17, 14), ...onBack([118, 94.6, 0], 5), bells:[], hold:.35, dur:1.4, label:'Aufrecht, die Stange liegt auf dem oberen Rücken'},
+  {hip:[91, 140, 0], t:37, h:15, ...stand(120, 17, 16), ...onBack([91, 140, 0], 37), bells:[], hold:.25, dur:1, label:'Tief absitzen, der Rücken bleibt gerade, die Knie zeigen über die Zehen'}
+]};
+
+A3.bbdeadlift = {theta:35, pingpong:true, props:barbell(inHands(0, 6), 24), note:'Die Stange bleibt den ganzen Weg dicht an den Beinen.', frames:[
+  {hip:[90, 122, 0], t:63, h:48, ...stand(121, 12, 8), ...hang(131, 157.5), bells:[], hold:.35, dur:.7, label:'Die Stange über der Fußmitte, Rücken gerade, Spannung aufbauen'},
+  {hip:[98, 110, 0], t:46, h:34, ...stand(121, 12, 8), ...hang(131, 130), bells:[], hold:0, dur:.6, label:'Den Boden wegdrücken, die Stange gleitet an den Schienbeinen hoch'},
+  {hip:[120, 94.6, 0], t:0, h:0, ...stand(121, 12, 8), ...hang(131, 99.5), bells:[], hold:.5, dur:.8, label:'Hüfte strecken und aufrecht stehen'}
+]};
+
+A3.bbrdl = {theta:35, props:barbell(inHands(0, 3.5)), frames:[
+  {hip:[120, 94.6, 0], t:0, h:0, ...stand(121, 12, 8), ...hang(131, 99.5), bells:[], hold:.3, dur:1.4, label:'Aufrecht, die Stange vor den Oberschenkeln'},
+  {hip:[93, 103, 0], t:70, h:58, ...stand(121, 12, 8), ...hang(130, 142), bells:[], hold:.3, dur:1, label:'Hüfte weit nach hinten schieben, bis es hinten im Oberschenkel zieht'}
+]};
+
+const bbStep = (hip, t, leg) => ({hip, t, h:t*.6, lR:foot(1, 130, 11, 8), lL:leg, ...onBack(hip, t), bells:[]});
+A3.bblunge = {theta:35, props:barbell(inHands(0, 0)), frames:[
+  {...bbStep([128, 94.6, 0], 2, foot(-1, 127, 11, 8)), hold:.35, dur:.55, label:'Aufrecht, die Stange auf dem oberen Rücken'},
+  {...bbStep([116, 108, 0], 5, {ik:[86, 166, -11], k:[0, 1, 0], ft:150}), hold:0, dur:.55, label:'Mit einem Bein nach hinten steigen'},
+  {...bbStep([98, 133, 0], 8, {ik:[52, 169, -11], k:[0, 1, 0], ft:165}), hold:.3, dur:.55, label:'Das hintere Knie knapp über den Boden'},
+  {...bbStep([116, 108, 0], 5, {ik:[86, 166, -11], k:[0, 1, 0], ft:150}), hold:0, dur:.55, label:'Über das vordere Bein hochdrücken'}
+]};
+
+A3.bbrow = {theta:35, props:barbell(inHands(0, 3.5), 18), frames:[
+  {hip:[99, 106, 0], t:60, h:50, ...stand(121, 14, 8), ...two([143, 136, 27], [-.4, .2, 1]), bells:[], hold:.3, dur:.8, label:'Oberkörper weit vorgebeugt, die Arme hängen lang'},
+  {hip:[99, 106, 0], t:58, h:48, ...stand(121, 14, 8), ...two([124, 111, 27], [-1, -.2, .5]), bells:[], hold:.4, dur:1.2, label:'Die Stange zum Bauchnabel ziehen, die Ellbogen nach hinten'}
+]};
+
+const BPH = [96, 136, 0], bpLegs = {lR:{ik:[146, G, 17], k:[1, -1, .15], ft:FT, fy:10}, lL:{ik:[146, G, -17], k:[1, -1, -.15], ft:FT, fy:10}};
+A3.bbbench = {theta:35, props:[slab([[24, 147], [106, 147], [106, 153], [24, 153]], 12), rod([38, 155, 0], [38, 186, 0], 3, 'm-fr', {dz:-4}), rod([96, 155, 0], [96, 186, 0], 3, 'm-fr', {dz:-4}),
+    ...[-48, 48].flatMap(z => [rod([27, 186, z], [27, 72, z], 2.4), rod([27, 86, z], [36, 86, z], 2)]), rod([27, 186, -48], [27, 186, 48], 2.4), ...barbell(inHands(0, -3))], frames:[
+  {hip:BPH, t:270, h:270, ...bpLegs, ...two([46, 76, 31], [.3, 1, 1]), bells:[], hold:.3, dur:1.2, label:'Die Arme gestreckt über den Schultern, Schulterblätter zusammen'},
+  {hip:BPH, t:270, h:270, ...bpLegs, ...two([58, 121, 36], [.25, 1, .7]), bells:[], hold:.25, dur:.9, label:'Kontrolliert zur unteren Brust, die Ellbogen schräg am Körper'}
+]};
+
+A3.bbpress = {theta:35, pingpong:true, props:barbell(inHands(0, -3), 18), frames:[
+  {hip:[120, 94.6, 0], t:-2, h:-2, ...stand(120, 14, 10), ...two([135, 47, 27], [.25, 1, .25]), bells:[], hold:.35, dur:.45, label:'Die Stange auf Höhe der Schlüsselbeine, die Ellbogen leicht davor'},
+  {hip:[122, 94.8, 0], t:-6, h:-14, ...stand(120, 14, 10), ...two([136, 18, 26], [.3, 1, .6]), bells:[], hold:0, dur:.5, label:'Dicht am Gesicht vorbei nach oben drücken, das Kinn zurücknehmen'},
+  {hip:[120, 94.6, 0], t:2, h:2, ...stand(120, 14, 10), ...two([123, -15, 25], [.2, .3, 1]), bells:[], hold:.4, dur:.6, label:'Oben ist der Kopf zwischen den Armen, die Stange über der Fußmitte'}
+]};
+
+/* ---------- landmine ---------- */
+// One end of the bar turns in an anchor on the floor at P, so your end moves on an arc around it. at(J) is the end in your
+// hands; the hand positions below keep the same distance from P. plate: how far the plates sit from the hands along the bar.
+const landmine = (P, at, plate = -12, r = 15) => {
+  const along = d => J => { const e = at(J); return V.add(e, V.norm(V.sub(e, P)), d); };
+  return [slab([[P[0] - 9, 182], [P[0] + 9, 182], [P[0] + 9, 188], [P[0] - 9, 188]], 10, 'm-fr', {dz:-6}), rod([P[0], 182, 0], [P[0], 180, 0], 4.4, 'm-fr', {dz:-4}),
+    rod(P, along(-48), 1.9, 'm-mv'), rod(along(-48), along(plate > 0 ? plate + 11 : 5), 1.9, 'm-mv'),
+    {cyl:[along(plate - 3), along(plate + 3)], r, cls:'m-st'}];
+};
+const both3 = J => mid(J.haR, J.haL);
+const atChest = (x, y) => two([x, y, 3.5], [.1, 1, .5]);
+const KNEELR = {lL:{ik:[136, GM, -12], k:[1, 0, -.1], ft:FT}, lR:{a:[180, 278], b:[0, 0], ft:228, fs:.6}};
+A3.lmpress = {theta:35, mat:{x0:30, x1:168, w:30}, props:landmine([230, 183, 0], J => J.haR), frames:[
+  {hip:[92, 134, 0], t:4, h:2, ...KNEELR, aR:{ik:[112, 77, 20], k:[-.1, 1, .35]}, aL:{ik:tor([92, 134, 0], 4, 2, 6, -15), k:[-.3, 0, -1]}, bells:[], hold:.35, dur:.9, label:'Halbkniend, das Ende der Stange vor der Schulter'},
+  {hip:[93, 134, 0], t:11, h:4, ...KNEELR, aR:{ik:[148, 47, 11], k:[0, 1, .5]}, aL:{ik:tor([93, 134, 0], 11, 2, 6, -15), k:[-.3, 0, -1]}, bells:[], hold:.35, dur:1.3, label:'Schräg nach vorn oben drücken und leicht in die Stange lehnen'}
+]};
+
+const LRH = [110, 106, 0];
+A3.lmrow = {theta:35, props:[...landmine([14, 184, 0], both3, 12, 17), rod(J => off(both3(J), 0, 0, -8), J => off(both3(J), 0, 0, 8), 2.4, 'm-mv')], note:'Die Stange läuft zwischen den Beinen nach hinten zum Gelenk. Am besten geht es mit einem engen V-Griff um die Stange.', frames:[
+  {hip:LRH, t:60, h:50, ...stand(131, 22, 10), ...two([152, 136, 5], [-.6, .2, 1]), bells:[], hold:.3, dur:.8, label:'Über der Stange stehen, vorgebeugt, die Arme lang'},
+  {hip:LRH, t:58, h:48, ...stand(131, 22, 10), ...two([138, 107, 5], [-1, -.1, .5]), bells:[], hold:.4, dur:1.2, label:'Den Griff zum Bauch ziehen, die Ellbogen eng am Körper'}
+]};
+
+A3.lmsquat = {theta:35, props:landmine([228, 182, 0], both3), note:'Die Stange zieht dich beim Absenken ein Stück nach hinten. Das macht es leichter, aufrecht zu bleiben.', frames:[
+  {hip:[70, 94.6, 0], t:8, h:4, ...stand(71, 17, 14), ...atChest(90, 64), bells:[], hold:.35, dur:1.3, label:'Das Ende der Stange mit beiden Händen vor der Brust'},
+  {hip:[35, 142, 0], t:24, h:12, ...stand(71, 17, 16), ...atChest(64, 109), bells:[], hold:.3, dur:1, label:'Nach hinten unten absitzen, die Brust bleibt oben'}
+]};
+
+const lmStep = (hip, t, leg, x, y) => ({hip, t, h:t*.5, lR:foot(1, 82, 11, 8), lL:leg, ...atChest(x, y), bells:[]});
+A3.lmlunge = {theta:35, props:landmine([230, 182, 0], both3), frames:[
+  {...lmStep([79, 94.6, 0], 8, foot(-1, 79, 11, 8), 98, 64), hold:.35, dur:.55, label:'Das Ende der Stange mit beiden Händen vor der Brust'},
+  {...lmStep([68, 108, 0], 7, {ik:[38, 166, -11], k:[0, 1, 0], ft:150}, 81.5, 85), hold:0, dur:.55, label:'Mit einem Bein nach hinten steigen'},
+  {...lmStep([52, 132, 0], 7, {ik:[9, 169, -11], k:[0, 1, 0], ft:165}, 72, 101), hold:.3, dur:.55, label:'Das hintere Knie knapp über den Boden'},
+  {...lmStep([68, 108, 0], 7, {ik:[38, 166, -11], k:[0, 1, 0], ft:150}, 81.5, 85), hold:0, dur:.55, label:'Über das vordere Bein hochdrücken'}
+]};
+
+const lmTurn = (k, tw, x, y, z, hip) => ({hip:[hip, 95.5, 3*k], t:6, h:4, tw:tw*k, ptw:tw*.45*k, hy:tw*.4*k, ...stand(62, 22, 10),
+  aR:{ik:[x, y, z*k + 3.2], k:[0, 1, .5]}, aL:{ik:[x, y, z*k - 3.2], k:[0, 1, -.5]}, bells:[]});
+A3.lmrotation = {theta:60, pingpong:true, props:landmine([232, 182, 0], both3, -12, 13), note:'Von vorn siehst du den Bogen am besten: von der einen Hüfte über Kopfhöhe zur anderen.', frames:[
+  {...lmTurn(1, 48, 73, 88, 27, 58), hold:.3, dur:.4, label:'Das Ende der Stange neben der rechten Hüfte, der Oberkörper dreht mit'},
+  {...lmTurn(1, 24, 94, 58, 22, 60), hold:0, dur:.35, label:'Mit fast gestreckten Armen im Bogen nach oben'},
+  {...lmTurn(1, 0, 116, 35, 0, 62), hold:0, dur:.35, label:'Über die Mitte, der Rumpf bleibt fest'},
+  {...lmTurn(-1, 24, 94, 58, 22, 60), hold:0, dur:.4, label:'Auf der anderen Seite kontrolliert ablassen'},
+  {...lmTurn(-1, 48, 73, 88, 27, 58), hold:.3, dur:.4, label:'Neben der linken Hüfte abbremsen und zurück'}
+]};
+
+/* ---------- mobility: prone swimmer ---------- */
+const SWIM = (t, h, x, y, z, k) => ({...PRONE3, t, h, aR:{ik:[x, y, z], k:[k[0], k[1], k[2]]}, aL:{ik:[x, y, -z], k:[k[0], k[1], -k[2]]}, bells:[]});
+A3.swimmer = {theta:35, pitch:24, mat:{x0:6, x1:224, w:44}, pingpong:true, allow:{shOver:90, shExt:90},
+  note:'Diese Figur ist leicht von oben gezeigt, damit du den Halbkreis der Arme siehst.', frames:[
+  {...SWIM(85, 94, 212, 159, 14, [0, -.2, 1]), hold:.5, dur:.6, label:'Bauchlage, die Arme lang über dem Kopf, die Hände schweben über dem Boden'},
+  {...SWIM(84, 92, 194, 157, 60, [0, -.2, 1]), hold:0, dur:.5, label:'Die gestreckten Arme in einem weiten Bogen zur Seite führen'},
+  {...SWIM(83, 91, 151, 157, 78, [0, -.2, 1]), hold:0, dur:.5, label:'Auf Schulterhöhe, die Hände bleiben in der Luft'},
+  {...SWIM(83, 91, 111, 158, 62, [0, -.2, 1]), hold:0, dur:.55, label:'Weiter Richtung Hüfte, die Handflächen drehen nach oben'},
+  {...SWIM(83, 91, 118, 154, 9, [0, -.15, 1]), hold:.6, dur:.6, label:'Die Hände auf den unteren Rücken legen, dann den gleichen Weg zurück'}
 ]};
 
 /* ================= player for the app's cards ================= */
@@ -3425,14 +3652,14 @@ const chipsEl = document.getElementById('chips');
 chipsEl.innerHTML = GROUPS.filter(g => !OWN_TAB.includes(g.id)).map((g, i) => `<button class="chip" type="button" data-g="${g.id}" aria-pressed="${i === 0}">${g.name}</button>`).join('');
 
 // exercise list
-const GROUP_ORDER = ['ganz','beine','brust','schulter','ruecken','arme','rumpf','mobil','plyo','geraet'];
+const GROUP_ORDER = ['ganz','beine','brust','schulter','ruecken','arme','rumpf','mobil','plyo',...GYM];
 const listEl = document.getElementById('exlist');
 const cardsFor = (gids, titles) => {
 let html = '';
 for (const gid of gids){
   const g = GROUPS.find(x => x.id === gid);
   const items = EX.filter(e => e.group === gid);
-  html += `<div class="grp" data-grp="${gid}">${titles ? `<h3 class="group-title">${g.name}</h3>` : ''}`;
+  html += `<div class="grp" data-grp="${gid}">${titles ? `<h3 class="group-title">${g.name}</h3>` : ''}${titles && GROUP_NOTE[gid] ? `<p class="group-note">${GROUP_NOTE[gid]}</p>` : ''}`;
   for (const e of items){
     const steps = (P3D.has(e.id) ? !P3D.steps(e.id) : e.anim.steps === false) ? '' : `<div class="steps" role="group" aria-label="Positionen">${stepLabels(e).map((l, i) => `<button class="step" type="button" aria-label="Position ${i+1}: ${esc(l)}">${i+1}</button>`).join('')}</div>`;
     const bells = e.bells.map(x => `<span class="kbtag">${kbIcon(x.w,16)}${x.w} kg${x.note ? ` <span class="note">${x.note}</span>` : ''}</span>`).join('');
@@ -3462,7 +3689,7 @@ return html;
 };
 listEl.innerHTML = cardsFor(GROUP_ORDER.filter(g => !OWN_TAB.includes(g)), true);
 document.getElementById('plyolist').innerHTML = cardsFor(['plyo'], false);
-document.getElementById('machlist').innerHTML = cardsFor(['geraet'], false);
+document.getElementById('machlist').innerHTML = cardsFor(GYM, true);
 
 // players
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3499,6 +3726,15 @@ chipsEl.addEventListener('click', ev => {
   listEl.querySelectorAll('.grp').forEach(gr => { gr.hidden = !gr.querySelector('.ex:not([hidden])'); });
   const top = document.getElementById('uebungen').getBoundingClientRect().top + window.scrollY;
   if (window.scrollY > top) window.scrollTo({top, behavior: reduce ? 'auto' : 'smooth'});
+});
+
+// filter of the tab Geräte: one of its three sections, or all
+const gymChips = document.getElementById('gymchips');
+gymChips.innerHTML = [['all', 'Alle'], ...GYM.map(id => [id, GROUPS.find(g => g.id === id).name])].map(([id, n]) => `<button class="chip" type="button" data-g="${id}" aria-pressed="${id === 'all'}">${n}</button>`).join('');
+gymChips.addEventListener('click', ev => {
+  const bt = ev.target.closest('.chip'); if (!bt) return;
+  gymChips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === bt ? 'true' : 'false'));
+  document.querySelectorAll('#machlist .grp').forEach(gr => { gr.hidden = bt.dataset.g !== 'all' && gr.dataset.grp !== bt.dataset.g; });
 });
 
 document.getElementById('laterBells').innerHTML = [
@@ -3679,7 +3915,9 @@ function dropSession(d, k){
 const showW = id => { const e = byId[id]; return !!e.mach || e.bells.length > 0 || (e.equip !== 'band' && !e.noW && e.group !== 'mobil' && e.group !== 'plyo'); };
 const wOf = id => { const w = plan.weights[id]; return w && (w.length || !isMach(id)) ? w : defaultW(byId[id]); };
 const stackIcon = size => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18M19 3v18M5 3h14" fill="none" stroke="#9AA39D" stroke-width="2" stroke-linecap="round"/><path d="M12 3v5" stroke="#3A3F47" stroke-width="1.6"/><rect x="7" y="8" width="10" height="3.4" rx="1" fill="#D9622B"/><rect x="7" y="13" width="10" height="3.4" rx="1" fill="#5C646D"/><rect x="7" y="17.4" width="10" height="3.4" rx="1" fill="#5C646D"/></svg>`;
-const wTag = (id, w, size) => isMach(id) ? `<span class="kbtag">${stackIcon(size)}${kgFmt(w)} kg</span>` : gearTag(w, size);
+const barIcon = size => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12h21" stroke="#D9622B" stroke-width="2" stroke-linecap="round"/><path d="M6 5.5v13M18 5.5v13" stroke="#5C646D" stroke-width="3.4" stroke-linecap="round"/><path d="M3.4 8.5v7M20.6 8.5v7" stroke="#8B939B" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+const hasBar = id => isMach(id) && !!byId[id].mach.bar;
+const wTag = (id, w, size) => isMach(id) ? `<span class="kbtag">${(hasBar(id) ? barIcon : stackIcon)(size)}${kgFmt(w)} kg</span>` : gearTag(w, size);
 const gearHTML = (id, size = 14) => wOf(id).map(w => wTag(id, w, size)).join('') + (byId[id].equip ? gearTag(byId[id].equip, size) : '');
 const wChoices = id => [...new Set([...BELLS, ...wOf(id)])].sort((a, c) => a - c);
 const wButtons = id => wChoices(id).map(kg => `<button type="button" class="wbtn" data-act="setw" data-ex="${id}" data-kg="${kg}" aria-pressed="${wOf(id).includes(kg)}">${kbIcon(kg, 13)}${kg}&nbsp;kg</button>`).join('');
@@ -3689,7 +3927,7 @@ function kgField(act, data, id, val){
   return `<span class="stp kgf">${b(-1, 'weniger', PM.minus)}<input type="text" inputmode="decimal" autocomplete="off" class="kg-in" data-act="${act}" ${data} value="${val == null ? '' : kgFmt(val)}" aria-label="Gewicht in Kilogramm">${b(1, 'mehr', PM.plus)}<span class="stp-u">kg</span></span>`;
 }
 const kgStep = (id, cur, dir) => { const st = byId[id].mach.step; return kgNum(Math.min(500, Math.max(st, (cur || 0) + dir*st))); };
-const wRow = (id, label) => isMach(id) ? `<div class="wsel" role="group" aria-label="${escA(label)}"><span class="wsel-lab">${esc(label)}</span>${kgField('mkg', `data-ex="${id}"`, id, wOf(id)[0])}</div>` : showW(id) ? `<div class="wsel" role="group" aria-label="${escA(label)}"><span class="wsel-lab">${esc(label)}</span>${wButtons(id)}</div>` : '';
+const wRow = (id, label) => isMach(id) ? `<div class="wsel" role="group" aria-label="${escA(label)}"><span class="wsel-lab">${esc(label)}${hasBar(id) ? ' mit Stange' : ''}</span>${kgField('mkg', `data-ex="${id}"`, id, wOf(id)[0])}</div>` : showW(id) ? `<div class="wsel" role="group" aria-label="${escA(label)}"><span class="wsel-lab">${esc(label)}</span>${wButtons(id)}</div>` : '';
 function setWeight(id, kg){
   const cur = wOf(id);
   plan.weights[id] = cur.includes(kg) ? cur.filter(v => v !== kg) : [...cur, kg].sort((a, c) => a - c);
@@ -4124,7 +4362,7 @@ function rowHTML(key, x, i){
   const kgs = [...new Set([...BELLS, ...x.kg])].sort((a, c) => a - c);
   const ed = !open ? '' : `<div class="lg-ed">
       <div class="lg-f" role="group" aria-label="Sätze und ${escA(U.name)}"><span class="lg-l">Sätze × ${esc(U.lab)}</span>${stepper('lg-step', data, 's', x.s, SETS, 'Sätze', '')}<span class="stp-x" aria-hidden="true">×</span>${stepper('lg-step', data, 'r', x.r, U, U.name, d.side)}</div>
-      ${isMach(x.id) ? `<div class="lg-f" role="group" aria-label="Gewicht"><span class="lg-l">Gewicht</span>${kgField('lg-mkg', data, x.id, x.kg[0])}</div>` : showW(x.id) ? `<div class="lg-f" role="group" aria-label="Gewicht"><span class="lg-l">Gewicht</span>${kgs.map(kg => `<button type="button" class="wbtn" data-act="lg-kg" ${data} data-kg="${kg}" aria-pressed="${x.kg.includes(kg)}">${kbIcon(kg, 13)}${kg}&nbsp;kg</button>`).join('')}</div>` : ''}
+      ${isMach(x.id) ? `<div class="lg-f" role="group" aria-label="Gewicht"><span class="lg-l">Gewicht${hasBar(x.id) ? ' mit Stange' : ''}</span>${kgField('lg-mkg', data, x.id, x.kg[0])}</div>` : showW(x.id) ? `<div class="lg-f" role="group" aria-label="Gewicht"><span class="lg-l">Gewicht</span>${kgs.map(kg => `<button type="button" class="wbtn" data-act="lg-kg" ${data} data-kg="${kg}" aria-pressed="${x.kg.includes(kg)}">${kbIcon(kg, 13)}${kg}&nbsp;kg</button>`).join('')}</div>` : ''}
       <label class="lg-f"><span class="lg-l">Übung</span><select data-act="lg-swap" ${data}>${exOptions(x.id)}</select></label>
       <div class="lg-f"><button type="button" class="tlink danger" data-act="lg-del" ${data}>Aus diesem Training entfernen</button></div>
     </div>`;
@@ -4502,6 +4740,7 @@ function showTab(t, keepScroll){
 function goTo(id){
   const el = document.getElementById(id); if (!el) return false;
   const panel = el.closest('.tabpanel'); if (!panel) return false;
+  const grp = el.closest('#machlist .grp'); if (grp && grp.hidden) gymChips.querySelector('[data-g=all]').click();
   showTab(panel.dataset.tab, true);
   if (panels[panel.dataset.tab] === el.closest('.tabpanel') && el.matches('.tabpanel > section:first-child, .tabpanel > header:first-child')) window.scrollTo(0, 0);
   else el.scrollIntoView({block:'start'});

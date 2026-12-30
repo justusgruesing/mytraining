@@ -260,6 +260,8 @@ class Fig3 {
       const it = Object.assign({grp, ol, body, z:0}, p); if (p.box) it.side = el('path', {class:'box3s'}, grp);
       // prism: a convex outline [[x, y], …] seen from the side, w:[z0, z1] wide; its sides and its top get their own shade
       if (p.prism){ it.side = el('path', {class:(p.cls || 'm-fr') + ' m-side'}, grp); it.topf = el('path', {class:(p.cls || 'm-fr') + ' m-top'}, grp); }
+      // cyl: a flat round plate between the two points of its axis, with a hub on the side facing you
+      if (p.cyl){ it.side = el('path', {class:(p.cls || 'm-fr') + ' m-side'}); grp.insertBefore(it.side, body); it.hub = el('path', {class:'m-hub'}, grp); }
       this.items.push(it); return it; });
     this.bands = (opts.band || []).map(ends => { const ln = el('line', {class:'band'}); const it = {grp:ln, ln, ends, z:0}; this.items.push(it); return it; });
   }
@@ -360,6 +362,14 @@ class Fig3 {
     const at = e => typeof e === 'function' ? e(J) : typeof e === 'string' ? J[e] : e;
     const veil = p => SA(p.grp, 'opacity', p.fade && (p.ref ? dp0(p.ref) : p.z) > (p.fade === true ? 45 : p.fade) ? '.22' : '1');   // ref: one point that decides for all parts of a group
     for (const p of this.props){
+      if (p.cyl){
+        const a = at(p.cyl[0]), b = at(p.cyl[1]), ax = V.norm(V.sub(b, a)), u = V.norm(V.cross(ax, Math.abs(ax[1]) < .9 ? [0, 1, 0] : [1, 0, 0])), v = V.cross(ax, u), face = dv(ax);
+        const ring = (c3, r) => Array.from({length:24}, (_, i) => { const q = i/12*Math.PI; return pr(V.add(V.add(c3, u, r*Math.cos(q)), v, r*Math.sin(q))); });
+        const path = P2 => 'M' + P2.map(f2).join('L') + 'Z', rim = path(hull(ring(a, p.r).concat(ring(b, p.r)))), near = face > 0 ? b : a, show = Math.abs(face) > .02;
+        SA(p.side, 'd', rim); SA(p.ol, 'd', rim); SA(p.body, 'd', show ? path(ring(near, p.r)) : ''); SA(p.hub, 'd', show ? path(ring(near, p.r*.3)) : '');
+        p.z = dp(V.lerp(a, b, .5)) + (p.dz || 0); veil(p);
+        continue;
+      }
       if (p.prism){
         const Q = at(p.prism), [w0, w1] = p.w, n = Q.length, face = v => 'M' + v.map(q => f2(pr(q))).join('L') + 'Z';
         const cx = Q.reduce((a, q) => a + q[0], 0)/n, cy = Q.reduce((a, q) => a + q[1], 0)/n, zn = c >= 0 ? w1 : w0;

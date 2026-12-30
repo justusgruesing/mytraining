@@ -1,6 +1,6 @@
 """Test für den Reiter Geräte.
 
-Prüft: neun Geräte mit 3D-Figur im eigenen Reiter, Gewicht in kg per Knopf und per Tastatur, eigenes Workout im Plan,
+Prüft: Maschinen, Langhantel und Landmine mit 3D-Figur im eigenen Reiter, den Filter dort, Gewicht in kg per Knopf und per Tastatur, eigenes Workout im Plan,
 Eintrag im Kalender, Statistik, und dass Glocken-Einstellung, Sicherung und Import die Gerätegewichte nicht verändern.
 Bricht mit Exit-Code 1 ab, wenn etwas nicht stimmt.
 
@@ -17,6 +17,8 @@ from playwright.async_api import async_playwright
 
 fails = []
 IDS = ['legpress', 'legext', 'legcurl', 'adductor', 'abductor', 'latpull', 'rowmachine', 'chestpress', 'shoulderpress']
+BAR = ['bbsquat', 'bbdeadlift', 'bbrdl', 'bblunge', 'bbrow', 'bbbench', 'bbpress']
+LM = ['lmpress', 'lmrow', 'lmsquat', 'lmlunge', 'lmrotation']
 
 
 def check(name, ok, info=''):
@@ -39,11 +41,20 @@ async def main():
 
         # 1) tab and cards
         await pg.click('.tabbar a[data-tab=geraete]'); await pg.wait_for_timeout(300)
-        ids = await pg.evaluate("[...document.querySelectorAll('#machlist .ex')].map(e => e.id.slice(3))")
-        check('Neun Geräte im eigenen Reiter', ids == IDS, len(ids))
-        check('Alle mit 3D-Figur', await pg.locator('#machlist svg.f3').count() == 9)
-        check('Nicht in der Übungsliste', await pg.locator('#exlist [data-group=geraet]').count() == 0)
-        check('Kein Filterknopf dafür', await pg.locator('#chips [data-g=geraet]').count() == 0)
+        grp = await pg.evaluate("Object.fromEntries([...document.querySelectorAll('#machlist .grp')].map(g => [g.dataset.grp, [...g.querySelectorAll('.ex')].map(e => e.id.slice(3))]))")
+        check('Drei Abschnitte: Maschinen, Langhantel, Landmine', grp == {'geraet': IDS, 'langhantel': BAR, 'landmine': LM}, {k: len(v) for k, v in grp.items()})
+        n = len(IDS + BAR + LM)
+        check('Alle mit 3D-Figur', await pg.locator('#machlist svg.f3').count() == n, n)
+        check('Nicht in der Übungsliste', await pg.locator('#exlist [data-group=geraet], #exlist [data-group=langhantel], #exlist [data-group=landmine]').count() == 0)
+        check('Kein Filterknopf dafür in Übungen', await pg.locator('#chips [data-g=geraet], #chips [data-g=langhantel], #chips [data-g=landmine]').count() == 0)
+        await pg.click('#gymchips [data-g=landmine]')
+        vis = await pg.evaluate("[...document.querySelectorAll('#machlist .ex')].filter(e => e.offsetParent).map(e => e.id.slice(3))")
+        check('Filter zeigt nur Landmine', vis == LM, vis)
+        await pg.click('#gymchips [data-g=all]')
+        check('Schwimmer steht bei Mobility', await pg.locator('#exlist [data-grp=mobil] #ex-swimmer svg.f3').count() == 1)
+        check('Langhantel zählt die Stange mit', 'mit Stange' in await pg.inner_text('#ex-bbsquat .wsel') and 'mit Stange' not in await pg.inner_text('#ex-latpull .wsel'))
+        await pg.click('#ex-bbsquat .kgf button[data-d="1"]')
+        check('Langhantel in 2,5-kg-Schritten', await pg.input_value('#ex-bbsquat .kg-in') == '42,5')
 
         # 2) weight on the card: buttons, typing with a comma, nonsense, lower limit
         f = '#ex-latpull .kg-in'
