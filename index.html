@@ -358,6 +358,24 @@ html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .cd.future .dn{color:var(--iron-2)}
 .cd:focus-visible{outline:2px solid var(--muscle);outline-offset:2px}
 .cal-stats{max-width:640px;margin-top:14px;font-size:15.5px}
+/* moving a training: hold it, then drag it to another day */
+.cd.done{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.cal.moving{cursor:grabbing}
+.cal.moving .cd{cursor:grabbing}
+.cd.lifted{opacity:.35}
+.cd.drop{outline:3px solid var(--iron);outline-offset:1px}
+.cd.nodrop{outline:3px dashed #A8382C;outline-offset:1px}
+.cd-ghost{position:fixed;left:0;top:0;z-index:40;pointer-events:none;margin:0;box-shadow:0 8px 22px rgba(20,24,30,.35);opacity:.96}
+.cd-ghost .gl{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(calc(-50% + var(--gx,0px)));white-space:nowrap;background:var(--iron);color:var(--paper);font:600 14px/1 var(--text);padding:8px 11px;border-radius:7px}
+.cd-ghost .gl:empty{display:none}
+.cd-ghost .gl.bad{background:#A8382C;color:#fff}
+.cal-move{margin:14px 2px 0;font-size:14.5px;color:var(--iron-2)}
+.cal-move.on{color:var(--iron);font-size:15.5px}
+.cal-move .tlink{margin-left:8px}
+.cal-move:empty{display:none}
+.lg-date{font:600 16px/1.2 var(--text);color:var(--iron);background:var(--chalk);border:1.5px solid var(--rule);border-radius:8px;padding:8px 10px;min-height:44px}
+.lg-mv{flex:0 0 100%}
+.lg-mv .err{flex:0 0 100%;margin:0;font-size:14px;color:#A8382C}
 .cal-stats p{margin:0 0 6px}
 .cs-row{display:inline-flex;flex-wrap:wrap;gap:4px 12px;margin-left:12px}
 .cs-k{display:inline-flex;align-items:center;gap:5px}
@@ -540,6 +558,7 @@ span.lg-main{cursor:default}
 .fig.f3{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .fig.f3.dragging{cursor:grabbing}
 .fig .p3-ol{fill:none;stroke:var(--paper);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.fig .p3-olb{stroke-linecap:butt}
 .fig .p3-olt{fill:var(--paper);stroke-width:3.6}
 .fig .door3{fill:var(--rule)}
 .fig .pad3{fill:#4A515B}
@@ -633,7 +652,7 @@ span.lg-main{cursor:default}
 <div class="tabpanel" id="tab-geraete" data-tab="geraete" hidden>
 <section class="wrap" id="geraete">
   <h2>Training im Studio</h2>
-  <p class="plyo-lede">Für Tage im Fitnessstudio: neun Maschinen, sieben Übungen mit der Langhantel und fünf an der Landmine. Maschinen führen die Bewegung, deshalb lernst du sie schnell. Mit der freien Langhantel arbeiten mehr Muskeln mit, dafür braucht die Technik mehr Übung. In den Figuren ist der Teil orange, den du bewegst.</p>
+  <p class="plyo-lede">Für Tage im Fitnessstudio: zehn Maschinen, sieben Übungen mit der Langhantel und fünf an der Landmine. Maschinen führen die Bewegung, deshalb lernst du sie schnell. Mit der freien Langhantel arbeiten mehr Muskeln mit, dafür braucht die Technik mehr Übung. In den Figuren ist der Teil orange, den du bewegst.</p>
   <div class="plyo-rules">
     <div><h3>Gerät einstellen</h3><p>Zuerst der Sitz, dann das Gewicht. An Beinstrecker und Beinbeuger liegt die Drehachse auf Höhe deiner Knie, an Brustpresse und Rudermaschine sind die Griffe auf Brusthöhe. Merk dir die Nummer der Einstellung.</p></div>
     <div><h3>Gewicht finden</h3><p>Die Startgewichte in der App sind nur Platzhalter. Such dir eins, mit dem du alle Wiederholungen sauber schaffst und am Ende noch etwa zwei übrig hättest, und trag es bei der Übung ein. Vergleich nur am selben Gerät: Jeder Hersteller übersetzt anders.</p></div>
@@ -1699,6 +1718,13 @@ const EX = [
    'Die Schulterblätter nach hinten unten ziehen und die Griffe nach vorn drücken, bis die Arme fast gestreckt sind.',
    'Langsam zurück, bis du eine leichte Dehnung in der Brust spürst.'],
  warn:'Die Ellbogen bleiben etwas unter Schulterhöhe. Lass die Schultern beim Drücken nicht nach vorn vom Polster rutschen.'},
+{id:'butterfly', name:'Butterflymaschine (Pec Deck)', group:'geraet', focus:'Brust gezielt, ohne Trizeps',
+ bells:[], mach:{kg:30, step:5}, dose:'3 × 10–15',
+ prim:['chest'], sec:['delts'],
+ cues:['Den Sitz so einstellen, dass die Griffe auf Brusthöhe sind. Rücken und Kopf liegen am Polster, die Ellbogen sind leicht gebeugt.',
+   'Die Arme in einem weiten Bogen vor der Brust zusammenführen, als würdest du einen dicken Baum umarmen. Der Winkel im Ellbogen bleibt gleich.',
+   'Kurz anspannen und langsam öffnen, bis du eine leichte Dehnung in der Brust spürst.'],
+ warn:'Öffne die Arme nur so weit, dass die Ellbogen nicht hinter die Schultern kommen. Die Schultern bleiben hinten unten am Polster. Hat das Gerät Polster für die Unterarme, drück mit den Unterarmen, nicht mit den Händen.'},
 {id:'shoulderpress', name:'Schulterpresse (Schulterdrückmaschine)', group:'geraet', focus:'Drücken über Kopf',
  bells:[], mach:{kg:20, step:2.5}, dose:'3 × 8–12',
  prim:['delts'], sec:['triceps','traps'],
@@ -2095,7 +2121,10 @@ function ik3(a, target, l1, l2, hint, maxFlex = 179){
 function normLimb(x){
   // fa: the foot follows the shin, fa degrees pointed beyond a right angle (instead of the absolute angles ft and fy)
   const base = {s1:x.s ? x.s[0] : 1, s2:x.s ? x.s[1] : 1, ft:x.ft ?? FT, fy:x.fy ?? 0, fs:x.fs ?? 1, fa:x.fa ?? null};
-  if (x.ik) return Object.assign(base, {ik:x.ik.slice(), k:(x.k || [1,0,0]).slice()});
+  // tr: target and elbow direction are given in the trunk's own axes [forward, up, right] from the base of the neck, so the hand
+  // moves with the trunk, for example on a bar that lies on the back. st: a long, hanging arm; only x and z of the target count, the
+  // height follows from the shoulder
+  if (x.ik) return Object.assign(base, {ik:x.ik.slice(), k:(x.k || [1,0,0]).slice(), tr:!!x.tr, st:!!x.st});
   if (x.D1) return Object.assign(base, {D1:x.D1, D2:x.D2});
   return Object.assign(base, {a:x.a.slice(), b:x.b ? x.b.slice() : [0,0]});
 }
@@ -2109,11 +2138,14 @@ const ortho = (v, d) => V.norm(V.sub(v, V.scale(d, V.dot(v, d))));
 const AVOID = {on:true, head:14.5, neck:8};
 // shoulders about twice as wide as the head, as in adults
 const SHW = 18;
+const inTrunk = (B, v) => V.add(V.add(V.scale(B.Fw, v[0]), B.d, v[1]), B.Ls, v[2]);
 function solveArm(J, side, A, state){
   const key = side > 0 ? 'R' : 'L', B = J.B;
+  if (A.tr) A = Object.assign({}, A, {ik:V.add(J.sc, inTrunk(B, A.ik)), k:inTrunk(B, A.k)});
   let sh = V.add(J.sc, B.Ls, SHW*side);
   const l1 = LEN.ua*A.s1, l2 = LEN.fa*A.s2;
   const base = (shoulder) => {
+    if (A.st){ const l = l1 + l2 - .06, x = A.ik[0] - shoulder[0], z = A.ik[2] - shoulder[2]; return ik3(shoulder, [A.ik[0], shoulder[1] + Math.sqrt(Math.max(1, l*l - x*x - z*z)), A.ik[2]], l1, l2, A.k, ROM.elbow); }
     if (A.ik) return ik3(shoulder, A.ik, l1, l2, A.k, ROM.elbow);
     const m = V.add(shoulder, A.D1 || sdir(A.a[0], A.b[0], side), l1);
     return {mid:m, end:V.add(m, A.D2 || sdir(A.a[1], A.b[1], side), l2)};
@@ -2202,7 +2234,7 @@ function prepare(ex){
       for (const [k, r, m, e] of sets){
         const L = P[k];
         L.D1 = V.norm(V.sub(m, r)); L.D2 = V.norm(V.sub(e, m));
-        if (modes[k] === 'ik'){ const ax = V.norm(V.sub(e, r)); L.k = V.sub(V.sub(m, r), V.scale(ax, V.dot(V.sub(m, r), ax))); }
+        if (modes[k] === 'ik'){ const ax = V.norm(V.sub(e, r)); L.k = V.sub(V.sub(m, r), V.scale(ax, V.dot(V.sub(m, r), ax))); if (L.tr) L.k = [V.dot(L.k, J.B.Fw), V.dot(L.k, J.B.d), V.dot(L.k, J.B.Ls)]; }
         else if (modes[k] === 'ang'){ delete L.D1; delete L.D2; }
         else { delete L.ik; }
       }
@@ -2218,7 +2250,7 @@ function blend(Q, w, modes){
   for (const k of ['aR','aL','lR','lL']){
     const L = {s1:sum(q => q[k].s1), s2:sum(q => q[k].s2), ft:sum(q => q[k].ft), fy:sum(q => q[k].fy), fs:sum(q => q[k].fs),
       fa:Q[1][k].fa == null ? null : sum(q => q[k].fa ?? Q[1][k].fa)};
-    if (modes[k] === 'ik'){ L.ik = sum(q => q[k].ik); L.k = sum(q => q[k].k); }
+    if (modes[k] === 'ik'){ L.ik = sum(q => q[k].ik); L.k = sum(q => q[k].k); L.tr = Q[1][k].tr; L.st = Q[1][k].st; }
     else if (modes[k] === 'ang'){ L.a = [sum(q => q[k].a[0]), sum(q => q[k].a[1])]; L.b = [sum(q => q[k].b[0]), sum(q => q[k].b[1])]; }
     else { L.D1 = V.norm(sum(q => q[k].D1)); L.D2 = V.norm(sum(q => q[k].D2)); }
     P[k] = L;
@@ -2231,6 +2263,17 @@ const crw = u => [(-u*u*u + 2*u*u - u)/2, (3*u*u*u - 5*u*u + 2)/2, (-3*u*u*u + 4
 const warp = (u, s0, s1) => s0 && s1 ? u*u*(3 - 2*u) : s0 ? u*u*(2 - u) : s1 ? 1 - (1 - u)*(1 - u)*(1 + u) : u;
 
 /* ---------- drawing helpers ---------- */
+// where two flat segments A–B and C–D come closest: [distance, position along A–B, position along C–D]
+function near2(A, B, C, D){
+  const rx = B[0] - A[0], ry = B[1] - A[1], sx = D[0] - C[0], sy = D[1] - C[1], k = rx*sy - ry*sx, qx = C[0] - A[0], qy = C[1] - A[1];
+  if (Math.abs(k) > 1e-6){ const u = (qx*sy - qy*sx)/k, v = (qx*ry - qy*rx)/k; if (u >= 0 && u <= 1 && v >= 0 && v <= 1) return [0, u, v]; }
+  const on = (p, a, x, y) => { const l = x*x + y*y; return l ? clamp(((p[0] - a[0])*x + (p[1] - a[1])*y)/l, 0, 1) : 0; };
+  let best = [Infinity, 0, 0];
+  for (const [u, v] of [[0, on(A, C, sx, sy)], [1, on(B, C, sx, sy)], [on(C, A, rx, ry), 0], [on(D, A, rx, ry), 1]]){
+    const d = Math.hypot(A[0] + rx*u - C[0] - sx*v, A[1] + ry*u - C[1] - sy*v); if (d < best[0]) best = [d, u, v];
+  }
+  return best;
+}
 // write an SVG attribute only when its value changed: unchanged writes still cost the browser style work
 const SA = (e, k, v) => { const key = '_' + k; if (e[key] !== v){ e[key] = v; e.setAttribute(k, v); } };
 const mix = k => `rgb(${NEAR.map((c, i) => Math.round(lerp(c, FAR[i], k))).join(',')})`;
@@ -2250,6 +2293,12 @@ function sides(P, Q, r1, r2){
   const u = [dx/L, dy/L], n = [-u[1], u[0]], o = Math.min(L*.4, r1*.8), ro = lerp(r1, r2, o/L);
   const s = a2(P, u, o);
   return `M${f2(a2(s, n, ro))}L${f2(a2(Q, n, r2))}M${f2(a2(s, n, -ro))}L${f2(a2(Q, n, -r2))}`;
+}
+// both long sides from end to end: for a bar made of pieces, whose outlines must not cut into the next piece
+function edges(P, Q, r){
+  const L = Math.hypot(Q[0] - P[0], Q[1] - P[1]); if (L < .05) return '';
+  const n = [(P[1] - Q[1])/L, (Q[0] - P[0])/L];
+  return `M${f2(a2(P, n, r))}L${f2(a2(Q, n, r))}M${f2(a2(P, n, -r))}L${f2(a2(Q, n, -r))}`;
 }
 // smooth closed curve through points (Catmull-Rom to cubic Bezier)
 function smooth(pts){
@@ -2308,7 +2357,7 @@ class Fig3 {
     // fixed objects such as an anchor, a door frame or a padded bar: capsules between two 3D points;
     // with fade they turn see-through while they stand between you and the figure
     // box:[x0, x1, y0, y1, z0, z1] is a crate with shaded sides, disc:{c:[x, z], r, y0, y1} a flat plate on the floor
-    const build = it => { const p = it, grp = el('g', {}), ol = el('path', {class:'p3-ol'}, grp), body = el('path', {class:p.cls || (p.box ? 'box3' : p.disc ? 'pad3' : 'anchor')}, grp);
+    const build = it => { const p = it, grp = el('g', {}), ol = el('path', {class:p.bar ? 'p3-ol p3-olb' : 'p3-ol'}, grp), body = el('path', {class:p.cls || (p.box ? 'box3' : p.disc ? 'pad3' : 'anchor')}, grp);
       Object.assign(it, {grp, ol, body, z:0}); if (p.box) it.side = el('path', {class:'box3s'}, grp);
       // prism: a convex outline [[x, y], …] seen from the side, w:[z0, z1] wide; its sides and its top get their own shade
       if (p.prism){ it.side = el('path', {class:(p.cls || 'm-fr') + ' m-side'}, grp); it.topf = el('path', {class:(p.cls || 'm-fr') + ' m-top'}, grp); }
@@ -2337,6 +2386,30 @@ class Fig3 {
     if (Bl.w !== w){ Bl.w = w; Bl.r = this.bellR(w); SA(Bl.body, 'r', Bl.r.toFixed(2)); SA(Bl.body, 'fill', KBHEX[w] || '#7E8790'); SA(Bl.txt, 'fill', KBTEXT[w] || '#fff'); Bl.txt.textContent = w; }
     return Bl;
   }
+  // Bars run across the body, where the middle of a whole limb says little about what is in front. So each piece of a bar is
+  // compared with every body part it crosses on screen, right at the crossing, and then placed between them. A gripping hand
+  // always covers the bar.
+  weave(J){
+    const parts = Object.values(this.it).filter(x => x.seg), raise = [];
+    const bars = this.props.filter(p => p.bar && p.seg);
+    const holds = s => bars.some(p => segDist(V.lerp(J['ha'+s], J['fi'+s], .5), p.seg[4], p.seg[5]) < 5.5), held = {faR:holds('R'), faL:holds('L')};
+    for (const p of bars){
+      const [A, Bq, za, zb, a3, b3] = p.seg, rules = [];
+      for (const x of parts){
+        const s = x === this.it.faR ? 'R' : x === this.it.faL ? 'L' : '';
+        if (s && held['fa'+s]){ if (segDist(V.lerp(J['ha'+s], J['fi'+s], .5), a3, b3) < 9) raise.push([x, p]); continue; }
+        for (const [C, D, zc, zd, r0, r1] of x.seg){
+          const [d, u, v] = near2(A, Bq, C, D); if (d > lerp(r0, r1, v) + p.r + 1.6) continue;
+          const df = lerp(za, zb, u) - lerp(zc, zd, v); if (Math.abs(df) > .5) rules.push([df, x.z]);
+        }
+      }
+      // the clearest cases first; a rule that contradicts those is dropped
+      rules.sort((m, n) => Math.abs(n[0]) - Math.abs(m[0])); let lo = -Infinity, hi = Infinity;
+      for (const [df, z] of rules){ if (df > 0){ if (z < hi) lo = Math.max(lo, z); } else if (z > lo) hi = Math.min(hi, z); }
+      if (p.z <= lo) p.z = hi < Infinity ? (lo + hi)/2 : lo + .1; else if (p.z >= hi) p.z = lo > -Infinity ? (lo + hi)/2 : hi - .1;
+    }
+    for (const [x, p] of raise) if (x.z <= p.z) x.z = p.z + .05;
+  }
   draw(P, theta){
     const c = Math.cos(theta*D2R), s = Math.sin(theta*D2R);
     // orthographic camera orbiting the vertical axis, tilted down by pitch around the floor line (y 188), picture lifted to stay in view
@@ -2358,9 +2431,10 @@ class Fig3 {
       SA(it.fill, 'd', capsule(A, Bp, r[0], r[1]));
       const g = it.gr; SA(g.lg, 'x1', A[0].toFixed(2)); SA(g.lg, 'y1', A[1].toFixed(2)); SA(g.lg, 'x2', Bp[0].toFixed(2)); SA(g.lg, 'y2', Bp[1].toFixed(2));
       SA(g.s0, 'stop-color', col); SA(g.s1, 'stop-color', col);
-      it.z = (za + zb) / 2;
+      it.z = (za + zb) / 2; it.seg = [[A, Bp, za, zb, r[0], r[1]]];
       if (end){
         const E0 = pr(end[0]), E1 = pr(end[1]), dpath = capsule(E0, E1, endR[0], endR[1]);
+        it.seg.push([E0, E1, dp(end[0]), dp(end[1]), endR[0], endR[1]]);
         SA(it.endO, 'd', dpath); SA(it.end, 'd', dpath); SA(it.end, 'fill', col);
       }
     };
@@ -2373,7 +2447,7 @@ class Fig3 {
     // torso: elliptical cross-sections along the spine, joined into one smooth outline
     const B = J.B, sp = J.spine.map(pr);
     const W = [[12.5, 9.5, B.Lp, B.Fp], [11, 8.5, V.norm(V.lerp(B.Lp, B.Ls, .5)), V.norm(V.lerp(B.Fp, B.Fw, .5))], [16, 10.5, B.Ls, B.Fw], [18.5, 9.5, B.Ls, B.Fw]];
-    const left = [], right = [];
+    const left = [], right = [], hws = [];
     // spine direction on screen; when you look along the spine it shrinks to nothing, so fall back to the whole spine or to upright
     const whole = [sp[3][0] - sp[0][0], sp[3][1] - sp[0][1]], wl = Math.hypot(whole[0], whole[1]);
     sp.forEach((q, i) => {
@@ -2383,7 +2457,7 @@ class Fig3 {
       u = [u[0]/ul, u[1]/ul];
       const p = [-u[1], u[0]], [w, d, L, F] = W[i];
       const hw = Math.max(5, Math.hypot(w*dot2(pv(L), p), d*dot2(pv(F), p)));
-      left.push(a2(q, p, hw)); right.push(a2(q, p, -hw));
+      hws.push(hw); left.push(a2(q, p, hw)); right.push(a2(q, p, -hw));
       if (i === 0) this.uBot = u; if (i === 3) this.uTop = u;
     });
     const top = a2(sp[3], this.uTop, 3.5), bot = a2(sp[0], this.uBot, -7);
@@ -2402,12 +2476,12 @@ class Fig3 {
     const hd = pr(J.head), sc = sp[3];
     SA(this.neck, 'x1', sc[0].toFixed(2)); SA(this.neck, 'y1', sc[1].toFixed(2));
     SA(this.neck, 'x2', hd[0].toFixed(2)); SA(this.neck, 'y2', hd[1].toFixed(2));
-    this.it.torso.z = zT - 3;
+    this.it.torso.z = zT - 3; { const zs = J.spine.map(dp); this.it.torso.seg = [0, 1, 2].map(i => [sp[i], sp[i + 1], zs[i], zs[i + 1], hws[i], hws[i + 1]]); this.it.torso.seg.push([sc, hd, zs[3], dp(J.head), 4.3, 4.3]); }
     for (const e of [this.head, this.headO]){ SA(e, 'cx', hd[0].toFixed(2)); SA(e, 'cy', hd[1].toFixed(2)); }
     const n3 = V.add(J.head, J.noseDir, 10.4), n2 = pr(n3);
     this.nose.style.display = dp(n3) > dp(J.head) - 5 && Math.hypot(n2[0] - hd[0], n2[1] - hd[1]) > 3 ? '' : 'none';
     SA(this.nose, 'cx', n2[0].toFixed(2)); SA(this.nose, 'cy', n2[1].toFixed(2));
-    this.it.head.z = dp(J.head) + 1;
+    this.it.head.z = dp(J.head) + 1; this.it.head.seg = [[hd, hd, dp(J.head), dp(J.head), 12, 12]];
     P.bells.forEach((bs, i) => {
       const Bl = this.bell(i, this.shown(bs.w)), hand3 = bs.h === 'R' ? J.haR : bs.h === 'L' ? J.haL : V.lerp(J.haR, J.haL, .5);
       const c3 = V.add(hand3, bs.d, Bl.r + 5), r0 = this.bellR(bs.w), low0 = hand3[1] + bs.d[1]*(r0 + 5) + r0;
@@ -2479,9 +2553,10 @@ class Fig3 {
         continue;
       }
       const a3 = at(p.a), b3 = at(p.b), A = pr(a3), Bq = pr(b3), dpath = capsule(A, Bq, p.r, p.r);
-      SA(p.body, 'd', dpath); SA(p.ol, 'd', sides(A, Bq, p.r, p.r));
-      p.z = (dp(a3) + dp(b3))/2 + (p.dz || 0); veil(p);
+      SA(p.body, 'd', dpath); SA(p.ol, 'd', p.bar ? edges(A, Bq, p.r) : sides(A, Bq, p.r, p.r));
+      p.z = (dp(a3) + dp(b3))/2 + (p.dz || 0); veil(p); if (p.bar) p.seg = [A, Bq, dp(a3), dp(b3), a3, b3];
     }
+    this.weave(J);
     for (const b of this.bands){
       const [A, Bq] = b.ends.map(e => typeof e === 'string' ? J[e] : e), a = pr(A), q = pr(Bq);
       SA(b.ln, 'x1', a[0].toFixed(2)); SA(b.ln, 'y1', a[1].toFixed(2)); SA(b.ln, 'x2', q[0].toFixed(2)); SA(b.ln, 'y2', q[1].toFixed(2));
@@ -3228,6 +3303,8 @@ A3.singlehop = {theta:30, angles:true, frames:[
 const mid = (a, b) => V.lerp(a, b, .5);
 const off = (p, x = 0, y = 0, z = 0) => [p[0] + x, p[1] + y, p[2] + z];
 const rod = (a, b, r = 2.4, cls = 'm-fr', o = {}) => Object.assign({a, b, r, cls}, o);
+// a straight bar in n short pieces (bar), so that each can pass in front of one body part and behind the next
+const bars = (n, a, b, o = {}) => Array.from({length:n}, (_, i) => rod((J, kg) => V.lerp(a(J, kg), b(J, kg), i/n), (J, kg) => V.lerp(a(J, kg), b(J, kg), (i + 1)/n), 1.9, 'm-mv', {bar:true, ...o}));
 const slab = (prism, w, cls = 'm-pa', o = {}) => Object.assign({prism, w:Array.isArray(w) ? w : [-w, w], cls}, o);
 // Plates for a weight, largest first: [kg, radius, thickness, face, edge, hub] in the usual competition colours.
 const PLATES = [[20, 20, 5.2, '#2D6CD2', '#2556A6', '#DCE6F6'], [15, 18.5, 4.8, '#F0B400', '#C39200', '#FFF3CC'], [10, 16, 4.4, '#2E9A55', '#247A43', '#D3EEDD'],
@@ -3295,6 +3372,19 @@ A3.chestpress = {theta:35, props:[...seat(80, 114), backrest(CPH, -6), ...levers
   {hip:CPH, t:-6, h:-2, ...sitLegs(143), ...two([151, 90, 23], [-.1, .5, 1]), bells:[], hold:.35, dur:1.5, label:'Nach vorn drücken, die Ellbogen nicht ganz durchstrecken'}
 ]};
 
+// butterfly: each lever turns around an upright axis above the shoulder, so the hands travel on an arc of radius BFR; o is
+// the opening angle (90 = straight out to the side, 0 = straight ahead), the elbows keep the same slight bend all the way
+const BFS = tor(CPH, -6, 0, 54), BFR = 56, BFY = 38;
+const fly = o => { const c = Math.cos(o*D2R), s = Math.sin(o*D2R); return two([BFS[0] + BFR*c, 91, 18 + BFR*s], [-s, .45, c]); };
+const flyArms = ['R', 'L'].flatMap((s, i) => { const k = i ? -1 : 1, axis = () => [BFS[0], BFY, 18*k], top = J => [J['ha' + s][0], BFY, J['ha' + s][2]];
+  return [...bars(3, axis, top, {r:2.4}), ...bars(3, top, J => off(J['ha' + s], 0, 8), {r:2.4}), rod([BFS[0], BFY - 3, 18*k], [BFS[0], BFY + 3, 18*k], 4, 'm-fr')]; });
+A3.butterfly = {theta:50, pingpong:true, props:[...seat(80, 114), backrest(CPH, -6), ...flyArms, rod([BFS[0], BFY, -18], [BFS[0], BFY, 18], 2.6), rod([46, BFY, 0], [BFS[0], BFY, 0], 2.6, 'm-fr', {dz:-6}),
+    ...stack(46, J => (J.haR[0] - BFS[0] - 2)*.95, BFY), rod([46, 120, 0], [78, 120, 0], 2.4, 'm-fr', {dz:-6, fade:58}), base(46, 112)], note:'Von vorn siehst du den Bogen der Arme am besten.', frames:[
+  {hip:CPH, t:-6, h:-3, ...sitLegs(143), ...fly(88), bells:[], hold:.3, dur:.75, label:'Die Arme offen auf Brusthöhe, die Ellbogen leicht gebeugt'},
+  {hip:CPH, t:-6, h:-3, ...sitLegs(143), ...fly(40), bells:[], hold:0, dur:.75, label:'In einem weiten Bogen nach vorn führen, der Ellbogenwinkel bleibt gleich'},
+  {hip:CPH, t:-6, h:-3, ...sitLegs(143), ...fly(-14), bells:[], hold:.5, dur:.9, label:'Vor der Brust zusammenführen und kurz anspannen'}
+]};
+
 // shoulder press
 A3.shoulderpress = {theta:35, props:[...seat(80, 114), backrest(CPH, -5), ...levers(56, 66, 36), ...grips(0, 0, 6), rod([56, 66, -36], [56, 66, 36], 2.4, 'm-fr', {fade:58}), ...stack(44, J => (72 - J.haR[1])*1.3, 26), base(44, 112)], frames:[
   {hip:CPH, t:-5, h:-2, ...sitLegs(143), ...two([110, 73, 37], [.25, 1, .3]), bells:[], hold:.3, dur:.9, label:'Griffe neben den Schultern, die Ellbogen unter den Händen'},
@@ -3358,41 +3448,47 @@ A3.abductor = {theta:60, props:[...ADSEAT, ...kneePads(-1), ...stack(22, J => (s
 // full height, as for a deadlift from the floor.
 const perSide = kg => (kg - 20)/2;
 const barbell = (at, bumper = 0) => [
-  rod(J => off(at(J), 0, 0, -15), J => off(at(J), 0, 0, 15), 1.9, 'm-mv'),
-  ...[-1, 1].map(k => rod(J => off(at(J), 0, 0, 15*k), (J, kg) => off(at(J), 0, 0, k*Math.max(76, 64 + platesFor(perSide(kg)).end)), 1.9, 'm-mv')),
+  ...bars(8, J => off(at(J), 0, 0, -58), J => off(at(J), 0, 0, 58)),
+  ...[-1, 1].map(k => rod((J, kg) => off(at(J), 0, 0, k*(58 + platesFor(perSide(kg)).end)), (J, kg) => off(at(J), 0, 0, k*Math.max(76, 64 + platesFor(perSide(kg)).end)), 1.9, 'm-mv', {fade:56, ref:[120, 0, 63*k]})),
   ...[-1, 1].flatMap(k => plateParts(perSide, (J, kg, d) => off(at(J), 0, 0, (58 + d)*k), p => bumper && p.w >= 5 ? bumper/p.r : 1, {fade:56, ref:[120, 0, 63*k]}))];
 const inHands = (dx, dy) => J => off(mid(J.haR, J.haL), dx, dy);
-// bar on the upper back, hands beside the shoulders
-const onBack = (hip, t) => { const b = tor(hip, t, -12, 47); return two([b[0], b[1], 35], [-.35, 1, .3]); };
-const hang = (x, y, z = 25) => two([x, y, z], [-.3, 0, 1]);
+// Bar on the upper back, right below the neck. Bar and hands keep their place on the trunk, however it moves.
+const onTraps = J => V.add(J.sc, inTrunk(J.B, [-11.6, -3, 0]));
+const rack = {aR:{ik:[-11.8, -7, 38], k:[-.05, -1, .35], tr:true}, aL:{ik:[-11.8, -7, -38], k:[-.05, -1, -.35], tr:true}};
+// arms hanging long; the bar's height follows from the shoulders
+const hang = (x, z = 25) => ({aR:{ik:[x, 0, z], k:[-.3, 0, 1], st:true}, aL:{ik:[x, 0, -z], k:[-.3, 0, -1], st:true}});
 
-A3.bbsquat = {theta:35, props:barbell(inHands(0, 0)), note:'Dreh auf „Seite“: Dann siehst du, dass die Stange über der Mitte der Füße auf und ab geht.', frames:[
-  {hip:[118, 94.6, 0], t:5, h:3, ...stand(120, 17, 14), ...onBack([118, 94.6, 0], 5), bells:[], hold:.35, dur:1.4, label:'Aufrecht, die Stange liegt auf dem oberen Rücken'},
-  {hip:[91, 140, 0], t:37, h:15, ...stand(120, 17, 16), ...onBack([91, 140, 0], 37), bells:[], hold:.25, dur:1, label:'Tief absitzen, der Rücken bleibt gerade, die Knie zeigen über die Zehen'}
+// the trunk leans just far enough forward that the bar stays above the middle of the feet, at the top and at the bottom
+A3.bbsquat = {theta:35, props:barbell(onTraps), note:'Dreh auf „Seite“: Dann siehst du, dass die Stange über der Mitte der Füße auf und ab geht.', frames:[
+  {hip:[123, 95.4, 0], t:13, h:5, ...stand(121, 17, 14), ...rack, bells:[], hold:.35, dur:1.4, label:'Aufrecht, die Stange liegt auf dem oberen Rücken'},
+  {hip:[101, 141.5, 0], t:40, h:16, ...stand(121, 17, 16), ...rack, bells:[], hold:.25, dur:1, label:'Tief absitzen, der Rücken bleibt gerade, die Knie zeigen über die Zehen'}
 ]};
 
+// The bar goes straight up over the middle of the feet. The knees move back before it passes them, then the hips come forward.
 A3.bbdeadlift = {theta:35, pingpong:true, props:barbell(inHands(0, 6), 24), note:'Die Stange bleibt den ganzen Weg dicht an den Beinen.', frames:[
-  {hip:[90, 122, 0], t:63, h:48, ...stand(121, 12, 8), ...hang(131, 157.5), bells:[], hold:.35, dur:.7, label:'Die Stange über der Fußmitte, Rücken gerade, Spannung aufbauen'},
-  {hip:[98, 110, 0], t:46, h:34, ...stand(121, 12, 8), ...hang(131, 130), bells:[], hold:0, dur:.6, label:'Den Boden wegdrücken, die Stange gleitet an den Schienbeinen hoch'},
-  {hip:[120, 94.6, 0], t:0, h:0, ...stand(121, 12, 8), ...hang(131, 99.5), bells:[], hold:.5, dur:.8, label:'Hüfte strecken und aufrecht stehen'}
+  {hip:[88.6, 121.5, 0], t:62.5, h:49, ...stand(121, 12, 8), ...hang(131), bells:[], hold:.35, dur:.5, label:'Die Stange über der Fußmitte, Rücken gerade, Spannung aufbauen'},
+  {hip:[89.8, 110.4, 0], t:57, h:43, ...stand(121, 12, 8), ...hang(131), bells:[], hold:0, dur:.4, label:'Den Boden wegdrücken, die Knie gehen zurück und machen der Stange Platz'},
+  {hip:[97.1, 102.8, 0], t:42.4, h:31, ...stand(121, 12, 8), ...hang(131), bells:[], hold:0, dur:.5, label:'Über den Knien die Hüfte nach vorn bringen'},
+  {hip:[120, 94.6, 0], t:0, h:0, ...stand(121, 12, 8), ...hang(131), bells:[], hold:.5, dur:.8, label:'Hüfte strecken und aufrecht stehen'}
 ]};
 
-A3.bbrdl = {theta:35, props:barbell(inHands(0, 3.5)), frames:[
-  {hip:[120, 94.6, 0], t:0, h:0, ...stand(121, 12, 8), ...hang(131, 99.5), bells:[], hold:.3, dur:1.4, label:'Aufrecht, die Stange vor den Oberschenkeln'},
-  {hip:[93, 103, 0], t:70, h:58, ...stand(121, 12, 8), ...hang(130, 142), bells:[], hold:.3, dur:1, label:'Hüfte weit nach hinten schieben, bis es hinten im Oberschenkel zieht'}
+A3.bbrdl = {theta:35, pingpong:true, props:barbell(inHands(0, 3.5)), frames:[
+  {hip:[120, 94.6, 0], t:0, h:0, ...stand(121, 12, 8), ...hang(131), bells:[], hold:.3, dur:.8, label:'Aufrecht, die Stange vor den Oberschenkeln'},
+  {hip:[100.2, 101.5, 0], t:38.7, h:31, ...stand(121, 12, 8), ...hang(131), bells:[], hold:0, dur:.7, label:'Die Hüfte nach hinten schieben, die Stange gleitet an den Oberschenkeln entlang'},
+  {hip:[91.5, 107.6, 0], t:66, h:55, ...stand(121, 12, 8), ...hang(131.5), bells:[], hold:.3, dur:.7, label:'Bis kurz unter die Knie, bis es hinten im Oberschenkel zieht'}
 ]};
 
-const bbStep = (hip, t, leg) => ({hip, t, h:t*.6, lR:foot(1, 130, 11, 8), lL:leg, ...onBack(hip, t), bells:[]});
-A3.bblunge = {theta:35, props:barbell(inHands(0, 0)), frames:[
-  {...bbStep([128, 94.6, 0], 2, foot(-1, 127, 11, 8)), hold:.35, dur:.55, label:'Aufrecht, die Stange auf dem oberen Rücken'},
-  {...bbStep([116, 108, 0], 5, {ik:[86, 166, -11], k:[0, 1, 0], ft:150}), hold:0, dur:.55, label:'Mit einem Bein nach hinten steigen'},
-  {...bbStep([98, 133, 0], 8, {ik:[52, 169, -11], k:[0, 1, 0], ft:165}), hold:.3, dur:.55, label:'Das hintere Knie knapp über den Boden'},
-  {...bbStep([116, 108, 0], 5, {ik:[86, 166, -11], k:[0, 1, 0], ft:150}), hold:0, dur:.55, label:'Über das vordere Bein hochdrücken'}
+const bbStep = (hip, t, leg) => ({hip, t, h:t*.4, lR:foot(1, 130, 11, 8), lL:leg, ...rack, bells:[]});
+A3.bblunge = {theta:35, props:barbell(onTraps), frames:[
+  {...bbStep([129, 94.8, 0], 11, foot(-1, 127, 11, 8)), hold:.35, dur:.55, label:'Aufrecht, die Stange auf dem oberen Rücken'},
+  {...bbStep([117, 108, 0], 12, {ik:[86, 166, -11], k:[0, 1, 0], ft:150}), hold:0, dur:.55, label:'Mit einem Bein nach hinten steigen'},
+  {...bbStep([99, 133, 0], 13, {ik:[52, 169, -11], k:[0, 1, 0], ft:165}), hold:.3, dur:.55, label:'Das hintere Knie knapp über den Boden'},
+  {...bbStep([117, 108, 0], 12, {ik:[86, 166, -11], k:[0, 1, 0], ft:150}), hold:0, dur:.55, label:'Über das vordere Bein hochdrücken'}
 ]};
 
 A3.bbrow = {theta:35, props:barbell(inHands(0, 3.5)), frames:[
-  {hip:[99, 106, 0], t:60, h:50, ...stand(121, 14, 8), ...two([143, 136, 27], [-.4, .2, 1]), bells:[], hold:.3, dur:.8, label:'Oberkörper weit vorgebeugt, die Arme hängen lang'},
-  {hip:[99, 106, 0], t:58, h:48, ...stand(121, 14, 8), ...two([124, 111, 27], [-1, -.2, .5]), bells:[], hold:.4, dur:1.2, label:'Die Stange zum Bauchnabel ziehen, die Ellbogen nach hinten'}
+  {hip:[99, 106, 0], t:60, h:50, ...stand(121, 14, 8), ...two([143, 138, 27], [-.4, .2, 1]), bells:[], hold:.3, dur:.8, label:'Oberkörper weit vorgebeugt, die Arme hängen lang'},
+  {hip:[99, 106, 0], t:58, h:48, ...stand(121, 14, 8), ...two([121, 106.5, 27], [-1, -.2, .5]), bells:[], hold:.4, dur:1.2, label:'Die Stange zum Bauchnabel ziehen, die Ellbogen nach hinten'}
 ]};
 
 const BPH = [96, 136, 0], bpLegs = {lR:{ik:[146, G, 17], k:[1, -1, .15], ft:FT, fy:10}, lL:{ik:[146, G, -17], k:[1, -1, -.15], ft:FT, fy:10}};
@@ -3410,20 +3506,21 @@ A3.bbpress = {theta:35, pingpong:true, props:barbell(inHands(0, -3)), frames:[
 
 /* ---------- landmine ---------- */
 // One end of the bar turns in an anchor on the floor at P, so your end moves on an arc around it. at(J) is the end in your
-// hands; the hand positions below keep the same distance from P. The plates sit between your hands and P, or beyond your
-// hands if outer is set.
+// hands; the hand positions below keep the same distance from P. The plates sit at the collar, a forearm away from your hands,
+// or beyond your hands if outer is set.
 const landmine = (P, at, outer = false) => {
   const along = d => (J, kg) => { const e = at(J); return V.add(e, V.norm(V.sub(e, P)), typeof d === 'function' ? d(kg) : d); };
-  const onBar = kg => kg - 20, core = kg => (outer ? 1 : -1)*(9 + platesFor(onBar(kg)).end/2);   // the weight includes the 20 kg bar
+  // beyond the hands there is less room: many plates move closer together, so that they stay clear of the head
+  const onBar = kg => kg - 20, tight = kg => outer ? Math.min(1, 25/(platesFor(onBar(kg)).end || 1)) : 1, end = kg => platesFor(onBar(kg)).end*tight(kg), core = kg => (outer ? 9 : -24) + (outer ? 1 : -1)*end(kg)/2;   // the weight includes the 20 kg bar
   return [slab([[P[0] - 9, 182], [P[0] + 9, 182], [P[0] + 9, 188], [P[0] - 9, 188]], 10, 'm-fr', {dz:-6}), rod([P[0], 182, 0], [P[0], 180, 0], 4.4, 'm-fr', {dz:-4}),
-    rod(P, along(-48), 1.9, 'm-mv'), rod(along(-48), along(core), 1.9, 'm-mv'),
-    rod(along(core), along(kg => outer ? 14 + platesFor(onBar(kg)).end : 5), 1.9, 'm-mv'),   // in two pieces, so that the plates cover the part behind them
-    ...plateParts(onBar, (J, kg, d) => along(outer ? 9 + d : -9 - d)(J, kg), () => .78)];
+    ...bars(6, () => P, along(-48)), ...bars(3, along(-48), along(core)),
+    ...bars(outer ? 1 : 2, along(core), along(kg => outer ? 13 + end(kg) : 3)),   // split at the plates, so that they cover the part behind them
+    ...plateParts(onBar, (J, kg, d) => along(outer ? 9 + d*tight(kg) : -24 - d)(J, kg), () => .78)];
 };
 const both3 = J => mid(J.haR, J.haL);
 const atChest = (x, y) => two([x, y, 3.5], [.1, 1, .5]);
 const KNEELR = {lL:{ik:[136, GM, -12], k:[1, 0, -.1], ft:FT}, lR:{a:[180, 278], b:[0, 0], ft:228, fs:.6}};
-A3.lmpress = {theta:35, mat:{x0:30, x1:168, w:30}, props:landmine([230, 183, 0], J => J.haR), frames:[
+A3.lmpress = {theta:35, mat:{x0:30, x1:168, w:30}, props:landmine([230, 183, 0], J => V.lerp(J.haR, J.fiR, .5)), frames:[
   {hip:[92, 134, 0], t:4, h:2, ...KNEELR, aR:{ik:[112, 77, 20], k:[-.1, 1, .35]}, aL:{ik:tor([92, 134, 0], 4, 2, 6, -15), k:[-.3, 0, -1]}, bells:[], hold:.35, dur:.9, label:'Halbkniend, das Ende der Stange vor der Schulter'},
   {hip:[93, 134, 0], t:11, h:4, ...KNEELR, aR:{ik:[148, 47, 11], k:[0, 1, .5]}, aL:{ik:tor([93, 134, 0], 11, 2, 6, -15), k:[-.3, 0, -1]}, bells:[], hold:.35, dur:1.3, label:'Schräg nach vorn oben drücken und leicht in die Stange lehnen'}
 ]};
@@ -3435,16 +3532,16 @@ A3.lmrow = {theta:35, props:[...landmine([14, 184, 0], both3, true), rod(J => of
 ]};
 
 A3.lmsquat = {theta:35, props:landmine([228, 182, 0], both3), note:'Die Stange zieht dich beim Absenken ein Stück nach hinten. Das macht es leichter, aufrecht zu bleiben.', frames:[
-  {hip:[70, 94.6, 0], t:8, h:4, ...stand(71, 17, 14), ...atChest(90, 64), bells:[], hold:.35, dur:1.3, label:'Das Ende der Stange mit beiden Händen vor der Brust'},
-  {hip:[35, 142, 0], t:24, h:12, ...stand(71, 17, 16), ...atChest(64, 109), bells:[], hold:.3, dur:1, label:'Nach hinten unten absitzen, die Brust bleibt oben'}
+  {hip:[70, 94.6, 0], t:8, h:4, ...stand(71, 17, 14), ...atChest(91.1, 59.2), bells:[], hold:.35, dur:1.3, label:'Das Ende der Stange mit beiden Händen vor der Brust'},
+  {hip:[34, 142, 0], t:16, h:8, ...stand(71, 17, 16), ...atChest(61.7, 103.6), bells:[], hold:.3, dur:1, label:'Nach hinten unten absitzen, die Brust bleibt oben'}
 ]};
 
 const lmStep = (hip, t, leg, x, y) => ({hip, t, h:t*.5, lR:foot(1, 82, 11, 8), lL:leg, ...atChest(x, y), bells:[]});
 A3.lmlunge = {theta:35, props:landmine([230, 182, 0], both3), frames:[
-  {...lmStep([79, 94.6, 0], 8, foot(-1, 79, 11, 8), 98, 64), hold:.35, dur:.55, label:'Das Ende der Stange mit beiden Händen vor der Brust'},
-  {...lmStep([68, 108, 0], 7, {ik:[38, 166, -11], k:[0, 1, 0], ft:150}, 81.5, 85), hold:0, dur:.55, label:'Mit einem Bein nach hinten steigen'},
-  {...lmStep([52, 132, 0], 7, {ik:[9, 169, -11], k:[0, 1, 0], ft:165}, 72, 101), hold:.3, dur:.55, label:'Das hintere Knie knapp über den Boden'},
-  {...lmStep([68, 108, 0], 7, {ik:[38, 166, -11], k:[0, 1, 0], ft:150}, 81.5, 85), hold:0, dur:.55, label:'Über das vordere Bein hochdrücken'}
+  {...lmStep([79, 94.6, 0], 8, foot(-1, 79, 11, 8), 99.8, 61.1), hold:.35, dur:.55, label:'Das Ende der Stange mit beiden Händen vor der Brust'},
+  {...lmStep([68, 108, 0], 7, {ik:[38, 166, -11], k:[0, 1, 0], ft:150}, 88.3, 74.2), hold:0, dur:.55, label:'Mit einem Bein nach hinten steigen'},
+  {...lmStep([52, 132, 0], 7, {ik:[9, 169, -11], k:[0, 1, 0], ft:165}, 72.2, 99.2), hold:.3, dur:.55, label:'Das hintere Knie knapp über den Boden'},
+  {...lmStep([68, 108, 0], 7, {ik:[38, 166, -11], k:[0, 1, 0], ft:150}, 88.3, 74.2), hold:0, dur:.55, label:'Über das vordere Bein hochdrücken'}
 ]};
 
 const lmTurn = (k, tw, x, y, z, hip) => ({hip:[hip, 95.5, 3*k], t:6, h:4, tw:tw*k, ptw:tw*.45*k, hy:tw*.4*k, ...stand(62, 22, 10),
@@ -3591,7 +3688,7 @@ class Player3D {
 const labels3 = id => { const d = A3[id]; return d.proc ? d.proc.steps.map(ph => d.proc.label(ph)) : d.frames.map(f => f.label); };
 const viewsHTML3 = () => `<div class="views3" role="group" aria-label="Blickwinkel">${VIEWS3.map(([n, a]) => `<button type="button" class="vw" data-th="${a}">${n}</button>`).join('')}<button type="button" class="vw" data-th="spin">Rundum</button></div><p class="hint3">Oder waagerecht über die Figur ziehen, um sie zu drehen.</p>`;
 return {has:id => !!A3[id], steps:id => A3[id].steps !== false, Player:Player3D, labels:labels3, views:viewsHTML3, note:id => A3[id] && A3[id].note, plates:platesFor,
-  test:{A3, joints3, romReport, ROM, AVOID, V, prepare, Player3D}};
+  test:{A3, joints3, romReport, ROM, AVOID, V, RAD, prepare, Player3D}};
 
 })();
 
@@ -4434,7 +4531,8 @@ function renderCal(){
   calEl.innerHTML = `<div class="cal-head"><button type="button" class="ib" data-act="cal-prev" aria-label="Vorheriger Monat">${ICON.left}</button><h3 aria-live="polite">${MONTHS[calM]} ${calY}</h3><button type="button" class="ib" data-act="cal-next" aria-label="Nächster Monat">${ICON.right}</button><button type="button" class="tlink" data-act="cal-today">Heute</button></div>
     <div class="cal-grid">${DAYS.map(d => `<span class="wd" aria-hidden="true">${d}</span>`).join('')}${cells}</div>
     <div class="cal-legend">${plan.workouts.map(w => `<span style="--wc:${wc(w.key)}"><i class="key">${w.key}</i>${esc(w.title || 'Workout ' + w.key)}</span>`).join('')}<span style="--wc:${wc('+')}"><i class="key">+</i>Sonstiges</span></div>`;
-  renderStats();
+  calEl.querySelector('.cal-grid').after(moveEl);
+  renderStats(); renderMove();
 }
 function renderStats(){
   const pre = `${calY}-${pad(calM + 1)}-`, month = Object.entries(log).filter(([k]) => k.startsWith(pre));
@@ -4481,14 +4579,17 @@ function sectionHTML(day, key){
   const add = openRow === `${key}:add`
     ? `<label class="lg-f lg-addsel"><span class="lg-l">Übung hinzufügen</span><select data-act="lg-addsel" ${data}><option value="">Übung wählen …</option>${exOptions('')}</select></label>`
     : `<button type="button" class="tlink" data-act="lg-add" ${data}>Übung hinzufügen</button>`;
+  const mv = openRow === `${key}:move`;
   return `<section class="lg-sec" style="--wc:${wc(key)}" aria-label="${escA(wName(key))}">
     <div class="lg-head"><span class="key">${key}</span><h4>${esc(wName(key))}</h4>${n ? `<span class="lg-cnt">${done} von ${n} erledigt</span>` : ''}</div>
     ${S ? '' : '<p class="lg-note">Eingetragen, bevor es Details gab. Die Liste zeigt deinen Plan; sobald du etwas änderst, wird sie für diesen Tag gespeichert.</p>'}
     ${key === '+' && !n ? '<p class="lg-note">Füg die Übungen hinzu, die du gemacht hast. Dann zählen sie in der Statistik mit.</p>' : ''}
     ${warm || n ? `<ul class="lg-list">${warm}${s.items.map((x, i) => rowHTML(key, x, i)).join('')}</ul>` : ''}
-    <div class="lg-acts">${add}${done < n || s.warm === false ? `<button type="button" class="tlink" data-act="lg-all" ${data}>Alles abhaken</button>` : ''}</div>
+    <div class="lg-acts">${mv ? moveHTML(day, data) : ''}${add}${mv ? '' : `<button type="button" class="tlink" data-act="lg-move" ${data}>Auf anderen Tag verschieben</button>`}${done < n || s.warm === false ? `<button type="button" class="tlink" data-act="lg-all" ${data}>Alles abhaken</button>` : ''}</div>
   </section>`;
 }
+let moveErr = '';
+const moveHTML = (day, data) => `<div class="lg-f lg-mv"><span class="lg-l">Neuer Tag</span><input type="date" class="lg-date" data-act="lg-date" ${data} value="${day}" aria-label="Neuer Tag"><button type="button" class="tbtn" data-act="lg-moveto" ${data}>Verschieben</button><p class="err" role="alert">${esc(moveErr)}</p></div>`;
 function renderSheet(){
   const k = sheetDate, [y, m, d] = k.split('-').map(Number), dt = new Date(y, m - 1, d);
   const planned = plan.week[(dt.getDay() + 6) % 7], cur = keysOf(log[k]), top = sheet.scrollTop;
@@ -4510,6 +4611,14 @@ function lgAct(bt, act){
   const day = sheetDate, key = bt.dataset.k; if (!day || !key) return;
   const sel = selOf(bt);
   if (act === 'lg-open'){ const r = `${key}:${bt.dataset.i}`; openRow = openRow === r ? null : r; renderSheet(); focusSel(sel); return; }
+  if (act === 'lg-move'){ openRow = `${key}:move`; moveErr = ''; renderSheet(); focusSel(`#daySheet .lg-date[data-k="${key}"]`); return; }
+  if (act === 'lg-moveto'){
+    const f = sheet.querySelector(`.lg-date[data-k="${key}"]`), to = f ? f.value : '';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(to)) moveErr = 'Wähl ein Datum aus.';
+    else if (to === day) moveErr = 'Das ist der bisherige Tag. Wähl einen anderen.';
+    else { moveErr = clashText(to, [key]); if (!moveErr){ closeDay(); moveTraining(day, to, [key]); focusSel(`.cd[data-date="${to}"]`); return; } }
+    renderSheet(); const g = sheet.querySelector(`.lg-date[data-k="${key}"]`); if (g){ if (to) g.value = to; g.focus(); } return;
+  }
   if (act === 'lg-add'){ openRow = `${key}:add`; renderSheet(); focusSel(`#daySheet select[data-act="lg-addsel"][data-k="${key}"]`); return; }
   if (!LG_EDIT.includes(act) || bt.getAttribute('aria-disabled') === 'true') return;
   const s = editSession(day, key), i = +bt.dataset.i, x = s.items[i];
@@ -4550,7 +4659,7 @@ function lgChange(t){
   focusSel(act === 'lg-swap' ? selOf(t) : `#daySheet button[data-act="lg-open"][data-k="${key}"][data-i="${s.items.length - 1}"]`);
 }
 function openDay(k){
-  sheetDate = k; openRow = null; renderSheet();
+  sheetDate = k; openRow = null; moveNote = null; renderMove(); renderSheet();
   if (typeof sheet.showModal === 'function') sheet.showModal(); else sheet.setAttribute('open', '');
   const on = sheet.querySelector('.sh-opt.on') || sheet.querySelector('.sh-opt'); if (on) on.focus();
 }
@@ -4561,6 +4670,99 @@ function closeDay(){
 }
 sheet.addEventListener('click', ev => { if (ev.target === sheet) closeDay(); });
 sheet.addEventListener('cancel', ev => { ev.preventDefault(); closeDay(); });
+
+/* ---------- moving a training to another day ---------- */
+// hold a day with a training (or drag it with the mouse) and drop it on another day; its details move along. Everything on
+// that day moves together; a single one of several trainings can be moved in the day sheet.
+let moveNote = null, drag = null, dropClick = false;
+const moveEl = Object.assign(document.createElement('p'), {id:'calMove', className:'cal-move'}); moveEl.setAttribute('role', 'status');
+const WD_S = ['So.', 'Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.'];
+const partsOf = k => { const [y, m, d] = k.split('-').map(Number); return {y, m:m - 1, d, w:new Date(y, m - 1, d).getDay()}; };
+const dayText = k => { const p = partsOf(k); return `${WD_LONG[p.w]}, ${p.d}. ${MONTHS[p.m]}`; };
+const shortName = k => k === '+' ? 'Sonstiges Training' : 'Workout ' + k;
+const joinAnd = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' und ' + l[l.length - 1] : l[0] || '';
+// a workout can only be entered once per day
+function clashText(to, keys){
+  const c = keysOf(log[to]).filter(k => keys.includes(k));
+  return c.length ? `${joinAnd(c.map(shortName))} ${c.length > 1 ? 'sind' : 'ist'} am ${dayText(to)} schon eingetragen.` : '';
+}
+function moveTraining(from, to, keys){
+  const copy = v => v === undefined ? undefined : JSON.parse(JSON.stringify(v));
+  const undo = [from, to].map(d => ({d, log:log[d], sess:copy(sessData[d])}));
+  const rest = keysOf(log[from]).filter(k => !keys.includes(k));
+  log[to] = keysOf((log[to] || '') + keys.join('')).join('');
+  if (rest.length) log[from] = rest.join(''); else delete log[from];
+  for (const k of keys){ const s = sessOf(from, k); if (s){ dropSession(from, k); setSession(to, k, s); } }
+  saveLog(); saveSess();
+  moveNote = {text:`${joinAnd(keys.map(shortName))} verschoben: jetzt am ${dayText(to)}.`, undo, now:[log[from], log[to]]};
+  const p = partsOf(to); calY = p.y; calM = p.m; renderCal();
+}
+function undoMove(){
+  const n = moveNote; moveNote = null;
+  // only while both days are still as the move left them
+  if (n && n.undo && n.undo.every((u, i) => log[u.d] === n.now[i])){
+    for (const u of n.undo){ if (u.log === undefined) delete log[u.d]; else log[u.d] = u.log; if (u.sess === undefined) delete sessData[u.d]; else sessData[u.d] = u.sess; }
+    saveLog(); saveSess(); const p = partsOf(n.undo[0].d); calY = p.y; calM = p.m; moveNote = {text:'Wieder am alten Tag.'};
+  }
+  renderCal(); if (n && n.undo) focusSel(`.cd[data-date="${n.undo[0].d}"]`);
+}
+function renderMove(){
+  const pre = `${calY}-${pad(calM + 1)}-`, any = Object.keys(log).some(k => k.startsWith(pre));
+  moveEl.classList.toggle('on', !!moveNote);
+  moveEl.innerHTML = moveNote ? esc(moveNote.text) + (moveNote.undo ? '<button type="button" class="tlink" data-act="move-undo">Rückgängig</button>' : '')
+    : any ? 'Training am falschen Tag? Halt es gedrückt und zieh es auf den richtigen.' : '';
+}
+function liftDay(){
+  clearTimeout(drag.timer); drag.on = true;
+  const r = drag.el.getBoundingClientRect(), g = drag.ghost = drag.el.cloneNode(true);
+  for (const a of ['data-act', 'data-date', 'aria-label']) g.removeAttribute(a);
+  g.classList.remove('today'); g.classList.add('cd-ghost'); g.setAttribute('aria-hidden', 'true'); g.tabIndex = -1; g.style.width = r.width + 'px'; g.style.height = r.height + 'px';
+  g.insertAdjacentHTML('beforeend', '<span class="gl"></span>');
+  document.body.appendChild(g); calEl.classList.add('moving'); drag.el.classList.add('lifted'); drag.w = r.width; drag.h = r.height;
+  try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) {}
+  dragTo(drag.x, drag.y);
+}
+function dragTo(x, y){
+  const g = drag.ghost; g.style.transform = `translate(${(x - drag.w/2).toFixed(1)}px,${(y - drag.h/2).toFixed(1)}px) scale(1.12)`;
+  const under = document.elementFromPoint(x, y), c = under && under.closest('#cal .cd[data-date]'), to = c && c !== drag.el ? c.dataset.date : null;
+  if (to === drag.to) return;
+  calEl.querySelectorAll('.drop,.nodrop').forEach(e => e.classList.remove('drop', 'nodrop'));
+  drag.to = to; const lab = g.lastElementChild, bad = to && clashText(to, drag.keys);
+  lab.textContent = !to ? '' : bad ? 'dort schon eingetragen' : `${WD_S[partsOf(to).w]} ${partsOf(to).d}. ${MONTHS[partsOf(to).m]}`; lab.classList.toggle('bad', !!bad);
+  if (!to) return;
+  c.classList.add(bad ? 'nodrop' : 'drop');
+  // keep the label inside the window at the left and right edge
+  const half = lab.offsetWidth*.56 + 6, vw = document.documentElement.clientWidth; lab.style.setProperty('--gx', `${(Math.max(half - x, 0) - Math.max(x + half - vw, 0)).toFixed(0)}px`);
+}
+function dropDay(done){
+  const d = drag; if (!d) return; drag = null; clearTimeout(d.timer); if (!d.on) return;
+  d.ghost.remove(); calEl.classList.remove('moving'); calEl.querySelectorAll('.lifted,.drop,.nodrop').forEach(e => e.classList.remove('lifted', 'drop', 'nodrop'));
+  dropClick = true; setTimeout(() => { dropClick = false; }, 400);   // the click that follows must not open the day
+  if (!done) return;
+  const bad = d.to && clashText(d.to, d.keys);
+  if (d.to && !bad){ moveTraining(d.from, d.to, d.keys); return; }
+  moveNote = {text:bad ? bad + ' Der Eintrag bleibt, wo er war.' : 'Zieh das Training auf einen anderen Tag in diesem Monat. Für einen anderen Monat tipp den Tag an und wähl „Auf anderen Tag verschieben“.'}; renderMove();
+}
+calEl.addEventListener('pointerdown', ev => {
+  if (drag){ dropDay(false); return; }   // a second finger stops it
+  const c = ev.target.closest('.cd.done'); if (!c || ev.button) return;
+  drag = {el:c, from:c.dataset.date, keys:keysOf(log[c.dataset.date]), id:ev.pointerId, x:ev.clientX, y:ev.clientY, x0:ev.clientX, y0:ev.clientY, mouse:ev.pointerType === 'mouse', on:false, to:null};
+  drag.timer = setTimeout(() => { if (drag) liftDay(); }, 350);
+});
+window.addEventListener('pointermove', ev => {
+  if (!drag || ev.pointerId !== drag.id) return;
+  drag.x = ev.clientX; drag.y = ev.clientY;
+  if (!drag.on){ const far = Math.hypot(drag.x - drag.x0, drag.y - drag.y0); if (drag.mouse ? far < 6 : far < 10) return; if (!drag.mouse){ dropDay(false); return; } liftDay(); }   // a moving finger scrolls the page
+  dragTo(drag.x, drag.y);
+});
+window.addEventListener('pointerup', ev => { if (drag && ev.pointerId === drag.id) dropDay(true); });
+window.addEventListener('pointercancel', ev => { if (drag && ev.pointerId === drag.id) dropDay(false); });
+window.addEventListener('blur', () => dropDay(false));
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && drag && drag.on){ ev.preventDefault(); dropDay(false); } });
+// while a training is lifted, the finger moves it instead of the page
+calEl.addEventListener('touchmove', ev => { if (drag && drag.on && ev.cancelable) ev.preventDefault(); }, {passive:false});
+calEl.addEventListener('contextmenu', ev => { if (drag && !drag.mouse) ev.preventDefault(); });
+calEl.addEventListener('click', ev => { if (dropClick && ev.target.closest('.cd')){ dropClick = false; ev.preventDefault(); ev.stopPropagation(); } }, true);
 
 /* ---------- statistics ---------- */
 const stBox = document.getElementById('statistik-body');
@@ -4865,9 +5067,10 @@ document.addEventListener('click', ev => {
   else if (act === 'bell'){ toggleBell(+bt.dataset.kg); }
   else if (act === 'import'){ dataFile.click(); }
   else if (act === 'reload'){ location.reload(); }
-  else if (act === 'cal-prev'){ calM--; if (calM < 0){ calM = 11; calY--; } renderCal(); }
-  else if (act === 'cal-next'){ calM++; if (calM > 11){ calM = 0; calY++; } renderCal(); }
-  else if (act === 'cal-today'){ const n = new Date(); calY = n.getFullYear(); calM = n.getMonth(); renderCal(); }
+  else if (act === 'move-undo'){ undoMove(); }
+  else if (act === 'cal-prev'){ moveNote = null; calM--; if (calM < 0){ calM = 11; calY--; } renderCal(); }
+  else if (act === 'cal-next'){ moveNote = null; calM++; if (calM > 11){ calM = 0; calY++; } renderCal(); }
+  else if (act === 'cal-today'){ moveNote = null; const n = new Date(); calY = n.getFullYear(); calM = n.getMonth(); renderCal(); }
   else if (act === 'day-open'){ openDay(bt.dataset.date); }
   else if (act === 'day-set'){ if (sheetDate){
     // adding a workout fills in its exercises with your values; removing it drops what was entered for it

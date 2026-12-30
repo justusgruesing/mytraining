@@ -4,6 +4,8 @@
 const mid = (a, b) => V.lerp(a, b, .5);
 const off = (p, x = 0, y = 0, z = 0) => [p[0] + x, p[1] + y, p[2] + z];
 const rod = (a, b, r = 2.4, cls = 'm-fr', o = {}) => Object.assign({a, b, r, cls}, o);
+// a straight bar in n short pieces (bar), so that each can pass in front of one body part and behind the next
+const bars = (n, a, b, o = {}) => Array.from({length:n}, (_, i) => rod((J, kg) => V.lerp(a(J, kg), b(J, kg), i/n), (J, kg) => V.lerp(a(J, kg), b(J, kg), (i + 1)/n), 1.9, 'm-mv', {bar:true, ...o}));
 const slab = (prism, w, cls = 'm-pa', o = {}) => Object.assign({prism, w:Array.isArray(w) ? w : [-w, w], cls}, o);
 // Plates for a weight, largest first: [kg, radius, thickness, face, edge, hub] in the usual competition colours.
 const PLATES = [[20, 20, 5.2, '#2D6CD2', '#2556A6', '#DCE6F6'], [15, 18.5, 4.8, '#F0B400', '#C39200', '#FFF3CC'], [10, 16, 4.4, '#2E9A55', '#247A43', '#D3EEDD'],
@@ -69,6 +71,19 @@ const CPH = [100, 138, 0];
 A3.chestpress = {theta:35, props:[...seat(80, 114), backrest(CPH, -6), ...levers(138, 184, 31), ...grips(0, 0, 6), ...stack(46, J => (J.haR[0] - 122)*1.2), rod([46, 120, 0], [78, 120, 0], 2.4, 'm-fr', {dz:-6, fade:58}), base(46, 138)], frames:[
   {hip:CPH, t:-6, h:-2, ...sitLegs(143), ...two([122, 95, 33], [-.45, .5, 1]), bells:[], hold:.3, dur:.9, label:'Griffe auf Brusthöhe, der Rücken am Polster'},
   {hip:CPH, t:-6, h:-2, ...sitLegs(143), ...two([151, 90, 23], [-.1, .5, 1]), bells:[], hold:.35, dur:1.5, label:'Nach vorn drücken, die Ellbogen nicht ganz durchstrecken'}
+]};
+
+// butterfly: each lever turns around an upright axis above the shoulder, so the hands travel on an arc of radius BFR; o is
+// the opening angle (90 = straight out to the side, 0 = straight ahead), the elbows keep the same slight bend all the way
+const BFS = tor(CPH, -6, 0, 54), BFR = 56, BFY = 38;
+const fly = o => { const c = Math.cos(o*D2R), s = Math.sin(o*D2R); return two([BFS[0] + BFR*c, 91, 18 + BFR*s], [-s, .45, c]); };
+const flyArms = ['R', 'L'].flatMap((s, i) => { const k = i ? -1 : 1, axis = () => [BFS[0], BFY, 18*k], top = J => [J['ha' + s][0], BFY, J['ha' + s][2]];
+  return [...bars(3, axis, top, {r:2.4}), ...bars(3, top, J => off(J['ha' + s], 0, 8), {r:2.4}), rod([BFS[0], BFY - 3, 18*k], [BFS[0], BFY + 3, 18*k], 4, 'm-fr')]; });
+A3.butterfly = {theta:50, pingpong:true, props:[...seat(80, 114), backrest(CPH, -6), ...flyArms, rod([BFS[0], BFY, -18], [BFS[0], BFY, 18], 2.6), rod([46, BFY, 0], [BFS[0], BFY, 0], 2.6, 'm-fr', {dz:-6}),
+    ...stack(46, J => (J.haR[0] - BFS[0] - 2)*.95, BFY), rod([46, 120, 0], [78, 120, 0], 2.4, 'm-fr', {dz:-6, fade:58}), base(46, 112)], note:'Von vorn siehst du den Bogen der Arme am besten.', frames:[
+  {hip:CPH, t:-6, h:-3, ...sitLegs(143), ...fly(88), bells:[], hold:.3, dur:.75, label:'Die Arme offen auf Brusthöhe, die Ellbogen leicht gebeugt'},
+  {hip:CPH, t:-6, h:-3, ...sitLegs(143), ...fly(40), bells:[], hold:0, dur:.75, label:'In einem weiten Bogen nach vorn führen, der Ellbogenwinkel bleibt gleich'},
+  {hip:CPH, t:-6, h:-3, ...sitLegs(143), ...fly(-14), bells:[], hold:.5, dur:.9, label:'Vor der Brust zusammenführen und kurz anspannen'}
 ]};
 
 // shoulder press

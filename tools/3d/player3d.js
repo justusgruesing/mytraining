@@ -121,4 +121,4 @@ class Player3D {
 const labels3 = id => { const d = A3[id]; return d.proc ? d.proc.steps.map(ph => d.proc.label(ph)) : d.frames.map(f => f.label); };
 const viewsHTML3 = () => `<div class="views3" role="group" aria-label="Blickwinkel">${VIEWS3.map(([n, a]) => `<button type="button" class="vw" data-th="${a}">${n}</button>`).join('')}<button type="button" class="vw" data-th="spin">Rundum</button></div><p class="hint3">Oder waagerecht über die Figur ziehen, um sie zu drehen.</p>`;
 return {has:id => !!A3[id], steps:id => A3[id].steps !== false, Player:Player3D, labels:labels3, views:viewsHTML3, note:id => A3[id] && A3[id].note, plates:platesFor,
-  test:{A3, joints3, romReport, ROM, AVOID, V, prepare, Player3D}};
+  test:{A3, joints3, romReport, ROM, AVOID, V, RAD, prepare, Player3D}};

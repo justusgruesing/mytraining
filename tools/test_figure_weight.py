@@ -108,7 +108,7 @@ async def main():
             check(f'Stapel zeigt {v} kg', f['num'] == str(v).replace('.', ','), f['num'])
         check('Mehr Gewicht: höherer Block', h[20] < h[52.5] < h[90], h)
         nums = await pg.evaluate("[...document.querySelectorAll('#machlist .ex')].filter(e => e.querySelector('.m-num')).map(e => [e.id.slice(3), e.querySelector('.m-num').textContent, e.querySelector('.kg-in').value])")
-        check('Zahl im Stapel = eingestelltes Gewicht, alle Maschinen', len(nums) == 8 and all(a == c for _, a, c in nums), nums)
+        check('Zahl im Stapel = eingestelltes Gewicht, alle Maschinen', len(nums) == 9 and all(a == c for _, a, c in nums), nums)
 
         # 5) the same exercise in the plan panel: starts with the chosen weight and follows it, both ways
         await tab('uebungen'); await only('goblet', 16); await tab('plan')

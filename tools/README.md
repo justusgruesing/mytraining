@@ -15,6 +15,7 @@ Für die App selbst ist dieser Ordner nicht nötig: Sie läuft allein aus `index
 | `build3d.py` | setzt die vier Dateien aus `3d/` in `index.html` ein |
 | `poses.js` | zeigt ohne Browser Gelenkpositionen und -winkel jeder Position einer Übung |
 | `check_joints.py` | Gelenkcheck aller 3D-Übungen, Bild für Bild |
+| `check_clearance.py` | misst bei Langhantel, Landmine und Butterfly den Abstand der Stangen und Scheiben zum Körper (Exit-Code 1, wenn etwas darin steckt) |
 | `check_smooth.py` | findet ruckelnde Stellen in einer Animation |
 | `test_machines.py` | prüft den Reiter Geräte: die drei Abschnitte und den Filter, Gewichtseingabe in kg, Plan, Kalender, Statistik, Sicherung und die Breite der sieben Reiter (Exit-Code 1 bei Fehlern) |
 | `test_figure_weight.py` | prüft, ob die Figuren das gewählte Gewicht zeigen: Glocken, Scheiben, Gewichtsstapel, andere Haltung mit Gewicht, Trainingsplan und Neuladen (Exit-Code 1 bei Fehlern) |
@@ -26,6 +27,7 @@ Für die App selbst ist dieser Ordner nicht nötig: Sie läuft allein aus `index
 | `test_weights_share_backup.py` | App-Test: Gewichte, „Meine Glocken“, Teilen, Sichern, Importieren |
 | `test_mobility_plan.py` | App-Test: Mobility, Filter, Workout D, Übernahme in eigene Pläne |
 | `test_calendar_plyo.py` | App-Test: Reiter Sprung, Workout E, mehrere Workouts pro Tag im Kalender |
+| `test_calendar_move.py` | prüft das Verschieben eines Trainings mit Maus und Finger, Rückgängig und den Weg in einen anderen Monat (Exit-Code 1 bei Fehlern) |
 | `icons/make_icons.py` | erzeugt das App-Symbol in allen Größen in `icons/` |
 | `common.py` | gemeinsame Einstellungen: Adresse der App, Browser, Ausgabeordner |
 

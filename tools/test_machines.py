@@ -16,7 +16,7 @@ from common import URL, launch_args, out
 from playwright.async_api import async_playwright
 
 fails = []
-IDS = ['legpress', 'legext', 'legcurl', 'adductor', 'abductor', 'latpull', 'rowmachine', 'chestpress', 'shoulderpress']
+IDS = ['legpress', 'legext', 'legcurl', 'adductor', 'abductor', 'latpull', 'rowmachine', 'chestpress', 'butterfly', 'shoulderpress']
 BAR = ['bbsquat', 'bbdeadlift', 'bbrdl', 'bblunge', 'bbrow', 'bbbench', 'bbpress']
 LM = ['lmpress', 'lmrow', 'lmsquat', 'lmlunge', 'lmrotation']
 

@@ -3,10 +3,10 @@
 Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Sieben Reiter:
 
 - **Plan:** Trainingsplan mit drei Workouts pro Woche, einer Mobility- und einer Sprungkraft-Einheit, direkt in der App bearbeitbar
-- **Kalender:** Trainingstage eintragen, auch mehrere Workouts an einem Tag; jedes Workout hat eine eigene Farbe. Zu jedem Eintrag gehören die Übungen des Workouts mit deinen Werten für Sätze, Wiederholungen und Gewicht. Du hakst ab, was du gemacht hast, änderst Werte, tauschst Übungen oder nimmst weitere dazu
+- **Kalender:** Trainingstage eintragen, auch mehrere Workouts an einem Tag; jedes Workout hat eine eigene Farbe. Zu jedem Eintrag gehören die Übungen des Workouts mit deinen Werten für Sätze, Wiederholungen und Gewicht. Du hakst ab, was du gemacht hast, änderst Werte, tauschst Übungen oder nimmst weitere dazu Falsch eingetragen? Training gedrückt halten und auf den richtigen Tag ziehen; Sätze, Gewichte und Haken ziehen mit um. In einen anderen Monat geht es im Tag über „Auf anderen Tag verschieben“
 - **Statistik:** Trainingshäufigkeit pro Woche oder Monat, Planerfüllung, Sätze pro Muskelgruppe und wann jede zuletzt trainiert wurde, Fortschritt je Übung (Gewicht und Wiederholungen als Linie); Zeitraum oben 4 Wochen, 3 Monate, 12 Monate oder gesamt, beim Fortschritt getrennt davon 1 Monat, 3 Monate, 12 Monate oder gesamt
 - **Übungen:** 36 Kraft- und 10 Mobility-Übungen mit animierten Figuren und Muskelkarten, das eigene Gewicht und die eigenen Sätze × Wiederholungen pro Übung einstellbar; alle als drehbare 3D-Figuren (waagerecht ziehen oder Blickwinkel antippen)
-- **Geräte:** 21 Übungen fürs Fitnessstudio mit frei einstellbarem Gewicht in kg und einem Filter nach Gerät: 9 Maschinen (Beinpresse, Beinstrecker, Beinbeuger, Adduktoren, Abduktoren, Latzug, Rudermaschine, Brustpresse, Schulterpresse), 7 mit der Langhantel (Kniebeuge, Kreuzheben, rumänisches Kreuzheben, Ausfallschritt, vorgebeugtes Rudern, Bankdrücken, Schulterdrücken) und 5 an der Landmine (Press, Rudern, Kniebeuge, Ausfallschritt, Rotation)
+- **Geräte:** 22 Übungen fürs Fitnessstudio mit frei einstellbarem Gewicht in kg und einem Filter nach Gerät: 10 Maschinen (Beinpresse, Beinstrecker, Beinbeuger, Adduktoren, Abduktoren, Latzug, Rudermaschine, Brustpresse, Butterfly, Schulterpresse), 7 mit der Langhantel (Kniebeuge, Kreuzheben, rumänisches Kreuzheben, Ausfallschritt, vorgebeugtes Rudern, Bankdrücken, Schulterdrücken) und 5 an der Landmine (Press, Rudern, Kniebeuge, Ausfallschritt, Rotation)
 - **Sprung:** 11 Sprungübungen für Schnell- und Sprungkraft, mit Hinweisen zu Umfang, Pausen und Steigerung
 - **Gewicht an der Figur:** Die Figur zeigt das Gewicht, das du bei der Übung wählst: Kettlebells wechseln Farbe, Größe und Zahl, auf Langhantel, Landmine und Beinpresse liegen die passenden Scheiben, und am Gewichtsstapel der Maschinen steht die Zahl. Bei Langhantel und Landmine steht darunter, welche Scheiben du brauchst
 - **Infos:** eigene Glocken einstellen („Meine Glocken“), Steigerung und Tipps
@@ -61,7 +61,7 @@ Alles, was die App ausmacht, steht in dieser einen Datei: Aussehen, Inhalte, Ani
 
 | Abschnitt | Inhalt |
 |---|---|
-| `data` | `MUSCLES` (Muskelnamen), `GROUPS` (Kategorien und Filter) und `EX`, die Liste aller 78 Übungen mit Name, Gruppe, Glocken, Sätzen, Hauptmuskeln, Ausführungshinweisen und der flachen 2D-Animation |
+| `data` | `MUSCLES` (Muskelnamen), `GROUPS` (Kategorien und Filter) und `EX`, die Liste aller 79 Übungen mit Name, Gruppe, Glocken, Sätzen, Hauptmuskeln, Ausführungshinweisen und der flachen 2D-Animation |
 | `kinematics`, `figure renderer`, `animation controller` | Motor der flachen 2D-Figuren: Gelenke berechnen, Figur zeichnen, abspielen |
 | `3D figures (drag to rotate)` | Motor der drehbaren 3D-Figuren, gekapselt in `P3D` (siehe unten) |
 | `body map` | die Muskelkarte vorn und hinten als SVG-Pfade |
@@ -75,7 +75,7 @@ Die Animationen sind **keine eigenen Dateien** und weder Videos noch GIFs. Sie s
 Jede Animation ist eine kurze Liste von **Schlüsselpositionen**. Das Programm rechnet die Bewegung dazwischen weich aus und prüft dabei die Gelenkwinkel. Pro Übung gibt es zwei Fassungen:
 
 - **2D-Figur (Rückfall):** im Eintrag der Übung in `EX`, Feld `anim.frames`. Die Gelenke sind dort als Winkel in der Bildebene angegeben, meist von der Seite gesehen. Die App zeigt sie nur noch, wenn zu einer Übung keine 3D-Figur existiert.
-- **3D-Figur:** im Objekt `A3`, im Abschnitt `3D key poses per exercise`, zum Beispiel `A3.goblet`. Inzwischen haben alle 78 Übungen einen Eintrag, die Maschinen in der Datei `machines3d.js`, Langhantel, Landmine und der Schwimmer in `barbell3d.js`; hätte eine Übung keinen, zeigte die App die 2D-Figur. Die gut lesbare Quelle dafür ist `tools/3d/exercises3d.js`; `tools/build3d.py` setzt sie in `index.html` ein.
+- **3D-Figur:** im Objekt `A3`, im Abschnitt `3D key poses per exercise`, zum Beispiel `A3.goblet`. Inzwischen haben alle 79 Übungen einen Eintrag, die Maschinen in der Datei `machines3d.js`, Langhantel, Landmine und der Schwimmer in `barbell3d.js`; hätte eine Übung keinen, zeigte die App die 2D-Figur. Die gut lesbare Quelle dafür ist `tools/3d/exercises3d.js`; `tools/build3d.py` setzt sie in `index.html` ein.
 
 So sieht eine 3D-Animation aus:
 
@@ -103,6 +103,8 @@ A3.goblet = {theta:35, frames:[
 | `label` | der Text unter der Figur |
 
 Hilfsfunktionen wie `stand()`, `foot()`, `both()` oder `goblet()` stehen direkt über den Übungen. Matte, Bänder, Türrahmen oder das Fersenpolster beim Nordic Curl stehen als `mat`, `band` und `props` im Eintrag der Übung. `props` kennt Stangen und Polster (zwei Punkte `a` und `b` mit Radius `r`), eine Kiste (`box:[x0, x1, y0, y1, z0, z1]`, Box Jump), eine flache Scheibe (`disc`, Ausfallschritt mit Kniehub) Polster mit beliebigem Querschnitt (`prism` mit der Breite `w`, Trainingsgeräte) und Gewichtsscheiben (`cyl`: die zwei Enden der Achse und der Radius `r`). Punkte dürfen auch Funktionen der Gelenke sein (`J => J.haR`): So folgen Griffe, Hebel und Gewichtsblock der Figur. `fade` macht ein Teil durchsichtig, wenn es zwischen dir und der Figur steht.
+
+**Stangen vor und hinter dem Körper:** Teile mit `bar:true` (erzeugt von `bars()` in `machines3d.js`) ordnet `weave()` in `engine3d.js` einzeln zwischen die Körperteile ein, die sie im Bild kreuzen; die greifende Hand liegt immer über der Stange. Für Arme gibt es dazu zwei Angaben: Mit `tr:true` ist die Handposition fest am Rumpf (Stange auf dem Rücken), mit `st:true` hängt der Arm lang, und die Höhe der Hand ergibt sich aus der Schulter (Kreuzheben). `tools/check_clearance.py` misst, ob eine Stange im Körper steckt.
 
 **Gewicht in der Figur:** `syncFigs()` in der App gibt jeder Figur ihr gewähltes Gewicht (`setKg()` in `player3d.js`).
 

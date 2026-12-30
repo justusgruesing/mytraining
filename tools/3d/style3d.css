@@ -2,6 +2,7 @@
 .fig.f3{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .fig.f3.dragging{cursor:grabbing}
 .fig .p3-ol{fill:none;stroke:var(--paper);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.fig .p3-olb{stroke-linecap:butt}
 .fig .p3-olt{fill:var(--paper);stroke-width:3.6}
 .fig .door3{fill:var(--rule)}
 .fig .pad3{fill:#4A515B}

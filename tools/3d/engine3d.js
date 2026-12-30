@@ -45,7 +45,10 @@ function ik3(a, target, l1, l2, hint, maxFlex = 179){
 function normLimb(x){
   // fa: the foot follows the shin, fa degrees pointed beyond a right angle (instead of the absolute angles ft and fy)
   const base = {s1:x.s ? x.s[0] : 1, s2:x.s ? x.s[1] : 1, ft:x.ft ?? FT, fy:x.fy ?? 0, fs:x.fs ?? 1, fa:x.fa ?? null};
-  if (x.ik) return Object.assign(base, {ik:x.ik.slice(), k:(x.k || [1,0,0]).slice()});
+  // tr: target and elbow direction are given in the trunk's own axes [forward, up, right] from the base of the neck, so the hand
+  // moves with the trunk, for example on a bar that lies on the back. st: a long, hanging arm; only x and z of the target count, the
+  // height follows from the shoulder
+  if (x.ik) return Object.assign(base, {ik:x.ik.slice(), k:(x.k || [1,0,0]).slice(), tr:!!x.tr, st:!!x.st});
   if (x.D1) return Object.assign(base, {D1:x.D1, D2:x.D2});
   return Object.assign(base, {a:x.a.slice(), b:x.b ? x.b.slice() : [0,0]});
 }
@@ -59,11 +62,14 @@ const ortho = (v, d) => V.norm(V.sub(v, V.scale(d, V.dot(v, d))));
 const AVOID = {on:true, head:14.5, neck:8};
 // shoulders about twice as wide as the head, as in adults
 const SHW = 18;
+const inTrunk = (B, v) => V.add(V.add(V.scale(B.Fw, v[0]), B.d, v[1]), B.Ls, v[2]);
 function solveArm(J, side, A, state){
   const key = side > 0 ? 'R' : 'L', B = J.B;
+  if (A.tr) A = Object.assign({}, A, {ik:V.add(J.sc, inTrunk(B, A.ik)), k:inTrunk(B, A.k)});
   let sh = V.add(J.sc, B.Ls, SHW*side);
   const l1 = LEN.ua*A.s1, l2 = LEN.fa*A.s2;
   const base = (shoulder) => {
+    if (A.st){ const l = l1 + l2 - .06, x = A.ik[0] - shoulder[0], z = A.ik[2] - shoulder[2]; return ik3(shoulder, [A.ik[0], shoulder[1] + Math.sqrt(Math.max(1, l*l - x*x - z*z)), A.ik[2]], l1, l2, A.k, ROM.elbow); }
     if (A.ik) return ik3(shoulder, A.ik, l1, l2, A.k, ROM.elbow);
     const m = V.add(shoulder, A.D1 || sdir(A.a[0], A.b[0], side), l1);
     return {mid:m, end:V.add(m, A.D2 || sdir(A.a[1], A.b[1], side), l2)};
@@ -152,7 +158,7 @@ function prepare(ex){
       for (const [k, r, m, e] of sets){
         const L = P[k];
         L.D1 = V.norm(V.sub(m, r)); L.D2 = V.norm(V.sub(e, m));
-        if (modes[k] === 'ik'){ const ax = V.norm(V.sub(e, r)); L.k = V.sub(V.sub(m, r), V.scale(ax, V.dot(V.sub(m, r), ax))); }
+        if (modes[k] === 'ik'){ const ax = V.norm(V.sub(e, r)); L.k = V.sub(V.sub(m, r), V.scale(ax, V.dot(V.sub(m, r), ax))); if (L.tr) L.k = [V.dot(L.k, J.B.Fw), V.dot(L.k, J.B.d), V.dot(L.k, J.B.Ls)]; }
         else if (modes[k] === 'ang'){ delete L.D1; delete L.D2; }
         else { delete L.ik; }
       }
@@ -168,7 +174,7 @@ function blend(Q, w, modes){
   for (const k of ['aR','aL','lR','lL']){
     const L = {s1:sum(q => q[k].s1), s2:sum(q => q[k].s2), ft:sum(q => q[k].ft), fy:sum(q => q[k].fy), fs:sum(q => q[k].fs),
       fa:Q[1][k].fa == null ? null : sum(q => q[k].fa ?? Q[1][k].fa)};
-    if (modes[k] === 'ik'){ L.ik = sum(q => q[k].ik); L.k = sum(q => q[k].k); }
+    if (modes[k] === 'ik'){ L.ik = sum(q => q[k].ik); L.k = sum(q => q[k].k); L.tr = Q[1][k].tr; L.st = Q[1][k].st; }
     else if (modes[k] === 'ang'){ L.a = [sum(q => q[k].a[0]), sum(q => q[k].a[1])]; L.b = [sum(q => q[k].b[0]), sum(q => q[k].b[1])]; }
     else { L.D1 = V.norm(sum(q => q[k].D1)); L.D2 = V.norm(sum(q => q[k].D2)); }
     P[k] = L;
@@ -181,6 +187,17 @@ const crw = u => [(-u*u*u + 2*u*u - u)/2, (3*u*u*u - 5*u*u + 2)/2, (-3*u*u*u + 4
 const warp = (u, s0, s1) => s0 && s1 ? u*u*(3 - 2*u) : s0 ? u*u*(2 - u) : s1 ? 1 - (1 - u)*(1 - u)*(1 + u) : u;
 
 /* ---------- drawing helpers ---------- */
+// where two flat segments A–B and C–D come closest: [distance, position along A–B, position along C–D]
+function near2(A, B, C, D){
+  const rx = B[0] - A[0], ry = B[1] - A[1], sx = D[0] - C[0], sy = D[1] - C[1], k = rx*sy - ry*sx, qx = C[0] - A[0], qy = C[1] - A[1];
+  if (Math.abs(k) > 1e-6){ const u = (qx*sy - qy*sx)/k, v = (qx*ry - qy*rx)/k; if (u >= 0 && u <= 1 && v >= 0 && v <= 1) return [0, u, v]; }
+  const on = (p, a, x, y) => { const l = x*x + y*y; return l ? clamp(((p[0] - a[0])*x + (p[1] - a[1])*y)/l, 0, 1) : 0; };
+  let best = [Infinity, 0, 0];
+  for (const [u, v] of [[0, on(A, C, sx, sy)], [1, on(B, C, sx, sy)], [on(C, A, rx, ry), 0], [on(D, A, rx, ry), 1]]){
+    const d = Math.hypot(A[0] + rx*u - C[0] - sx*v, A[1] + ry*u - C[1] - sy*v); if (d < best[0]) best = [d, u, v];
+  }
+  return best;
+}
 // write an SVG attribute only when its value changed: unchanged writes still cost the browser style work
 const SA = (e, k, v) => { const key = '_' + k; if (e[key] !== v){ e[key] = v; e.setAttribute(k, v); } };
 const mix = k => `rgb(${NEAR.map((c, i) => Math.round(lerp(c, FAR[i], k))).join(',')})`;
@@ -200,6 +217,12 @@ function sides(P, Q, r1, r2){
   const u = [dx/L, dy/L], n = [-u[1], u[0]], o = Math.min(L*.4, r1*.8), ro = lerp(r1, r2, o/L);
   const s = a2(P, u, o);
   return `M${f2(a2(s, n, ro))}L${f2(a2(Q, n, r2))}M${f2(a2(s, n, -ro))}L${f2(a2(Q, n, -r2))}`;
+}
+// both long sides from end to end: for a bar made of pieces, whose outlines must not cut into the next piece
+function edges(P, Q, r){
+  const L = Math.hypot(Q[0] - P[0], Q[1] - P[1]); if (L < .05) return '';
+  const n = [(P[1] - Q[1])/L, (Q[0] - P[0])/L];
+  return `M${f2(a2(P, n, r))}L${f2(a2(Q, n, r))}M${f2(a2(P, n, -r))}L${f2(a2(Q, n, -r))}`;
 }
 // smooth closed curve through points (Catmull-Rom to cubic Bezier)
 function smooth(pts){
@@ -258,7 +281,7 @@ class Fig3 {
     // fixed objects such as an anchor, a door frame or a padded bar: capsules between two 3D points;
     // with fade they turn see-through while they stand between you and the figure
     // box:[x0, x1, y0, y1, z0, z1] is a crate with shaded sides, disc:{c:[x, z], r, y0, y1} a flat plate on the floor
-    const build = it => { const p = it, grp = el('g', {}), ol = el('path', {class:'p3-ol'}, grp), body = el('path', {class:p.cls || (p.box ? 'box3' : p.disc ? 'pad3' : 'anchor')}, grp);
+    const build = it => { const p = it, grp = el('g', {}), ol = el('path', {class:p.bar ? 'p3-ol p3-olb' : 'p3-ol'}, grp), body = el('path', {class:p.cls || (p.box ? 'box3' : p.disc ? 'pad3' : 'anchor')}, grp);
       Object.assign(it, {grp, ol, body, z:0}); if (p.box) it.side = el('path', {class:'box3s'}, grp);
       // prism: a convex outline [[x, y], …] seen from the side, w:[z0, z1] wide; its sides and its top get their own shade
       if (p.prism){ it.side = el('path', {class:(p.cls || 'm-fr') + ' m-side'}, grp); it.topf = el('path', {class:(p.cls || 'm-fr') + ' m-top'}, grp); }
@@ -287,6 +310,30 @@ class Fig3 {
     if (Bl.w !== w){ Bl.w = w; Bl.r = this.bellR(w); SA(Bl.body, 'r', Bl.r.toFixed(2)); SA(Bl.body, 'fill', KBHEX[w] || '#7E8790'); SA(Bl.txt, 'fill', KBTEXT[w] || '#fff'); Bl.txt.textContent = w; }
     return Bl;
   }
+  // Bars run across the body, where the middle of a whole limb says little about what is in front. So each piece of a bar is
+  // compared with every body part it crosses on screen, right at the crossing, and then placed between them. A gripping hand
+  // always covers the bar.
+  weave(J){
+    const parts = Object.values(this.it).filter(x => x.seg), raise = [];
+    const bars = this.props.filter(p => p.bar && p.seg);
+    const holds = s => bars.some(p => segDist(V.lerp(J['ha'+s], J['fi'+s], .5), p.seg[4], p.seg[5]) < 5.5), held = {faR:holds('R'), faL:holds('L')};
+    for (const p of bars){
+      const [A, Bq, za, zb, a3, b3] = p.seg, rules = [];
+      for (const x of parts){
+        const s = x === this.it.faR ? 'R' : x === this.it.faL ? 'L' : '';
+        if (s && held['fa'+s]){ if (segDist(V.lerp(J['ha'+s], J['fi'+s], .5), a3, b3) < 9) raise.push([x, p]); continue; }
+        for (const [C, D, zc, zd, r0, r1] of x.seg){
+          const [d, u, v] = near2(A, Bq, C, D); if (d > lerp(r0, r1, v) + p.r + 1.6) continue;
+          const df = lerp(za, zb, u) - lerp(zc, zd, v); if (Math.abs(df) > .5) rules.push([df, x.z]);
+        }
+      }
+      // the clearest cases first; a rule that contradicts those is dropped
+      rules.sort((m, n) => Math.abs(n[0]) - Math.abs(m[0])); let lo = -Infinity, hi = Infinity;
+      for (const [df, z] of rules){ if (df > 0){ if (z < hi) lo = Math.max(lo, z); } else if (z > lo) hi = Math.min(hi, z); }
+      if (p.z <= lo) p.z = hi < Infinity ? (lo + hi)/2 : lo + .1; else if (p.z >= hi) p.z = lo > -Infinity ? (lo + hi)/2 : hi - .1;
+    }
+    for (const [x, p] of raise) if (x.z <= p.z) x.z = p.z + .05;
+  }
   draw(P, theta){
     const c = Math.cos(theta*D2R), s = Math.sin(theta*D2R);
     // orthographic camera orbiting the vertical axis, tilted down by pitch around the floor line (y 188), picture lifted to stay in view
@@ -308,9 +355,10 @@ class Fig3 {
       SA(it.fill, 'd', capsule(A, Bp, r[0], r[1]));
       const g = it.gr; SA(g.lg, 'x1', A[0].toFixed(2)); SA(g.lg, 'y1', A[1].toFixed(2)); SA(g.lg, 'x2', Bp[0].toFixed(2)); SA(g.lg, 'y2', Bp[1].toFixed(2));
       SA(g.s0, 'stop-color', col); SA(g.s1, 'stop-color', col);
-      it.z = (za + zb) / 2;
+      it.z = (za + zb) / 2; it.seg = [[A, Bp, za, zb, r[0], r[1]]];
       if (end){
         const E0 = pr(end[0]), E1 = pr(end[1]), dpath = capsule(E0, E1, endR[0], endR[1]);
+        it.seg.push([E0, E1, dp(end[0]), dp(end[1]), endR[0], endR[1]]);
         SA(it.endO, 'd', dpath); SA(it.end, 'd', dpath); SA(it.end, 'fill', col);
       }
     };
@@ -323,7 +371,7 @@ class Fig3 {
     // torso: elliptical cross-sections along the spine, joined into one smooth outline
     const B = J.B, sp = J.spine.map(pr);
     const W = [[12.5, 9.5, B.Lp, B.Fp], [11, 8.5, V.norm(V.lerp(B.Lp, B.Ls, .5)), V.norm(V.lerp(B.Fp, B.Fw, .5))], [16, 10.5, B.Ls, B.Fw], [18.5, 9.5, B.Ls, B.Fw]];
-    const left = [], right = [];
+    const left = [], right = [], hws = [];
     // spine direction on screen; when you look along the spine it shrinks to nothing, so fall back to the whole spine or to upright
     const whole = [sp[3][0] - sp[0][0], sp[3][1] - sp[0][1]], wl = Math.hypot(whole[0], whole[1]);
     sp.forEach((q, i) => {
@@ -333,7 +381,7 @@ class Fig3 {
       u = [u[0]/ul, u[1]/ul];
       const p = [-u[1], u[0]], [w, d, L, F] = W[i];
       const hw = Math.max(5, Math.hypot(w*dot2(pv(L), p), d*dot2(pv(F), p)));
-      left.push(a2(q, p, hw)); right.push(a2(q, p, -hw));
+      hws.push(hw); left.push(a2(q, p, hw)); right.push(a2(q, p, -hw));
       if (i === 0) this.uBot = u; if (i === 3) this.uTop = u;
     });
     const top = a2(sp[3], this.uTop, 3.5), bot = a2(sp[0], this.uBot, -7);
@@ -352,12 +400,12 @@ class Fig3 {
     const hd = pr(J.head), sc = sp[3];
     SA(this.neck, 'x1', sc[0].toFixed(2)); SA(this.neck, 'y1', sc[1].toFixed(2));
     SA(this.neck, 'x2', hd[0].toFixed(2)); SA(this.neck, 'y2', hd[1].toFixed(2));
-    this.it.torso.z = zT - 3;
+    this.it.torso.z = zT - 3; { const zs = J.spine.map(dp); this.it.torso.seg = [0, 1, 2].map(i => [sp[i], sp[i + 1], zs[i], zs[i + 1], hws[i], hws[i + 1]]); this.it.torso.seg.push([sc, hd, zs[3], dp(J.head), 4.3, 4.3]); }
     for (const e of [this.head, this.headO]){ SA(e, 'cx', hd[0].toFixed(2)); SA(e, 'cy', hd[1].toFixed(2)); }
     const n3 = V.add(J.head, J.noseDir, 10.4), n2 = pr(n3);
     this.nose.style.display = dp(n3) > dp(J.head) - 5 && Math.hypot(n2[0] - hd[0], n2[1] - hd[1]) > 3 ? '' : 'none';
     SA(this.nose, 'cx', n2[0].toFixed(2)); SA(this.nose, 'cy', n2[1].toFixed(2));
-    this.it.head.z = dp(J.head) + 1;
+    this.it.head.z = dp(J.head) + 1; this.it.head.seg = [[hd, hd, dp(J.head), dp(J.head), 12, 12]];
     P.bells.forEach((bs, i) => {
       const Bl = this.bell(i, this.shown(bs.w)), hand3 = bs.h === 'R' ? J.haR : bs.h === 'L' ? J.haL : V.lerp(J.haR, J.haL, .5);
       const c3 = V.add(hand3, bs.d, Bl.r + 5), r0 = this.bellR(bs.w), low0 = hand3[1] + bs.d[1]*(r0 + 5) + r0;
@@ -429,9 +477,10 @@ class Fig3 {
         continue;
       }
       const a3 = at(p.a), b3 = at(p.b), A = pr(a3), Bq = pr(b3), dpath = capsule(A, Bq, p.r, p.r);
-      SA(p.body, 'd', dpath); SA(p.ol, 'd', sides(A, Bq, p.r, p.r));
-      p.z = (dp(a3) + dp(b3))/2 + (p.dz || 0); veil(p);
+      SA(p.body, 'd', dpath); SA(p.ol, 'd', p.bar ? edges(A, Bq, p.r) : sides(A, Bq, p.r, p.r));
+      p.z = (dp(a3) + dp(b3))/2 + (p.dz || 0); veil(p); if (p.bar) p.seg = [A, Bq, dp(a3), dp(b3), a3, b3];
     }
+    this.weave(J);
     for (const b of this.bands){
       const [A, Bq] = b.ends.map(e => typeof e === 'string' ? J[e] : e), a = pr(A), q = pr(Bq);
       SA(b.ln, 'x1', a[0].toFixed(2)); SA(b.ln, 'y1', a[1].toFixed(2)); SA(b.ln, 'x2', q[0].toFixed(2)); SA(b.ln, 'y2', q[1].toFixed(2));
