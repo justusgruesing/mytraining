@@ -5,12 +5,30 @@ const mid = (a, b) => V.lerp(a, b, .5);
 const off = (p, x = 0, y = 0, z = 0) => [p[0] + x, p[1] + y, p[2] + z];
 const rod = (a, b, r = 2.4, cls = 'm-fr', o = {}) => Object.assign({a, b, r, cls}, o);
 const slab = (prism, w, cls = 'm-pa', o = {}) => Object.assign({prism, w:Array.isArray(w) ? w : [-w, w], cls}, o);
-// weight stack at x in a tall frame; up(J) says how far the picked plates are lifted
+// Plates for a weight, largest first: [kg, radius, thickness, face, edge, hub] in the usual competition colours.
+const PLATES = [[20, 20, 5.2, '#2D6CD2', '#2556A6', '#DCE6F6'], [15, 18.5, 4.8, '#F0B400', '#C39200', '#FFF3CC'], [10, 16, 4.4, '#2E9A55', '#247A43', '#D3EEDD'],
+  [5, 12, 3.6, '#C9CED3', '#A3AAB1', '#7E8790'], [2.5, 9.5, 3, '#D5392B', '#AB2D22', '#F8D9D5'], [1.25, 7.5, 2.6, '#8B939C', '#6B727A', '#D5D9DD']];
+const plateMemo = {};
+// the plates that make up kg on one side, each with its place a…b along the bar; rest is what no plate covers
+const platesFor = kg => {
+  if (plateMemo[kg]) return plateMemo[kg];
+  const list = []; let left = Math.max(0, kg), pos = 0;
+  for (const [w, r, th, ...tint] of PLATES) while (left >= w - 1e-6){ list.push({w, r, tint, a:pos, b:pos + th}); pos += th + .5; left -= w; }
+  const k = Math.min(1, 48/(pos || 1)); for (const p of list){ p.a *= k; p.b *= k; }   // very heavy: thinner plates, so that the bar stays in the picture
+  return (plateMemo[kg] = {list, rest:left, end:pos*k});
+};
+const MAXP = 15;
+// one side's plates as parts: side(kg) is the weight on that side, place(J, kg, d) the point d along the bar outside the grip
+const plateParts = (side, place, scale = () => 1, o = {}) => Array.from({length:MAXP}, (_, i) => {
+  const pl = kg => platesFor(side(kg)).list[i];
+  return Object.assign({on:kg => !!pl(kg), cyl:[(J, kg) => place(J, kg, pl(kg).a), (J, kg) => place(J, kg, pl(kg).b)], r:kg => pl(kg).r*scale(pl(kg)), tint:kg => pl(kg).tint}, o); });
+// weight stack at x in a tall frame; up(J) says how far the picked plates are lifted. The heavier the weight, the more
+// plates come along; the number rides on them.
 const stack = (x, up, top = 34) => {
-  const lift = J => clamp(up(J), 0, 118 - top), o = {fade:58, ref:[x, 0, 0]};   // see-through only when it stands right between you and the figure
+  const lift = J => clamp(up(J), 0, 118 - top), picked = kg => 9 + 46*clamp(kg/130, 0, 1), o = {fade:58, ref:[x, 0, 0]};   // see-through only when it stands right between you and the figure
   return [rod([x, 187, -14], [x, top, -14], 2.2, 'm-fr', o), rod([x, 187, 14], [x, top, 14], 2.2, 'm-fr', o), rod([x, top, -14], [x, top, 14], 2.6, 'm-fr', o),
-    slab([[x - 9, 152], [x + 9, 152], [x + 9, 187], [x - 9, 187]], 10, 'm-st', o),
-    slab(J => { const y = lift(J); return [[x - 9, 130 - y], [x + 9, 130 - y], [x + 9, 150 - y], [x - 9, 150 - y]]; }, 10, 'm-st', o),
+    slab((J, kg) => { const y = 131.5 + picked(kg); return [[x - 9, y], [x + 9, y], [x + 9, 187], [x - 9, 187]]; }, 10, 'm-st', {...o, on:kg => picked(kg) < 53}),
+    slab((J, kg) => { const y = 130 - lift(J), h = picked(kg); return [[x - 9, y], [x + 9, y], [x + 9, y + h], [x - 9, y + h]]; }, 10, 'm-st', {...o, rail:14, num:kg => String(kg).replace('.', ',')}),
     rod(J => [x, 128 - lift(J), 0], [x, top, 0], .9, 'm-cab', o)];
 };
 // seat with a post, and a backrest that follows the lean of the trunk
@@ -66,8 +84,8 @@ const sled = (along, up) => J => { const a = mid(J.anR, J.anL); return V.add(V.a
 const sledPlate = J => [[7.6, 27], [7.6, -15], [13, -15], [13, 27]].map(([p, q]) => { const v = sled(p, q)(J); return [v[0], v[1]]; });
 A3.legpress = {theta:35, props:[backrest(LPH, LPT, -2, 78, 16), slab([[86, 160], [112, 155], [114, 162], [88, 168]], 16), rod([48, 138, 0], [48, 186, 0], 3, 'm-fr', {dz:-6}), rod([98, 168, 0], [98, 186, 0], 3, 'm-fr', {dz:-6}),
     ...[-26, 26].flatMap(z => [rod([110, 164, z], [204, 70, z], 2.4), rod([110, 164, z], [110, 186, z], 2.4), rod([204, 70, z], [204, 186, z], 2.4, 'm-fr', {fade:58, ref:[204, 0, 0]})]), rod([204, 70, -26], [204, 70, 26], 2.4, 'm-fr', {fade:58, ref:[204, 0, 0]}),
-    slab(sledPlate, 24, 'm-mv', {fade:37, ref:[160, 0, 0]}), ...[-1, 1].map(k => ({cyl:[J => off(sled(24, -2)(J), 0, 0, 29*k), J => off(sled(24, -2)(J), 0, 0, 35*k)], r:13, cls:'m-st'})),
-    rod(J => off(sled(24, -2)(J), 0, 0, -30), J => off(sled(24, -2)(J), 0, 0, 30), 2.2, 'm-mv', {dz:-8}),
+    slab(sledPlate, 24, 'm-mv', {fade:37, ref:[160, 0, 0]}), ...[-1, 1].flatMap(k => plateParts(kg => kg/2, (J, kg, d) => off(sled(24, -2)(J), 0, 0, (28 + d)*k), () => .68)),
+    rod((J, kg) => off(sled(24, -2)(J), 0, 0, -32 - platesFor(kg/2).end), (J, kg) => off(sled(24, -2)(J), 0, 0, 32 + platesFor(kg/2).end), 2.2, 'm-mv', {dz:-8}),
     ...[-1, 1].map(k => rod([80, 152, 25*k], [92, 152, 25*k], 2.4))],
   note:'Dreh auf „Seite“: Dann siehst du, wie weit du die Knie beugst. Das Becken bleibt dabei am Polster.', frames:[
   {hip:LPH, t:LPT, h:-38, ...lpLegs(81), ...two([86, 153, 25], [-.6, .5, 1]), bells:[], hold:.3, dur:1.5, label:'Die Beine fast gestreckt, die Füße hüftbreit auf der Platte'},
@@ -97,14 +115,14 @@ const kneePads = (side) => [['R', 1], ['L', -1]].flatMap(([s, k]) => {
   const at = (y, extra = 0) => J => { const kn = J['kn' + s], hp = J['hp' + s], d = V.norm([kn[0] - hp[0], 0, kn[2] - hp[2]]), n = [d[2]*k, 0, -d[0]*k]; return off(V.add(V.add(kn, d, -7), n, side*(11 + extra)), 0, y, 0); };
   return [rod(at(-9), at(8), 4.4, 'm-mv'), rod([ADH[0] + 6, 164, 7*k], at(20, 0), 2.4, 'm-mv', {dz:-4}), rod(at(20, 0), at(8), 2.2, 'm-mv', {dz:-3})];
 });
-const ADSEAT = [...seat(80, 110, 146, 14), backrest(ADH, -8), rod([98, 148, -25], [110, 148, -25], 2.4), rod([98, 148, 25], [110, 148, 25], 2.4), base(46, 110), rod([46, 120, 0], [78, 120, 0], 2.4, 'm-fr', {dz:-6, fade:58})];
+const ADSEAT = [...seat(80, 110, 146, 14), backrest(ADH, -8), rod([98, 148, -25], [110, 148, -25], 2.4), rod([98, 148, 25], [110, 148, 25], 2.4), base(22, 110), rod([22, 120, 0], [78, 120, 0], 2.4, 'm-fr', {dz:-6, fade:58})];
 const spread = J => Math.asin(clamp((J.knR[2] - 8)/44, -1, 1))/D2R;
 const adHands = two([104, 146, 25], [-1, .2, .5]);
-A3.adductor = {theta:60, props:[...ADSEAT, ...kneePads(1), ...stack(46, J => (42 - spread(J))*1.2)], note:'Von vorn siehst du die Bewegung am besten.', frames:[
+A3.adductor = {theta:60, props:[...ADSEAT, ...kneePads(1), ...stack(22, J => (42 - spread(J))*1.2)], note:'Von vorn siehst du die Bewegung am besten.', frames:[
   {hip:ADH, t:-8, h:-3, ...openLegs(42), ...adHands, bells:[], hold:.3, dur:1, label:'Die Beine geöffnet, die Polster innen an den Knien'},
   {hip:ADH, t:-8, h:-3, ...openLegs(8), ...adHands, bells:[], hold:.5, dur:1.7, label:'Die Knie zusammendrücken und kurz halten'}
 ]};
-A3.abductor = {theta:60, props:[...ADSEAT, ...kneePads(-1), ...stack(46, J => (spread(J) - 4)*1.2)], note:'Von vorn siehst du die Bewegung am besten.', frames:[
+A3.abductor = {theta:60, props:[...ADSEAT, ...kneePads(-1), ...stack(22, J => (spread(J) - 4)*1.2)], note:'Von vorn siehst du die Bewegung am besten.', frames:[
   {hip:ADH, t:-8, h:-3, ...openLegs(4), ...adHands, bells:[], hold:.3, dur:1, label:'Die Knie zusammen, die Polster außen an den Knien'},
   {hip:ADH, t:-8, h:-3, ...openLegs(38), ...adHands, bells:[], hold:.5, dur:1.7, label:'Die Knie nach außen drücken und kurz halten'}
 ]};

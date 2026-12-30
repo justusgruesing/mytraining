@@ -11,11 +11,13 @@ class Player3D {
       this.total = def.proc.period;
       this.frames = def.proc.steps.map(ph => Object.assign(def.proc.pose(ph), {label:def.proc.label(ph), ph}));
     } else {
-      const prep = prepare(def); this.frames = prep.frames; this.modes = prep.modes;
+      this.poses = {plain:prepare(def), loaded:def.loaded ? prepare({...def, frames:def.loaded}) : null};
+      this.frames = this.poses.plain.frames; this.modes = this.poses.plain.modes;
       const n = this.frames.length;
       this.seq = def.pingpong ? [...Array(n).keys(), ...Array.from({length:Math.max(0, n - 2)}, (_, i) => n - 2 - i)] : [...Array(n).keys()];
       this.total = this.seq.reduce((a, i) => a + this.frames[i].hold + this.frames[i].dur, 0);
     }
+    this.fig3.w0 = [...new Set(this.frames.flatMap(f => (f.bells || []).map(b => b.w)))].sort((a, b) => a - b);
     // the app draws a still frame through fig.draw; a jump resets the elbow memory so the pose is shown exactly
     this.fig = {draw:P => { this.fig3.state = {}; this.lastP = P; this.fig3.draw(P, this.theta); }};
     this.labelEl = root.querySelector('.phase'); this.btn = root.querySelector('.play');
@@ -46,6 +48,19 @@ class Player3D {
       if (w.t < 1) requestAnimationFrame(tick); else { this.tween = null; this.theta = ((this.theta % 360) + 360) % 360; this.updViews(); }
     };
     requestAnimationFrame(tick);
+  }
+  // show the weight chosen in the app: bells change colour, size and number, bars their plates, machines their stack.
+  // Some mat exercises are held differently with a weight (def.loaded, same timing). An empty list keeps the last weight.
+  setKg(list){
+    const L = (list || []).slice().sort((a, b) => a - b), key = L.join(','); if (key === this.kgKey) return; this.kgKey = key;
+    const look = () => this.fig3.w0.map(w => this.fig3.shown(w)).join(), before = look(); let same = !this.ex.mach;
+    if (L.length) this.fig3.kg = L;
+    if (this.poses && this.poses.loaded){
+      const p = L.length ? this.poses.loaded : this.poses.plain;
+      if (p.frames !== this.frames){ const i = this.frames.indexOf(this.lastP); same = false; this.frames = p.frames; this.modes = p.modes; this.fig3.state = {}; this.lastP = this.frames[i] || null; this.fig3.hideBells(!L.length); this.curLabel = ''; if (this.cur >= 0) this.setIdx(this.cur); }
+    }
+    if (same && look() === before) return;
+    this.same = 0; this.redraw();
   }
   redraw(){ this.fig3.draw(this.lastP || this.poseAt(this.time).P, this.theta); }
   updViews(){ const a = ((this.theta % 360) + 360) % 360; this.viewBtns.forEach(b => { if (b.dataset.th !== 'spin') b.setAttribute('aria-pressed', String(Math.abs(a - +b.dataset.th) < 1.5)); }); }
@@ -105,5 +120,5 @@ class Player3D {
 }
 const labels3 = id => { const d = A3[id]; return d.proc ? d.proc.steps.map(ph => d.proc.label(ph)) : d.frames.map(f => f.label); };
 const viewsHTML3 = () => `<div class="views3" role="group" aria-label="Blickwinkel">${VIEWS3.map(([n, a]) => `<button type="button" class="vw" data-th="${a}">${n}</button>`).join('')}<button type="button" class="vw" data-th="spin">Rundum</button></div><p class="hint3">Oder waagerecht über die Figur ziehen, um sie zu drehen.</p>`;
-return {has:id => !!A3[id], steps:id => A3[id].steps !== false, Player:Player3D, labels:labels3, views:viewsHTML3, note:id => A3[id] && A3[id].note,
+return {has:id => !!A3[id], steps:id => A3[id].steps !== false, Player:Player3D, labels:labels3, views:viewsHTML3, note:id => A3[id] && A3[id].note, plates:platesFor,
   test:{A3, joints3, romReport, ROM, AVOID, V, prepare, Player3D}};

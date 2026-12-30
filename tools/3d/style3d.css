@@ -17,6 +17,7 @@
 .fig .m-mv{fill:#D9622B}
 .fig .m-mv.m-side{fill:#BC5122}
 .fig .m-mv.m-top{fill:#E57B49}
+.fig .m-num{font:800 8.5px/1 var(--display);text-anchor:middle;dominant-baseline:central;fill:#fff;stroke:#4B525B;stroke-width:2.4;paint-order:stroke;stroke-linejoin:round}
 .fig .m-hub{fill:#8B939B}
 .fig .m-cab{fill:#3A3F47}
 .fig .box3{fill:#D8C3A0;stroke:#B89F78;stroke-width:1;stroke-linejoin:round}

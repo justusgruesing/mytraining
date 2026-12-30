@@ -8,6 +8,7 @@ Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Sieben Reiter:
 - **Übungen:** 36 Kraft- und 10 Mobility-Übungen mit animierten Figuren und Muskelkarten, das eigene Gewicht und die eigenen Sätze × Wiederholungen pro Übung einstellbar; alle als drehbare 3D-Figuren (waagerecht ziehen oder Blickwinkel antippen)
 - **Geräte:** 21 Übungen fürs Fitnessstudio mit frei einstellbarem Gewicht in kg und einem Filter nach Gerät: 9 Maschinen (Beinpresse, Beinstrecker, Beinbeuger, Adduktoren, Abduktoren, Latzug, Rudermaschine, Brustpresse, Schulterpresse), 7 mit der Langhantel (Kniebeuge, Kreuzheben, rumänisches Kreuzheben, Ausfallschritt, vorgebeugtes Rudern, Bankdrücken, Schulterdrücken) und 5 an der Landmine (Press, Rudern, Kniebeuge, Ausfallschritt, Rotation)
 - **Sprung:** 11 Sprungübungen für Schnell- und Sprungkraft, mit Hinweisen zu Umfang, Pausen und Steigerung
+- **Gewicht an der Figur:** Die Figur zeigt das Gewicht, das du bei der Übung wählst: Kettlebells wechseln Farbe, Größe und Zahl, auf Langhantel, Landmine und Beinpresse liegen die passenden Scheiben, und am Gewichtsstapel der Maschinen steht die Zahl. Bei Langhantel und Landmine steht darunter, welche Scheiben du brauchst
 - **Infos:** eigene Glocken einstellen („Meine Glocken“), Steigerung und Tipps
 
 ## Installieren
@@ -97,11 +98,17 @@ A3.goblet = {theta:35, frames:[
 | `t`, `lean`, `bend`, `roll`, `tw` | Oberkörper: vor- und zurückneigen, seitlich neigen, Rücken rund oder hohl, um die Längsachse drehen, Schultern verdrehen |
 | `h` | Neigung des Kopfes |
 | `aR`, `aL`, `lR`, `lL` | rechter und linker Arm und rechtes und linkes Bein: entweder ein Zielpunkt für Hand oder Fuß (`ik`), aus dem das Programm Ellbogen oder Knie berechnet, oder Richtungen für die beiden Abschnitte (`a`, `b`) |
-| `bells` | Kettlebells: welche Hand (`R`, `L` oder `B` für beide), Gewicht in kg und Richtung, in die die Glocke hängt |
+| `bells` | Kettlebells: welche Hand (`R`, `L` oder `B` für beide), übliches Gewicht in kg und Richtung, in die die Glocke hängt. Gezeigt wird das in der App gewählte Gewicht; das übliche gilt nur, solange keines gewählt ist |
 | `hold`, `dur` | wie lange die Position gehalten wird und wie lange der Weg zur nächsten dauert, in Sekunden |
 | `label` | der Text unter der Figur |
 
 Hilfsfunktionen wie `stand()`, `foot()`, `both()` oder `goblet()` stehen direkt über den Übungen. Matte, Bänder, Türrahmen oder das Fersenpolster beim Nordic Curl stehen als `mat`, `band` und `props` im Eintrag der Übung. `props` kennt Stangen und Polster (zwei Punkte `a` und `b` mit Radius `r`), eine Kiste (`box:[x0, x1, y0, y1, z0, z1]`, Box Jump), eine flache Scheibe (`disc`, Ausfallschritt mit Kniehub) Polster mit beliebigem Querschnitt (`prism` mit der Breite `w`, Trainingsgeräte) und Gewichtsscheiben (`cyl`: die zwei Enden der Achse und der Radius `r`). Punkte dürfen auch Funktionen der Gelenke sein (`J => J.haR`): So folgen Griffe, Hebel und Gewichtsblock der Figur. `fade` macht ein Teil durchsichtig, wenn es zwischen dir und der Figur steht.
+
+**Gewicht in der Figur:** `syncFigs()` in der App gibt jeder Figur ihr gewähltes Gewicht (`setKg()` in `player3d.js`).
+
+- Kettlebells: `shown()` in `engine3d.js` ersetzt das übliche Gewicht aus der Pose. Sind mehrere Glocken gewählt, zeigt die Figur die zuletzt angetippte, beim Gorilla Row beide.
+- Teile von Geräten bekommen das Gewicht als zweiten Wert (`(J, kg) => …`). `on(kg)` legt fest, ob ein Teil da ist, `r` und `tint` dürfen vom Gewicht abhängen, `num(kg)` schreibt eine Zahl auf ein `prism`. `platesFor(kg)` in `machines3d.js` teilt ein Gewicht in Scheiben von 20 bis 1,25 kg auf.
+- Sit-up, Dead Bug und Seitstütz haben unter `loaded` eigene Positionen mit Gewicht. Sie brauchen gleich viele Positionen mit denselben Zeiten wie `frames`.
 
 Bei Maschinen, Langhantel und Landmine steht in `EX` statt der Glocken das Feld `mach:{kg, step, bar}`: das Startgewicht, die Schrittweite der Knöpfe und ob die Stange im Gewicht mitzählt. Das eigene Gewicht landet wie bei den Kettlebells in `weights`, darf aber jede Zahl bis 500 kg sein, auf Viertelkilo genau. Die Einstellung „Meine Glocken“ und der Import lassen es unverändert.
 

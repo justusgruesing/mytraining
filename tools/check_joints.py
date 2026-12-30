@@ -17,7 +17,10 @@ async def main():
         await pg.goto(URL + "#uebungen"); await pg.wait_for_timeout(700)
         r = await pg.evaluate("""(() => { const P3 = window.__P3D, V = P3.V, out = {}; const PL = P3.players().filter(p => p instanceof P3.Player3D && !p.root.closest('.xp'));
           const sd = (p, a, b) => { const ab = V.sub(b, a); let u = V.dot(V.sub(p, a), ab) / (V.dot(ab, ab) || 1); u = Math.max(0, Math.min(1, u)); return V.len(V.sub(p, V.add(a, ab, u))); };
-          for (const pl of PL){
+          // mat exercises are held differently once a weight is chosen: check that variant too (name ends in +kg)
+          const runs = PL.flatMap(pl => pl.poses && pl.poses.loaded ? [[pl, ''], [pl, '+kg']] : [[pl, '']]);
+          for (const [pl, tag] of runs){
+            if (pl.poses && pl.poses.loaded) pl.setKg(tag ? [8] : []);
             const st = {}, mx = {}, at = {}; let prev = null, prev2 = null, acc = 0, head = 99, headAt = 0;
             for (let t = 0; t < pl.total*2; t += 1/60){
               const J = P3.joints3(pl.poseAt(t).P, st), o = P3.romReport(J);
@@ -35,7 +38,7 @@ async def main():
             const L = P3.ROM, lim = {kneeRev:0, handTorso:0, shOver:L.shOver, handHead:-14.4, elbow:L.elbow, knee:L.knee, shExt:L.shExt, shCross:L.shCross, hipFlex:L.hipFlex, hipExt:L.hipExt, hipAbd:L.hipAbd, hipAdd:L.hipAdd, dorsi:L.dorsi, plantar:L.plantar, kneeAlign:L.kneeAlign}; Object.assign(lim, (P3.A3[pl.ex.id] || {}).allow || {});
             const rep = {}; for (const k in lim) rep[k] = mx[k].toFixed(1) + '/' + lim[k] + (mx[k] > lim[k] + .5 ? ' !! @' + at[k] : '');
             rep.armToHead = head.toFixed(1) + (head < 14 ? ' !! @' + headAt : ''); rep.maxAccel = acc.toFixed(2);
-            out[pl.ex.id] = rep;
+            out[pl.ex.id + tag] = rep;
           } return out; })()""")
         bad = 0
         for k, v in r.items():

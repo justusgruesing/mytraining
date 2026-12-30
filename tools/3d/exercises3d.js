@@ -390,6 +390,14 @@ A3.deadbug = {theta:30, mat:true, frames:[
   {...DB3, aR:{a:[274, 274], b:[0, 0]}, lL:{a:[84, 84], b:[0, 0], ft:30}, hold:.35, dur:.9, label:'Andere Seite'}
 ]};
 
+const DBW = {...DB3, ...both(DB3.hip, 270, 0, 4.5), bells:[{h:'B', w:8, d:[0, 1, 0]}]};
+A3.deadbug.loaded = [
+  {...DBW, hold:.3, dur:.9, label:'Die Glocke mit beiden Händen über der Brust, Knie über der Hüfte'},
+  {...DBW, lR:{a:[84, 84], b:[0, 0], ft:30}, hold:.35, dur:.9, label:'Ein Bein strecken, die Arme bleiben stehen'},
+  {...DBW, hold:.3, dur:.9, label:'Zurück zur Mitte'},
+  {...DBW, lL:{a:[84, 84], b:[0, 0], ft:30}, hold:.35, dur:.9, label:'Andere Seite'}
+];
+
 // side plank on the left forearm: the body is turned on its left side, the chest faces you in the side view.
 // The hip heights are chosen so the left shoulder stays at (175, 148.5) right above the elbow, which rests on the mat;
 // the forearm lies on the mat pointing forward, the feet are stacked.
@@ -401,6 +409,9 @@ A3.sideplank = {theta:20, mat:{x0:20, x1:215, w:34},
   Object.assign(SIDE([119.2, 159.9, 0], 60), {hold:.35, dur:.8, label:'Unterarm unter der Schulter, Hüfte unten'}),
   Object.assign(SIDE([118.2, 152, 0], 68), {hold:.45, dur:.8, label:'Hüfte hoch, bis der Körper eine Linie bildet'})
 ]};
+
+A3.sideplank.loaded = A3.sideplank.frames.map((f, i) => ({...f, bells:[{h:'R', w:8, d:[0, .75, -.65]}],
+  label:i ? 'Hüfte hoch, die Glocke bleibt senkrecht über der Schulter' : 'Unterarm unter der Schulter, die Glocke am gestreckten oberen Arm'}));
 
 // on all fours: knees under the hip, hands under the shoulders
 const QUAD3 = {hip:[92, 133, 0], t:81, h:100, ...kneel(180), aR:{ik:[148, 179, 18], k:[-1, 0, .2]}, aL:{ik:[148, 179, -18], k:[-1, 0, -.2]}, bells:[]};
@@ -464,6 +475,14 @@ const frameAt = (hip, t, roll = 0, lean = 0, llean = 0, tw = 0, bend = 0) => {
   const sc = V.add(V.add(hip, dL, LEN.lum), dT, LEN.tho1 + LEN.tho2);
   return {sc, Ls, dT, Fw:V.norm(V.cross(Ls, dT)), shR:V.add(sc, Ls, SHW), shL:V.add(sc, Ls, -SHW)};
 };
+
+// sit-up with an extra weight: the bell at the horns in front of the chest
+const chestHold = (hip, t, bend) => { const f = frameAt(hip, t, 0, 0, 0, 0, bend), c = V.add(V.add(f.sc, f.Fw, 15.5), f.dT, -8), k = V.scale(f.dT, -1);
+  return {aR:{ik:[c[0], c[1], 4], k:[k[0], k[1], .5]}, aL:{ik:[c[0], c[1], -4], k:[k[0], k[1], -.5]}, bells:[{h:'B', w:8, d:V.add(k, f.Fw, .25)}]}; };
+A3.situp.loaded = [
+  {...LIE3, h:282, ...chestHold(LIE3.hip, 270, 0), hold:.3, dur:.9, label:'Rückenlage, die Glocke an den Hörnern vor der Brust'},
+  {...LIE3, t:347, bend:26, h:370, ...chestHold(LIE3.hip, 347, 26), hold:.35, dur:.9, label:'Mit der Glocke vor der Brust hochrollen, oben kurz halten'}
+];
 // standing on the balls of the feet
 const toes = (x = 121, y = 172, z = 11, ft = 135) => ({lR:{ik:[x, y, z], k:[1, 0, .15], ft}, lL:{ik:[x - 1, y + 1, -z], k:[1, 0, -.15], ft}});
 // hands on the hips, elbows out

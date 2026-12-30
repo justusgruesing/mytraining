@@ -1,9 +1,13 @@
 /* ---------- barbell ---------- */
 // The bar always runs from left to right; at(J) gives its middle. The near plate turns see-through in the side view,
 // where it would hide the figure.
-const barbell = (at, r = 20) => [
-  ...[[-76, -15], [-15, 15], [15, 76]].map(([a, b]) => rod(J => off(at(J), 0, 0, a), J => off(at(J), 0, 0, b), 1.9, 'm-mv')),
-  ...[-1, 1].map(k => ({cyl:[J => off(at(J), 0, 0, 60*k), J => off(at(J), 0, 0, 66*k)], r, cls:'m-st', fade:56, ref:[120, 0, 63*k]}))];
+// The weight includes the 20 kg bar, the rest sits on both sides as real plates. bumper: from 5 kg up all plates have the
+// full height, as for a deadlift from the floor.
+const perSide = kg => (kg - 20)/2;
+const barbell = (at, bumper = 0) => [
+  rod(J => off(at(J), 0, 0, -15), J => off(at(J), 0, 0, 15), 1.9, 'm-mv'),
+  ...[-1, 1].map(k => rod(J => off(at(J), 0, 0, 15*k), (J, kg) => off(at(J), 0, 0, k*Math.max(76, 64 + platesFor(perSide(kg)).end)), 1.9, 'm-mv')),
+  ...[-1, 1].flatMap(k => plateParts(perSide, (J, kg, d) => off(at(J), 0, 0, (58 + d)*k), p => bumper && p.w >= 5 ? bumper/p.r : 1, {fade:56, ref:[120, 0, 63*k]}))];
 const inHands = (dx, dy) => J => off(mid(J.haR, J.haL), dx, dy);
 // bar on the upper back, hands beside the shoulders
 const onBack = (hip, t) => { const b = tor(hip, t, -12, 47); return two([b[0], b[1], 35], [-.35, 1, .3]); };
@@ -33,7 +37,7 @@ A3.bblunge = {theta:35, props:barbell(inHands(0, 0)), frames:[
   {...bbStep([116, 108, 0], 5, {ik:[86, 166, -11], k:[0, 1, 0], ft:150}), hold:0, dur:.55, label:'Über das vordere Bein hochdrücken'}
 ]};
 
-A3.bbrow = {theta:35, props:barbell(inHands(0, 3.5), 18), frames:[
+A3.bbrow = {theta:35, props:barbell(inHands(0, 3.5)), frames:[
   {hip:[99, 106, 0], t:60, h:50, ...stand(121, 14, 8), ...two([143, 136, 27], [-.4, .2, 1]), bells:[], hold:.3, dur:.8, label:'Oberkörper weit vorgebeugt, die Arme hängen lang'},
   {hip:[99, 106, 0], t:58, h:48, ...stand(121, 14, 8), ...two([124, 111, 27], [-1, -.2, .5]), bells:[], hold:.4, dur:1.2, label:'Die Stange zum Bauchnabel ziehen, die Ellbogen nach hinten'}
 ]};
@@ -45,7 +49,7 @@ A3.bbbench = {theta:35, props:[slab([[24, 147], [106, 147], [106, 153], [24, 153
   {hip:BPH, t:270, h:270, ...bpLegs, ...two([58, 121, 36], [.25, 1, .7]), bells:[], hold:.25, dur:.9, label:'Kontrolliert zur unteren Brust, die Ellbogen schräg am Körper'}
 ]};
 
-A3.bbpress = {theta:35, pingpong:true, props:barbell(inHands(0, -3), 18), frames:[
+A3.bbpress = {theta:35, pingpong:true, props:barbell(inHands(0, -3)), frames:[
   {hip:[120, 94.6, 0], t:-2, h:-2, ...stand(120, 14, 10), ...two([135, 47, 27], [.25, 1, .25]), bells:[], hold:.35, dur:.45, label:'Die Stange auf Höhe der Schlüsselbeine, die Ellbogen leicht davor'},
   {hip:[122, 94.8, 0], t:-6, h:-14, ...stand(120, 14, 10), ...two([136, 18, 26], [.3, 1, .6]), bells:[], hold:0, dur:.5, label:'Dicht am Gesicht vorbei nach oben drücken, das Kinn zurücknehmen'},
   {hip:[120, 94.6, 0], t:2, h:2, ...stand(120, 14, 10), ...two([123, -15, 25], [.2, .3, 1]), bells:[], hold:.4, dur:.6, label:'Oben ist der Kopf zwischen den Armen, die Stange über der Fußmitte'}
@@ -53,12 +57,15 @@ A3.bbpress = {theta:35, pingpong:true, props:barbell(inHands(0, -3), 18), frames
 
 /* ---------- landmine ---------- */
 // One end of the bar turns in an anchor on the floor at P, so your end moves on an arc around it. at(J) is the end in your
-// hands; the hand positions below keep the same distance from P. plate: how far the plates sit from the hands along the bar.
-const landmine = (P, at, plate = -12, r = 15) => {
-  const along = d => J => { const e = at(J); return V.add(e, V.norm(V.sub(e, P)), d); };
+// hands; the hand positions below keep the same distance from P. The plates sit between your hands and P, or beyond your
+// hands if outer is set.
+const landmine = (P, at, outer = false) => {
+  const along = d => (J, kg) => { const e = at(J); return V.add(e, V.norm(V.sub(e, P)), typeof d === 'function' ? d(kg) : d); };
+  const onBar = kg => kg - 20, core = kg => (outer ? 1 : -1)*(9 + platesFor(onBar(kg)).end/2);   // the weight includes the 20 kg bar
   return [slab([[P[0] - 9, 182], [P[0] + 9, 182], [P[0] + 9, 188], [P[0] - 9, 188]], 10, 'm-fr', {dz:-6}), rod([P[0], 182, 0], [P[0], 180, 0], 4.4, 'm-fr', {dz:-4}),
-    rod(P, along(-48), 1.9, 'm-mv'), rod(along(-48), along(plate > 0 ? plate + 11 : 5), 1.9, 'm-mv'),
-    {cyl:[along(plate - 3), along(plate + 3)], r, cls:'m-st'}];
+    rod(P, along(-48), 1.9, 'm-mv'), rod(along(-48), along(core), 1.9, 'm-mv'),
+    rod(along(core), along(kg => outer ? 14 + platesFor(onBar(kg)).end : 5), 1.9, 'm-mv'),   // in two pieces, so that the plates cover the part behind them
+    ...plateParts(onBar, (J, kg, d) => along(outer ? 9 + d : -9 - d)(J, kg), () => .78)];
 };
 const both3 = J => mid(J.haR, J.haL);
 const atChest = (x, y) => two([x, y, 3.5], [.1, 1, .5]);
@@ -69,7 +76,7 @@ A3.lmpress = {theta:35, mat:{x0:30, x1:168, w:30}, props:landmine([230, 183, 0],
 ]};
 
 const LRH = [110, 106, 0];
-A3.lmrow = {theta:35, props:[...landmine([14, 184, 0], both3, 12, 17), rod(J => off(both3(J), 0, 0, -8), J => off(both3(J), 0, 0, 8), 2.4, 'm-mv')], note:'Die Stange läuft zwischen den Beinen nach hinten zum Gelenk. Am besten geht es mit einem engen V-Griff um die Stange.', frames:[
+A3.lmrow = {theta:35, props:[...landmine([14, 184, 0], both3, true), rod(J => off(both3(J), 0, 0, -8), J => off(both3(J), 0, 0, 8), 2.4, 'm-mv')], note:'Die Stange läuft zwischen den Beinen nach hinten zum Gelenk. Am besten geht es mit einem engen V-Griff um die Stange.', frames:[
   {hip:LRH, t:60, h:50, ...stand(131, 22, 10), ...two([152, 136, 5], [-.6, .2, 1]), bells:[], hold:.3, dur:.8, label:'Über der Stange stehen, vorgebeugt, die Arme lang'},
   {hip:LRH, t:58, h:48, ...stand(131, 22, 10), ...two([138, 107, 5], [-1, -.1, .5]), bells:[], hold:.4, dur:1.2, label:'Den Griff zum Bauch ziehen, die Ellbogen eng am Körper'}
 ]};
@@ -89,7 +96,7 @@ A3.lmlunge = {theta:35, props:landmine([230, 182, 0], both3), frames:[
 
 const lmTurn = (k, tw, x, y, z, hip) => ({hip:[hip, 95.5, 3*k], t:6, h:4, tw:tw*k, ptw:tw*.45*k, hy:tw*.4*k, ...stand(62, 22, 10),
   aR:{ik:[x, y, z*k + 3.2], k:[0, 1, .5]}, aL:{ik:[x, y, z*k - 3.2], k:[0, 1, -.5]}, bells:[]});
-A3.lmrotation = {theta:60, pingpong:true, props:landmine([232, 182, 0], both3, -12, 13), note:'Von vorn siehst du den Bogen am besten: von der einen Hüfte über Kopfhöhe zur anderen.', frames:[
+A3.lmrotation = {theta:60, pingpong:true, props:landmine([232, 182, 0], both3), note:'Von vorn siehst du den Bogen am besten: von der einen Hüfte über Kopfhöhe zur anderen.', frames:[
   {...lmTurn(1, 48, 73, 88, 27, 58), hold:.3, dur:.4, label:'Das Ende der Stange neben der rechten Hüfte, der Oberkörper dreht mit'},
   {...lmTurn(1, 24, 94, 58, 22, 60), hold:0, dur:.35, label:'Mit fast gestreckten Armen im Bogen nach oben'},
   {...lmTurn(1, 0, 116, 35, 0, 62), hold:0, dur:.35, label:'Über die Mitte, der Rumpf bleibt fest'},

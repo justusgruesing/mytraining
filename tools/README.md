@@ -17,6 +17,7 @@ Für die App selbst ist dieser Ordner nicht nötig: Sie läuft allein aus `index
 | `check_joints.py` | Gelenkcheck aller 3D-Übungen, Bild für Bild |
 | `check_smooth.py` | findet ruckelnde Stellen in einer Animation |
 | `test_machines.py` | prüft den Reiter Geräte: die drei Abschnitte und den Filter, Gewichtseingabe in kg, Plan, Kalender, Statistik, Sicherung und die Breite der sieben Reiter (Exit-Code 1 bei Fehlern) |
+| `test_figure_weight.py` | prüft, ob die Figuren das gewählte Gewicht zeigen: Glocken, Scheiben, Gewichtsstapel, andere Haltung mit Gewicht, Trainingsplan und Neuladen (Exit-Code 1 bei Fehlern) |
 | `test_stats_log.py` | prüft Sätze × Wiederholungen, Trainingsdetails im Kalender, die Statistik und Sicherung mit Details (Exit-Code 1 bei Fehlern) |
 | `check_perf.py` | misst in einem iPad-großen Fenster, wie oft und wie lange beim Scrollen Figuren gezeichnet werden |
 | `check_3d_ui.py` | prüft die Bedienung der 3D-Figuren in der App |

@@ -2,7 +2,9 @@ const D2R = Math.PI / 180, G = 181, FT = 107;
 const LEN = {lum:24, tho1:16, tho2:14, neck:19, ua:31, fa:29, th:44, sh:43, ft:17, hand:7.5};
 // half-widths of the limb shapes at their two ends
 const RAD = {th:[8, 5.9], sh:[5.7, 3.9], ua:[5.4, 4.2], fa:[4.2, 3.2], hand:[3.4, 3], ft:[3.8, 2.6]};
-const KBHEX = {8:'#EE7BB0', 16:'#F0B400', 24:'#2E9A55'}, KBTEXT = {8:'#22262C', 16:'#22262C', 24:'#fff'};
+// kettlebell colours and their number colour, as in the app
+const KBHEX = {4:'#C3C9CF',6:'#B4BBC2',8:'#EE7BB0',10:'#A6ADB5',12:'#2D6CD2',14:'#98A0A8',16:'#F0B400',18:'#8B939C',20:'#7A4CC3',22:'#7E8790',24:'#2E9A55',28:'#E8782A',32:'#D5392B',36:'#6B727A',40:'#5E656D',48:'#C9A227'},
+  KBTEXT = {4:'#22262C',6:'#22262C',8:'#22262C',10:'#22262C',12:'#fff',14:'#22262C',16:'#22262C',18:'#fff',20:'#fff',22:'#fff',24:'#fff',28:'#22262C',32:'#fff',36:'#fff',40:'#fff',48:'#22262C'};
 const NEAR = [46, 51, 59], FAR = [166, 173, 182];
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
@@ -256,23 +258,34 @@ class Fig3 {
     // fixed objects such as an anchor, a door frame or a padded bar: capsules between two 3D points;
     // with fade they turn see-through while they stand between you and the figure
     // box:[x0, x1, y0, y1, z0, z1] is a crate with shaded sides, disc:{c:[x, z], r, y0, y1} a flat plate on the floor
-    this.props = (opts.props || []).map(p => { const grp = el('g', {}), ol = el('path', {class:'p3-ol'}, grp), body = el('path', {class:p.cls || (p.box ? 'box3' : p.disc ? 'pad3' : 'anchor')}, grp);
-      const it = Object.assign({grp, ol, body, z:0}, p); if (p.box) it.side = el('path', {class:'box3s'}, grp);
+    const build = it => { const p = it, grp = el('g', {}), ol = el('path', {class:'p3-ol'}, grp), body = el('path', {class:p.cls || (p.box ? 'box3' : p.disc ? 'pad3' : 'anchor')}, grp);
+      Object.assign(it, {grp, ol, body, z:0}); if (p.box) it.side = el('path', {class:'box3s'}, grp);
       // prism: a convex outline [[x, y], …] seen from the side, w:[z0, z1] wide; its sides and its top get their own shade
       if (p.prism){ it.side = el('path', {class:(p.cls || 'm-fr') + ' m-side'}, grp); it.topf = el('path', {class:(p.cls || 'm-fr') + ' m-top'}, grp); }
+      // num(kg): a number on it, as an item of its own in front of the posts at z = ±rail
+      if (p.num){ it.txt = el('text', {class:'m-num'}); it.lab = {grp:it.txt, z:0}; this.items.push(it.lab); }
       // cyl: a flat round plate between the two points of its axis, with a hub on the side facing you
-      if (p.cyl){ it.side = el('path', {class:(p.cls || 'm-fr') + ' m-side'}); grp.insertBefore(it.side, body); it.hub = el('path', {class:'m-hub'}, grp); }
-      this.items.push(it); return it; });
+      if (p.cyl){ if (p.tint) body.removeAttribute('class');
+        it.side = el('path', p.tint ? {} : {class:(p.cls || 'm-fr') + ' m-side'}); grp.insertBefore(it.side, body); it.hub = el('path', p.tint ? {} : {class:'m-hub'}, grp); }
+      this.items.push(it); };
+    // parts that only appear at some weights (on) are created when they are needed for the first time
+    this.build = build; this.props = (opts.props || []).map(p => { const it = Object.assign({}, p); if (!p.on) build(it); return it; });
     this.bands = (opts.band || []).map(ends => { const ln = el('line', {class:'band'}); const it = {grp:ln, ln, ends, z:0}; this.items.push(it); return it; });
   }
+  // the weight you chose for the exercise. The poses name the usual bells (w0, light to heavy); with two bells of different
+  // weight the lighter chosen one replaces the lighter usual one. Without a choice the usual bells stay.
+  shown(w){ const k = this.kg, u = this.w0 || []; return !k || !k.length ? w : k[u.length > 1 && w === u[0] ? 0 : k.length - 1]; }
+  // radius of a bell: above 24 kg it grows more slowly, so that the handle keeps showing
+  bellR(w){ return 7.2 + Math.min(w, 24)*.16 + Math.max(0, w - 24)*.07; }
+  hideBells(off){ this.bells.forEach(B => SA(B.grp, 'display', off ? 'none' : 'inline')); }
   bell(i, w){
     if (!this.bells[i]){
-      const grp = el('g', {}), handle = el('path', {class:'kb-h'}, grp), r = 7.2 + w*.16;
-      const body = el('circle', {r:r.toFixed(2), fill:KBHEX[w], stroke:'rgba(0,0,0,.18)', 'stroke-width':1}, grp);
-      const txt = el('text', {class:'kb-t', fill:KBTEXT[w]}, grp); txt.textContent = w;
-      this.bells[i] = {grp, handle, body, txt, r, z:0}; this.items.push(this.bells[i]);
+      const grp = el('g', {}), handle = el('path', {class:'kb-h'}, grp), body = el('circle', {stroke:'rgba(0,0,0,.18)', 'stroke-width':1}, grp), txt = el('text', {class:'kb-t'}, grp);
+      this.bells[i] = {grp, handle, body, txt, z:0}; this.items.push(this.bells[i]);
     }
-    return this.bells[i];
+    const Bl = this.bells[i];
+    if (Bl.w !== w){ Bl.w = w; Bl.r = this.bellR(w); SA(Bl.body, 'r', Bl.r.toFixed(2)); SA(Bl.body, 'fill', KBHEX[w] || '#7E8790'); SA(Bl.txt, 'fill', KBTEXT[w] || '#fff'); Bl.txt.textContent = w; }
+    return Bl;
   }
   draw(P, theta){
     const c = Math.cos(theta*D2R), s = Math.sin(theta*D2R);
@@ -346,8 +359,11 @@ class Fig3 {
     SA(this.nose, 'cx', n2[0].toFixed(2)); SA(this.nose, 'cy', n2[1].toFixed(2));
     this.it.head.z = dp(J.head) + 1;
     P.bells.forEach((bs, i) => {
-      const Bl = this.bell(i, bs.w), hand3 = bs.h === 'R' ? J.haR : bs.h === 'L' ? J.haL : V.lerp(J.haR, J.haL, .5);
-      const c3 = V.add(hand3, bs.d, Bl.r + 5), C = pr(c3), H = pr(hand3);
+      const Bl = this.bell(i, this.shown(bs.w)), hand3 = bs.h === 'R' ? J.haR : bs.h === 'L' ? J.haL : V.lerp(J.haR, J.haL, .5);
+      const c3 = V.add(hand3, bs.d, Bl.r + 5), r0 = this.bellR(bs.w), low0 = hand3[1] + bs.d[1]*(r0 + 5) + r0;
+      // where the usual bell stands on the floor, a smaller or larger one stands there too instead of floating or sinking in
+      c3[1] = Math.min(c3[1] + clamp((low0 - 182)/6, 0, 1)*(low0 - c3[1] - Bl.r), 188.4 - Bl.r);
+      const C = pr(c3), H = pr(hand3);
       let v = [C[0] - H[0], C[1] - H[1]]; const vl = Math.hypot(v[0], v[1]);
       v = vl < 1 ? [0, -1] : [v[0]/vl, v[1]/vl];
       const q = [-v[1], v[0]], hw = Bl.r*.66;
@@ -359,14 +375,18 @@ class Fig3 {
       Bl.z = dp(c3) + .5;
     });
     // ends and outlines of an object can be functions of the joints: machine parts then follow the hands or feet
-    const at = e => typeof e === 'function' ? e(J) : typeof e === 'string' ? J[e] : e;
+    // … and of the weight in kg: plates on a bar, the lifted part of a weight stack; on(kg) says whether a part is there at all
+    const load = this.kg && this.kg.length ? this.kg[this.kg.length - 1] : 60, of = e => typeof e === 'function' ? e(load) : e;
+    const at = e => typeof e === 'function' ? e(J, load) : typeof e === 'string' ? J[e] : e;
     const veil = p => SA(p.grp, 'opacity', p.fade && (p.ref ? dp0(p.ref) : p.z) > (p.fade === true ? 45 : p.fade) ? '.22' : '1');   // ref: one point that decides for all parts of a group
     for (const p of this.props){
+      if (p.on){ const v = p.on(load); if (v && !p.grp) this.build(p); if (p.grp) SA(p.grp, 'display', v ? 'inline' : 'none'); if (!v) continue; }
       if (p.cyl){
         const a = at(p.cyl[0]), b = at(p.cyl[1]), ax = V.norm(V.sub(b, a)), u = V.norm(V.cross(ax, Math.abs(ax[1]) < .9 ? [0, 1, 0] : [1, 0, 0])), v = V.cross(ax, u), face = dv(ax);
         const ring = (c3, r) => Array.from({length:24}, (_, i) => { const q = i/12*Math.PI; return pr(V.add(V.add(c3, u, r*Math.cos(q)), v, r*Math.sin(q))); });
-        const path = P2 => 'M' + P2.map(f2).join('L') + 'Z', rim = path(hull(ring(a, p.r).concat(ring(b, p.r)))), near = face > 0 ? b : a, show = Math.abs(face) > .02;
-        SA(p.side, 'd', rim); SA(p.ol, 'd', rim); SA(p.body, 'd', show ? path(ring(near, p.r)) : ''); SA(p.hub, 'd', show ? path(ring(near, p.r*.3)) : '');
+        const path = P2 => 'M' + P2.map(f2).join('L') + 'Z', R = of(p.r), rim = path(hull(ring(a, R).concat(ring(b, R)))), near = face > 0 ? b : a, show = Math.abs(face) > .02;
+        if (p.tint){ const t = p.tint(load); SA(p.body, 'fill', t[0]); SA(p.side, 'fill', t[1]); SA(p.hub, 'fill', t[2]); }
+        SA(p.side, 'd', rim); SA(p.ol, 'd', rim); SA(p.body, 'd', show ? path(ring(near, R)) : ''); SA(p.hub, 'd', show ? path(ring(near, Math.min(R*.45, 5.5))) : '');
         p.z = dp(V.lerp(a, b, .5)) + (p.dz || 0); veil(p);
         continue;
       }
@@ -385,6 +405,11 @@ class Fig3 {
         SA(p.body, 'd', cap); SA(p.side, 'd', sd); SA(p.topf, 'd', tp);
         SA(p.ol, 'd', 'M' + hull(Q.flatMap(q => [pr([q[0], q[1], w0]), pr([q[0], q[1], w1])])).map(f2).join('L') + 'Z');
         p.z = dp([cx, cy, (w0 + w1)/2]) + (p.dz || 0); veil(p);
+        if (p.num){   // centred on the part that the nearer post leaves free
+          const m = pr([cx, cy, 0]), H = Math.max(...Q.flatMap(q => [w0, w1].map(z => Math.abs(pr([q[0], q[1], z])[0] - m[0])))), n = [cx, cy, zn > 0 ? p.rail : -p.rail], dx = pr(n)[0] - m[0], k = dx > 0 ? -1 : 1, t = p.num(load);
+          SA(p.txt, 'x', (m[0] + (Math.abs(dx) < H + 2.2 ? (dx + k*2.2 + k*H)/2 : 0)).toFixed(2)); SA(p.txt, 'y', (m[1] + .3).toFixed(2)); if (p.txt.textContent !== t) p.txt.textContent = t;
+          p.lab.z = dp(n) + (p.dz || 0) + .5; SA(p.txt, 'opacity', p.grp.getAttribute('opacity') || '1');
+        }
         continue;
       }
       if (p.box){

@@ -405,6 +405,7 @@ button,select,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:tr
 .stp .ib svg{width:12px;height:12px}
 
 .kg-in{width:4.6em;text-align:center;font:650 16px/1.1 var(--text);font-variant-numeric:tabular-nums;color:var(--iron);background:var(--chalk);border:1px solid var(--rule);border-radius:6px;padding:6px 4px}
+.pl-hint{flex:1 1 100%;font-size:13.5px;color:var(--iron-2);font-variant-numeric:tabular-nums}
 .kg-in:focus{outline:2px solid var(--iron);outline-offset:0}
 /* seven tabs on a phone: no gaps, slightly smaller labels */
 @media (max-width: 480px){
@@ -554,6 +555,7 @@ span.lg-main{cursor:default}
 .fig .m-mv{fill:#D9622B}
 .fig .m-mv.m-side{fill:#BC5122}
 .fig .m-mv.m-top{fill:#E57B49}
+.fig .m-num{font:800 8.5px/1 var(--display);text-anchor:middle;dominant-baseline:central;fill:#fff;stroke:#4B525B;stroke-width:2.4;paint-order:stroke;stroke-linejoin:round}
 .fig .m-hub{fill:#8B939B}
 .fig .m-cab{fill:#3A3F47}
 .fig .box3{fill:#D8C3A0;stroke:#B89F78;stroke-width:1;stroke-linejoin:round}
@@ -2050,7 +2052,9 @@ const D2R = Math.PI / 180, G = 181, FT = 107;
 const LEN = {lum:24, tho1:16, tho2:14, neck:19, ua:31, fa:29, th:44, sh:43, ft:17, hand:7.5};
 // half-widths of the limb shapes at their two ends
 const RAD = {th:[8, 5.9], sh:[5.7, 3.9], ua:[5.4, 4.2], fa:[4.2, 3.2], hand:[3.4, 3], ft:[3.8, 2.6]};
-const KBHEX = {8:'#EE7BB0', 16:'#F0B400', 24:'#2E9A55'}, KBTEXT = {8:'#22262C', 16:'#22262C', 24:'#fff'};
+// kettlebell colours and their number colour, as in the app
+const KBHEX = {4:'#C3C9CF',6:'#B4BBC2',8:'#EE7BB0',10:'#A6ADB5',12:'#2D6CD2',14:'#98A0A8',16:'#F0B400',18:'#8B939C',20:'#7A4CC3',22:'#7E8790',24:'#2E9A55',28:'#E8782A',32:'#D5392B',36:'#6B727A',40:'#5E656D',48:'#C9A227'},
+  KBTEXT = {4:'#22262C',6:'#22262C',8:'#22262C',10:'#22262C',12:'#fff',14:'#22262C',16:'#22262C',18:'#fff',20:'#fff',22:'#fff',24:'#fff',28:'#22262C',32:'#fff',36:'#fff',40:'#fff',48:'#22262C'};
 const NEAR = [46, 51, 59], FAR = [166, 173, 182];
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
@@ -2304,23 +2308,34 @@ class Fig3 {
     // fixed objects such as an anchor, a door frame or a padded bar: capsules between two 3D points;
     // with fade they turn see-through while they stand between you and the figure
     // box:[x0, x1, y0, y1, z0, z1] is a crate with shaded sides, disc:{c:[x, z], r, y0, y1} a flat plate on the floor
-    this.props = (opts.props || []).map(p => { const grp = el('g', {}), ol = el('path', {class:'p3-ol'}, grp), body = el('path', {class:p.cls || (p.box ? 'box3' : p.disc ? 'pad3' : 'anchor')}, grp);
-      const it = Object.assign({grp, ol, body, z:0}, p); if (p.box) it.side = el('path', {class:'box3s'}, grp);
+    const build = it => { const p = it, grp = el('g', {}), ol = el('path', {class:'p3-ol'}, grp), body = el('path', {class:p.cls || (p.box ? 'box3' : p.disc ? 'pad3' : 'anchor')}, grp);
+      Object.assign(it, {grp, ol, body, z:0}); if (p.box) it.side = el('path', {class:'box3s'}, grp);
       // prism: a convex outline [[x, y], …] seen from the side, w:[z0, z1] wide; its sides and its top get their own shade
       if (p.prism){ it.side = el('path', {class:(p.cls || 'm-fr') + ' m-side'}, grp); it.topf = el('path', {class:(p.cls || 'm-fr') + ' m-top'}, grp); }
+      // num(kg): a number on it, as an item of its own in front of the posts at z = ±rail
+      if (p.num){ it.txt = el('text', {class:'m-num'}); it.lab = {grp:it.txt, z:0}; this.items.push(it.lab); }
       // cyl: a flat round plate between the two points of its axis, with a hub on the side facing you
-      if (p.cyl){ it.side = el('path', {class:(p.cls || 'm-fr') + ' m-side'}); grp.insertBefore(it.side, body); it.hub = el('path', {class:'m-hub'}, grp); }
-      this.items.push(it); return it; });
+      if (p.cyl){ if (p.tint) body.removeAttribute('class');
+        it.side = el('path', p.tint ? {} : {class:(p.cls || 'm-fr') + ' m-side'}); grp.insertBefore(it.side, body); it.hub = el('path', p.tint ? {} : {class:'m-hub'}, grp); }
+      this.items.push(it); };
+    // parts that only appear at some weights (on) are created when they are needed for the first time
+    this.build = build; this.props = (opts.props || []).map(p => { const it = Object.assign({}, p); if (!p.on) build(it); return it; });
     this.bands = (opts.band || []).map(ends => { const ln = el('line', {class:'band'}); const it = {grp:ln, ln, ends, z:0}; this.items.push(it); return it; });
   }
+  // the weight you chose for the exercise. The poses name the usual bells (w0, light to heavy); with two bells of different
+  // weight the lighter chosen one replaces the lighter usual one. Without a choice the usual bells stay.
+  shown(w){ const k = this.kg, u = this.w0 || []; return !k || !k.length ? w : k[u.length > 1 && w === u[0] ? 0 : k.length - 1]; }
+  // radius of a bell: above 24 kg it grows more slowly, so that the handle keeps showing
+  bellR(w){ return 7.2 + Math.min(w, 24)*.16 + Math.max(0, w - 24)*.07; }
+  hideBells(off){ this.bells.forEach(B => SA(B.grp, 'display', off ? 'none' : 'inline')); }
   bell(i, w){
     if (!this.bells[i]){
-      const grp = el('g', {}), handle = el('path', {class:'kb-h'}, grp), r = 7.2 + w*.16;
-      const body = el('circle', {r:r.toFixed(2), fill:KBHEX[w], stroke:'rgba(0,0,0,.18)', 'stroke-width':1}, grp);
-      const txt = el('text', {class:'kb-t', fill:KBTEXT[w]}, grp); txt.textContent = w;
-      this.bells[i] = {grp, handle, body, txt, r, z:0}; this.items.push(this.bells[i]);
+      const grp = el('g', {}), handle = el('path', {class:'kb-h'}, grp), body = el('circle', {stroke:'rgba(0,0,0,.18)', 'stroke-width':1}, grp), txt = el('text', {class:'kb-t'}, grp);
+      this.bells[i] = {grp, handle, body, txt, z:0}; this.items.push(this.bells[i]);
     }
-    return this.bells[i];
+    const Bl = this.bells[i];
+    if (Bl.w !== w){ Bl.w = w; Bl.r = this.bellR(w); SA(Bl.body, 'r', Bl.r.toFixed(2)); SA(Bl.body, 'fill', KBHEX[w] || '#7E8790'); SA(Bl.txt, 'fill', KBTEXT[w] || '#fff'); Bl.txt.textContent = w; }
+    return Bl;
   }
   draw(P, theta){
     const c = Math.cos(theta*D2R), s = Math.sin(theta*D2R);
@@ -2394,8 +2409,11 @@ class Fig3 {
     SA(this.nose, 'cx', n2[0].toFixed(2)); SA(this.nose, 'cy', n2[1].toFixed(2));
     this.it.head.z = dp(J.head) + 1;
     P.bells.forEach((bs, i) => {
-      const Bl = this.bell(i, bs.w), hand3 = bs.h === 'R' ? J.haR : bs.h === 'L' ? J.haL : V.lerp(J.haR, J.haL, .5);
-      const c3 = V.add(hand3, bs.d, Bl.r + 5), C = pr(c3), H = pr(hand3);
+      const Bl = this.bell(i, this.shown(bs.w)), hand3 = bs.h === 'R' ? J.haR : bs.h === 'L' ? J.haL : V.lerp(J.haR, J.haL, .5);
+      const c3 = V.add(hand3, bs.d, Bl.r + 5), r0 = this.bellR(bs.w), low0 = hand3[1] + bs.d[1]*(r0 + 5) + r0;
+      // where the usual bell stands on the floor, a smaller or larger one stands there too instead of floating or sinking in
+      c3[1] = Math.min(c3[1] + clamp((low0 - 182)/6, 0, 1)*(low0 - c3[1] - Bl.r), 188.4 - Bl.r);
+      const C = pr(c3), H = pr(hand3);
       let v = [C[0] - H[0], C[1] - H[1]]; const vl = Math.hypot(v[0], v[1]);
       v = vl < 1 ? [0, -1] : [v[0]/vl, v[1]/vl];
       const q = [-v[1], v[0]], hw = Bl.r*.66;
@@ -2407,14 +2425,18 @@ class Fig3 {
       Bl.z = dp(c3) + .5;
     });
     // ends and outlines of an object can be functions of the joints: machine parts then follow the hands or feet
-    const at = e => typeof e === 'function' ? e(J) : typeof e === 'string' ? J[e] : e;
+    // … and of the weight in kg: plates on a bar, the lifted part of a weight stack; on(kg) says whether a part is there at all
+    const load = this.kg && this.kg.length ? this.kg[this.kg.length - 1] : 60, of = e => typeof e === 'function' ? e(load) : e;
+    const at = e => typeof e === 'function' ? e(J, load) : typeof e === 'string' ? J[e] : e;
     const veil = p => SA(p.grp, 'opacity', p.fade && (p.ref ? dp0(p.ref) : p.z) > (p.fade === true ? 45 : p.fade) ? '.22' : '1');   // ref: one point that decides for all parts of a group
     for (const p of this.props){
+      if (p.on){ const v = p.on(load); if (v && !p.grp) this.build(p); if (p.grp) SA(p.grp, 'display', v ? 'inline' : 'none'); if (!v) continue; }
       if (p.cyl){
         const a = at(p.cyl[0]), b = at(p.cyl[1]), ax = V.norm(V.sub(b, a)), u = V.norm(V.cross(ax, Math.abs(ax[1]) < .9 ? [0, 1, 0] : [1, 0, 0])), v = V.cross(ax, u), face = dv(ax);
         const ring = (c3, r) => Array.from({length:24}, (_, i) => { const q = i/12*Math.PI; return pr(V.add(V.add(c3, u, r*Math.cos(q)), v, r*Math.sin(q))); });
-        const path = P2 => 'M' + P2.map(f2).join('L') + 'Z', rim = path(hull(ring(a, p.r).concat(ring(b, p.r)))), near = face > 0 ? b : a, show = Math.abs(face) > .02;
-        SA(p.side, 'd', rim); SA(p.ol, 'd', rim); SA(p.body, 'd', show ? path(ring(near, p.r)) : ''); SA(p.hub, 'd', show ? path(ring(near, p.r*.3)) : '');
+        const path = P2 => 'M' + P2.map(f2).join('L') + 'Z', R = of(p.r), rim = path(hull(ring(a, R).concat(ring(b, R)))), near = face > 0 ? b : a, show = Math.abs(face) > .02;
+        if (p.tint){ const t = p.tint(load); SA(p.body, 'fill', t[0]); SA(p.side, 'fill', t[1]); SA(p.hub, 'fill', t[2]); }
+        SA(p.side, 'd', rim); SA(p.ol, 'd', rim); SA(p.body, 'd', show ? path(ring(near, R)) : ''); SA(p.hub, 'd', show ? path(ring(near, Math.min(R*.45, 5.5))) : '');
         p.z = dp(V.lerp(a, b, .5)) + (p.dz || 0); veil(p);
         continue;
       }
@@ -2433,6 +2455,11 @@ class Fig3 {
         SA(p.body, 'd', cap); SA(p.side, 'd', sd); SA(p.topf, 'd', tp);
         SA(p.ol, 'd', 'M' + hull(Q.flatMap(q => [pr([q[0], q[1], w0]), pr([q[0], q[1], w1])])).map(f2).join('L') + 'Z');
         p.z = dp([cx, cy, (w0 + w1)/2]) + (p.dz || 0); veil(p);
+        if (p.num){   // centred on the part that the nearer post leaves free
+          const m = pr([cx, cy, 0]), H = Math.max(...Q.flatMap(q => [w0, w1].map(z => Math.abs(pr([q[0], q[1], z])[0] - m[0])))), n = [cx, cy, zn > 0 ? p.rail : -p.rail], dx = pr(n)[0] - m[0], k = dx > 0 ? -1 : 1, t = p.num(load);
+          SA(p.txt, 'x', (m[0] + (Math.abs(dx) < H + 2.2 ? (dx + k*2.2 + k*H)/2 : 0)).toFixed(2)); SA(p.txt, 'y', (m[1] + .3).toFixed(2)); if (p.txt.textContent !== t) p.txt.textContent = t;
+          p.lab.z = dp(n) + (p.dz || 0) + .5; SA(p.txt, 'opacity', p.grp.getAttribute('opacity') || '1');
+        }
         continue;
       }
       if (p.box){
@@ -2947,6 +2974,14 @@ A3.deadbug = {theta:30, mat:true, frames:[
   {...DB3, aR:{a:[274, 274], b:[0, 0]}, lL:{a:[84, 84], b:[0, 0], ft:30}, hold:.35, dur:.9, label:'Andere Seite'}
 ]};
 
+const DBW = {...DB3, ...both(DB3.hip, 270, 0, 4.5), bells:[{h:'B', w:8, d:[0, 1, 0]}]};
+A3.deadbug.loaded = [
+  {...DBW, hold:.3, dur:.9, label:'Die Glocke mit beiden Händen über der Brust, Knie über der Hüfte'},
+  {...DBW, lR:{a:[84, 84], b:[0, 0], ft:30}, hold:.35, dur:.9, label:'Ein Bein strecken, die Arme bleiben stehen'},
+  {...DBW, hold:.3, dur:.9, label:'Zurück zur Mitte'},
+  {...DBW, lL:{a:[84, 84], b:[0, 0], ft:30}, hold:.35, dur:.9, label:'Andere Seite'}
+];
+
 // side plank on the left forearm: the body is turned on its left side, the chest faces you in the side view.
 // The hip heights are chosen so the left shoulder stays at (175, 148.5) right above the elbow, which rests on the mat;
 // the forearm lies on the mat pointing forward, the feet are stacked.
@@ -2958,6 +2993,9 @@ A3.sideplank = {theta:20, mat:{x0:20, x1:215, w:34},
   Object.assign(SIDE([119.2, 159.9, 0], 60), {hold:.35, dur:.8, label:'Unterarm unter der Schulter, Hüfte unten'}),
   Object.assign(SIDE([118.2, 152, 0], 68), {hold:.45, dur:.8, label:'Hüfte hoch, bis der Körper eine Linie bildet'})
 ]};
+
+A3.sideplank.loaded = A3.sideplank.frames.map((f, i) => ({...f, bells:[{h:'R', w:8, d:[0, .75, -.65]}],
+  label:i ? 'Hüfte hoch, die Glocke bleibt senkrecht über der Schulter' : 'Unterarm unter der Schulter, die Glocke am gestreckten oberen Arm'}));
 
 // on all fours: knees under the hip, hands under the shoulders
 const QUAD3 = {hip:[92, 133, 0], t:81, h:100, ...kneel(180), aR:{ik:[148, 179, 18], k:[-1, 0, .2]}, aL:{ik:[148, 179, -18], k:[-1, 0, -.2]}, bells:[]};
@@ -3021,6 +3059,14 @@ const frameAt = (hip, t, roll = 0, lean = 0, llean = 0, tw = 0, bend = 0) => {
   const sc = V.add(V.add(hip, dL, LEN.lum), dT, LEN.tho1 + LEN.tho2);
   return {sc, Ls, dT, Fw:V.norm(V.cross(Ls, dT)), shR:V.add(sc, Ls, SHW), shL:V.add(sc, Ls, -SHW)};
 };
+
+// sit-up with an extra weight: the bell at the horns in front of the chest
+const chestHold = (hip, t, bend) => { const f = frameAt(hip, t, 0, 0, 0, 0, bend), c = V.add(V.add(f.sc, f.Fw, 15.5), f.dT, -8), k = V.scale(f.dT, -1);
+  return {aR:{ik:[c[0], c[1], 4], k:[k[0], k[1], .5]}, aL:{ik:[c[0], c[1], -4], k:[k[0], k[1], -.5]}, bells:[{h:'B', w:8, d:V.add(k, f.Fw, .25)}]}; };
+A3.situp.loaded = [
+  {...LIE3, h:282, ...chestHold(LIE3.hip, 270, 0), hold:.3, dur:.9, label:'Rückenlage, die Glocke an den Hörnern vor der Brust'},
+  {...LIE3, t:347, bend:26, h:370, ...chestHold(LIE3.hip, 347, 26), hold:.35, dur:.9, label:'Mit der Glocke vor der Brust hochrollen, oben kurz halten'}
+];
 // standing on the balls of the feet
 const toes = (x = 121, y = 172, z = 11, ft = 135) => ({lR:{ik:[x, y, z], k:[1, 0, .15], ft}, lL:{ik:[x - 1, y + 1, -z], k:[1, 0, -.15], ft}});
 // hands on the hips, elbows out
@@ -3183,12 +3229,30 @@ const mid = (a, b) => V.lerp(a, b, .5);
 const off = (p, x = 0, y = 0, z = 0) => [p[0] + x, p[1] + y, p[2] + z];
 const rod = (a, b, r = 2.4, cls = 'm-fr', o = {}) => Object.assign({a, b, r, cls}, o);
 const slab = (prism, w, cls = 'm-pa', o = {}) => Object.assign({prism, w:Array.isArray(w) ? w : [-w, w], cls}, o);
-// weight stack at x in a tall frame; up(J) says how far the picked plates are lifted
+// Plates for a weight, largest first: [kg, radius, thickness, face, edge, hub] in the usual competition colours.
+const PLATES = [[20, 20, 5.2, '#2D6CD2', '#2556A6', '#DCE6F6'], [15, 18.5, 4.8, '#F0B400', '#C39200', '#FFF3CC'], [10, 16, 4.4, '#2E9A55', '#247A43', '#D3EEDD'],
+  [5, 12, 3.6, '#C9CED3', '#A3AAB1', '#7E8790'], [2.5, 9.5, 3, '#D5392B', '#AB2D22', '#F8D9D5'], [1.25, 7.5, 2.6, '#8B939C', '#6B727A', '#D5D9DD']];
+const plateMemo = {};
+// the plates that make up kg on one side, each with its place a…b along the bar; rest is what no plate covers
+const platesFor = kg => {
+  if (plateMemo[kg]) return plateMemo[kg];
+  const list = []; let left = Math.max(0, kg), pos = 0;
+  for (const [w, r, th, ...tint] of PLATES) while (left >= w - 1e-6){ list.push({w, r, tint, a:pos, b:pos + th}); pos += th + .5; left -= w; }
+  const k = Math.min(1, 48/(pos || 1)); for (const p of list){ p.a *= k; p.b *= k; }   // very heavy: thinner plates, so that the bar stays in the picture
+  return (plateMemo[kg] = {list, rest:left, end:pos*k});
+};
+const MAXP = 15;
+// one side's plates as parts: side(kg) is the weight on that side, place(J, kg, d) the point d along the bar outside the grip
+const plateParts = (side, place, scale = () => 1, o = {}) => Array.from({length:MAXP}, (_, i) => {
+  const pl = kg => platesFor(side(kg)).list[i];
+  return Object.assign({on:kg => !!pl(kg), cyl:[(J, kg) => place(J, kg, pl(kg).a), (J, kg) => place(J, kg, pl(kg).b)], r:kg => pl(kg).r*scale(pl(kg)), tint:kg => pl(kg).tint}, o); });
+// weight stack at x in a tall frame; up(J) says how far the picked plates are lifted. The heavier the weight, the more
+// plates come along; the number rides on them.
 const stack = (x, up, top = 34) => {
-  const lift = J => clamp(up(J), 0, 118 - top), o = {fade:58, ref:[x, 0, 0]};   // see-through only when it stands right between you and the figure
+  const lift = J => clamp(up(J), 0, 118 - top), picked = kg => 9 + 46*clamp(kg/130, 0, 1), o = {fade:58, ref:[x, 0, 0]};   // see-through only when it stands right between you and the figure
   return [rod([x, 187, -14], [x, top, -14], 2.2, 'm-fr', o), rod([x, 187, 14], [x, top, 14], 2.2, 'm-fr', o), rod([x, top, -14], [x, top, 14], 2.6, 'm-fr', o),
-    slab([[x - 9, 152], [x + 9, 152], [x + 9, 187], [x - 9, 187]], 10, 'm-st', o),
-    slab(J => { const y = lift(J); return [[x - 9, 130 - y], [x + 9, 130 - y], [x + 9, 150 - y], [x - 9, 150 - y]]; }, 10, 'm-st', o),
+    slab((J, kg) => { const y = 131.5 + picked(kg); return [[x - 9, y], [x + 9, y], [x + 9, 187], [x - 9, 187]]; }, 10, 'm-st', {...o, on:kg => picked(kg) < 53}),
+    slab((J, kg) => { const y = 130 - lift(J), h = picked(kg); return [[x - 9, y], [x + 9, y], [x + 9, y + h], [x - 9, y + h]]; }, 10, 'm-st', {...o, rail:14, num:kg => String(kg).replace('.', ',')}),
     rod(J => [x, 128 - lift(J), 0], [x, top, 0], .9, 'm-cab', o)];
 };
 // seat with a post, and a backrest that follows the lean of the trunk
@@ -3244,8 +3308,8 @@ const sled = (along, up) => J => { const a = mid(J.anR, J.anL); return V.add(V.a
 const sledPlate = J => [[7.6, 27], [7.6, -15], [13, -15], [13, 27]].map(([p, q]) => { const v = sled(p, q)(J); return [v[0], v[1]]; });
 A3.legpress = {theta:35, props:[backrest(LPH, LPT, -2, 78, 16), slab([[86, 160], [112, 155], [114, 162], [88, 168]], 16), rod([48, 138, 0], [48, 186, 0], 3, 'm-fr', {dz:-6}), rod([98, 168, 0], [98, 186, 0], 3, 'm-fr', {dz:-6}),
     ...[-26, 26].flatMap(z => [rod([110, 164, z], [204, 70, z], 2.4), rod([110, 164, z], [110, 186, z], 2.4), rod([204, 70, z], [204, 186, z], 2.4, 'm-fr', {fade:58, ref:[204, 0, 0]})]), rod([204, 70, -26], [204, 70, 26], 2.4, 'm-fr', {fade:58, ref:[204, 0, 0]}),
-    slab(sledPlate, 24, 'm-mv', {fade:37, ref:[160, 0, 0]}), ...[-1, 1].map(k => ({cyl:[J => off(sled(24, -2)(J), 0, 0, 29*k), J => off(sled(24, -2)(J), 0, 0, 35*k)], r:13, cls:'m-st'})),
-    rod(J => off(sled(24, -2)(J), 0, 0, -30), J => off(sled(24, -2)(J), 0, 0, 30), 2.2, 'm-mv', {dz:-8}),
+    slab(sledPlate, 24, 'm-mv', {fade:37, ref:[160, 0, 0]}), ...[-1, 1].flatMap(k => plateParts(kg => kg/2, (J, kg, d) => off(sled(24, -2)(J), 0, 0, (28 + d)*k), () => .68)),
+    rod((J, kg) => off(sled(24, -2)(J), 0, 0, -32 - platesFor(kg/2).end), (J, kg) => off(sled(24, -2)(J), 0, 0, 32 + platesFor(kg/2).end), 2.2, 'm-mv', {dz:-8}),
     ...[-1, 1].map(k => rod([80, 152, 25*k], [92, 152, 25*k], 2.4))],
   note:'Dreh auf „Seite“: Dann siehst du, wie weit du die Knie beugst. Das Becken bleibt dabei am Polster.', frames:[
   {hip:LPH, t:LPT, h:-38, ...lpLegs(81), ...two([86, 153, 25], [-.6, .5, 1]), bells:[], hold:.3, dur:1.5, label:'Die Beine fast gestreckt, die Füße hüftbreit auf der Platte'},
@@ -3275,14 +3339,14 @@ const kneePads = (side) => [['R', 1], ['L', -1]].flatMap(([s, k]) => {
   const at = (y, extra = 0) => J => { const kn = J['kn' + s], hp = J['hp' + s], d = V.norm([kn[0] - hp[0], 0, kn[2] - hp[2]]), n = [d[2]*k, 0, -d[0]*k]; return off(V.add(V.add(kn, d, -7), n, side*(11 + extra)), 0, y, 0); };
   return [rod(at(-9), at(8), 4.4, 'm-mv'), rod([ADH[0] + 6, 164, 7*k], at(20, 0), 2.4, 'm-mv', {dz:-4}), rod(at(20, 0), at(8), 2.2, 'm-mv', {dz:-3})];
 });
-const ADSEAT = [...seat(80, 110, 146, 14), backrest(ADH, -8), rod([98, 148, -25], [110, 148, -25], 2.4), rod([98, 148, 25], [110, 148, 25], 2.4), base(46, 110), rod([46, 120, 0], [78, 120, 0], 2.4, 'm-fr', {dz:-6, fade:58})];
+const ADSEAT = [...seat(80, 110, 146, 14), backrest(ADH, -8), rod([98, 148, -25], [110, 148, -25], 2.4), rod([98, 148, 25], [110, 148, 25], 2.4), base(22, 110), rod([22, 120, 0], [78, 120, 0], 2.4, 'm-fr', {dz:-6, fade:58})];
 const spread = J => Math.asin(clamp((J.knR[2] - 8)/44, -1, 1))/D2R;
 const adHands = two([104, 146, 25], [-1, .2, .5]);
-A3.adductor = {theta:60, props:[...ADSEAT, ...kneePads(1), ...stack(46, J => (42 - spread(J))*1.2)], note:'Von vorn siehst du die Bewegung am besten.', frames:[
+A3.adductor = {theta:60, props:[...ADSEAT, ...kneePads(1), ...stack(22, J => (42 - spread(J))*1.2)], note:'Von vorn siehst du die Bewegung am besten.', frames:[
   {hip:ADH, t:-8, h:-3, ...openLegs(42), ...adHands, bells:[], hold:.3, dur:1, label:'Die Beine geöffnet, die Polster innen an den Knien'},
   {hip:ADH, t:-8, h:-3, ...openLegs(8), ...adHands, bells:[], hold:.5, dur:1.7, label:'Die Knie zusammendrücken und kurz halten'}
 ]};
-A3.abductor = {theta:60, props:[...ADSEAT, ...kneePads(-1), ...stack(46, J => (spread(J) - 4)*1.2)], note:'Von vorn siehst du die Bewegung am besten.', frames:[
+A3.abductor = {theta:60, props:[...ADSEAT, ...kneePads(-1), ...stack(22, J => (spread(J) - 4)*1.2)], note:'Von vorn siehst du die Bewegung am besten.', frames:[
   {hip:ADH, t:-8, h:-3, ...openLegs(4), ...adHands, bells:[], hold:.3, dur:1, label:'Die Knie zusammen, die Polster außen an den Knien'},
   {hip:ADH, t:-8, h:-3, ...openLegs(38), ...adHands, bells:[], hold:.5, dur:1.7, label:'Die Knie nach außen drücken und kurz halten'}
 ]};
@@ -3290,9 +3354,13 @@ A3.abductor = {theta:60, props:[...ADSEAT, ...kneePads(-1), ...stack(46, J => (s
 /* ---------- barbell ---------- */
 // The bar always runs from left to right; at(J) gives its middle. The near plate turns see-through in the side view,
 // where it would hide the figure.
-const barbell = (at, r = 20) => [
-  ...[[-76, -15], [-15, 15], [15, 76]].map(([a, b]) => rod(J => off(at(J), 0, 0, a), J => off(at(J), 0, 0, b), 1.9, 'm-mv')),
-  ...[-1, 1].map(k => ({cyl:[J => off(at(J), 0, 0, 60*k), J => off(at(J), 0, 0, 66*k)], r, cls:'m-st', fade:56, ref:[120, 0, 63*k]}))];
+// The weight includes the 20 kg bar, the rest sits on both sides as real plates. bumper: from 5 kg up all plates have the
+// full height, as for a deadlift from the floor.
+const perSide = kg => (kg - 20)/2;
+const barbell = (at, bumper = 0) => [
+  rod(J => off(at(J), 0, 0, -15), J => off(at(J), 0, 0, 15), 1.9, 'm-mv'),
+  ...[-1, 1].map(k => rod(J => off(at(J), 0, 0, 15*k), (J, kg) => off(at(J), 0, 0, k*Math.max(76, 64 + platesFor(perSide(kg)).end)), 1.9, 'm-mv')),
+  ...[-1, 1].flatMap(k => plateParts(perSide, (J, kg, d) => off(at(J), 0, 0, (58 + d)*k), p => bumper && p.w >= 5 ? bumper/p.r : 1, {fade:56, ref:[120, 0, 63*k]}))];
 const inHands = (dx, dy) => J => off(mid(J.haR, J.haL), dx, dy);
 // bar on the upper back, hands beside the shoulders
 const onBack = (hip, t) => { const b = tor(hip, t, -12, 47); return two([b[0], b[1], 35], [-.35, 1, .3]); };
@@ -3322,7 +3390,7 @@ A3.bblunge = {theta:35, props:barbell(inHands(0, 0)), frames:[
   {...bbStep([116, 108, 0], 5, {ik:[86, 166, -11], k:[0, 1, 0], ft:150}), hold:0, dur:.55, label:'Über das vordere Bein hochdrücken'}
 ]};
 
-A3.bbrow = {theta:35, props:barbell(inHands(0, 3.5), 18), frames:[
+A3.bbrow = {theta:35, props:barbell(inHands(0, 3.5)), frames:[
   {hip:[99, 106, 0], t:60, h:50, ...stand(121, 14, 8), ...two([143, 136, 27], [-.4, .2, 1]), bells:[], hold:.3, dur:.8, label:'Oberkörper weit vorgebeugt, die Arme hängen lang'},
   {hip:[99, 106, 0], t:58, h:48, ...stand(121, 14, 8), ...two([124, 111, 27], [-1, -.2, .5]), bells:[], hold:.4, dur:1.2, label:'Die Stange zum Bauchnabel ziehen, die Ellbogen nach hinten'}
 ]};
@@ -3334,7 +3402,7 @@ A3.bbbench = {theta:35, props:[slab([[24, 147], [106, 147], [106, 153], [24, 153
   {hip:BPH, t:270, h:270, ...bpLegs, ...two([58, 121, 36], [.25, 1, .7]), bells:[], hold:.25, dur:.9, label:'Kontrolliert zur unteren Brust, die Ellbogen schräg am Körper'}
 ]};
 
-A3.bbpress = {theta:35, pingpong:true, props:barbell(inHands(0, -3), 18), frames:[
+A3.bbpress = {theta:35, pingpong:true, props:barbell(inHands(0, -3)), frames:[
   {hip:[120, 94.6, 0], t:-2, h:-2, ...stand(120, 14, 10), ...two([135, 47, 27], [.25, 1, .25]), bells:[], hold:.35, dur:.45, label:'Die Stange auf Höhe der Schlüsselbeine, die Ellbogen leicht davor'},
   {hip:[122, 94.8, 0], t:-6, h:-14, ...stand(120, 14, 10), ...two([136, 18, 26], [.3, 1, .6]), bells:[], hold:0, dur:.5, label:'Dicht am Gesicht vorbei nach oben drücken, das Kinn zurücknehmen'},
   {hip:[120, 94.6, 0], t:2, h:2, ...stand(120, 14, 10), ...two([123, -15, 25], [.2, .3, 1]), bells:[], hold:.4, dur:.6, label:'Oben ist der Kopf zwischen den Armen, die Stange über der Fußmitte'}
@@ -3342,12 +3410,15 @@ A3.bbpress = {theta:35, pingpong:true, props:barbell(inHands(0, -3), 18), frames
 
 /* ---------- landmine ---------- */
 // One end of the bar turns in an anchor on the floor at P, so your end moves on an arc around it. at(J) is the end in your
-// hands; the hand positions below keep the same distance from P. plate: how far the plates sit from the hands along the bar.
-const landmine = (P, at, plate = -12, r = 15) => {
-  const along = d => J => { const e = at(J); return V.add(e, V.norm(V.sub(e, P)), d); };
+// hands; the hand positions below keep the same distance from P. The plates sit between your hands and P, or beyond your
+// hands if outer is set.
+const landmine = (P, at, outer = false) => {
+  const along = d => (J, kg) => { const e = at(J); return V.add(e, V.norm(V.sub(e, P)), typeof d === 'function' ? d(kg) : d); };
+  const onBar = kg => kg - 20, core = kg => (outer ? 1 : -1)*(9 + platesFor(onBar(kg)).end/2);   // the weight includes the 20 kg bar
   return [slab([[P[0] - 9, 182], [P[0] + 9, 182], [P[0] + 9, 188], [P[0] - 9, 188]], 10, 'm-fr', {dz:-6}), rod([P[0], 182, 0], [P[0], 180, 0], 4.4, 'm-fr', {dz:-4}),
-    rod(P, along(-48), 1.9, 'm-mv'), rod(along(-48), along(plate > 0 ? plate + 11 : 5), 1.9, 'm-mv'),
-    {cyl:[along(plate - 3), along(plate + 3)], r, cls:'m-st'}];
+    rod(P, along(-48), 1.9, 'm-mv'), rod(along(-48), along(core), 1.9, 'm-mv'),
+    rod(along(core), along(kg => outer ? 14 + platesFor(onBar(kg)).end : 5), 1.9, 'm-mv'),   // in two pieces, so that the plates cover the part behind them
+    ...plateParts(onBar, (J, kg, d) => along(outer ? 9 + d : -9 - d)(J, kg), () => .78)];
 };
 const both3 = J => mid(J.haR, J.haL);
 const atChest = (x, y) => two([x, y, 3.5], [.1, 1, .5]);
@@ -3358,7 +3429,7 @@ A3.lmpress = {theta:35, mat:{x0:30, x1:168, w:30}, props:landmine([230, 183, 0],
 ]};
 
 const LRH = [110, 106, 0];
-A3.lmrow = {theta:35, props:[...landmine([14, 184, 0], both3, 12, 17), rod(J => off(both3(J), 0, 0, -8), J => off(both3(J), 0, 0, 8), 2.4, 'm-mv')], note:'Die Stange läuft zwischen den Beinen nach hinten zum Gelenk. Am besten geht es mit einem engen V-Griff um die Stange.', frames:[
+A3.lmrow = {theta:35, props:[...landmine([14, 184, 0], both3, true), rod(J => off(both3(J), 0, 0, -8), J => off(both3(J), 0, 0, 8), 2.4, 'm-mv')], note:'Die Stange läuft zwischen den Beinen nach hinten zum Gelenk. Am besten geht es mit einem engen V-Griff um die Stange.', frames:[
   {hip:LRH, t:60, h:50, ...stand(131, 22, 10), ...two([152, 136, 5], [-.6, .2, 1]), bells:[], hold:.3, dur:.8, label:'Über der Stange stehen, vorgebeugt, die Arme lang'},
   {hip:LRH, t:58, h:48, ...stand(131, 22, 10), ...two([138, 107, 5], [-1, -.1, .5]), bells:[], hold:.4, dur:1.2, label:'Den Griff zum Bauch ziehen, die Ellbogen eng am Körper'}
 ]};
@@ -3378,7 +3449,7 @@ A3.lmlunge = {theta:35, props:landmine([230, 182, 0], both3), frames:[
 
 const lmTurn = (k, tw, x, y, z, hip) => ({hip:[hip, 95.5, 3*k], t:6, h:4, tw:tw*k, ptw:tw*.45*k, hy:tw*.4*k, ...stand(62, 22, 10),
   aR:{ik:[x, y, z*k + 3.2], k:[0, 1, .5]}, aL:{ik:[x, y, z*k - 3.2], k:[0, 1, -.5]}, bells:[]});
-A3.lmrotation = {theta:60, pingpong:true, props:landmine([232, 182, 0], both3, -12, 13), note:'Von vorn siehst du den Bogen am besten: von der einen Hüfte über Kopfhöhe zur anderen.', frames:[
+A3.lmrotation = {theta:60, pingpong:true, props:landmine([232, 182, 0], both3), note:'Von vorn siehst du den Bogen am besten: von der einen Hüfte über Kopfhöhe zur anderen.', frames:[
   {...lmTurn(1, 48, 73, 88, 27, 58), hold:.3, dur:.4, label:'Das Ende der Stange neben der rechten Hüfte, der Oberkörper dreht mit'},
   {...lmTurn(1, 24, 94, 58, 22, 60), hold:0, dur:.35, label:'Mit fast gestreckten Armen im Bogen nach oben'},
   {...lmTurn(1, 0, 116, 35, 0, 62), hold:0, dur:.35, label:'Über die Mitte, der Rumpf bleibt fest'},
@@ -3410,11 +3481,13 @@ class Player3D {
       this.total = def.proc.period;
       this.frames = def.proc.steps.map(ph => Object.assign(def.proc.pose(ph), {label:def.proc.label(ph), ph}));
     } else {
-      const prep = prepare(def); this.frames = prep.frames; this.modes = prep.modes;
+      this.poses = {plain:prepare(def), loaded:def.loaded ? prepare({...def, frames:def.loaded}) : null};
+      this.frames = this.poses.plain.frames; this.modes = this.poses.plain.modes;
       const n = this.frames.length;
       this.seq = def.pingpong ? [...Array(n).keys(), ...Array.from({length:Math.max(0, n - 2)}, (_, i) => n - 2 - i)] : [...Array(n).keys()];
       this.total = this.seq.reduce((a, i) => a + this.frames[i].hold + this.frames[i].dur, 0);
     }
+    this.fig3.w0 = [...new Set(this.frames.flatMap(f => (f.bells || []).map(b => b.w)))].sort((a, b) => a - b);
     // the app draws a still frame through fig.draw; a jump resets the elbow memory so the pose is shown exactly
     this.fig = {draw:P => { this.fig3.state = {}; this.lastP = P; this.fig3.draw(P, this.theta); }};
     this.labelEl = root.querySelector('.phase'); this.btn = root.querySelector('.play');
@@ -3445,6 +3518,19 @@ class Player3D {
       if (w.t < 1) requestAnimationFrame(tick); else { this.tween = null; this.theta = ((this.theta % 360) + 360) % 360; this.updViews(); }
     };
     requestAnimationFrame(tick);
+  }
+  // show the weight chosen in the app: bells change colour, size and number, bars their plates, machines their stack.
+  // Some mat exercises are held differently with a weight (def.loaded, same timing). An empty list keeps the last weight.
+  setKg(list){
+    const L = (list || []).slice().sort((a, b) => a - b), key = L.join(','); if (key === this.kgKey) return; this.kgKey = key;
+    const look = () => this.fig3.w0.map(w => this.fig3.shown(w)).join(), before = look(); let same = !this.ex.mach;
+    if (L.length) this.fig3.kg = L;
+    if (this.poses && this.poses.loaded){
+      const p = L.length ? this.poses.loaded : this.poses.plain;
+      if (p.frames !== this.frames){ const i = this.frames.indexOf(this.lastP); same = false; this.frames = p.frames; this.modes = p.modes; this.fig3.state = {}; this.lastP = this.frames[i] || null; this.fig3.hideBells(!L.length); this.curLabel = ''; if (this.cur >= 0) this.setIdx(this.cur); }
+    }
+    if (same && look() === before) return;
+    this.same = 0; this.redraw();
   }
   redraw(){ this.fig3.draw(this.lastP || this.poseAt(this.time).P, this.theta); }
   updViews(){ const a = ((this.theta % 360) + 360) % 360; this.viewBtns.forEach(b => { if (b.dataset.th !== 'spin') b.setAttribute('aria-pressed', String(Math.abs(a - +b.dataset.th) < 1.5)); }); }
@@ -3504,7 +3590,7 @@ class Player3D {
 }
 const labels3 = id => { const d = A3[id]; return d.proc ? d.proc.steps.map(ph => d.proc.label(ph)) : d.frames.map(f => f.label); };
 const viewsHTML3 = () => `<div class="views3" role="group" aria-label="Blickwinkel">${VIEWS3.map(([n, a]) => `<button type="button" class="vw" data-th="${a}">${n}</button>`).join('')}<button type="button" class="vw" data-th="spin">Rundum</button></div><p class="hint3">Oder waagerecht über die Figur ziehen, um sie zu drehen.</p>`;
-return {has:id => !!A3[id], steps:id => A3[id].steps !== false, Player:Player3D, labels:labels3, views:viewsHTML3, note:id => A3[id] && A3[id].note,
+return {has:id => !!A3[id], steps:id => A3[id].steps !== false, Player:Player3D, labels:labels3, views:viewsHTML3, note:id => A3[id] && A3[id].note, plates:platesFor,
   test:{A3, joints3, romReport, ROM, AVOID, V, prepare, Player3D}};
 
 })();
@@ -3697,11 +3783,12 @@ players = EX.map(e => {
   const root = document.getElementById('ex-' + e.id);
   const p = P3D.has(e.id) ? new P3D.Player(e, root) : new Player(e, root);
   const still = Math.min(1, p.frames.length - 1);
-  p.fig.draw(p.frames[reduce ? still : 0]); p.setIdx(reduce ? still : 0);
+  if (e.mach) p.lastP = p.frames[reduce ? still : 0]; else p.fig.draw(p.frames[reduce ? still : 0]);   // machines and bars are drawn once their weight is known
+  p.setIdx(reduce ? still : 0);
   if (reduce) p.updBtn(); else p.playing = true, p.updBtn();
   return p;
 });
-window.__P3D = Object.assign({players:() => players}, P3D.test);
+window.__P3D = Object.assign({players:() => players, plates:P3D.plates}, P3D.test);
 // a figure counts as on screen when at least a third of it is visible; the observer watches the figure itself, not the whole card
 const figOf = new WeakMap();
 const io = new IntersectionObserver(entries => {
@@ -3839,7 +3926,13 @@ if (!isCustom()) planStore.del();
     }
   }
 }
+/* ---------- the figures show the weight you chose ---------- */
+// single-bell exercises can have several bells selected: the figure shows the one you tapped last, else the heaviest
+const lastPick = {};
+const figKg = id => { const w = wOf(id); return isMach(id) || byId[id].pair || w.length < 2 ? w : [w.includes(lastPick[id]) ? lastPick[id] : w[w.length - 1]]; };
+function syncFigs(){ for (const p of players) if (p.setKg && showW(p.ex.id)) p.setKg(figKg(p.ex.id)); }
 function persist(){
+  syncFigs();
   if (isCustom()) saveOK = planStore.set(plan); else { planStore.del(); saveOK = true; }
   toolMsg = '';
   renderTools();
@@ -3926,11 +4019,18 @@ function kgField(act, data, id, val){
   const st = byId[id].mach.step, b = (dir, word, icon) => `<button type="button" class="ib" data-act="${act}" ${data} data-d="${dir}" aria-label="${kgFmt(st)} Kilogramm ${word}"${dir < 0 && val <= st ? ' aria-disabled="true"' : ''}>${icon}</button>`;
   return `<span class="stp kgf">${b(-1, 'weniger', PM.minus)}<input type="text" inputmode="decimal" autocomplete="off" class="kg-in" data-act="${act}" ${data} value="${val == null ? '' : kgFmt(val)}" aria-label="Gewicht in Kilogramm">${b(1, 'mehr', PM.plus)}<span class="stp-u">kg</span></span>`;
 }
+// which plates make up the weight, as the figure shows them
+function plateHint(id){
+  const kg = wOf(id)[0], one = byId[id].group === 'landmine'; if (kg < 20) return 'leichter als eine 20-kg-Stange'; if (kg === 20) return 'nur die Stange, ohne Scheiben';
+  const side = one ? kg - 20 : (kg - 20)/2, p = P3D.plates(side);
+  return (one ? 'Scheiben: ' : 'Scheiben pro Seite: ') + (p.rest > .01 ? kgFmt(side) : p.list.map(x => kgFmt(x.w)).join(' + ')) + ' kg';
+}
 const kgStep = (id, cur, dir) => { const st = byId[id].mach.step; return kgNum(Math.min(500, Math.max(st, (cur || 0) + dir*st))); };
-const wRow = (id, label) => isMach(id) ? `<div class="wsel" role="group" aria-label="${escA(label)}"><span class="wsel-lab">${esc(label)}${hasBar(id) ? ' mit Stange' : ''}</span>${kgField('mkg', `data-ex="${id}"`, id, wOf(id)[0])}</div>` : showW(id) ? `<div class="wsel" role="group" aria-label="${escA(label)}"><span class="wsel-lab">${esc(label)}</span>${wButtons(id)}</div>` : '';
+const wRow = (id, label) => isMach(id) ? `<div class="wsel" role="group" aria-label="${escA(label)}"><span class="wsel-lab">${esc(label)}${hasBar(id) ? ' mit Stange' : ''}</span>${kgField('mkg', `data-ex="${id}"`, id, wOf(id)[0])}${hasBar(id) ? `<span class="pl-hint" data-pl="${id}">${plateHint(id)}</span>` : ''}</div>` : showW(id) ? `<div class="wsel" role="group" aria-label="${escA(label)}"><span class="wsel-lab">${esc(label)}</span>${wButtons(id)}</div>` : '';
 function setWeight(id, kg){
   const cur = wOf(id);
   plan.weights[id] = cur.includes(kg) ? cur.filter(v => v !== kg) : [...cur, kg].sort((a, c) => a - c);
+  if (!cur.includes(kg)) lastPick[id] = kg;
   persist(); refreshWeights(id); renderRack();
 }
 function setKg(id, v, typed){
@@ -3940,6 +4040,7 @@ function setKg(id, v, typed){
 }
 function refreshWeights(id, typed){
   const list = wOf(id);
+  if (hasBar(id)) document.querySelectorAll(`.pl-hint[data-pl="${id}"]`).forEach(h => { h.textContent = plateHint(id); });
   if (isMach(id)) document.querySelectorAll(`.kg-in[data-act="mkg"][data-ex="${id}"]`).forEach(f => {
     if (f !== typed) f.value = kgFmt(list[0]);   // never rewrite the field you are typing in
     const minus = f.parentNode.querySelector('[data-d="-1"]'); if (list[0] <= byId[id].mach.step) minus.setAttribute('aria-disabled', 'true'); else minus.removeAttribute('aria-disabled');
@@ -4012,6 +4113,7 @@ function refreshDose(id){
   });
 }
 function renderCardWeights(){
+  syncFigs();
   document.querySelectorAll('#exlist .ex, #plyolist .ex, #machlist .ex').forEach(card => {
     const id = card.id.replace(/^ex-/, ''), meta = card.querySelector('.meta');
     if (!byId[id] || !meta) return;
@@ -4105,6 +4207,7 @@ function openPanel(det){
   p.fig.draw(p.frames[reduce ? still : 0]); p.setIdx(reduce ? still : 0);
   p.playing = !reduce; p.updBtn();
   p.root = box; players.push(p); planPlayers.push(p); watchFig(p);
+  if (p.setKg && showW(e.id)) p.setKg(figKg(e.id));
 }
 function dropPlanPlayers(){
   for (const p of planPlayers){ unwatchFig(p); p.playing = false; }
