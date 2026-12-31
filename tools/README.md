@@ -35,7 +35,7 @@ Für die App selbst ist dieser Ordner nicht nötig: Sie läuft allein aus `index
 | `test_cardio.py` | prüft das Kardiotraining: Eingabe auf dem iPhone, freiwillige Werte, Symbole im Kalender, Verschieben, Sicherung, Statistik, Farbe und Schlag des Herzens, Serie und Erfolge, vier Bildschirmgrößen (Exit-Code 1 bei Fehlern) |
 | `test_machines.py` | prüft den Bereich Studio: die fünf Abschnitte und den Filter, Gewichtseingabe in kg, Plan, Kalender, Statistik, Sicherung und die Breite der sechs Reiter (Exit-Code 1 bei Fehlern) |
 | `test_pilates.py` | prüft den Bereich Pilates: Abschnitte und Filter, Hilfsmittel ab- und anwählen, Workout F in einem eigenen Plan, Gewichte in halben Kilogramm, Sicherung, Profile, Statistik |
-| `test_guide.py` | prüft das geführte Workout: Sprachdateien und Zeitplan aller Übungen für jede der vier Stimmen, die Wege der Figur zwischen den Positionen, Auswahl nach Bereich und aus dem Plan, Stimmwahl mit Hörprobe, Pause, Vor, Zurück, Abbrechen, Kalendereintrag, offline und neun Bildschirmgrößen, dazu vier davon für Reformer und Mobility (Exit-Code 1 bei Fehlern) |
+| `test_guide.py` | prüft das geführte Workout: Sprachdateien und Zeitplan aller Übungen und des Kettlebell-Zirkels für jede der vier Stimmen, die Wege der Figur zwischen den Positionen, Auswahl nach Bereich und aus dem Plan, Stimmwahl mit Hörprobe, Pause, Vor, Zurück, Abbrechen, Kalendereintrag, offline und neun Bildschirmgrößen, dazu vier davon für Reformer, Mobility und Zirkel (Exit-Code 1 bei Fehlern) |
 | `test_figure_weight.py` | prüft, ob die Figuren das gewählte Gewicht zeigen: Glocken, Scheiben, Gewichtsstapel, andere Haltung mit Gewicht, Trainingsplan und Neuladen (Exit-Code 1 bei Fehlern) |
 | `test_stats_log.py` | prüft Sätze × Wiederholungen, Trainingsdetails im Kalender, die Statistik und Sicherung mit Details (Exit-Code 1 bei Fehlern) |
 | `check_perf.py` | misst in einem iPad-großen Fenster, wie oft und wie lange beim Scrollen Figuren gezeichnet werden |
@@ -85,7 +85,7 @@ Eine andere Adresse gibst du über `MYTRAINING_URL` an, einen anderen Browser ü
 
 ## So änderst du, was die Stimmen sagen
 
-1. Den Text in `tools/stimme/texte.py` ändern.
+1. Den Text in `tools/stimme/texte.py` ändern: `U` und `G` gehören zu Pilates und Mobility, `Z` und `ZG` zum Kettlebell-Zirkel, `GE` und `ZGE` enthalten die Fassungen der energiegeladenen Stimmen.
 2. `python3 tools/stimme/sprechen.py ORDNER_MIT_DEN_MODELLEN ZWISCHENABLAGE sprechen rw` ausführen, danach dasselbe mit `rm`, `ew` und `em`. Neu gesprochen wird nur, was sich geändert hat, solange die Zwischenablage noch da ist.
 3. Mit `liste` statt `sprechen` ansehen, welche Wörter nicht sauber klingen. Kommt eins immer wieder vor, hilft meist ein Eintrag in `LAUT` mit einem doppelten Selbstlaut, zum Beispiel „schrääg“ für „schräg“.
 4. Mit `packen` die MP3-Dateien und die Tabelle schreiben.

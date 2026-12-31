@@ -84,6 +84,46 @@
    "cheer8": "Sauber bleiben, du schaffst das!",
    "cheer9": "Toll, du bist richtig gut dabei!"
   },
+  "zirkel": {
+   "hello": "Schön, dass du da bist. Mach dir Platz und leg die Glocken und die Matte bereit.",
+   "warm": "Zuerst wärmen wir uns auf. Nimm dafür eine leichte Glocke.",
+   "nowarm": "Gleich wird es anstrengend. Du solltest schon warm sein.",
+   "tech": "Arbeite zügig, aber sauber. Lieber eine Wiederholung weniger als eine schlechte.",
+   "ready": "Du bist jetzt warm. Der Zirkel beginnt, und in der ersten Runde erkläre ich dir jede Übung.",
+   "go": "Drei, zwei, eins, los.",
+   "side": "Und jetzt die andere Seite.",
+   "rest1": "Pause. Atme tief durch.",
+   "rest2": "Kurze Pause. Schüttel die Arme aus.",
+   "rest3": "Pause. Lass die Schultern sinken.",
+   "break": "Diese Runde ist geschafft. Stell die Glocke ab, geh ein paar Schritte und trink einen Schluck.",
+   "break2": "Atme tief in den Bauch und lass den Puls etwas sinken.",
+   "round2": "Jetzt kommt Runde zwei.",
+   "round3": "Jetzt kommt Runde drei.",
+   "round4": "Jetzt kommt Runde vier.",
+   "lastround": "Jetzt kommt die letzte Runde.",
+   "end": "Geschafft, das war der ganze Zirkel. Stell die Glocke ab und geh locker umher.",
+   "end2": "Atme ruhig, bis dein Puls wieder sinkt, und trink etwas. Danach tut dir ein bisschen Mobility gut."
+  },
+  "zirkel_e": {
+   "hello": "Hallo, schön, dass du da bist! Mach dir Platz und leg die Glocken und die Matte bereit. Jetzt wird geschwitzt!",
+   "warm": "Zuerst wärmen wir uns auf. Schnapp dir eine leichte Glocke!",
+   "nowarm": "Gleich geht es richtig zur Sache! Du solltest schon warm sein.",
+   "tech": "Gib Gas, aber bleib sauber! Lieber eine Wiederholung weniger als eine schlechte.",
+   "ready": "Super, du bist warm! Jetzt geht der Zirkel richtig los. In der ersten Runde erkläre ich dir jede Übung.",
+   "go": "Drei, zwei, eins, und los!",
+   "side": "Und jetzt die andere Seite, weiter!",
+   "rest1": "Und Pause, super gemacht!",
+   "rest2": "Pause, das war stark! Arme ausschütteln.",
+   "rest3": "Klasse! Kurz durchatmen.",
+   "break": "Runde geschafft, das war richtig stark! Glocke abstellen, ein paar Schritte gehen und einen Schluck trinken.",
+   "break2": "Atme tief durch und hol dir neue Kraft. Du bist richtig gut dabei!",
+   "round2": "Auf geht es in Runde zwei!",
+   "round3": "Auf geht es in Runde drei!",
+   "round4": "Auf geht es in Runde vier!",
+   "lastround": "Das ist die letzte Runde, jetzt noch einmal alles geben!",
+   "end": "Geschafft, das war der ganze Zirkel! Was für eine starke Leistung! Stell die Glocke ab und geh locker umher.",
+   "end2": "Atme ruhig, bis dein Puls wieder sinkt, und trink etwas. Sei stolz auf dich, bis zum nächsten Mal!"
+  },
   "pihundred": {
    "pos": "sup",
    "name": "Die Hundert",
@@ -976,6 +1016,206 @@
     4,
     5
    ]
+  },
+  "halo": {
+   "pos": "stand",
+   "name": "Kreise um den Kopf",
+   "setup": "Halt eine leichte Glocke kopfüber an den Hörnern vor der Brust.",
+   "h": [
+    "Führ die Glocke in einem engen Kreis um den Kopf.",
+    "Wechsle nach ein paar Runden die Richtung.",
+    "Der Kopf bleibt still, der Bauch bleibt fest.",
+    "Ganz ruhig und rund, hier wärmst du nur die Schultern auf.",
+    "Atme gleichmäßig weiter."
+   ],
+   "z": 1
+  },
+  "swing": {
+   "pos": "stand",
+   "name": "Swing mit der Glocke",
+   "setup": "Stell die Füße etwas weiter als hüftbreit auf. Die Glocke steht eine Fußlänge vor dir.",
+   "h": [
+    "Schwing die Glocke zwischen den Oberschenkeln nach hinten. Der Rücken bleibt lang.",
+    "Streck die Hüfte explosiv. Oben sind Po und Bauch ganz fest.",
+    "Die Kraft kommt aus der Hüfte, die Arme lenken nur.",
+    "Lass die Glocke oben kurz schweben, dann klapp wieder in die Hüfte.",
+    "Atme oben kräftig aus."
+   ],
+   "z": 1
+  },
+  "pushup": {
+   "pos": "quad",
+   "name": "Liegestütze",
+   "setup": "Die Hände stehen etwas weiter als schulterbreit. Der Körper bildet eine Linie von Kopf bis Fuß.",
+   "h": [
+    "Senk die Brust bis knapp über den Boden.",
+    "Drück den Boden kräftig von dir weg.",
+    "Bauch und Po bleiben fest, die Hüfte hängt nicht durch.",
+    "Wird es zu schwer, setz die Knie ab und mach weiter.",
+    "Die Ellbogen zeigen schräg nach hinten."
+   ],
+   "z": 1
+  },
+  "goblet": {
+   "pos": "stand",
+   "name": "Kniebeuge mit Glocke",
+   "setup": "Halt die Glocke mit beiden Händen vor der Brust. Die Füße stehen schulterbreit.",
+   "h": [
+    "Setz dich tief zwischen die Fersen.",
+    "Drück dich über den ganzen Fuß nach oben.",
+    "Die Knie folgen den Zehen und fallen nicht nach innen.",
+    "Die Brust bleibt oben, der Rücken bleibt lang.",
+    "Atme unten ein und beim Hochkommen aus."
+   ],
+   "z": 1
+  },
+  "row": {
+   "pos": "stand",
+   "name": "Einarmiges Rudern",
+   "setup": "Geh in Schrittstellung und stütz die freie Hand auf das vordere Knie. Der Rücken ist lang.",
+   "h": [
+    "Zieh den Ellbogen nah am Körper zur Hüfte.",
+    "Halt oben ganz kurz und lass die Glocke langsam ab.",
+    "Dreh die Schultern nicht auf.",
+    "Zieh zur Hüfte, nicht zur Schulter.",
+    "Der Nacken bleibt lang, der Blick geht zum Boden."
+   ],
+   "two": true,
+   "z": 1
+  },
+  "thruster": {
+   "pos": "stand",
+   "name": "Kniebeuge und Drücken",
+   "setup": "Halt die Glocke mit einer Hand an der Schulter. Die Füße stehen schulterbreit.",
+   "h": [
+    "Geh tief in die Kniebeuge und steh kraftvoll auf.",
+    "Nimm den Schwung mit und drück die Glocke über den Kopf.",
+    "Drück erst, wenn die Beine fast gestreckt sind.",
+    "Oben stehst du kurz ganz stabil.",
+    "Der Bauch bleibt fest, geh nicht ins Hohlkreuz."
+   ],
+   "two": true,
+   "z": 1
+  },
+  "russiantwist": {
+   "pos": "sit",
+   "name": "Rumpfdrehen im Sitzen",
+   "setup": "Setz dich auf die Matte, die Knie sind gebeugt. Lehn dich mit langem Rücken etwas zurück.",
+   "h": [
+    "Dreh Oberkörper und Glocke erst zur einen, dann zur anderen Seite.",
+    "Die Drehung kommt aus dem Rumpf, nicht nur aus den Armen.",
+    "Der Rücken bleibt lang, die Fersen bleiben am Boden.",
+    "Soll es schwerer werden, heb die Füße ab.",
+    "Atme bei jeder Drehung aus."
+   ],
+   "z": 1
+  },
+  "skater": {
+   "pos": "stand",
+   "name": "Seitliche Sprünge",
+   "setup": "Stell die Glocke weg und geh auf ein Bein. Das andere Bein ist locker hinter dir.",
+   "h": [
+    "Spring kraftvoll zur Seite und lande weich auf dem anderen Bein.",
+    "Das Knie bleibt über dem Fuß und kippt nicht nach innen.",
+    "Lass die Arme mitschwingen.",
+    "Lande so leise wie möglich.",
+    "Ohne Springen geht es auch: Mach große, schnelle Schritte zur Seite."
+   ],
+   "z": 1
+  },
+  "press": {
+   "pos": "stand",
+   "name": "Schulterdrücken",
+   "setup": "Halt die Glocke mit einer Hand an der Schulter. Spann Bauch und Po fest an.",
+   "h": [
+    "Drück die Glocke senkrecht nach oben, bis der Arm gestreckt ist.",
+    "Führ die Glocke langsam zur Schulter zurück.",
+    "Der Unterarm bleibt senkrecht unter der Glocke.",
+    "Lehn dich dabei nicht zurück.",
+    "Wird die Schulter müde, hilf mit den Beinen etwas nach."
+   ],
+   "two": true,
+   "z": 1
+  },
+  "deadlift": {
+   "pos": "stand",
+   "name": "Kreuzheben",
+   "setup": "Stell dich so hin, dass die Glocke zwischen deinen Füßen steht.",
+   "h": [
+    "Schieb die Hüfte nach hinten und greif die Glocke mit langem Rücken.",
+    "Drück den Boden weg und streck die Hüfte ganz.",
+    "Die Schultern bleiben weit weg von den Ohren.",
+    "Setz die Glocke jedes Mal langsam ab.",
+    "Auch beim Absetzen bleibt der Rücken lang."
+   ],
+   "z": 1
+  },
+  "lunge": {
+   "pos": "stand",
+   "name": "Ausfallschritt nach hinten",
+   "setup": "Halt die Glocke mit beiden Händen vor der Brust und steh aufrecht.",
+   "h": [
+    "Mach einen großen Schritt nach hinten, bis das Knie fast den Boden berührt.",
+    "Drück dich über den vorderen Fuß zurück in den Stand.",
+    "Der Oberkörper bleibt aufrecht.",
+    "Das vordere Knie bleibt über dem Fuß.",
+    "Wird es wackelig, mach kleinere Schritte."
+   ],
+   "two": true,
+   "z": 1
+  },
+  "situp": {
+   "pos": "sup",
+   "name": "Aufrollen bis zum Sitz",
+   "setup": "Leg dich auf den Rücken und stell die Füße auf. Streck die Arme nach vorn.",
+   "h": [
+    "Roll Wirbel für Wirbel hoch, bis du aufrecht sitzt.",
+    "Halt oben kurz und roll langsam wieder ab.",
+    "Das Kinn kommt leicht zur Brust.",
+    "Atme beim Hochkommen aus.",
+    "Hol keinen Schwung aus den Armen."
+   ],
+   "z": 1
+  },
+  "clean": {
+   "pos": "stand",
+   "name": "Umsetzen zur Schulter",
+   "setup": "Greif die Glocke mit einer Hand. Die Füße stehen etwas weiter als hüftbreit.",
+   "h": [
+    "Schwing die Glocke nach hinten und streck dann die Hüfte explosiv.",
+    "Führ die Glocke nah am Körper nach oben zur Schulter.",
+    "Schieb die Hand durch den Griff, damit die Glocke weich landet.",
+    "Knallt sie auf den Unterarm, führ den Ellbogen enger.",
+    "Der Rücken bleibt beim Schwingen lang."
+   ],
+   "two": true,
+   "z": 1
+  },
+  "uprightrow": {
+   "pos": "stand",
+   "name": "Aufrechtes Rudern",
+   "setup": "Fass den Griff mit beiden Händen. Die Arme hängen vor den Oberschenkeln.",
+   "h": [
+    "Zieh die Ellbogen nach außen und oben, die Glocke bleibt nah am Körper.",
+    "Zieh nur bis zur Brust, nicht höher.",
+    "Die Schultern bleiben weit weg von den Ohren.",
+    "Lass die Glocke langsam wieder ab.",
+    "Der Körper bleibt still, ohne Schwung."
+   ],
+   "z": 1
+  },
+  "americanswing": {
+   "pos": "stand",
+   "name": "Swing über den Kopf",
+   "setup": "Die Füße stehen etwas weiter als hüftbreit. Nimm eine leichtere Glocke als beim normalen Swing.",
+   "h": [
+    "Streck die Hüfte explosiv und führ die Glocke mit dem Schwung bis über den Kopf.",
+    "Oben stehst du gerade, die Arme sind neben den Ohren.",
+    "Bauch und Po bleiben fest, geh nicht ins Hohlkreuz.",
+    "Lass die Glocke im Bogen zurückfallen.",
+    "Kommst du oben nicht gerade, schwing nur bis zur Brust."
+   ],
+   "z": 1
   }
  },
  "stimmen": {
@@ -1196,6 +1436,81 @@
     [
      0.4,
      7.56
+    ]
+   ],
+   "zirkel": [
+    "5e8e8ef3",
+    [
+     0.4,
+     6.03
+    ],
+    [
+     6.83,
+     4.8
+    ],
+    [
+     12.03,
+     4.38
+    ],
+    [
+     16.81,
+     6.33
+    ],
+    [
+     23.54,
+     6.84
+    ],
+    [
+     30.78,
+     1.62
+    ],
+    [
+     32.8,
+     1.58
+    ],
+    [
+     34.78,
+     2.24
+    ],
+    [
+     37.42,
+     3.1
+    ],
+    [
+     40.92,
+     2.74
+    ],
+    [
+     44.06,
+     6.87
+    ],
+    [
+     51.33,
+     3.54
+    ],
+    [
+     55.27,
+     1.48
+    ],
+    [
+     57.15,
+     1.48
+    ],
+    [
+     59.03,
+     1.42
+    ],
+    [
+     60.85,
+     1.68
+    ],
+    [
+     62.93,
+     6.08
+    ],
+    [
+     69.41,
+     7.28
     ]
    ],
    "pihundred": [
@@ -2860,6 +3175,471 @@
      35.73,
      2.58
     ]
+   ],
+   "halo": [
+    "6a86a830",
+    [
+     0.4,
+     6.34
+    ],
+    [
+     7.14,
+     1.42
+    ],
+    [
+     8.96,
+     3.22
+    ],
+    [
+     12.58,
+     2.48
+    ],
+    [
+     15.46,
+     2.7
+    ],
+    [
+     18.56,
+     3.88
+    ],
+    [
+     22.84,
+     1.65
+    ]
+   ],
+   "swing": [
+    "d871c49e",
+    [
+     0.4,
+     8.58
+    ],
+    [
+     9.38,
+     1.38
+    ],
+    [
+     11.16,
+     5.98
+    ],
+    [
+     17.54,
+     4.88
+    ],
+    [
+     22.82,
+     3.26
+    ],
+    [
+     26.48,
+     4.56
+    ],
+    [
+     31.44,
+     1.64
+    ]
+   ],
+   "pushup": [
+    "d6bbc78c",
+    [
+     0.4,
+     8.17
+    ],
+    [
+     8.97,
+     1.0
+    ],
+    [
+     10.37,
+     2.55
+    ],
+    [
+     13.32,
+     2.12
+    ],
+    [
+     15.84,
+     3.51
+    ],
+    [
+     19.75,
+     3.5
+    ],
+    [
+     23.65,
+     2.48
+    ]
+   ],
+   "goblet": [
+    "8f21ba9c",
+    [
+     0.4,
+     7.67
+    ],
+    [
+     8.47,
+     1.58
+    ],
+    [
+     10.45,
+     2.18
+    ],
+    [
+     13.03,
+     2.52
+    ],
+    [
+     15.95,
+     3.22
+    ],
+    [
+     19.57,
+     2.78
+    ],
+    [
+     22.75,
+     2.5
+    ]
+   ],
+   "row": [
+    "fab18ac3",
+    [
+     0.4,
+     9.0
+    ],
+    [
+     9.8,
+     1.46
+    ],
+    [
+     11.66,
+     2.72
+    ],
+    [
+     14.78,
+     3.7
+    ],
+    [
+     18.88,
+     1.6
+    ],
+    [
+     20.88,
+     2.2
+    ],
+    [
+     23.48,
+     3.08
+    ]
+   ],
+   "thruster": [
+    "9b4e55ff",
+    [
+     0.4,
+     8.09
+    ],
+    [
+     8.89,
+     1.42
+    ],
+    [
+     10.71,
+     3.1
+    ],
+    [
+     14.21,
+     3.6
+    ],
+    [
+     18.21,
+     2.97
+    ],
+    [
+     21.58,
+     2.29
+    ],
+    [
+     24.27,
+     2.85
+    ]
+   ],
+   "russiantwist": [
+    "22942981",
+    [
+     0.4,
+     8.65
+    ],
+    [
+     9.45,
+     1.54
+    ],
+    [
+     11.39,
+     4.71
+    ],
+    [
+     16.5,
+     3.45
+    ],
+    [
+     20.35,
+     3.48
+    ],
+    [
+     24.23,
+     2.72
+    ],
+    [
+     27.35,
+     1.76
+    ]
+   ],
+   "skater": [
+    "5a14a072",
+    [
+     0.4,
+     7.77
+    ],
+    [
+     8.57,
+     1.3
+    ],
+    [
+     10.27,
+     4.48
+    ],
+    [
+     15.15,
+     3.41
+    ],
+    [
+     18.96,
+     1.62
+    ],
+    [
+     20.98,
+     1.7
+    ],
+    [
+     23.08,
+     5.16
+    ]
+   ],
+   "press": [
+    "93fd72ce",
+    [
+     0.4,
+     7.46
+    ],
+    [
+     8.26,
+     1.04
+    ],
+    [
+     9.7,
+     4.43
+    ],
+    [
+     14.53,
+     3.01
+    ],
+    [
+     17.94,
+     2.91
+    ],
+    [
+     21.25,
+     1.76
+    ],
+    [
+     23.41,
+     3.53
+    ]
+   ],
+   "deadlift": [
+    "1aef566f",
+    [
+     0.4,
+     6.01
+    ],
+    [
+     6.81,
+     0.94
+    ],
+    [
+     8.15,
+     4.3
+    ],
+    [
+     12.85,
+     2.81
+    ],
+    [
+     16.06,
+     2.66
+    ],
+    [
+     19.12,
+     2.44
+    ],
+    [
+     21.96,
+     2.47
+    ]
+   ],
+   "lunge": [
+    "77a99c0a",
+    [
+     0.4,
+     6.67
+    ],
+    [
+     7.47,
+     1.51
+    ],
+    [
+     9.38,
+     4.77
+    ],
+    [
+     14.55,
+     3.41
+    ],
+    [
+     18.36,
+     1.86
+    ],
+    [
+     20.62,
+     2.19
+    ],
+    [
+     23.21,
+     2.56
+    ]
+   ],
+   "situp": [
+    "52f3a5e8",
+    [
+     0.4,
+     7.61
+    ],
+    [
+     8.41,
+     1.58
+    ],
+    [
+     10.39,
+     3.5
+    ],
+    [
+     14.29,
+     2.8
+    ],
+    [
+     17.49,
+     1.92
+    ],
+    [
+     19.81,
+     1.64
+    ],
+    [
+     21.85,
+     1.86
+    ]
+   ],
+   "clean": [
+    "84ca9af9",
+    [
+     0.4,
+     8.06
+    ],
+    [
+     8.86,
+     1.4
+    ],
+    [
+     10.66,
+     4.31
+    ],
+    [
+     15.37,
+     3.51
+    ],
+    [
+     19.28,
+     3.99
+    ],
+    [
+     23.67,
+     3.49
+    ],
+    [
+     27.56,
+     2.11
+    ]
+   ],
+   "uprightrow": [
+    "9fd7c157",
+    [
+     0.4,
+     7.25
+    ],
+    [
+     8.05,
+     1.26
+    ],
+    [
+     9.71,
+     4.98
+    ],
+    [
+     15.09,
+     2.17
+    ],
+    [
+     17.66,
+     2.66
+    ],
+    [
+     20.72,
+     2.14
+    ],
+    [
+     23.26,
+     2.27
+    ]
+   ],
+   "americanswing": [
+    "8eb4db6a",
+    [
+     0.4,
+     9.0
+    ],
+    [
+     9.8,
+     1.38
+    ],
+    [
+     11.58,
+     5.21
+    ],
+    [
+     17.19,
+     3.6
+    ],
+    [
+     21.19,
+     3.23
+    ],
+    [
+     24.82,
+     2.56
+    ],
+    [
+     27.78,
+     3.61
+    ]
    ]
   },
   "rm": {
@@ -3079,6 +3859,81 @@
     [
      0.4,
      7.45
+    ]
+   ],
+   "zirkel": [
+    "9892bae8",
+    [
+     0.4,
+     6.29
+    ],
+    [
+     7.09,
+     4.83
+    ],
+    [
+     12.32,
+     4.43
+    ],
+    [
+     17.15,
+     6.28
+    ],
+    [
+     23.83,
+     7.03
+    ],
+    [
+     31.26,
+     1.52
+    ],
+    [
+     33.18,
+     1.54
+    ],
+    [
+     35.12,
+     2.23
+    ],
+    [
+     37.75,
+     2.97
+    ],
+    [
+     41.12,
+     2.66
+    ],
+    [
+     44.18,
+     6.93
+    ],
+    [
+     51.51,
+     3.66
+    ],
+    [
+     55.57,
+     1.46
+    ],
+    [
+     57.43,
+     1.5
+    ],
+    [
+     59.33,
+     1.38
+    ],
+    [
+     61.11,
+     1.72
+    ],
+    [
+     63.23,
+     5.86
+    ],
+    [
+     69.49,
+     7.27
     ]
    ],
    "pihundred": [
@@ -4743,6 +5598,471 @@
      36.58,
      2.78
     ]
+   ],
+   "halo": [
+    "8e3d4db5",
+    [
+     0.4,
+     6.33
+    ],
+    [
+     7.13,
+     1.42
+    ],
+    [
+     8.95,
+     3.26
+    ],
+    [
+     12.61,
+     2.52
+    ],
+    [
+     15.53,
+     2.78
+    ],
+    [
+     18.71,
+     3.76
+    ],
+    [
+     22.87,
+     1.57
+    ]
+   ],
+   "swing": [
+    "9aa5f0c3",
+    [
+     0.4,
+     8.56
+    ],
+    [
+     9.36,
+     1.28
+    ],
+    [
+     11.04,
+     5.96
+    ],
+    [
+     17.4,
+     4.85
+    ],
+    [
+     22.65,
+     3.16
+    ],
+    [
+     26.21,
+     4.59
+    ],
+    [
+     31.2,
+     1.69
+    ]
+   ],
+   "pushup": [
+    "191deea6",
+    [
+     0.4,
+     8.25
+    ],
+    [
+     9.05,
+     1.08
+    ],
+    [
+     10.53,
+     2.46
+    ],
+    [
+     13.39,
+     2.24
+    ],
+    [
+     16.03,
+     3.43
+    ],
+    [
+     19.86,
+     3.5
+    ],
+    [
+     23.76,
+     2.42
+    ]
+   ],
+   "goblet": [
+    "404f8ab4",
+    [
+     0.4,
+     7.63
+    ],
+    [
+     8.43,
+     1.44
+    ],
+    [
+     10.27,
+     2.41
+    ],
+    [
+     13.08,
+     2.6
+    ],
+    [
+     16.08,
+     3.2
+    ],
+    [
+     19.68,
+     3.01
+    ],
+    [
+     23.09,
+     2.37
+    ]
+   ],
+   "row": [
+    "43e6a08f",
+    [
+     0.4,
+     9.14
+    ],
+    [
+     9.94,
+     1.42
+    ],
+    [
+     11.76,
+     2.88
+    ],
+    [
+     15.04,
+     3.52
+    ],
+    [
+     18.96,
+     1.54
+    ],
+    [
+     20.9,
+     2.26
+    ],
+    [
+     23.56,
+     3.27
+    ]
+   ],
+   "thruster": [
+    "8b5abad7",
+    [
+     0.4,
+     7.92
+    ],
+    [
+     8.72,
+     1.66
+    ],
+    [
+     10.78,
+     3.26
+    ],
+    [
+     14.44,
+     3.62
+    ],
+    [
+     18.46,
+     3.04
+    ],
+    [
+     21.9,
+     2.32
+    ],
+    [
+     24.62,
+     2.94
+    ]
+   ],
+   "russiantwist": [
+    "697d7f4a",
+    [
+     0.4,
+     8.89
+    ],
+    [
+     9.69,
+     1.64
+    ],
+    [
+     11.73,
+     4.74
+    ],
+    [
+     16.87,
+     3.68
+    ],
+    [
+     20.95,
+     3.31
+    ],
+    [
+     24.66,
+     2.81
+    ],
+    [
+     27.87,
+     1.67
+    ]
+   ],
+   "skater": [
+    "4ac73606",
+    [
+     0.4,
+     7.97
+    ],
+    [
+     8.77,
+     1.3
+    ],
+    [
+     10.47,
+     4.54
+    ],
+    [
+     15.41,
+     3.5
+    ],
+    [
+     19.31,
+     1.66
+    ],
+    [
+     21.37,
+     1.76
+    ],
+    [
+     23.53,
+     5.0
+    ]
+   ],
+   "press": [
+    "309956c2",
+    [
+     0.4,
+     7.58
+    ],
+    [
+     8.38,
+     1.06
+    ],
+    [
+     9.84,
+     4.38
+    ],
+    [
+     14.62,
+     3.25
+    ],
+    [
+     18.27,
+     2.88
+    ],
+    [
+     21.55,
+     1.72
+    ],
+    [
+     23.67,
+     3.66
+    ]
+   ],
+   "deadlift": [
+    "ff87d8b7",
+    [
+     0.4,
+     6.09
+    ],
+    [
+     6.89,
+     0.92
+    ],
+    [
+     8.21,
+     4.21
+    ],
+    [
+     12.82,
+     2.94
+    ],
+    [
+     16.16,
+     2.72
+    ],
+    [
+     19.28,
+     2.53
+    ],
+    [
+     22.21,
+     2.48
+    ]
+   ],
+   "lunge": [
+    "28bce2fd",
+    [
+     0.4,
+     6.65
+    ],
+    [
+     7.45,
+     1.57
+    ],
+    [
+     9.42,
+     5.01
+    ],
+    [
+     14.83,
+     3.49
+    ],
+    [
+     18.72,
+     1.86
+    ],
+    [
+     20.98,
+     2.31
+    ],
+    [
+     23.69,
+     2.57
+    ]
+   ],
+   "situp": [
+    "02ba7e9b",
+    [
+     0.4,
+     7.62
+    ],
+    [
+     8.42,
+     1.64
+    ],
+    [
+     10.46,
+     3.74
+    ],
+    [
+     14.6,
+     2.68
+    ],
+    [
+     17.68,
+     1.9
+    ],
+    [
+     19.98,
+     1.6
+    ],
+    [
+     21.98,
+     1.82
+    ]
+   ],
+   "clean": [
+    "f4c0a9df",
+    [
+     0.4,
+     8.18
+    ],
+    [
+     8.98,
+     1.58
+    ],
+    [
+     10.96,
+     4.46
+    ],
+    [
+     15.82,
+     3.61
+    ],
+    [
+     19.83,
+     4.26
+    ],
+    [
+     24.49,
+     3.44
+    ],
+    [
+     28.33,
+     2.13
+    ]
+   ],
+   "uprightrow": [
+    "4c9c8750",
+    [
+     0.4,
+     7.39
+    ],
+    [
+     8.19,
+     1.24
+    ],
+    [
+     9.83,
+     5.0
+    ],
+    [
+     15.23,
+     2.26
+    ],
+    [
+     17.89,
+     2.72
+    ],
+    [
+     21.01,
+     2.12
+    ],
+    [
+     23.53,
+     2.34
+    ]
+   ],
+   "americanswing": [
+    "cf40783a",
+    [
+     0.4,
+     9.37
+    ],
+    [
+     10.17,
+     1.32
+    ],
+    [
+     11.89,
+     5.67
+    ],
+    [
+     17.96,
+     3.72
+    ],
+    [
+     22.08,
+     3.28
+    ],
+    [
+     25.76,
+     2.48
+    ],
+    [
+     28.64,
+     3.7
+    ]
    ]
   },
   "ew": {
@@ -5010,6 +6330,81 @@
     [
      0.4,
      7.86
+    ]
+   ],
+   "zirkel": [
+    "84be0a8b",
+    [
+     0.4,
+     6.33
+    ],
+    [
+     7.13,
+     3.1
+    ],
+    [
+     10.63,
+     3.41
+    ],
+    [
+     14.44,
+     4.76
+    ],
+    [
+     19.6,
+     6.19
+    ],
+    [
+     26.19,
+     1.38
+    ],
+    [
+     27.97,
+     1.48
+    ],
+    [
+     29.85,
+     1.36
+    ],
+    [
+     31.61,
+     2.42
+    ],
+    [
+     34.43,
+     1.91
+    ],
+    [
+     36.74,
+     5.95
+    ],
+    [
+     43.09,
+     3.13
+    ],
+    [
+     46.62,
+     1.25
+    ],
+    [
+     48.27,
+     1.21
+    ],
+    [
+     49.88,
+     1.11
+    ],
+    [
+     51.39,
+     2.8
+    ],
+    [
+     54.59,
+     7.21
+    ],
+    [
+     62.2,
+     5.22
     ]
    ],
    "pihundred": [
@@ -6674,6 +8069,471 @@
      26.41,
      1.9
     ]
+   ],
+   "halo": [
+    "de8daafe",
+    [
+     0.4,
+     4.43
+    ],
+    [
+     5.23,
+     1.12
+    ],
+    [
+     6.75,
+     2.17
+    ],
+    [
+     9.32,
+     1.68
+    ],
+    [
+     11.4,
+     1.73
+    ],
+    [
+     13.53,
+     2.75
+    ],
+    [
+     16.68,
+     1.41
+    ]
+   ],
+   "swing": [
+    "eec36562",
+    [
+     0.4,
+     5.72
+    ],
+    [
+     6.52,
+     1.08
+    ],
+    [
+     8.0,
+     4.0
+    ],
+    [
+     12.4,
+     3.29
+    ],
+    [
+     16.09,
+     2.35
+    ],
+    [
+     18.84,
+     3.19
+    ],
+    [
+     22.43,
+     1.32
+    ]
+   ],
+   "pushup": [
+    "998aae02",
+    [
+     0.4,
+     5.61
+    ],
+    [
+     6.41,
+     0.98
+    ],
+    [
+     7.79,
+     1.71
+    ],
+    [
+     9.9,
+     1.52
+    ],
+    [
+     11.82,
+     2.37
+    ],
+    [
+     14.59,
+     2.56
+    ],
+    [
+     17.55,
+     1.78
+    ]
+   ],
+   "goblet": [
+    "e701afc7",
+    [
+     0.4,
+     5.15
+    ],
+    [
+     5.95,
+     1.21
+    ],
+    [
+     7.56,
+     1.49
+    ],
+    [
+     9.45,
+     1.68
+    ],
+    [
+     11.53,
+     2.42
+    ],
+    [
+     14.35,
+     2.08
+    ],
+    [
+     16.83,
+     1.88
+    ]
+   ],
+   "row": [
+    "23699c8c",
+    [
+     0.4,
+     6.15
+    ],
+    [
+     6.95,
+     1.12
+    ],
+    [
+     8.47,
+     1.83
+    ],
+    [
+     10.7,
+     2.72
+    ],
+    [
+     13.82,
+     1.25
+    ],
+    [
+     15.47,
+     1.58
+    ],
+    [
+     17.45,
+     2.04
+    ]
+   ],
+   "thruster": [
+    "588d8fac",
+    [
+     0.4,
+     5.45
+    ],
+    [
+     6.25,
+     1.04
+    ],
+    [
+     7.69,
+     2.24
+    ],
+    [
+     10.33,
+     2.51
+    ],
+    [
+     13.24,
+     2.07
+    ],
+    [
+     15.71,
+     1.6
+    ],
+    [
+     17.71,
+     1.95
+    ]
+   ],
+   "russiantwist": [
+    "be5b57ea",
+    [
+     0.4,
+     5.97
+    ],
+    [
+     6.77,
+     1.12
+    ],
+    [
+     8.29,
+     3.52
+    ],
+    [
+     12.21,
+     2.48
+    ],
+    [
+     15.09,
+     2.39
+    ],
+    [
+     17.88,
+     1.78
+    ],
+    [
+     20.06,
+     1.28
+    ]
+   ],
+   "skater": [
+    "f0bfb3de",
+    [
+     0.4,
+     5.5
+    ],
+    [
+     6.3,
+     1.04
+    ],
+    [
+     7.74,
+     3.3
+    ],
+    [
+     11.44,
+     2.44
+    ],
+    [
+     14.28,
+     1.22
+    ],
+    [
+     15.9,
+     1.38
+    ],
+    [
+     17.68,
+     3.41
+    ]
+   ],
+   "press": [
+    "377cc4bb",
+    [
+     0.4,
+     4.98
+    ],
+    [
+     5.78,
+     0.9
+    ],
+    [
+     7.08,
+     3.08
+    ],
+    [
+     10.56,
+     2.12
+    ],
+    [
+     13.08,
+     2.16
+    ],
+    [
+     15.64,
+     1.24
+    ],
+    [
+     17.28,
+     2.52
+    ]
+   ],
+   "deadlift": [
+    "418792e6",
+    [
+     0.4,
+     4.13
+    ],
+    [
+     4.93,
+     0.9
+    ],
+    [
+     6.23,
+     2.93
+    ],
+    [
+     9.56,
+     2.0
+    ],
+    [
+     11.96,
+     1.95
+    ],
+    [
+     14.31,
+     1.84
+    ],
+    [
+     16.55,
+     1.81
+    ]
+   ],
+   "lunge": [
+    "b253192c",
+    [
+     0.4,
+     4.67
+    ],
+    [
+     5.47,
+     1.24
+    ],
+    [
+     7.11,
+     3.38
+    ],
+    [
+     10.89,
+     2.33
+    ],
+    [
+     13.62,
+     1.41
+    ],
+    [
+     15.43,
+     1.59
+    ],
+    [
+     17.42,
+     1.88
+    ]
+   ],
+   "situp": [
+    "184fa113",
+    [
+     0.4,
+     5.15
+    ],
+    [
+     5.95,
+     1.32
+    ],
+    [
+     7.67,
+     2.42
+    ],
+    [
+     10.49,
+     1.84
+    ],
+    [
+     12.73,
+     1.41
+    ],
+    [
+     14.54,
+     1.32
+    ],
+    [
+     16.26,
+     1.52
+    ]
+   ],
+   "clean": [
+    "cf5c863e",
+    [
+     0.4,
+     5.6
+    ],
+    [
+     6.4,
+     1.14
+    ],
+    [
+     7.94,
+     3.12
+    ],
+    [
+     11.46,
+     2.56
+    ],
+    [
+     14.42,
+     3.1
+    ],
+    [
+     17.92,
+     2.38
+    ],
+    [
+     20.7,
+     1.57
+    ]
+   ],
+   "uprightrow": [
+    "065a40fb",
+    [
+     0.4,
+     4.93
+    ],
+    [
+     5.73,
+     1.12
+    ],
+    [
+     7.25,
+     3.48
+    ],
+    [
+     11.13,
+     1.53
+    ],
+    [
+     13.06,
+     1.95
+    ],
+    [
+     15.41,
+     1.48
+    ],
+    [
+     17.29,
+     1.6
+    ]
+   ],
+   "americanswing": [
+    "3e89136f",
+    [
+     0.4,
+     6.28
+    ],
+    [
+     7.08,
+     1.18
+    ],
+    [
+     8.66,
+     3.89
+    ],
+    [
+     12.95,
+     2.56
+    ],
+    [
+     15.91,
+     2.32
+    ],
+    [
+     18.63,
+     1.83
+    ],
+    [
+     20.86,
+     2.48
+    ]
    ]
   },
   "em": {
@@ -6941,6 +8801,81 @@
     [
      0.4,
      7.68
+    ]
+   ],
+   "zirkel": [
+    "a7d52768",
+    [
+     0.4,
+     6.76
+    ],
+    [
+     7.56,
+     3.28
+    ],
+    [
+     11.24,
+     3.81
+    ],
+    [
+     15.45,
+     5.14
+    ],
+    [
+     20.99,
+     6.85
+    ],
+    [
+     28.24,
+     1.44
+    ],
+    [
+     30.08,
+     1.62
+    ],
+    [
+     32.1,
+     1.37
+    ],
+    [
+     33.87,
+     2.56
+    ],
+    [
+     36.83,
+     1.77
+    ],
+    [
+     39.0,
+     6.01
+    ],
+    [
+     45.41,
+     3.71
+    ],
+    [
+     49.52,
+     1.34
+    ],
+    [
+     51.26,
+     1.32
+    ],
+    [
+     52.98,
+     1.24
+    ],
+    [
+     54.62,
+     2.88
+    ],
+    [
+     57.9,
+     6.77
+    ],
+    [
+     65.07,
+     5.77
     ]
    ],
    "pihundred": [
@@ -8604,6 +10539,471 @@
     [
      27.79,
      2.08
+    ]
+   ],
+   "halo": [
+    "652e28a7",
+    [
+     0.4,
+     4.48
+    ],
+    [
+     5.28,
+     1.36
+    ],
+    [
+     7.04,
+     2.5
+    ],
+    [
+     9.94,
+     1.88
+    ],
+    [
+     12.22,
+     1.9
+    ],
+    [
+     14.52,
+     2.81
+    ],
+    [
+     17.73,
+     1.44
+    ]
+   ],
+   "swing": [
+    "519c8ce1",
+    [
+     0.4,
+     6.36
+    ],
+    [
+     7.16,
+     1.1
+    ],
+    [
+     8.66,
+     4.36
+    ],
+    [
+     13.42,
+     3.53
+    ],
+    [
+     17.35,
+     2.64
+    ],
+    [
+     20.39,
+     3.42
+    ],
+    [
+     24.21,
+     1.42
+    ]
+   ],
+   "pushup": [
+    "7a0759d6",
+    [
+     0.4,
+     6.25
+    ],
+    [
+     7.05,
+     0.88
+    ],
+    [
+     8.33,
+     1.99
+    ],
+    [
+     10.72,
+     1.86
+    ],
+    [
+     12.98,
+     2.63
+    ],
+    [
+     16.01,
+     2.76
+    ],
+    [
+     19.17,
+     1.96
+    ]
+   ],
+   "goblet": [
+    "2acdfba9",
+    [
+     0.4,
+     5.51
+    ],
+    [
+     6.31,
+     1.27
+    ],
+    [
+     7.98,
+     1.73
+    ],
+    [
+     10.11,
+     1.72
+    ],
+    [
+     12.23,
+     2.46
+    ],
+    [
+     15.09,
+     2.07
+    ],
+    [
+     17.56,
+     2.0
+    ]
+   ],
+   "row": [
+    "ffb45dfb",
+    [
+     0.4,
+     6.69
+    ],
+    [
+     7.49,
+     1.14
+    ],
+    [
+     9.03,
+     2.24
+    ],
+    [
+     11.67,
+     2.87
+    ],
+    [
+     14.94,
+     1.32
+    ],
+    [
+     16.66,
+     1.64
+    ],
+    [
+     18.7,
+     2.27
+    ]
+   ],
+   "thruster": [
+    "d90a14f2",
+    [
+     0.4,
+     5.85
+    ],
+    [
+     6.65,
+     1.28
+    ],
+    [
+     8.33,
+     2.46
+    ],
+    [
+     11.19,
+     2.75
+    ],
+    [
+     14.34,
+     2.16
+    ],
+    [
+     16.9,
+     1.7
+    ],
+    [
+     19.0,
+     2.28
+    ]
+   ],
+   "russiantwist": [
+    "ff86f2c3",
+    [
+     0.4,
+     6.46
+    ],
+    [
+     7.26,
+     1.26
+    ],
+    [
+     8.92,
+     3.64
+    ],
+    [
+     12.96,
+     2.68
+    ],
+    [
+     16.04,
+     2.54
+    ],
+    [
+     18.98,
+     2.19
+    ],
+    [
+     21.57,
+     1.48
+    ]
+   ],
+   "skater": [
+    "ffdae8c5",
+    [
+     0.4,
+     6.03
+    ],
+    [
+     6.83,
+     1.13
+    ],
+    [
+     8.36,
+     3.43
+    ],
+    [
+     12.19,
+     2.57
+    ],
+    [
+     15.16,
+     1.36
+    ],
+    [
+     16.92,
+     1.48
+    ],
+    [
+     18.8,
+     3.84
+    ]
+   ],
+   "press": [
+    "c539ee48",
+    [
+     0.4,
+     5.41
+    ],
+    [
+     6.21,
+     0.96
+    ],
+    [
+     7.57,
+     3.23
+    ],
+    [
+     11.2,
+     2.28
+    ],
+    [
+     13.88,
+     2.16
+    ],
+    [
+     16.44,
+     1.41
+    ],
+    [
+     18.25,
+     2.8
+    ]
+   ],
+   "deadlift": [
+    "43d6da5f",
+    [
+     0.4,
+     4.23
+    ],
+    [
+     5.03,
+     0.86
+    ],
+    [
+     6.29,
+     3.35
+    ],
+    [
+     10.04,
+     2.22
+    ],
+    [
+     12.66,
+     1.96
+    ],
+    [
+     15.02,
+     2.0
+    ],
+    [
+     17.42,
+     1.97
+    ]
+   ],
+   "lunge": [
+    "164debd2",
+    [
+     0.4,
+     5.01
+    ],
+    [
+     5.81,
+     1.39
+    ],
+    [
+     7.6,
+     3.78
+    ],
+    [
+     11.78,
+     2.64
+    ],
+    [
+     14.82,
+     1.66
+    ],
+    [
+     16.88,
+     1.79
+    ],
+    [
+     19.07,
+     1.91
+    ]
+   ],
+   "situp": [
+    "4be78dc2",
+    [
+     0.4,
+     5.67
+    ],
+    [
+     6.47,
+     1.22
+    ],
+    [
+     8.09,
+     2.73
+    ],
+    [
+     11.22,
+     2.24
+    ],
+    [
+     13.86,
+     1.58
+    ],
+    [
+     15.84,
+     1.42
+    ],
+    [
+     17.66,
+     1.44
+    ]
+   ],
+   "clean": [
+    "b725eab5",
+    [
+     0.4,
+     5.92
+    ],
+    [
+     6.72,
+     1.18
+    ],
+    [
+     8.3,
+     3.33
+    ],
+    [
+     12.03,
+     2.88
+    ],
+    [
+     15.31,
+     2.99
+    ],
+    [
+     18.7,
+     2.46
+    ],
+    [
+     21.56,
+     1.69
+    ]
+   ],
+   "uprightrow": [
+    "61bf09f4",
+    [
+     0.4,
+     5.28
+    ],
+    [
+     6.08,
+     1.12
+    ],
+    [
+     7.6,
+     3.83
+    ],
+    [
+     11.83,
+     1.68
+    ],
+    [
+     13.91,
+     1.96
+    ],
+    [
+     16.27,
+     1.6
+    ],
+    [
+     18.27,
+     1.82
+    ]
+   ],
+   "americanswing": [
+    "245d2db9",
+    [
+     0.4,
+     6.41
+    ],
+    [
+     7.21,
+     1.08
+    ],
+    [
+     8.69,
+     4.29
+    ],
+    [
+     13.38,
+     2.86
+    ],
+    [
+     16.64,
+     2.54
+    ],
+    [
+     19.58,
+     1.98
+    ],
+    [
+     21.96,
+     2.78
     ]
    ]
   }

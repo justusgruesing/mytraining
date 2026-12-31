@@ -85,24 +85,24 @@ const REST = {
   RX:{...RF, theta:15, props:reformer({bar:false, on:['anR', 'toR', 'heR']}), frames:breath(splitS(72), {bend:-2})},
   RS:{...RF, theta:12, props:reformer(), frames:breath(merm(72, 1, 0, 78, {D1:V.norm([-.35, 1, .1]), D2:V.norm([.1, 1, .5])}), {bend:3})}
 };
-const REST_TOP = {S:110, T:80, L:95, P:115, Q:100, K:34, H:34, U:-2, RL:60, RH:55, RK:-2, RP:-2, RB:50, RF:15, RX:-40, RS:15}, FAM = {sup:'S', sit:'T', side:'L', prone:'P', quad:'Q', kneel:'K', half:'H', stand:'U', rl:'RL', rh:'RH', rk:'RK', rp:'RP', rb:'RB', rf:'RF', rx:'RX', rs:'RS'}, onRf = f => f[0] === 'R', NEXT = {T:['S'], S:['T', 'L'], L:['Q', 'P', 'S'], P:['Q', 'L'], Q:['K', 'H', 'P', 'L'], K:['Q', 'H'], H:['K', 'Q', 'U'], U:['H']}, HEADL = 'TS';
+const REST_TOP = {S:110, T:80, L:95, P:115, Q:100, K:34, H:34, U:-2, RL:60, RH:55, RK:-2, RP:-2, RB:50, RF:15, RX:-40, RS:15}, FAM = {sup:'S', sit:'T', side:'L', prone:'P', quad:'Q', kneel:'K', half:'H', stand:'U', rl:'RL', rh:'RH', rk:'RK', rp:'RP', rb:'RB', rf:'RF', rx:'RX', rs:'RS'}, onRf = f => f[0] === 'R', NEXT = {T:['S', 'U'], S:['T', 'L'], L:['Q', 'P', 'S'], P:['Q', 'L'], Q:['K', 'H', 'P', 'L'], K:['Q', 'H'], H:['K', 'Q', 'U'], U:['H', 'T']}, HEADL = 'TS';
 const restJ = n => { const J = joints3(prepare(REST[n]).frames[0], null); return n === 'U' ? onMat(J) : J; };
-const wayTo = (a, b) => { const q = [[a]]; while (q.length){ const w = q.shift(), n = w[w.length - 1]; if (n === b) return w; for (const m of NEXT[n]) if (!w.includes(m)) q.push([...w, m]); } return [a, b]; };
+const wayTo = (a, b) => { const q = [[a]]; while (q.length){ const w = q.shift(), n = w[w.length - 1]; if (n === b) return w; for (const m of NEXT[n]) if (!w.includes(m) && (n + m !== 'UT' && n + m !== 'TU' || a === 'U' || b === 'U')) q.push([...w, m]); } return [a, b]; };      // straight from standing to sitting only from or to standing
 
 // the standing poses belong to the floor, here the feet are on the mat, which is a little higher
-const onMat = J => mapJ(J, p => [p[0], p[1] - (G - GM), p[2]], v => v), onFeet = def => def === REST.U || def === A3.pry || def === A3.passthrough || def === A3.hipairplane;
+const onMat = J => mapJ(J, p => [p[0], p[1] - (G - GM), p[2]], v => v), onFeet = (id, pos) => id === 'U' || pos === 'stand';
 // how far up an exercise reaches, for those that do not say it themselves
-const topOf = def => Math.floor(Math.min(...prepare(def).frames.map(P => { const J = joints3(P, null); return Math.min(J.head[1] - 12, J.haR[1] - 5, J.haL[1] - 5); })) - 4);
+const topOf = def => Math.floor(Math.min(...(def.proc ? new Move3(def).frames : prepare(def).frames).map(P => { const J = joints3(P, null); return Math.min(J.head[1] - 12, J.haR[1] - 5, J.haL[1] - 5); })) - 4);
 
 class Stage3 {
   // host: the box for the pictures. Every exercise draws in a picture of its own, only one of them is shown
   constructor(host){ this.host = host; this.figs = {}; this.cur = null; this.trip = null; this.time = 0; this.theta = 30; this.pitch = 14; this.dir = 1; }
-  fig(id){
+  fig(id, pos){
     if (this.figs[id]) return this.figs[id];
     const def = REST[id] || A3[id], rf = !!def.wide, svg = el('svg', {class:'fig f3 gfig off', 'aria-hidden':'true'}, this.host);
     const f = new Fig3(svg, {mat:rf ? null : {x0:8, x1:232, w:44}, band:def.band, props:def.props, pitch:14, wide:def.wide}); if (f.mat) f.mat.classList.add('gmat');
     const top = def.top ?? REST_TOP[id] ?? topOf(def), zm = Math.max(1, (200 - top)/170);
-    f.w0 = []; return this.figs[id] = {zm, id, svg, f, def, up:onFeet(def), move:new Move3(def), theta:def.theta ?? 30, pitch:Math.max(12, def.pitch || 0), y0:(top + (rf ? 200 : 196))/2 - 85*zm};
+    f.w0 = []; return this.figs[id] = {zm, id, svg, f, def, up:onFeet(id, pos), move:new Move3(def), theta:def.theta ?? 30, pitch:Math.max(12, def.pitch || 0), y0:(top + (rf ? 200 : 196))/2 - 85*zm};
   }
   // drop pictures that are no longer needed
   keep(ids){ for (const k in this.figs) if (!ids.includes(k) && this.figs[k] !== this.cur){ this.figs[k].svg.remove(); delete this.figs[k]; } }
@@ -111,7 +111,7 @@ class Stage3 {
   reveal(g, bare){ if (this.shown !== g){ if (this.shown) this.shown.svg.classList.add('off'); g.svg.classList.remove('off'); this.shown = g; } g.svg.classList.toggle('bare', bare); }
   // id: an exercise or a resting pose (S, T, L, P, Q, K); pos: its starting position; flip: the other side works
   go(id, pos, flip, kg, {jump = false, wait = 0} = {}){
-    const g = this.fig(id), fam = FAM[pos] || pos; if (kg) g.f.kg = kg;
+    const g = this.fig(id, pos), fam = FAM[pos] || pos; if (kg) g.f.kg = kg;
     const end = {g, fam, flip:!!flip}, th = flip ? 180 - g.theta : g.theta;
     if (jump || !this.cur){ this.cur = g; this.at = end; this.trip = null; this.time = 0; this.theta = th; this.pitch = g.pitch; this.y0 = g.y0; this.zm = g.zm; g.f.state = {}; this.reveal(g, false); this.draw(g, this.poseJ(g, 0, end.flip, g.f.state)); return; }
     // on and around the reformer the figure cannot move through the machine: between two positions the picture fades over instead
@@ -121,8 +121,9 @@ class Stage3 {
     // from one side to the other over the back; a second exercise on the same side goes there directly
     const way = from === 'L' && fam === 'L' && side !== end.flip ? ['S', 'L'] : from === fam ? [fam] : wayTo(from, fam).slice(1), legs = [];
     let a = rigOf(J), prev = from, turns = 0;
+    // from standing to sitting it needs no turn
     way.forEach((n, i) => {
-      if (HEADL.includes(prev) !== HEADL.includes(n)){ a = rigOf(turnJ(mixRig(a, a, 1))); turns++; }
+      if (HEADL.includes(prev) !== HEADL.includes(n) && ![prev, n].includes('U')){ a = rigOf(turnJ(mixRig(a, a, 1))); turns++; }
       const b = rigOf(i === way.length - 1 ? end.flip ? renameJ(goal) : goal : restJ(n));
       const turn = Math.max(...['qp', 'qt'].map(k => 2*Math.acos(Math.min(1, Math.abs(a[k].reduce((s, v, m) => s + v*b[k][m], 0))))));
       const reach = Math.max(...SIDES.flatMap(s => [['a' + s, 'u'], ['l' + s, 'u'], ['l' + s, 'f']]).map(([k, m]) => Math.acos(clamp(V.dot(a[k][m], b[k][m]), -1, 1))));

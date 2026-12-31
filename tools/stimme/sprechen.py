@@ -75,8 +75,9 @@ def general(voice):
 def clips(voice):
     """alle Dateien einer Stimme: {Name: [(Schlüssel, Text)]}"""
     out = {'allgemein': list(general(voice).items()), 'probe': [('probe', texte.PROBE[voice])]}
-    for id, u in texte.U.items():
-        out[id] = [('in', f"{u['name']}. {u['setup']}")] + [(f'h{i}', h) for i, h in enumerate(u['hints'])] + ([('side', u['side'])] if 'side' in u else [])
+    out['zirkel'] = list({**texte.ZG, **(texte.ZGE if voice[0] == 'e' else {})}.items())
+    for id, u in {**texte.U, **texte.Z}.items():
+        out[id] = [('in', f"{u['name']}. {u['setup']}")] + ([('n', f"{u['name']}.")] if id in texte.Z else []) + [(f'h{i}', h) for i, h in enumerate(u['hints'])] + ([('side', u['side'])] if 'side' in u else [])
     return out
 
 
@@ -258,15 +259,22 @@ def report(voices):
             print(f"{w:20} {len(hits)} von {len(l)}  " + '  '.join(f'{g or "-"} ({at})' for _, g, at in hits[:5]))
 
 
-def pack():
-    """aus den Sätzen je Übung eine MP3-Datei machen; die Tabelle sagt, wo jeder Satz anfängt und wie lang er ist"""
+def words_only():
+    """alle Texte für die Tabelle, ohne Zeiten"""
     texts = {'allgemein': {k: caption(t) for k, t in texte.G.items()}, 'energisch': {k: caption(t) for k, t in texte.GE.items()}}
-    for id, u in texte.U.items():
+    texts.update(zirkel={k: caption(t) for k, t in texte.ZG.items()}, zirkel_e={k: caption(t) for k, t in texte.ZGE.items()})
+    for id, u in {**texte.U, **texte.Z}.items():
         row = dict(pos=u['pos'], name=caption(u['name']), setup=caption(u['setup']), h=[caption(h) for h in u['hints']])
         if 'side' in u:
             row.update(side=caption(u['side']), a=u['a'], b=u['b'])
-        row.update({k: u[k] for k in ('rev', 'sp') if k in u})
+        row.update({k: u[k] for k in ('rev', 'sp', 'two') if k in u}, **({'z': 1} if id in texte.Z else {}))
         texts[id] = row
+    return texts
+
+
+def pack():
+    """aus den Sätzen je Übung eine MP3-Datei machen; die Tabelle sagt, wo jeder Satz anfängt und wie lang er ist"""
+    texts = words_only()
     times = {}
     for voice, v in VOICES.items():
         (OUT / voice).mkdir(parents=True, exist_ok=True)
