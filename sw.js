@@ -2,7 +2,7 @@
 // so a new version shows up the next time the app is opened.
 // The voice of the guided workout has a cache of its own: a file is fetched when it is needed for the first time and stays there
 // through all updates; its address changes (?v=…) only when it was spoken anew.
-const CACHE = 'mytraining-v37';
+const CACHE = 'mytraining-v38';
 const VOICE = 'mytraining-stimme';
 const ASSETS = [
   './',

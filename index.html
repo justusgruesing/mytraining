@@ -98,7 +98,7 @@ svg.fig{contain:layout paint}
 .group-title{font-family:var(--display);font-weight:800;font-size:40px;margin:46px 0 4px}
 .ex{display:grid;grid-template-columns:300px minmax(0,1fr) 236px;grid-template-areas:"fig name body" "fig text body";grid-template-rows:auto 1fr;column-gap:34px;row-gap:0;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:26px 28px;margin-top:16px;scroll-margin-top:80px}
 .ex[hidden]{display:none}
-.ex-name{grid-area:name}.ex-fig{grid-area:fig}.ex-text{grid-area:text}.ex-body{grid-area:body}
+.ex-head{grid-area:name}.ex-fig{grid-area:fig}.ex-text{grid-area:text}.ex-body{grid-area:body}
 .ex-fig{display:flex;flex-direction:column}
 .fig{width:100%;height:auto;display:block}
 .fig .ln{fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -124,7 +124,22 @@ svg.fig{contain:layout paint}
 .step{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--rule);background:transparent;font:600 12px/1 var(--text);color:var(--iron-2);cursor:pointer;padding:0}
 .step[aria-current="true"]{background:var(--iron);border-color:var(--iron);color:var(--paper)}
 .phase{font-size:15px;line-height:1.4;margin:10px 0 0;min-height:2.8em;color:var(--iron)}
-.ex-name{margin-top:2px}
+.ex-name{margin-top:2px;min-width:0;hyphens:auto;overflow-wrap:break-word}
+.ex-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-width:0}
+/* puts the exercise into the plan; shows where it already is */
+.ex-add{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 13px 0 10px;border:1.5px solid var(--iron);border-radius:999px;background:transparent;color:var(--iron);font:600 14.5px/1 var(--text);font-stretch:95%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ex-add svg{width:14px;height:14px;flex:none}
+.ex-add.in{padding:0 8px 0 11px;gap:4px;border-color:var(--rule);background:var(--chalk)}
+.ex-add.in svg{margin-right:3px}
+.ex-add .key{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 3px;border-radius:5px;background:var(--wc);color:#fff;font:800 14px/1 var(--display)}
+.ex-add:focus-visible{outline:2px solid var(--muscle);outline-offset:2px}
+@media (hover:hover){ .ex-add:hover{background:var(--iron);color:var(--paper)} .ex-add.in:hover{background:var(--rule);color:var(--iron)} }
+.ro .ex-add{display:none}
+.pl-list .sh-opt .key svg{width:18px;height:18px}
+.ex-add .key svg{width:14px;height:14px;margin:0}
+.pl-list .sh-opt .plus{background:var(--rule);color:var(--iron)}
+.pl-list .sh-opt .plus svg{width:15px;height:15px}
+.pl-now{margin:12px 0 0;font-size:14.5px;min-height:1.4em}
 .meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:8px 0 16px;font-size:15px}
 .kbtag{display:inline-flex;align-items:center;gap:6px;font-weight:600}
 .kbtag .note{font-weight:400;color:var(--iron-2)}
@@ -5687,7 +5702,7 @@ for (const gid of gids){
         <div class="ctrl"><button class="play" type="button"></button>${steps}</div>
         <p class="phase" aria-live="off"></p>${P3D.has(e.id) ? P3D.views() : ''}
       </div>
-      <h3 class="ex-name">${esc(e.name)}</h3>
+      <div class="ex-head"><h3 class="ex-name">${esc(e.name)}</h3><button type="button" class="ex-add" data-act="pl-open" data-ex="${e.id}" aria-haspopup="dialog"></button></div>
       <div class="ex-text">
         <div class="meta">${bells}${e.equip ? gearTag(e.equip, 16) : ''}<span class="dose"><span class="lab">Sätze × Wdh.</span> ${e.dose}</span>${e.spring ? `<span class="dose"><span class="lab">Federn</span> ${esc(e.spring)}</span>` : ''}${e.focus ? `<span class="dose"><span class="lab">Fokus</span> ${esc(e.focus)}</span>` : ''}</div>
         <ol class="cues">${e.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ol>
@@ -5886,8 +5901,8 @@ const isCustom = () => canon(plan) !== DEFAULT_CANON;
 if (!isCustom()) planStore.del();
 // New ready-made workouts are added once to a plan of your own. With the sync on this waits until the plan of your other devices is
 // here: one of them may have added the workout already.
-// DATA_VER goes up whenever exercises or sports are added. An older version drops what it does not know, so after an update everything is fetched again.
-const DATA_VER = 4;
+// DATA_VER goes up whenever exercises, sports or choices of the avatar are added. An older version drops what it does not know, so after an update everything is fetched again.
+const DATA_VER = 5;
 function addWorkouts(){
   let added = false; const ADDONS = [{flag:'mytraining-mobility-v1', key:'D', group:'mobil'}, {flag:'mytraining-plyo-v1', key:'E', group:'plyo'}, {flag:'mytraining-pilates-v1', key:'F', group:'pilates'}];
   for (const a of RO ? [] : ADDONS){
@@ -6335,7 +6350,52 @@ function renderCards(){
     return `<div class="card${one ? ' ed-one' : ''}" data-k="${w.key}">${head}${guided}${body}</div>`;
   }).join('') + (editing && plan.workouts.length < LETTERS.length ? `<button type="button" class="addw" data-act="addw">+ Workout hinzufügen</button>` : '');
 }
+/* ---------- an exercise into the plan, straight from its card ---------- */
+const PLUS = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.500v11M1.500 7h11" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>';
+const FLAME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500c-4.400 0-7-2.900-7-6.600 0-3.400 2.300-5 3.300-8 1.500.8 2.200 2 2.300 3.400C12.300 8.500 13 6 12.300 2.500c4 2 6.700 6.300 6.700 11.400 0 4.700-2.600 7.600-7 7.600z" fill="currentColor"/></svg>';
+const placesOf = id => [...(plan.warm.some(x => x.id === id) ? ['warm'] : []), ...plan.workouts.filter(w => w.items.some(x => x.id === id)).map(w => w.key)], placeName = k => k === 'warm' ? 'im Aufwärmen' : 'in Workout ' + k;
+// the button of a card is only written again when something about it changed
+function markPlan(){
+  const at = {}; for (const [k, L] of [['warm', plan.warm], ...plan.workouts.map(w => [w.key, w.items])]) for (const x of L){ const a = at[x.id] || (at[x.id] = []); if (!a.includes(k)) a.push(k); }
+  document.querySelectorAll('.ex-add').forEach(b => {
+    const L = at[b.dataset.ex] || [], sig = L.join(); if (b.dataset.in === sig) return; b.dataset.in = sig; b.classList.toggle('in', !!L.length);
+    b.setAttribute('aria-label', `${byId[b.dataset.ex].name} zum Plan hinzufügen${L.length ? `, schon ${joinAnd(L.map(placeName))}` : ''}`);
+    b.innerHTML = L.length ? CHECK + L.slice(0, 3).map(k => `<span class="key" style="--wc:${wc(k)}">${k === 'warm' ? FLAME : k}</span>`).join('') + (L.length > 3 ? `+${L.length - 3}` : '') : PLUS + 'Zum Plan';
+  });
+}
+// ex: the exercise; was: the lists as they were when the sheet opened, so that taking it out and in again changes nothing; made: workout begun here
+let into = null;
+function openInto(id){ if (RO || !byId[id]) return; into = {id, was:{warm:clone(plan.warm), ...Object.fromEntries(plan.workouts.map(w => [w.key, clone(w.items)]))}, made:null, now:''}; drawInto(); }
+function drawInto(focus){
+  const {id} = into, e = byId[id], days = k => DAYS.filter((d, i) => plan.week[i] === k).join(', '), count = n => n ? `${n} ${n === 1 ? 'Übung' : 'Übungen'}` : 'noch leer';
+  const row = (k, key, title, L, more) => { const on = L.some(x => x.id === id); return `<button type="button" class="sh-opt${on ? ' on' : ''}" style="--wc:${wc(k)}" data-act="pl-set" data-k="${k}" aria-pressed="${on}"><span class="key">${key}</span><span class="sh-t">${esc(title)}<small>${[count(L.length), more].filter(Boolean).join(', ')}</small></span>${on ? CHECK.replace('<svg', '<svg class="sh-chk"') : ''}</button>`; };
+  const body = `<h3 id="profTitle">${esc(e.name)}</h3><p class="sh-sub">In welches Workout soll die Übung? Ein Tipp nimmt sie auf, ein zweiter wieder heraus.</p>
+    <div class="sh-opts pl-list">${plan.workouts.map(w => row(w.key, w.key, w.title || 'Workout ' + w.key, w.items, days(w.key))).join('')}
+      ${plan.workouts.length < LETTERS.length ? `<button type="button" class="sh-opt" data-act="pl-new"><span class="key plus">${PLUS}</span><span class="sh-t">Neues Workout<small>beginnt mit dieser Übung</small></span></button>` : ''}
+      ${row('warm', FLAME, 'Aufwärmen', plan.warm, 'vor jedem Workout')}</div>
+    <p class="pl-now" role="status">${esc(into.now)}</p><div class="sh-foot"><button type="button" class="tlink" data-act="pl-go">Plan ansehen</button><button type="button" class="tbtn solid" data-act="prof-close">Fertig</button></div>`;
+  const dlg = document.getElementById('profSheet'), top = dlg.open ? dlg.scrollTop : 0; Prof.sheet(body, focus); dlg.scrollTop = top;
+}
+function intoAct(act, bt){
+  if (act === 'pl-open'){ openInto(bt.dataset.ex); return; }
+  if (!into) return; const {id} = into, name = byId[id].name;
+  if (act === 'pl-go'){ const k = placesOf(id).find(x => x !== 'warm'); Prof.close(); into = null; showTab('plan'); const c = k && cardsEl.querySelector(`.card[data-k="${k}"]`); if (c) c.scrollIntoView({block:'start', behavior:'instant'}); return; }
+  const fresh = warm => ({id, dose:byId[id].dose, pause:warm ? '' : '60 s', ss:false}); let k = bt.dataset.k;
+  if (act === 'pl-new'){
+    k = [...LETTERS].find(l => !plan.workouts.some(w => w.key === l)); if (!k) return;
+    plan.workouts.push({key:k, title:'', time:'', items:[fresh()]}); into.made = k; into.now = `Workout ${k} angelegt. Name und Wochentag gibst du ihm im Plan über den Stift.`;
+  } else if (act === 'pl-set'){
+    const w = plan.workouts.find(x => x.key === k), L = k === 'warm' ? plan.warm : w && w.items, was = into.was[k]; if (!L) return;
+    if (L.some(x => x.id === id)){ const keep = L.filter(x => x.id !== id); L.splice(0, L.length, ...keep); into.now = `${name} ist nicht mehr ${placeName(k)}.`; if (into.made === k && !L.length){ plan.workouts.splice(plan.workouts.indexOf(w), 1); into.made = null; into.now = `Workout ${k} ist wieder weg.`; k = ''; } }
+    else { if (was && was.some(x => x.id === id)) L.splice(0, L.length, ...clone(was)); else L.push(fresh(k === 'warm')); into.now = `${name} ist jetzt ${placeName(k)}.`; }
+    if (L[0]) L[0].ss = false;
+  } else return;
+  persist(); renderPlan(); if (!saveOK) into.now = 'Der Speicher auf diesem Gerät ist voll. Die Änderung bleibt nur, bis du die App schließt.';
+  drawInto(k ? `[data-act="pl-set"][data-k="${k}"]` : '[data-act="pl-new"]');
+}
+
 function renderPlan(){
+  markPlan();
   dropPlanPlayers();
   planEl.classList.toggle('editing', editing);
   document.getElementById('editHint').hidden = !editing;
@@ -7410,7 +7470,7 @@ const TONES = [['#F9DEC6', '#E6BD9B'], ['#F4CFAE', '#DDAE88'], ['#E2AD80', '#C78
 const HAIRC = [['#1B1512', 'Schwarz'], ['#3B2416', 'Dunkelbraun'], ['#5A3A22', 'Braun'], ['#8A5A33', 'Hellbraun'], ['#D9A94E', 'Blond'], ['#EBD9A6', 'Hellblond'], ['#B4502A', 'Rot'], ['#8E9197', 'Grau'], ['#F2F1EC', 'Weiß'], ['#E86FA8', 'Pink'], ['#2D6CD2', 'Blau'], ['#7A4CC3', 'Violett'], ['#2E9A55', 'Grün']];
 const CLOTH = [['#FFFFFF', 'Weiß'], ['#8B939B', 'Grau'], ['#22262C', 'Schwarz'], ['#D5392B', 'Rot'], ['#E8772E', 'Orange'], ['#F0B400', 'Gelb'], ['#2E9A55', 'Grün'], ['#1F9AA5', 'Türkis'], ['#2D6CD2', 'Blau'], ['#5B34C9', 'Violett'], ['#EE7BB0', 'Rosa'], ['#7B4A2F', 'Braun']];
 const OPT = {g:['Männlich', 'Weiblich', 'Divers'], t:TONES, hc:HAIRC, tc:CLOTH, bc:CLOTH, sc:CLOTH, kc:CLOTH,
-  h:['Kurz', 'Sidecut', 'Stoppeln', 'Locken', 'Kurze Locken', 'Bob', 'Lang', 'Wellen', 'Zopf', 'Dutt', 'Zöpfe', 'Irokese', 'Glatze', 'Kopftuch', 'Pony', 'Zwei Dutts', 'Dreads', 'Topknot', 'Seitenscheitel', 'Tolle', 'Mittelscheitel', 'Pixie', 'Vokuhila', 'Lange Locken', 'Seitenzopf'],
+  h:['Kurz', 'Sidecut', 'Stoppeln', 'Locken', 'Kurze Locken', 'Bob', 'Lang', 'Wellen', 'Zopf', 'Dutt', 'Zöpfe', 'Irokese', 'Glatze', 'Kopftuch', 'Pony', 'Zwei Dutts', 'Dreads', 'Topknot', 'Seitenscheitel', 'Tolle', 'Mittelscheitel', 'Pixie', 'Vokuhila', 'Lange Locken', 'Seitenzopf', 'Igel', 'Crop', 'Pagenkopf'],
   hw:['Ohne', 'Cap', 'Cap rückwärts', 'Mütze', 'Stirnband'],
   b:['Kein Bart', 'Dreitagebart', 'Schnurrbart', 'Kinnbart', 'Vollbart'], gl:['Keine Brille', 'Runde Brille', 'Eckige Brille', 'Sonnenbrille'],
   tp:['T-Shirt', 'Tanktop', 'Sport-Top', 'Langarm', 'Hoodie', 'Trikot', 'Trainingsjacke', 'Stringer', 'Crop-Shirt'], mo:['Ohne', 'Blitz', 'Stern', 'Herz', 'Kettlebell', 'Streifen', 'Smiley', 'Flamme', 'Herzschlag', 'Berge'],
@@ -7510,7 +7570,12 @@ const HAIR = [
   (c, s, b) => b ? HAIR[0](c, s, b) : ['', '', path('M88 82C79 56 80 26 104 18C126 9 160 18 157 50C156 64 154 74 151 81C151 70 150 63 147 58C142 63 130 65 121 62C126 58 129 54 130 49C120 59 104 64 93 62C90 68 89 75 88 82Z', c) + line('M100 28C95 36 93 44 93 52M136 25C132 38 120 49 104 54M147 32C146 42 141 51 133 57', s, 2)],
   (c, s, b) => [path('M88 60C80 82 83 106 76 130C84 136 95 133 100 126C106 132 114 131 120 128C126 131 134 132 140 126C145 133 156 136 164 130C157 106 160 82 152 60Z', c) + nape(c) + line('M86 88C85 98 84 106 82 114M154 88C155 98 156 106 158 114', s, 1.9), '', HAIR[0](c, s, b)[2]],
   (c, s, b) => { const side = [[80, 66, 13], [76, 84, 14], [80, 102, 14], [78, 120, 13], [84, 136, 11], [160, 66, 13], [164, 84, 14], [160, 102, 14], [162, 120, 13], [156, 136, 11]]; return [dots(c, side) + nape(c), dots(c, [...(b === 2 ? [] : [[92, 34, 16], [108, 22, 16], [132, 22, 16], [148, 34, 16], [84, 50, 14], [156, 50, 14]]), ...side.slice(0, 2), ...side.slice(5, 7)]), (b === 2 ? '' : b ? dots(c, [[96, 42, 10], [108, 36, 11], [122, 34, 12], [136, 38, 11], [146, 46, 8]]) : curls([[92, 54, 9], [98, 43, 12], [112, 34, 14], [130, 33, 14], [143, 42, 12], [149, 54, 8], [106, 48, 8], [137, 49, 8]], c, s)) + line('M78 80a6 6 0 0 1 8-4M74 98a6 6 0 0 1 8-4M154 76a6 6 0 0 1 8 4M158 94a6 6 0 0 1 8 4', s, 1.9)]; },
-  (c, s, b) => ['', '', (b ? path(CAP, c) : path('M87 78C79 42 94 19 124 20S163 44 154 74C152 65 149 58 144 53C130 55 114 49 106 37C105 50 100 58 93 61C89 66 88 71 87 78Z', c) + line('M104 27C101 38 96 48 91 54M116 28C126 38 138 45 149 47', s, 1.9)) + braid(1, c, s, 9)]];
+  (c, s, b) => ['', '', (b ? path(CAP, c) : path('M87 78C79 42 94 19 124 20S163 44 154 74C152 65 149 58 144 53C130 55 114 49 106 37C105 50 100 58 93 61C89 66 88 71 87 78Z', c) + line('M104 27C101 38 96 48 91 54M116 28C126 38 138 45 149 47', s, 1.9)) + braid(1, c, s, 9)],
+  // short ones: spikes, a cropped fringe with short sides, and an ear-length cut with a straight fringe
+  (c, s) => ['', '', path(SHAVED2, c, ' opacity=".6"') + `<path d="M91 58C88 51 88 44 91 38L87 30L97 31L96 20L106 25L109 13L117 22L124 10L130 21L139 13L141 25L151 21L148 32L155 34L149 41C152 47 152 53 149 58C147 53 145 50 141 48L135 53L130 47L123 53L117 47L110 53L104 47L98 51C94 52 92 55 91 58Z" fill="${c}" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>` + line('M101 38L98 29M112 34L111 24M125 33L125 21M137 35L139 25M146 40L149 33', s, 1.9)],
+  (c, s) => ['', '', path(SHAVED2, c, ' opacity=".55"') + `<path d="M95 54C88 40 97 22 120 21.500S152 40 145 54L140 57L135 53L130 58L124 53L118 58L112 53L106 57L100 53Z" fill="${c}" stroke="${c}" stroke-width="1.600" stroke-linejoin="round"/>` + line('M103 45C103 38 106 32 110 28M114 46C114 40 116 34 119 30M126 46C126 40 128 34 131 31M137 46C137 41 138 37 140 35', s, 1.9)],
+  (c, s, b) => b ? ['', path('M88 58H152C155 70 154 80 151 87H89C86 80 85 70 88 58Z', c), path(CAP, c) + [-1, 1].map(k => { const x = v => f(X + k * v); return path(`M${x(27)} 56C${x(24)} 66 ${x(23.5)} 76 ${x(25)} 84C${x(27)} 89 ${x(32)} 89 ${x(33.5)} 86C${x(36)} 78 ${x(36)} 66 ${x(33)} 56Z`, c); }).join('') + line('M112 31C109 34 107 38 106 42M128 31C131 34 133 38 134 42', s, 1.8)]
+    : ['', path('M85 58H155C158 70 157 81 153 89H87C83 81 82 70 85 58Z', c), path('M84 62C79 30 98 17 120 17S161 30 156 62C159 73 158 82 154 89C151 92 146 90 145 85C146 77 146.500 70 146 63C130 60.500 110 60.500 94 63C93.500 70 94 77 95 85C94 90 89 92 86 89C82 82 81 73 84 62Z', c) + line('M107 25C103 34 101 46 101 57M120 23V57M133 25C137 34 139 46 139 57M89 70C88 76 88 81 90 85M151 70C152 76 152 81 150 85', s, 1.9)]];
 const BEARD = [() => '', c => path('M90 72C91 92 104 104.5 120 104.500S149 92 150 72C147 82 142 85 134 83.500C128 82.5 124 84 120 84S112 82.5 106 83.500C98 85 93 82 90 72Z', c, ' opacity=".3"'),
   c => path('M105 90.500C108 83.5 115 83 120 85.500C125 83 132 83.5 135 90.500C129 92 124 90 120 88.500C116 90 111 92 105 90.500Z', c),
   c => path('M108 88.500C111 83.5 116 83.5 120 85.500C124 83.5 129 83.5 132 88.500C134 97 130 106 120 106.500S106 97 108 88.500Z', c),
@@ -7659,7 +7724,7 @@ return {draw, own, clean, LOOKS, OPT, PLAIN, levelOf, next:n => LOOKS.find(l => 
 const Avatar = (() => {
 const KEY = 'mytraining-avatar-v1', store = dataStore(KEY), memo = new Map(), TABS = [['body', 'Figur'], ['hair', 'Haare'], ['face', 'Gesicht'], ['wear', 'Outfit']];
 const fromOld = l => ({...Hero.PLAIN, t:[1, 2, 3, 5, 6][l.t], hc:[2, 2, 1, 0, 0][l.t], h:[0, 8, 3, 5, 12][l.h]});
-const toOld = a => ({t:[0, 0, 1, 2, 3, 3, 4][a.t], h:[0, 0, 4, 2, 2, 3, 3, 3, 1, 1, 1, 0, 4, 3, 3, 1, 3, 1, 0, 0, 0, 0, 0, 2, 1][a.h]});      // for friends whose app does not know avatars yet
+const toOld = a => ({t:[0, 0, 1, 2, 3, 3, 4][a.t], h:[0, 0, 4, 2, 2, 3, 3, 3, 1, 1, 1, 0, 4, 3, 3, 1, 3, 1, 0, 0, 0, 0, 0, 2, 1, 0, 0, 3][a.h]});      // for friends whose app does not know avatars yet
 const read = o => o && typeof o === 'object' ? {...Hero.clean(o), at:Number.isFinite(o.at) ? o.at : 0} : null;
 function get(id = CUR){
   if (!memo.has(id)){ const l = (keyStore(pKey('mytraining-erfolge-v1', id)).get() || {}).look; memo.set(id, read(keyStore(pKey(KEY, id)).get()) || (l && l.at > 0 && [0, 1, 2, 3, 4].includes(l.t) && [0, 1, 2, 3, 4].includes(l.h) ? {...fromOld(l), at:l.at} : null)); }
@@ -7941,7 +8006,8 @@ function goTo(id){
   showTab(panel.dataset.tab, true);
   if (top) window.scrollTo(0, 0);
   else if (panels[panel.dataset.tab] === el.closest('.tabpanel') && el.matches('.tabpanel > section:first-child, .tabpanel > header:first-child')) window.scrollTo(0, 0);
-  else el.scrollIntoView({block:'start', behavior:area ? 'instant' : 'auto'});      // exercises can be a hundred screens away
+  else { const fb = el.matches('.ex') && area && area.querySelector('.filterbar'); if (fb) el.style.scrollMarginTop = fb.offsetHeight + 14 + 'px'; el.scrollIntoView({block:'start', behavior:area ? 'instant' : 'auto'}); }      // the name must not end up behind the filters
+  // instant: exercises can be a hundred screens away
   return true;
 }
 
@@ -7977,6 +8043,7 @@ const ALL = [
   {p:'uebungen', a:'heim', el:'#chips', t:'Nach Muskeln filtern', x:'In jedem Bereich grenzt du die Übungen mit diesen Knöpfen weiter ein.'},
   {p:'uebungen', a:'heim', use:true, el:() => card1('#exlist', ['.ex-fig svg', '.ctrl']), t:'Figuren von allen Seiten', x:'Zieh waagerecht über die Figur, um sie zu drehen. Die Nummern springen zu den einzelnen Positionen, „Pause“ hält die Figur an.'},
   {p:'uebungen', a:'heim', el:() => card1('#exlist', ['.ex-body']), t:'Welche Muskeln arbeiten', x:'Dunkelviolett sind die Hauptmuskeln, hellviolett die unterstützenden.'},
+  {p:'uebungen', a:'heim', el:() => card1('#exlist', ['.ex-add']), t:'Übung in den Plan', x:'Mit diesem Knopf nimmst du eine Übung in ein Workout auf oder beginnst ein neues. Steht sie schon in deinem Plan, zeigt er dir, wo.'},
   {p:'uebungen', a:'geraete', el:() => card1('#machlist', ['.wsel']), t:'Gewicht im Studio', x:'Bei Maschinen, Kabelturm und Hanteln trägst du dein Gewicht in Kilogramm ein, mit Plus und Minus oder direkt als Zahl.'},
   {p:'uebungen', a:'sprung', el:'#sprung .know', t:'Regeln für den Bereich', x:'Hier klappst du auf, worauf es ankommt, zum Beispiel wie oft und wie viel du springst. Die Übungen stehen direkt darunter.'},
   {p:'uebungen', a:'pilates', el:'#guideCard', t:'Geführtes Workout', x:'Such dir Pilates-Übungen aus und starte: Die App zeigt jede Übung groß, zählt die Zeit herunter, und eine Trainerin führt dich mit ruhiger Stimme von Übung zu Übung.'},
@@ -8295,7 +8362,7 @@ async function cycle(force){
         touch();
         if (!RO && S.t.aw && doc.u.aw && doc.u.aw.v) Awards.take(doc.u.aw.v);      // both sides are joined, whichever is newer
         // the same time but different content: a device with an older version dropped exercises it does not know, so the fuller one stays
-        const list = {}, ok = r => r && Number.isFinite(r.t), own = parts(), full = (v, k) => k === 'av' ? Object.keys(v || {}).length : (JSON.stringify(v || 0).match(/"id":/g) || []).length; let ahead = false;
+        const list = {}, ok = r => r && Number.isFinite(r.t), own = parts(), full = (v, k) => k === 'av' ? Object.entries(v || {}).reduce((n, [a, x]) => n + (x === Hero.PLAIN[a] ? 1 : 2), 0) : (JSON.stringify(v || 0).match(/"id":/g) || []).length; let ahead = false;
         for (const k of new Set([...Object.keys(doc.u), ...Object.keys(S.t)])){
           const r = doc.u[k], mine = S.t[k] || 0;
           if (!/^(plan|bells|aids|meta|aw|av)$|^[cdf]:/.test(k)){ if (ok(r)) (S.x = S.x || {})[k] = r; continue; }      // from a newer version of the app: pass it on untouched
@@ -9047,6 +9114,7 @@ document.addEventListener('click', ev => {
     openRow = null; saveLog(); saveSess(); renderCal(); renderSheet(); focusSel(`#daySheet .sh-opt[data-k="${key}"]`);
   } }
   else if (act === 'day-clear'){ if (sheetDate){ delete log[sheetDate]; dropSession(sheetDate); if (cardOf(sheetDate).length){ delete card[sheetDate]; saveCard(); } saveLog(); saveSess(); const k = sheetDate; closeDay(); renderCal(); focusSel(`.cd[data-date="${k}"]`); } }
+  else if (act.startsWith('pl-')) intoAct(act, bt);
   else if (act.startsWith('card-')){ if (bt.tagName === 'BUTTON') cardAct(bt, act); }
   else if (act.startsWith('lg-')){ if (bt.tagName === 'BUTTON') lgAct(bt, act); }
   else if (act === 'pd-step'){ if (bt.getAttribute('aria-disabled') !== 'true') setDose(bt.dataset.ex, bt.dataset.f, +bt.dataset.d); }
