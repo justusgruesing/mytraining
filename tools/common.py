@@ -27,3 +27,14 @@ def launch_args():
 def out(name):
     """Path for a file in the output folder."""
     return str(OUT / name)
+
+
+# the exercises live in areas of the tab Übungen, profiles, sync and backup behind the gear
+AREAS = ('heim', 'geraete', 'sprung', 'mobility', 'pilates')
+
+
+def go_js(where):
+    """JavaScript that opens a tab, an area of the tab Übungen or the settings the way a finger does."""
+    sel = '[data-act=settings]' if where == 'einstellungen' else f'.tabbar a[data-tab={"uebungen" if where in AREAS else where}]'
+    area = f"(document.querySelector('#areas [data-v={'heim' if where == 'uebungen' else where}]') || {{click(){{}}}}).click();" if where in AREAS or where == 'uebungen' else ''
+    return f"(() => {{ if ('{where}' !== 'einstellungen' || document.querySelector('#app').dataset.tab !== 'einstellungen') (document.querySelector('{sel}') || document.querySelector('.tabbar a[data-tab=infos]')).click(); {area} }})()"

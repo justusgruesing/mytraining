@@ -5,7 +5,7 @@ existing plan, weights in half kilograms, backup, profiles and statistics.
   python3 tools/test_pilates.py
 """
 import datetime, json, sys
-from common import URL, launch_args, out
+from common import go_js, URL, launch_args, out
 from playwright.sync_api import sync_playwright
 
 errors = []; done = []
@@ -19,13 +19,13 @@ with sync_playwright() as p:
     def page(w=390, h=800, data=None):
         c = b.new_context(viewport={'width':w, 'height':h}, has_touch=True, accept_downloads=True); q = c.new_page(); q.on('pageerror', lambda e: er.append(str(e))); q.goto(URL)
         q.evaluate('d => { localStorage.clear(); for (const k in d) localStorage.setItem(k, typeof d[k] === "string" ? d[k] : JSON.stringify(d[k])); }', data or {}); q.reload(); q.wait_for_function('window.__FR'); return q
-    ls = lambda q, k: q.evaluate('k => JSON.parse(localStorage.getItem(k) || "null")', k); tab = lambda q, t: q.click(f'.tabbar a[data-tab={t}]')
+    ls = lambda q, k: q.evaluate('k => JSON.parse(localStorage.getItem(k) || "null")', k); tab = lambda q, t: q.evaluate(go_js(t))
     shown = lambda q: q.locator('#pillist .grp:not([hidden]) .ex').evaluate_all('l => l.map(e => e.id.slice(3))')
 
     # 1) the tab
     q = page(); tab(q, 'pilates'); q.wait_for_timeout(400); ids = shown(q); ok('47 exercises in seven sections', len(ids) == 47 and q.locator('#pillist .grp:not([hidden])').count() == 7, len(ids)); ok('numbers in the text are right', '15 klassische' in q.inner_text('.plyo-lede >> visible=true') and '16 mit Hilfsmitteln' in q.inner_text('.plyo-lede >> visible=true') and '16 auf dem Reformer' in q.inner_text('.plyo-lede >> visible=true'))
     ok('every one has a 3D figure, steps, muscles and advice', q.evaluate("ids => ids.every(id => { const e = document.getElementById('ex-' + id); return __P3D.A3[id] && e.querySelector('svg.f3') && e.querySelectorAll('.step').length > 1 && e.querySelectorAll('.cues li').length > 2 && e.querySelector('.warn').textContent.length > 60; })", ids))
-    ok('not among the exercises for home', q.evaluate("!document.querySelector('#exlist [id^=ex-pi]:not(#ex-pistol)') || [...document.querySelectorAll('#exlist .ex')].every(e => !['pilates', 'piball', 'piband', 'piring', 'pihantel', 'picuff', 'pireformer'].includes(e.dataset.group))") and q.inner_text('#exTotal') == '53' or q.text_content('#exTotal') == '53', q.text_content('#exTotal'))
+    ok('not in the area for home', q.evaluate("!document.querySelector('#exlist [id^=ex-pi]:not(#ex-pistol)') || [...document.querySelectorAll('#exlist .ex')].every(e => !['pilates', 'piball', 'piband', 'piring', 'pihantel', 'picuff', 'pireformer'].includes(e.dataset.group))") and q.text_content('#exTotal') == '155' and q.text_content('#exStrength') == '43', q.text_content('#exTotal'))
     q.click('#pilchips [data-g=piring]'); ok('filter by equipment', len(shown(q)) == 3 and all(i.startswith('piring') for i in shown(q))); q.click('#pilchips [data-g=pilates]'); ok('mat only', len(shown(q)) == 15); q.click('#pilchips [data-g=pireformer]'); ok('reformer only, with springs and advice on safety', len(shown(q)) == 16 and q.locator('#pillist .ex >> visible=true').filter(has_text='Federn').count() == 16 and 'Mindestens eine Feder' in q.inner_text('#pillist .grp[data-grp=pireformer] .group-note')); q.click('#pilchips [data-g=all]')
 
     # 2) equipment
@@ -50,9 +50,9 @@ with sync_playwright() as p:
 
     # 6) backup and profiles
     tab(q, 'infos'); q.click('#aidSet [data-id=piband]'); tab(q, 'kalender')
-    with q.expect_download() as dl: q.click('.cal-tools [data-act=export]')
+    with q.expect_download() as dl: (tab(q, 'einstellungen'), q.click('#bakCard [data-act=export]'))
     fn = out('backup_pilates.json'); dl.value.save_as(fn); j = json.load(open(fn)); ok('backup holds the choice', j['aids']['off'] == ['piband'], j.get('aids')); q2 = page(); tab(q2, 'kalender'); q2.once('dialog', lambda d: d.accept()); q2.set_input_files('#dataFile', fn); q2.wait_for_timeout(500); tab(q2, 'pilates'); ok('and brings it back', len(shown(q2)) == 43)
-    tab(q, 'infos'); q.click('[data-act=prof-add]'); q.fill('#pfMine', 'Justus'); q.fill('#pfName', 'Alex')
+    tab(q, 'einstellungen'); q.click('[data-act=prof-add]'); q.fill('#pfMine', 'Justus'); q.fill('#pfName', 'Alex')
     with q.expect_navigation(): q.click('[data-act=prof-create]')
     q.wait_for_function('window.__FR'); tab(q, 'infos'); q.click('#aidSet [data-id=piring]'); pr = ls(q, 'mytraining-profiles-v1')['cur']; ok('every profile has its own choice', ls(q, 'mytraining-aids-v1@' + pr)['off'] == ['piband', 'piring'] and ls(q, 'mytraining-aids-v1')['off'] == ['piband'])
 

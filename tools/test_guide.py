@@ -5,7 +5,7 @@ figure on its way between all positions, choosing, starting, pausing, skipping, 
   python3 tools/test_guide.py              needs ffprobe (part of ffmpeg) for the length of the sound files
 """
 import datetime, hashlib, itertools, json, subprocess, sys
-from common import ROOT, URL, launch_args, out
+from common import go_js, ROOT, URL, launch_args, out
 from playwright.sync_api import sync_playwright
 
 errors = []; done = []
@@ -33,7 +33,7 @@ with sync_playwright() as p:
         c = b.new_context(viewport={'width':w, 'height':h}, has_touch=True, **kw); q = c.new_page(); q.on('pageerror', lambda e: er.append(str(e))); q.goto(URL)
         q.evaluate('d => { localStorage.clear(); for (const k in d) localStorage.setItem(k, typeof d[k] === "string" ? d[k] : JSON.stringify(d[k])); }', data or {}); q.reload(); q.wait_for_function('!!window.__GD'); return q
     ls = lambda q, k: q.evaluate('k => JSON.parse(localStorage.getItem(k) || "null")', k)
-    def pick(q, preset): q.click('.tabbar a[data-tab=pilates]'); q.click('#guideCard [data-act=gd-open]'); q.click(f'#guideSel .g-quick [data-k={preset}]')
+    def pick(q, preset): q.evaluate(go_js('pilates')); q.click('#guideCard [data-act=gd-open]'); q.click(f'#guideSel .g-quick [data-k={preset}]')
     def begin(q): q.click('#guideSel [data-act=gd-go]'); q.wait_for_function('__GD.run && !__GD.run.load', timeout=15000)
     # lets the time run fast until a condition holds
     def until(q, cond, step=.05): return q.evaluate("([c, d]) => { const f = new Function('R', 's', 'return ' + c); let g = 0; while (__GD.run && !f(__GD.run, __GD.run.C.segs[__GD.run.i]) && g++ < 400000) __GD.tick(d); return !!__GD.run; }", [cond, step])

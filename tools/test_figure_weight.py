@@ -10,7 +10,7 @@ import asyncio
 import sys
 import pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from common import URL, launch_args
+from common import go_js, URL, launch_args
 from playwright.async_api import async_playwright
 
 fails = []
@@ -37,7 +37,7 @@ async def main():
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.on('dialog', lambda d: asyncio.ensure_future(d.accept()))
         await pg.goto(URL); await pg.wait_for_timeout(500)
-        tab = lambda t: pg.click(f'.tabbar a[data-tab={t}]')
+        tab = lambda t: pg.evaluate(go_js(t))
         fig = lambda root: pg.evaluate('(' + READ + ")('" + root + "')")
 
         async def tap(ex, kg):

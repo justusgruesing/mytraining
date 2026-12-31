@@ -12,7 +12,7 @@ import json
 import sys
 import pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from common import URL, launch_args, out
+from common import go_js, URL, launch_args, out
 from playwright.async_api import async_playwright
 
 fails = []
@@ -42,7 +42,7 @@ async def main():
         today = datetime.date.today().isoformat()
 
         # 1) tab and cards
-        await pg.click('.tabbar a[data-tab=geraete]'); await pg.wait_for_timeout(300)
+        await pg.evaluate(go_js('geraete')); await pg.wait_for_timeout(300)
         grp = await pg.evaluate("Object.fromEntries([...document.querySelectorAll('#machlist .grp')].map(g => [g.dataset.grp, [...g.querySelectorAll('.ex')].map(e => e.id.slice(3))]))")
         check('Fünf Abschnitte in der richtigen Reihenfolge', list(grp) == ['geraet', 'kabel', 'kurzhantel', 'langhantel', 'landmine'] and grp == {'geraet': IDS, 'kabel': CABLE, 'kurzhantel': DB, 'langhantel': BAR, 'landmine': LM}, {k: len(v) for k, v in grp.items()})
         n = len(IDS + CABLE + DB + BAR + LM)
@@ -56,7 +56,7 @@ async def main():
         vis = await pg.evaluate("[...document.querySelectorAll('#machlist .ex')].filter(e => e.offsetParent).map(e => e.id.slice(3))")
         check('Filter zeigt nur Landmine', vis == LM, vis)
         await pg.click('#gymchips [data-g=all]')
-        check('Schwimmer steht bei Mobility', await pg.locator('#exlist [data-grp=mobil] #ex-swimmer svg.f3').count() == 1)
+        check('Schwimmer steht bei Mobility', await pg.locator('#moblist [data-grp=mobil] #ex-swimmer svg.f3').count() == 1)
         check('Langhantel zählt die Stange mit', 'mit Stange' in await pg.inner_text('#ex-bbsquat .wsel') and 'mit Stange' not in await pg.inner_text('#ex-latpull .wsel'))
         await pg.click('#ex-bbsquat .kgf button[data-d="1"]')
         lab = {e: await pg.inner_text(f'#ex-{e} .wsel-lab') for e in ('dbbench', 'dbrow', 'cablefly', 'cablerow')}
@@ -122,7 +122,7 @@ async def main():
         # 7) backup and import on another device
         await pg.click('.tabbar a[data-tab=kalender]')
         async with pg.expect_download() as dl:
-            await pg.click('#tab-kalender [data-act="export"]')
+            await pg.evaluate(go_js('einstellungen')); await pg.click('#bakCard [data-act="export"]')
         bp = out('backup_mach.json'); await (await dl.value).save_as(bp)
         ctx2 = await b.new_context(viewport={'width': 390, 'height': 844}); p2 = await ctx2.new_page(); e2 = []
         p2.on('pageerror', lambda e: e2.append(str(e))); p2.on('dialog', lambda d: asyncio.ensure_future(d.accept()))
@@ -130,12 +130,12 @@ async def main():
         w2 = await p2.evaluate(f"JSON.parse(localStorage.getItem('{PLAN}')).weights.latpull"); s2 = await p2.evaluate(f"JSON.parse(localStorage.getItem('{SESS}'))['{today}']['{key}'].items[0].kg")
         check('Import behält krumme Gerätegewichte', w2 == [55] and s2 == [57.5], [w2, s2])
 
-        # 8) seven tabs fit on small phones
+        # 8) six tabs fit on small phones
         for w in (390, 375, 320):
             await p2.set_viewport_size({'width': w, 'height': 800}); await p2.wait_for_timeout(60)
             r = await p2.evaluate("""() => { const a = [...document.querySelectorAll('.tabbar a')]; const t = a.map(x => { const s = x.lastElementChild; const q = document.createRange(); q.selectNodeContents(s); const b = q.getBoundingClientRect(), c = x.getBoundingClientRect(); return [b.left - c.left, c.right - b.right]; });
               return {n: a.length, over: document.documentElement.scrollWidth - innerWidth, min: Math.min(...t.flat())}; }""")
-            check(f'Acht Reiter passen bei {w} px', r['n'] == 8 and r['over'] <= 0 and r['min'] >= 0, round(r['min'], 1))
+            check(f'Sechs Reiter passen bei {w} px', r['n'] == 6 and r['over'] <= 0 and r['min'] >= 0, round(r['min'], 1))
         check('Keine Seitenfehler', not errs and not e2, errs + e2)
         await b.close()
     sys.exit(1 if fails else 0)

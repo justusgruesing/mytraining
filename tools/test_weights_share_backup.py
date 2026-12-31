@@ -6,7 +6,7 @@ Gibt die gefundenen Werte und Seitenfehler aus.
 import asyncio, json, datetime
 from playwright.async_api import async_playwright
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from common import URL, launch_args, out
+from common import go_js, URL, launch_args, out
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(**launch_args())
@@ -27,7 +27,7 @@ async def main():
         await pg.screenshot(path=out('b_infos_12_20.png'), full_page=False)
         await pg.click('.tabbar a[data-tab="plan"]'); await pg.wait_for_timeout(300)
         print('12/20: swing', await g('swing'), 'press', await g('press'), 'gorillarow', await g('gorillarow'), 'halo', await g('halo'), '| status', await pg.text_content('.tstat'))
-        await pg.click('.tabbar a[data-tab="uebungen"]'); await pg.wait_for_timeout(300)
+        await pg.evaluate(go_js('uebungen')); await pg.wait_for_timeout(300)
         print('card choices swing', await pg.eval_on_selector_all('#ex-swing .wsel .wbtn', 'b=>b.map(x=>x.dataset.kg+":"+x.getAttribute("aria-pressed"))'))
         # log a training, then share plan only
         await pg.click('.tabbar a[data-tab="kalender"]'); await pg.wait_for_timeout(200)
@@ -36,11 +36,11 @@ async def main():
         await pg.click('[data-act="day-close"]'); await pg.wait_for_timeout(100)
         await pg.click('.tabbar a[data-tab="plan"]'); await pg.wait_for_timeout(200)
         async with pg.expect_download() as dl:
-            await pg.click('#planTools [data-act="share"]')
+            await pg.click('#planTools [data-act="share"]'); await pg.click('#profSheet [data-act="share-file"]')
         d = await dl.value; sp=out('share.json'); await d.save_as(sp); j=json.load(open(sp))
         print('share file', d.suggested_filename, sorted(j.keys()), 'has log', 'log' in j)
         async with pg.expect_download() as dl:
-            await pg.click('#planTools [data-act="export"]')
+            await pg.evaluate(go_js('einstellungen')); await pg.click('#bakCard [data-act="export"]')
         d = await dl.value; bp=out('backup.json'); await d.save_as(bp); j=json.load(open(bp))
         print('backup file', d.suggested_filename, sorted(j.keys()), j['bells'], j['log'])
         # friend 2 (fresh device): import shared plan -> calendar stays empty, bells stay default

@@ -12,7 +12,7 @@ import json
 import sys
 import pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from common import URL, launch_args, out
+from common import go_js, URL, launch_args, out
 from playwright.async_api import async_playwright
 
 fails = []
@@ -36,7 +36,7 @@ async def main():
         t = today.isoformat()
 
         # 1) sets × reps on the exercise card
-        await pg.click('.tabbar a[data-tab=uebungen]'); await pg.wait_for_timeout(200)
+        await pg.evaluate(go_js('uebungen')); await pg.wait_for_timeout(200)
         txt = lambda: pg.inner_text('#ex-goblet .dsel')
         check('Vorgabe aus der Empfehlung (3 × 8–12 → 3 × 8)', '3' in await txt() and '8' in await txt(), (await txt()).replace('\n', ' '))
         for _ in range(2):
@@ -141,7 +141,7 @@ async def main():
         # 5) backup includes the details, import on a fresh device restores them
         await pg.click('.tabbar a[data-tab=kalender]')
         async with pg.expect_download() as dl:
-            await pg.click('#tab-kalender [data-act="export"]')
+            await pg.evaluate(go_js('einstellungen')); await pg.click('#bakCard [data-act="export"]')
         d = await dl.value; bp = out('backup_stats.json'); await d.save_as(bp); j = json.load(open(bp))
         check('Sicherung enthält Trainingsdetails', t in j.get('sessions', {}) and j['v'] == 4)
         ctx2 = await b.new_context(viewport={'width': 390, 'height': 844}); p2 = await ctx2.new_page(); e2 = []

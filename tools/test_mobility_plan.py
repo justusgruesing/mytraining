@@ -6,7 +6,7 @@ Gibt die gefundenen Werte und Seitenfehler aus.
 import asyncio, json
 from playwright.async_api import async_playwright
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from common import URL, launch_args, out
+from common import go_js, URL, launch_args, out
 LOG = {"2026-12-01":"A","2026-12-03":"B","2026-12-05":"C","2026-12-06":"D","2026-12-08":"A","2026-12-10":"B","2026-12-12":"+",
        "2026-12-14":"A","2026-12-16":"B","2026-12-18":"C","2026-12-20":"D","2026-12-21":"A","2026-12-23":"B","2026-12-27":"D","2026-12-28":"A","2026-12-29":"D"}
 async def main():
@@ -43,13 +43,12 @@ async def main():
         await pg.click('.sh-opt[data-k="D"]'); await pg.wait_for_timeout(200)
         res['logged30'] = await pg.evaluate("JSON.parse(localStorage.getItem('mytraining-log-v1'))['2026-12-30']")
         await pg.click('[data-act="day-close"]'); await pg.wait_for_timeout(100)
-        # exercises tab: mobility chip
-        await pg.click('.tabbar a[data-tab="uebungen"]'); await pg.wait_for_timeout(300)
-        await pg.click('.chip[data-g="mobil"]'); await pg.wait_for_timeout(400)
-        res['visible'] = await pg.evaluate("[...document.querySelectorAll('#exlist .ex')].filter(e => !e.hidden).map(e => e.id)")
-        await pg.click('.chip[data-g="beine"]'); await pg.wait_for_timeout(300)
+        # the area Mobility; the exercises for home leave it out
+        await pg.evaluate(go_js('mobility')); await pg.wait_for_timeout(400)
+        res['visible'] = await pg.evaluate("[...document.querySelectorAll('.ex')].filter(e => e.offsetHeight).map(e => e.id)")
+        await pg.evaluate(go_js('heim')); await pg.click('.chip[data-g="beine"]'); await pg.wait_for_timeout(300)
         res['beineHasMob'] = await pg.evaluate("[...document.querySelectorAll('#exlist .ex')].filter(e => !e.hidden && e.dataset.group === 'mobil').length")
-        await pg.click('.chip[data-g="mobil"]'); await pg.wait_for_timeout(300)
+        await pg.evaluate(go_js('mobility')); await pg.wait_for_timeout(300)
         await pg.evaluate("document.getElementById('ex-catcow').scrollIntoView()"); await pg.wait_for_timeout(500)
         await pg.screenshot(path=out('v_ex_catcow.png'))
         await pg.evaluate("document.getElementById('ex-pry').scrollIntoView()"); await pg.wait_for_timeout(500)

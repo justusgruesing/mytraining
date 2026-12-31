@@ -1,17 +1,25 @@
 # mytraining
 
-Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Acht Reiter:
+Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Sechs Reiter:
 
 - **Plan:** Trainingsplan mit drei Workouts pro Woche, einer Mobility- und einer Sprungkraft-Einheit, direkt in der App bearbeitbar
 - **Kalender:** Trainingstage eintragen, auch mehrere Workouts an einem Tag; jedes Workout hat eine eigene Farbe. Zu jedem Eintrag gehören die Übungen des Workouts mit deinen Werten für Sätze, Wiederholungen und Gewicht. Du hakst ab, was du gemacht hast, änderst Werte, tauschst Übungen oder nimmst weitere dazu. Falsch eingetragen? Training gedrückt halten und auf den richtigen Tag ziehen; Sätze, Gewichte und Haken ziehen mit um. In einen anderen Monat geht es im Tag über „Auf anderen Tag verschieben“
 - **Statistik:** Trainingshäufigkeit pro Woche oder Monat, Planerfüllung und Fortschritt je Übung (Gewicht und Wiederholungen als Linie). Dazu ein drehbarer 3D-Körper: Je dunkler ein Muskel, desto mehr Sätze pro Woche; die Liste daneben beginnt mit den Muskeln, die am seltensten dran waren. Trainings, Muskelgruppen und Fortschritt haben jeweils ihren eigenen Zeitraum
-- **Übungen:** 43 Kraft- und 10 Mobility-Übungen mit animierten Figuren und Muskelkarten, das eigene Gewicht und die eigenen Sätze × Wiederholungen pro Übung einstellbar; alle als drehbare 3D-Figuren (waagerecht ziehen oder Blickwinkel antippen)
-- **Geräte:** 44 Übungen fürs Fitnessstudio mit frei einstellbarem Gewicht in kg und einem Filter nach Gerät: 11 an Maschinen (Beinpresse mit beiden Beinen und einbeinig, Beinstrecker, Beinbeuger, Adduktoren, Abduktoren, Latzug, Rudermaschine, Brustpresse, Butterfly, Schulterpresse), 10 am Kabelturm (Trizepsdrücken, Bizepscurl, Face Pull, Fliegende, Rudern, Überzug, Seitheben, Holzhacker, Pallof Press, Kickback), 11 mit der Kurzhantel (Bankdrücken flach und schräg, Fliegende, Schulterdrücken, Seitheben, Reverse Flys, Rudern, Bizepscurl, Skull Crusher, Bulgarian Split Squat, rumänisches Kreuzheben), 7 mit der Langhantel (Kniebeuge, Kreuzheben, rumänisches Kreuzheben, Ausfallschritt, vorgebeugtes Rudern, Bankdrücken, Schulterdrücken) und 5 an der Landmine (Press, Rudern, Kniebeuge, Ausfallschritt, Rotation)
-- **Sprung:** 11 Sprungübungen für Schnell- und Sprungkraft, mit Hinweisen zu Umfang, Pausen und Steigerung
-- **Pilates:** 31 Übungen auf der Matte, 15 davon klassisch ohne Hilfsmittel, die übrigen mit Redondo-Ball, Band, Ring, kleinen Hanteln oder Gewichtsmanschetten. Dazu 16 Übungen auf dem Reformer, mit Angaben zu den Federn; der Schlitten bewegt sich in der 3D-Figur mit. Was du nicht hast, wählst du unter Infos ab, dann blendet die App die Übungen dazu aus. Workout F im Standardplan ist eine Einheit von etwa 25 Minuten
-- **Geführtes Workout:** im Reiter Pilates, für die Matte oder den Reformer, oder im Plan über „Geführt trainieren“. Du wählst die Übungen und die Zeit pro Übung. Danach zeigt die App jede Übung im Vollbild, mit einem Timer für die Übung und einem für das ganze Workout. Eine ruhige Stimme erklärt, worauf du achten musst, und führt dich von einer Position in die nächste; eine Glocke zeigt Anfang und Ende jeder Übung an. Am Schluss trägst du das Workout mit einem Tipp in den Kalender ein
+- **Übungen:** alle 155 Übungen in fünf Bereichen, dazu eine Suche nach Namen, Muskel oder Gerät. Jede Übung hat eine drehbare 3D-Figur (waagerecht ziehen oder Blickwinkel antippen), eine Muskelkarte und Hinweise; Gewicht, Sätze und Wiederholungen stellst du dort ein. Die Regeln eines Bereichs sind eingeklappt.
+  - **Zu Hause:** 43 Kraftübungen mit Kettlebell, Band, Matte oder Körpergewicht, mit Filter nach Muskelgruppe
+  - **Studio:** 44 Übungen fürs Fitnessstudio mit frei einstellbarem Gewicht in kg und einem Filter nach Gerät: 11 an Maschinen (Beinpresse mit beiden Beinen und einbeinig, Beinstrecker, Beinbeuger, Adduktoren, Abduktoren, Latzug, Rudermaschine, Brustpresse, Butterfly, Schulterpresse), 10 am Kabelturm (Trizepsdrücken, Bizepscurl, Face Pull, Fliegende, Rudern, Überzug, Seitheben, Holzhacker, Pallof Press, Kickback), 11 mit der Kurzhantel (Bankdrücken flach und schräg, Fliegende, Schulterdrücken, Seitheben, Reverse Flys, Rudern, Bizepscurl, Skull Crusher, Bulgarian Split Squat, rumänisches Kreuzheben), 7 mit der Langhantel (Kniebeuge, Kreuzheben, rumänisches Kreuzheben, Ausfallschritt, vorgebeugtes Rudern, Bankdrücken, Schulterdrücken) und 5 an der Landmine (Press, Rudern, Kniebeuge, Ausfallschritt, Rotation)
+  - **Sprung:** 11 Sprungübungen für Schnell- und Sprungkraft, mit Hinweisen zu Umfang, Pausen und Steigerung
+  - **Mobility:** 10 Übungen für Wirbelsäule, Hüfte, Schultern und Sprunggelenke
+  - **Pilates:** 31 Übungen auf der Matte, 15 davon klassisch ohne Hilfsmittel, die übrigen mit Redondo-Ball, Band, Ring, kleinen Hanteln oder Gewichtsmanschetten. Dazu 16 Übungen auf dem Reformer, mit Angaben zu den Federn; der Schlitten bewegt sich in der 3D-Figur mit. Was du nicht hast, wählst du unter Infos ab, dann blendet die App die Übungen dazu aus. Workout F im Standardplan ist eine Einheit von etwa 25 Minuten
+- **Infos:** Rundgang durch die App (ganz oder nur ein Bereich), dein Material („Meine Glocken“ und Hilfsmittel für Pilates) und eine kurze Trainingslehre: wie oft, wie viel, wie schwer und wie du dich steigerst
+- **Freunde:** Freunde einladen und für jeden eine Tafel mit dem 3D-Körper der letzten 7 Tage und der Zahl der Trainings in den letzten 30 Tagen. Ein Tipp öffnet die ganze Statistik
+
+Über das **Zahnrad** oben rechts erreichst du die Einstellungen: Profile, Abgleich zwischen mehreren Geräten und Sicherung.
+
+Außerdem:
+
+- **Geführtes Workout:** unter Übungen im Bereich Pilates, für die Matte oder den Reformer, oder im Plan über „Geführt trainieren“. Du wählst die Übungen und die Zeit pro Übung. Danach zeigt die App jede Übung im Vollbild, mit einem Timer für die Übung und einem für das ganze Workout. Eine ruhige Stimme erklärt, worauf du achten musst, und führt dich von einer Position in die nächste; eine Glocke zeigt Anfang und Ende jeder Übung an. Am Schluss trägst du das Workout mit einem Tipp in den Kalender ein
 - **Gewicht an der Figur:** Die Figur zeigt das Gewicht, das du bei der Übung wählst: Kettlebells wechseln Farbe, Größe und Zahl, auf Langhantel, Landmine und Beinpresse liegen die passenden Scheiben, Kurzhanteln werden größer und tragen die Zahl, und am Gewichtsstapel von Maschinen und Kabelturm steht sie auch. Bei Langhantel und Landmine steht darunter, welche Scheiben du brauchst
-- **Infos:** Rundgang durch die App starten (ganz oder nur für einen Bereich), Freunde, Profile für mehrere Personen, Abgleich zwischen Geräten, eigene Glocken einstellen („Meine Glocken“), Steigerung und Tipps
 
 ## Installieren
 
@@ -23,19 +31,19 @@ Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Acht Reiter:
 
 Die App aktualisiert sich selbst. Neue Versionen lädt sie im Hintergrund, sobald sie online geöffnet wird, und zeigt dann „mytraining wurde aktualisiert – Neu laden“.
 
-Nur das App-Symbol auf dem Home-Bildschirm übernimmt iOS nicht automatisch. Für ein neues Symbol: erst **Daten sichern**, die App vom Home-Bildschirm entfernen, in Safari neu hinzufügen und die Sicherung **importieren**.
+Nur das App-Symbol auf dem Home-Bildschirm übernimmt iOS nicht automatisch. Für ein neues Symbol: erst in den Einstellungen **Daten sichern**, die App vom Home-Bildschirm entfernen, in Safari neu hinzufügen und die Sicherung über **Datei öffnen** wieder einspielen.
 
 ## Daten, Freunde und mehrere Geräte
 
 Alles, was du einträgst, bleibt auf deinem Gerät, solange du den Abgleich nicht selbst einschaltest. Wer denselben Link öffnet, startet mit eigenem, leerem Kalender und sieht nichts von deinen Daten, bis ihr euch als Freunde verbindet.
 
-- **Profile:** Nutzen mehrere Personen ein Gerät, bekommt jede unter **Infos → Profile** ein eigenes mit eigenem Plan, Kalender, eigenen Gewichten und Glocken. Ab zwei Profilen steht oben auf jeder Seite, wer gerade trainiert; ein Tipp darauf wechselt.
+- **Profile:** Nutzen mehrere Personen ein Gerät, bekommt jede unter **Einstellungen → Profile** ein eigenes mit eigenem Plan, Kalender, eigenen Gewichten und Glocken. Ab zwei Profilen steht oben auf jeder Seite, wer gerade trainiert; ein Tipp darauf wechselt.
 - **Sicherung als neues Profil öffnen:** nimmt die Sicherung einer anderen Person auf, ohne sie mit dem eigenen Kalender zu mischen.
-- **Auf mehreren Geräten:** Unter **Infos → Auf mehreren Geräten** erstellst du einen Code und gibst ihn auf dem anderen Gerät ein, danach gleichen sich beide von selbst ab. Alles wird auf dem Gerät verschlüsselt. Wer den Code hat, kann alles sehen und ändern; für andere gibt es einen eigenen Code nur zum Ansehen. Einen verlorenen Code kann niemand wiederherstellen, solange aber ein Gerät verbunden ist, zeigt es ihn an.
-- **Freunde:** Unter **Infos → Freunde** lädst du jemanden mit einem Code ein, der für genau eine Person gilt. Danach seht ihr im Reiter Statistik gegenseitig eure Zahlen und könnt euch Pläne schicken. Für jeden Freund stellst du ein, was er sieht: Statistik mit Gewichten, ohne Gewichte oder nichts. Beenden kann das jeder jederzeit.
-- **Plan teilen:** schickt deinen Plan an einen Freund, ohne deine Gewichte. Er sieht eine Vorschau und kann ihn übernehmen oder ablehnen; sein bisheriger Plan lässt sich 30 Tage lang zurückholen. „Als Datei teilen“ geht weiterhin.
+- **Auf mehreren Geräten:** Unter **Einstellungen → Auf mehreren Geräten** erstellst du einen Code und gibst ihn auf dem anderen Gerät ein, danach gleichen sich beide von selbst ab. Alles wird auf dem Gerät verschlüsselt. Wer den Code hat, kann alles sehen und ändern; für andere gibt es einen eigenen Code nur zum Ansehen. Einen verlorenen Code kann niemand wiederherstellen, solange aber ein Gerät verbunden ist, zeigt es ihn an.
+- **Freunde:** Im Reiter **Freunde** lädst du jemanden mit einem Code ein, der für genau eine Person gilt. Danach seht ihr gegenseitig eure Statistik und könnt euch Pläne schicken. Für jeden Freund stellst du ein, was er sieht: Statistik mit Gewichten, ohne Gewichte oder nichts. Beenden kann das jeder jederzeit.
+- **Plan teilen:** schickt den ganzen Plan oder einzelne Workouts an einen oder mehrere Freunde, ohne deine Gewichte. Sie sehen eine Vorschau und können annehmen oder ablehnen. Ein ganzer Plan ersetzt den eigenen, einzelne Workouts kommen dazu; der bisherige Plan lässt sich 30 Tage lang zurückholen. „Als Datei teilen“ geht auch.
 - **Daten sichern:** speichert Plan, Gewichte, Sätze × Wiederholungen, Glocken und Kalender mit allen Trainingsdetails als Datei, zum Beispiel in iCloud Drive.
-- **Importieren:** spielt eine geteilte oder gesicherte Datei ein.
+- **Datei öffnen:** spielt eine geteilte oder gesicherte Datei ein. Enthält sie einzelne Workouts, wählst du, wohin sie sollen.
 
 ## Aufbau des Repositories
 
@@ -64,14 +72,14 @@ Die App braucht `tools/` nicht. Wer die 3D-Figuren ändern oder die App prüfen 
 Alles, was die App ausmacht, steht in dieser einen Datei: Aussehen, Inhalte, Animationen und Programmlogik. Von oben nach unten:
 
 1. **`<head>` mit `<style>`:** das Design als CSS. Die beiden Schriften (Archivo für Text, Big Shoulders Display für Überschriften) sind als Base64 eingebettet, damit die App auch offline gleich aussieht. Sie machen den größten Teil der Datei aus.
-2. **`<body>`:** das HTML-Gerüst der Reiter (`<section id="plan">`, `kalender`, `statistik`, `uebungen`, `sprung`, `glocken` und `steigern` für den Reiter Infos) und die Leiste mit den Reitern unten. Die Übungskarten selbst entstehen erst beim Start aus den Daten.
+2. **`<body>`:** das HTML-Gerüst der Reiter (`<section id="plan">`, `kalender`, `statistik`, `uebungen` mit den Bereichen `heim`, `geraete`, `sprung`, `mobility` und `pilates`, `material` und `steigern` im Reiter Infos, `freunde`, `einstellungen`) und die Leiste mit den Reitern unten. Die Übungskarten selbst entstehen erst beim Start aus den Daten.
 3. **`<script type="application/json" id="plan-data">`:** der Standardplan mit den Workouts A bis E als JSON.
 4. **`<script>`:** das JavaScript, in Abschnitte mit Überschriften wie `/* ===== data ===== */` gegliedert:
 
 | Abschnitt | Inhalt |
 |---|---|
 | `data` | `MUSCLES` (Muskelnamen), `GROUPS` (Kategorien und Filter) und `EX`, die Liste aller 155 Übungen mit Name, Gruppe, Glocken, Sätzen, Hauptmuskeln, Ausführungshinweisen und der flachen 2D-Animation |
-| `kinematics`, `figure renderer`, `animation controller` | Motor der flachen 2D-Figuren: Gelenke berechnen, Figur zeichnen, abspielen. Hier entstehen auch alle Figuren: die des sichtbaren Reiters sofort (`makeTab`), die übrigen kurz danach in kleinen Portionen (`makeRest`) |
+| `kinematics`, `figure renderer`, `animation controller` | Motor der flachen 2D-Figuren: Gelenke berechnen, Figur zeichnen, abspielen. Hier entstehen auch alle Figuren: die des sichtbaren Bereichs sofort (`makeArea`), die übrigen kurz danach in kleinen Portionen (`makeRest`) |
 | `3D figures (drag to rotate)` | Motor der drehbaren 3D-Figuren, gekapselt in `P3D` (siehe unten) |
 | `body map` | die Muskelkarte vorn und hinten als SVG-Pfade |
 | `build page` | baut aus `EX` die Übungskarten |
@@ -87,7 +95,7 @@ Die 16 Muskelgruppen sind nach Sätzen pro Woche gefärbt: je dunkler das Violet
 
 ### Der Rundgang
 
-Der Abschnitt `guided tour` (Objekt `Tour`) führt durch alle Reiter. Die Schritte stehen in der Liste `ALL`: Reiter (`p`), gezeigte Stelle (`el`), Überschrift (`t`) und Text (`x`), dazu wahlweise `use` (darf ausprobiert werden), `when` (nur unter einer Bedingung, zum Beispiel wenn es schon Trainings gibt), `open` (klappt die erste Übung im Plan auf) und `f` (gehört zusätzlich zum kurzen Rundgang „Freunde“, in dieser Reihenfolge). Kommt eine Funktion in die App, genügt hier eine neue Zeile. Der Rundgang ändert keine Daten; wer die App zum ersten Mal öffnet, bekommt ihn im Plan einmal angeboten.
+Der Abschnitt `guided tour` (Objekt `Tour`) führt durch alle Reiter. Die Schritte stehen in der Liste `ALL`: Reiter (`p`), Bereich im Reiter Übungen (`a`), gezeigte Stelle (`el`), Überschrift (`t`) und Text (`x`), dazu wahlweise `use` (darf ausprobiert werden), `when` (nur unter einer Bedingung, zum Beispiel wenn es schon Trainings gibt), `open` (klappt die erste Übung im Plan auf) und `f` (gehört zusätzlich zum kurzen Rundgang „Freunde“, in dieser Reihenfolge). Kommt eine Funktion in die App, genügt hier eine neue Zeile. Der Rundgang ändert keine Daten; wer die App zum ersten Mal öffnet, bekommt ihn im Plan einmal angeboten.
 
 ### Wo die Animationen liegen und welcher Dateityp sie sind
 
@@ -133,7 +141,7 @@ Hilfsfunktionen wie `stand()`, `foot()`, `both()` oder `goblet()` stehen direkt 
 - Teile von Geräten bekommen das Gewicht als zweiten Wert (`(J, kg) => …`). `on(kg)` legt fest, ob ein Teil da ist, `r` und `tint` dürfen vom Gewicht abhängen, `num(kg)` schreibt eine Zahl auf ein `prism`. `platesFor(kg)` in `machines3d.js` teilt ein Gewicht in Scheiben von 20 bis 1,25 kg auf.
 - Sit-up, Dead Bug und Seitstütz haben unter `loaded` eigene Positionen mit Gewicht. Sie brauchen gleich viele Positionen mit denselben Zeiten wie `frames`.
 
-Bei allen Übungen im Reiter Geräte steht in `EX` statt der Glocken das Feld `mach:{kg, step, bar, n, per}`: das Startgewicht, die Schrittweite der Knöpfe, ob die Stange im Gewicht mitzählt, und bei zwei Hanteln oder zwei Kabeln `n:2` mit dem Zusatz `per` („pro Hantel“, „pro Seite“). Das Gewicht gilt dann für eine davon und erscheint als „2 × 14 kg“. Das eigene Gewicht landet wie bei den Kettlebells in `weights`, darf aber jede Zahl bis 500 kg sein, auf Viertelkilo genau. Die Einstellung „Meine Glocken“ und der Import lassen es unverändert.
+Bei allen Übungen im Bereich Studio steht in `EX` statt der Glocken das Feld `mach:{kg, step, bar, n, per}`: das Startgewicht, die Schrittweite der Knöpfe, ob die Stange im Gewicht mitzählt, und bei zwei Hanteln oder zwei Kabeln `n:2` mit dem Zusatz `per` („pro Hantel“, „pro Seite“). Das Gewicht gilt dann für eine davon und erscheint als „2 × 14 kg“. Das eigene Gewicht landet wie bei den Kettlebells in `weights`, darf aber jede Zahl bis 500 kg sein, auf Viertelkilo genau. Die Einstellung „Meine Glocken“ und der Import lassen es unverändert.
 
 ### Der 3D-Motor (`P3D`)
 
@@ -164,6 +172,8 @@ Abschnitt `Friends` in `index.html`, ebenfalls ohne Konten:
 - **Zwei Postfächer:** Jede Freundschaft hat zwei verschlüsselte Fächer im Speicher. Jeder schreibt in sein eigenes und liest das andere. Was nicht freigegeben ist, wird gar nicht erst hochgeladen.
 - **Einladung:** Der Code führt nur zu einem Treffpunkt. Beim Annehmen wird dort das eigentliche Geheimnis der beiden hinterlegt und der Treffpunkt danach gelöscht. Eine alte Nachricht mit einem Code öffnet deshalb nichts mehr.
 - **Statistik:** Der Reiter zeichnet die Zahlen des Freundes mit denselben Funktionen wie die eigenen. Dafür werden Kalender, Details und Plan nur für die Dauer des Zeichnens ausgetauscht (`asFriend`); gespeichert wird dabei nichts.
+- **Tafeln:** Die beiden Körperbilder zeichnet `B3.shot` mit derselben Leinwand wie den großen Körper; die Farben kommen aus `figures`.
+- **Einzelne Workouts:** Ein ganzer Plan liegt im Postfach unter `out`, einzelne Workouts unter `parts`. Eine ältere App-Version kennt `parts` nicht und kann sie deshalb nicht mit einem ganzen Plan verwechseln. Beim Übernehmen (`adopt`) kommen sie als neues Workout dazu oder ersetzen eines, das du auswählst.
 - **Eigene Geräte:** Die Freundesliste läuft im Abgleich mit, ist dort aber zusätzlich verschlüsselt. Mit dem Code zum Ansehen lässt sie sich nicht öffnen.
 - **Nicht in der Sicherung:** Die Datei aus „Daten sichern“ enthält keine Verbindungen zu Freunden.
 

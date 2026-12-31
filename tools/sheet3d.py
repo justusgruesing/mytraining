@@ -24,7 +24,7 @@ async def main():
                 imgs = []
                 for a in ANG:
                     await pg.evaluate(f"(() => {{ const p = window.__P3D.players().find(x => x.ex.id === '{ex}'); p.theta = {a}; p.show({i}); }})()")
-                    await pg.evaluate(f"(() => {{ const t = document.getElementById('ex-{ex}').closest('.tabpanel').dataset.tab; const a = document.querySelector('.tabbar a[data-tab=\"' + t + '\"]'); if (a && a.getAttribute('aria-current') !== 'page') a.click(); }})()")
+                    await pg.evaluate(f"location.hash = 'uebungen'; document.querySelector('.tabbar a[data-tab=uebungen]').click(); document.querySelector('#areas [data-v=' + document.getElementById('ex-{ex}').closest('.area').dataset.area + ']').click()")
                     el = await pg.query_selector(f"#ex-{ex} svg.fig"); await el.scroll_into_view_if_needed()
                     imgs.append(Image.open(io.BytesIO(await el.screenshot())).convert('RGB'))
                 rows.append((f'{ex} {i}', imgs))

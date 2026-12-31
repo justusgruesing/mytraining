@@ -27,8 +27,9 @@ Für die App selbst ist dieser Ordner nicht nötig: Sie läuft allein aus `index
 | `check_mat.py` | prüft die Pilates-Figuren: Nichts sinkt in die Matte, der Ball steckt nicht im Körper, der Ring liegt an Händen, Knien oder Knöcheln an |
 | `check_reformer.py` | prüft die Figuren auf dem Reformer: Der Körper steckt nicht in Schlitten, Box oder Schulterstützen, Hände und Füße bleiben an der Stange, die Seile behalten ihre Länge |
 | `check_smooth.py` | findet ruckelnde Stellen in einer Animation |
-| `test_machines.py` | prüft den Reiter Geräte: die fünf Abschnitte und den Filter, Gewichtseingabe in kg, Plan, Kalender, Statistik, Sicherung und die Breite der acht Reiter (Exit-Code 1 bei Fehlern) |
-| `test_pilates.py` | prüft den Reiter Pilates: Abschnitte und Filter, Hilfsmittel ab- und anwählen, Workout F in einem eigenen Plan, Gewichte in halben Kilogramm, Sicherung, Profile, Statistik |
+| `test_areas.py` | prüft die Ordnung der App: sechs Reiter, Bereiche und Suche im Reiter Übungen, Einstellungen, einzelne Workouts als Datei teilen und übernehmen, vier Bildschirmbreiten (Exit-Code 1 bei Fehlern) |
+| `test_machines.py` | prüft den Bereich Studio: die fünf Abschnitte und den Filter, Gewichtseingabe in kg, Plan, Kalender, Statistik, Sicherung und die Breite der sechs Reiter (Exit-Code 1 bei Fehlern) |
+| `test_pilates.py` | prüft den Bereich Pilates: Abschnitte und Filter, Hilfsmittel ab- und anwählen, Workout F in einem eigenen Plan, Gewichte in halben Kilogramm, Sicherung, Profile, Statistik |
 | `test_guide.py` | prüft das geführte Workout: Sprachdateien und Zeitplan aller Übungen, die Wege der Figur zwischen den Positionen, Pause, Vor, Zurück, Abbrechen, Kalendereintrag, offline und neun Bildschirmgrößen (Exit-Code 1 bei Fehlern) |
 | `test_figure_weight.py` | prüft, ob die Figuren das gewählte Gewicht zeigen: Glocken, Scheiben, Gewichtsstapel, andere Haltung mit Gewicht, Trainingsplan und Neuladen (Exit-Code 1 bei Fehlern) |
 | `test_stats_log.py` | prüft Sätze × Wiederholungen, Trainingsdetails im Kalender, die Statistik und Sicherung mit Details (Exit-Code 1 bei Fehlern) |
@@ -38,12 +39,12 @@ Für die App selbst ist dieser Ordner nicht nötig: Sie läuft allein aus `index
 | `sheet2d.py` | Kontaktbogen der flachen 2D-Figuren |
 | `test_weights_share_backup.py` | App-Test: Gewichte, „Meine Glocken“, Teilen, Sichern, Importieren |
 | `test_mobility_plan.py` | App-Test: Mobility, Filter, Workout D, Übernahme in eigene Pläne |
-| `test_calendar_plyo.py` | App-Test: Reiter Sprung, Workout E, mehrere Workouts pro Tag im Kalender |
+| `test_calendar_plyo.py` | App-Test: Bereich Sprung, Workout E, mehrere Workouts pro Tag im Kalender |
 | `muscles/prepare_model.py` | erzeugt `muskelmodell.bin`, den 3D-Körper der Statistik, aus anatomischen Daten |
 | `test_muscles3d.py` | prüft den 3D-Körper der Statistik: Sätze je Zeitraum, Farben, Drehen mit Maus, Finger und Tasten, Antippen aller 16 Muskelgruppen, offline und ohne WebGL (Exit-Code 1 bei Fehlern) |
 | `test_profiles.py` | prüft die Profile: getrennte Daten, anlegen, kopieren, umbenennen, löschen, Sicherung als neues Profil, alte Daten unverändert (Exit-Code 1 bei Fehlern) |
 | `test_sync.py` | prüft den Abgleich mit mehreren simulierten Geräten gegen einen lokal laufenden Speicher: beide Richtungen, offline, gleichzeitige Änderungen, verschiedene App-Versionen, Code zum Ansehen, Beenden. Wie du ihn startest, steht in [`cloudflare/README.md`](../cloudflare/README.md) |
-| `test_friends.py` | prüft die Freunde mit mehreren simulierten Geräten: Einladung, gleiche Zahlen wie beim Freund, Freigaben, Pläne schicken, zwei Geräte einer Person, eine alte App-Version dazwischen, fehlerhafte Daten von außen, Beenden. Braucht denselben Speicher wie `test_sync.py` |
+| `test_friends.py` | prüft die Freunde mit mehreren simulierten Geräten: Einladung, gleiche Zahlen wie beim Freund, Freigaben, ganze Pläne und einzelne Workouts schicken, Tafel eines Freundes, zwei Geräte einer Person, eine alte App-Version dazwischen, fehlerhafte Daten von außen, Beenden. Braucht denselben Speicher wie `test_sync.py` |
 | `test_tour.py` | prüft den Rundgang auf vier Bildschirmgrößen: Jede Stelle ist zu sehen, keine Daten ändern sich, Tastatur, Abbrechen, einzelne Bereiche (Exit-Code 1 bei Fehlern) |
 | `test_calendar_move.py` | prüft das Verschieben eines Trainings mit Maus und Finger, Rückgängig und den Weg in einen anderen Monat (Exit-Code 1 bei Fehlern) |
 | `icons/make_icons.py` | erzeugt das App-Symbol in allen Größen in `icons/` |

@@ -6,7 +6,7 @@ Gibt die gefundenen Werte und Seitenfehler aus.
 import asyncio, json
 from playwright.async_api import async_playwright
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from common import URL, launch_args, out
+from common import go_js, URL, launch_args, out
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(**launch_args())
@@ -20,14 +20,14 @@ async def main():
         tb = await pg.query_selector('.tabbar'); await tb.screenshot(path=out('w_tabbar.png'))
         cards = await pg.query_selector_all('#planTables .card'); await cards[4].screenshot(path=out('w_cardE.png'))
         # sprung tab
-        await pg.click('.tabbar a[data-tab="sprung"]'); await pg.wait_for_timeout(400)
+        await pg.evaluate(go_js('sprung')); await pg.wait_for_timeout(400)
         res['plyoCards'] = await pg.evaluate("[...document.querySelectorAll('#plyolist .ex')].map(e => e.id)")
         res['plyoWsel'] = await pg.evaluate("document.querySelectorAll('#plyolist .wsel').length")
         await pg.screenshot(path=out('w_sprung1.png'))
         await pg.evaluate("window.scrollBy(0, 640)"); await pg.wait_for_timeout(200); await pg.screenshot(path=out('w_sprung2.png'))
         await pg.evaluate("document.getElementById('ex-cmj').scrollIntoView()"); await pg.wait_for_timeout(600); await pg.screenshot(path=out('w_cmj.png'))
         # uebungen: no plyo, chips
-        await pg.click('.tabbar a[data-tab="uebungen"]'); await pg.wait_for_timeout(300)
+        await pg.evaluate(go_js('uebungen')); await pg.wait_for_timeout(300)
         res['chips'] = await pg.evaluate("[...document.querySelectorAll('.chip')].map(c => c.textContent)")
         res['exCount'] = await pg.evaluate("document.querySelectorAll('#exlist .ex').length")
         res['heading'] = await pg.evaluate("document.querySelector('#uebungen h2').textContent")
