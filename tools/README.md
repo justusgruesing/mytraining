@@ -28,7 +28,7 @@ Für die App selbst ist dieser Ordner nicht nötig: Sie läuft allein aus `index
 | `check_reformer.py` | prüft die Figuren auf dem Reformer: Der Körper steckt nicht in Schlitten, Box oder Schulterstützen, Hände und Füße bleiben an der Stange, die Seile behalten ihre Länge |
 | `check_smooth.py` | findet ruckelnde Stellen in einer Animation |
 | `test_areas.py` | prüft die Ordnung der App: sechs Reiter, Bereiche und Suche im Reiter Übungen, Einstellungen, einzelne Workouts als Datei teilen und übernehmen, vier Bildschirmbreiten (Exit-Code 1 bei Fehlern) |
-| `test_avatar.py` | prüft die Avatare: jede Auswahl zeichnet sauber, Baukasten, Speichern und Abbrechen, je Profil ein eigener, Porträt statt Buchstabe, Sicherung, vier Bildschirmgrößen (Exit-Code 1 bei Fehlern) |
+| `test_avatar.py` | prüft die Avatare: jede Auswahl zeichnet sauber, keine Frisur verdeckt Hals oder Brust, Baukasten, Speichern und Abbrechen, je Profil ein eigener, Porträt statt Buchstabe, Sicherung, vier Bildschirmgrößen (Exit-Code 1 bei Fehlern) |
 | `test_awards.py` | prüft die Wochen-Serie mit Pausenwochen und Looks und die Erfolge: Zählung, Glückwunsch nur einmal, ältere Trainings, Sicherung, Profile, vier Bildschirmbreiten (Exit-Code 1 bei Fehlern) |
 | `test_cardio.py` | prüft das Kardiotraining: Eingabe auf dem iPhone, freiwillige Werte, Symbole im Kalender, Verschieben, Sicherung, Statistik, Farbe und Schlag des Herzens, Serie und Erfolge, vier Bildschirmgrößen (Exit-Code 1 bei Fehlern) |
 | `test_machines.py` | prüft den Bereich Studio: die fünf Abschnitte und den Filter, Gewichtseingabe in kg, Plan, Kalender, Statistik, Sicherung und die Breite der sechs Reiter (Exit-Code 1 bei Fehlern) |
