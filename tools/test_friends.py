@@ -6,7 +6,7 @@ what is shared, several devices of one person, an older version of the app in be
   python3 tools/test_friends.py
 """
 import base64, datetime, json, subprocess, sys
-from common import go_js, URL, launch_args, out
+from common import CALM, go_js, URL, launch_args, out
 from playwright.sync_api import sync_playwright
 
 SERVER = 'http://localhost:8787'; OLD = '1fe732d'; errors = []; done = []
@@ -20,7 +20,7 @@ def training(kg, every, ids=('goblet', 'swing')):
 
 class Dev:
     def __init__(self, b, name, data=None, server=True, old=None):
-        self.c = b.new_context(viewport={'width':390, 'height':800}, has_touch=True, is_mobile=True, permissions=['clipboard-read', 'clipboard-write'], service_workers='block'); self.name = name; self.p = self.c.new_page(); self.er = []; self.sent = []
+        self.c = b.new_context(viewport={'width':390, 'height':800}, has_touch=True, is_mobile=True, permissions=['clipboard-read', 'clipboard-write'], service_workers='block'); self.c.add_init_script(CALM); self.name = name; self.p = self.c.new_page(); self.er = []; self.sent = []
         self.p.on('pageerror', lambda e: self.er.append(str(e))); self.p.on('request', lambda r: self.sent.append((r.method, r.url, r.post_data)) if r.url.startswith(SERVER) else None)
         self.p.goto(URL + (old or '')); self.p.evaluate('d => { for (const k in d) localStorage.setItem(k, typeof d[k] === "string" ? d[k] : JSON.stringify(d[k])); }', {**(data or {}), **({'mytraining-sync-url':SERVER} if server else {})}); self.old = bool(old); self.load()
     def load(self): self.p.reload(); self.ready()
@@ -93,7 +93,7 @@ with sync_playwright() as p:
     a.p.click('.mrow[aria-pressed=true]'); a.p.click('[data-act=st-range][data-r="4w"]'); a.p.click('[data-act=st-mrange][data-r="28"]'); a.p.click('[data-act=st-prange][data-r="3m"]'); a.who(0); ok('back to the own numbers, own data unchanged', a.tiles()[:2] == mine[:2] and a.me() == before[0])
     f.mark(day(1), 'E'); f.p.wait_for_function('!__FR.state.timer && !__FR.state.busy', timeout=9000); a.visit(); ok('a new training of the friend arrives by itself', 'E' in a.doc()['st']['log'].get(day(1), ''))
 
-    V, same = tour(a, '#tourParts [data-p=freunde]', 'tour_fr2'); ok('tour about friends, with a friend', [(v['tab'], v['t']) for v in V] == PATH and all(v['ok'] for v in V) and same and 'Hier wechselst du' in V[2]['x'], V); a.who(1); V, same = tour(a, '#tourCard .tourgo'); ok('whole tour with friends', len(V) == 31 and all(t in [v['t'] for v in V] for _, t in PATH) and same and [v['t'] for v in V if not v['ok']] in ([], ['Willkommen bei mytraining']), [(v['t'], v['ok']) for v in V])
+    V, same = tour(a, '#tourParts [data-p=freunde]', 'tour_fr2'); ok('tour about friends, with a friend', [(v['tab'], v['t']) for v in V] == PATH and all(v['ok'] for v in V) and same and 'Hier wechselst du' in V[2]['x'], V); a.who(1); V, same = tour(a, '#tourCard .tourgo'); ok('whole tour with friends', len(V) == 33 and all(t in [v['t'] for v in V] for _, t in PATH) and same and [v['t'] for v in V if not v['ok']] in ([], ['Willkommen bei mytraining']), [(v['t'], v['ok']) for v in V])
 
     # 3) what is shared
     f.tab('freunde'); f.p.click('[data-act=fr-edit]'); f.p.check('[name=frSh][value="1"]'); f.p.click('[data-act=fr-save]'); f.visit(); a.visit(); d = a.doc(); ok('without weights: they are not even sent', all(not x['kg'] for s in d['st']['sess'].values() for w in s.values() for x in w['items']) and not d['st']['plan']['weights'] and len(d['st']['log']) > 10); a.who(1); ok('and it says so', 'teilt keine Gewichte' in a.p.inner_text('#stProg') and ' kg' not in a.p.inner_text('#stProg'), a.p.inner_text('#stProg'))
@@ -118,7 +118,8 @@ with sync_playwright() as p:
     # 4c) the board of a friend: trainings of the last 30 days and the body of the last 7 days
     a.tab('freunde'); a.p.wait_for_function("document.querySelectorAll('.fb-body.ok img').length === 2 && [...document.querySelectorAll('.fb-body img')].every(i => i.naturalWidth > 50)", timeout=20000); L = f.ls('mytraining-log-v1'); m = sum(len(k) for x, k in L.items() if day(29) <= x <= day(0)); wk = sum(len(k) for x, k in L.items() if day(6) <= x <= day(0)); T = a.p.inner_text('.fb'); ok('numbers on the board', f'{m}\nTrainings' in T and f'{wk} in den letzten 7' in T.replace('\xa0', ' '), (m, wk, T)); a.p.screenshot(path=out('friends_board.png'))
     col = a.p.evaluate("JSON.parse(document.querySelector('.fb-body').dataset.c)"); f.tab('statistik'); f.p.click('[data-act=st-mrange][data-r="7"]'); f.p.wait_for_timeout(200); his = f.p.evaluate("Object.fromEntries([...document.querySelectorAll('.mrow')].map(r => [r.dataset.m, r.querySelector('i').style.getPropertyValue('--c')]))"); ok('same colours as in his own statistics for 7 days', col == his, (col, his)); f.p.click('[data-act=st-mrange][data-r="28"]')
-    a.p.click('.fb-main'); a.p.wait_for_timeout(200); ok('a tap opens the whole statistics', 'Statistik von Alex' in a.p.inner_text('#stTitle') and a.p.locator('.st-tile').count() == 4); a.p.click('#stBack'); ok('and the way back', a.p.is_visible('#tab-freunde')); a.who(0)
+    f.tab('statistik'); f.p.click('.hc-fig'); f.p.click('[data-act=aw-tone][data-v="4"]'); f.p.click('[data-act=aw-hair][data-v="2"]'); f.p.click('#profSheet [data-act=prof-close]'); n = f.p.evaluate('__AW.test.streak().n'); f.visit(); a.visit(); ok('streak on the board', f'Serie: {n} ' in a.p.inner_text('.fb'), (n, a.p.inner_text('.fb')))
+    a.p.click('.fb-main'); a.p.wait_for_timeout(200); ok('a tap opens the whole statistics', 'Statistik von Alex' in a.p.inner_text('#stTitle') and a.p.locator('.st-tile').count() == 4); ok('with his athlete and his awards', 'Serie von Alex' in a.p.inner_text('#stHero') and '#5E3B28' in a.p.inner_html('#stHero') and 'Erfolge von Alex' in a.p.inner_text('#stAw') and a.p.is_disabled('.hc-fig')); a.p.click('#stBack'); ok('and the way back', a.p.is_visible('#tab-freunde')); a.who(0)
 
     # 5) one person with two devices
     a.tab('einstellungen'); a.p.click('[data-act=sync-new]'); a.p.wait_for_selector('#profSheet .scode'); sc = a.p.get_attribute('.scode', 'data-code'); a.close(); a.all(); i = Dev(b, 'iPad'); i.tab('einstellungen'); i.p.click('[data-act=sync-join]'); i.p.fill('#syIn', sc); i.p.click('[data-act=sync-do]'); i.p.wait_for_function("!document.querySelector('#profSheet').open"); i.all()

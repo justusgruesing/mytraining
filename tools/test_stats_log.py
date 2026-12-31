@@ -12,7 +12,7 @@ import json
 import sys
 import pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from common import go_js, URL, launch_args, out
+from common import CALM, go_js, URL, launch_args, out
 from playwright.async_api import async_playwright
 
 fails = []
@@ -27,7 +27,7 @@ def check(name, ok, info=''):
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(**launch_args())
-        ctx = await b.new_context(viewport={'width': 1024, 'height': 1366}, accept_downloads=True)
+        ctx = await b.new_context(viewport={'width': 1024, 'height': 1366}, accept_downloads=True); await ctx.add_init_script(CALM)
         pg = await ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.on('dialog', lambda d: asyncio.ensure_future(d.accept()))
@@ -144,7 +144,7 @@ async def main():
             await pg.evaluate(go_js('einstellungen')); await pg.click('#bakCard [data-act="export"]')
         d = await dl.value; bp = out('backup_stats.json'); await d.save_as(bp); j = json.load(open(bp))
         check('Sicherung enthält Trainingsdetails', t in j.get('sessions', {}) and j['v'] == 4)
-        ctx2 = await b.new_context(viewport={'width': 390, 'height': 844}); p2 = await ctx2.new_page(); e2 = []
+        ctx2 = await b.new_context(viewport={'width': 390, 'height': 844}); await ctx2.add_init_script(CALM); p2 = await ctx2.new_page(); e2 = []
         p2.on('pageerror', lambda e: e2.append(str(e))); p2.on('dialog', lambda d: asyncio.ensure_future(d.accept()))
         await p2.goto(URL); await p2.wait_for_timeout(400)
         await p2.set_input_files('#dataFile', bp); await p2.wait_for_timeout(400)

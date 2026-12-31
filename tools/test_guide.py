@@ -5,7 +5,7 @@ figure on its way between all positions, choosing, starting, pausing, skipping, 
   python3 tools/test_guide.py              needs ffprobe (part of ffmpeg) for the length of the sound files
 """
 import datetime, hashlib, itertools, json, subprocess, sys
-from common import go_js, ROOT, URL, launch_args, out
+from common import CALM, go_js, ROOT, URL, launch_args, out
 from playwright.sync_api import sync_playwright
 
 errors = []; done = []
@@ -30,7 +30,7 @@ PLAN = "([ids, len]) => { const c = __GD.course(ids, len); return {total:c.total
 with sync_playwright() as p:
     b = p.chromium.launch(**{**launch_args(), 'args':['--no-sandbox', '--autoplay-policy=user-gesture-required']}); er = []
     def page(w=390, h=844, data=None, **kw):
-        c = b.new_context(viewport={'width':w, 'height':h}, has_touch=True, **kw); q = c.new_page(); q.on('pageerror', lambda e: er.append(str(e))); q.goto(URL)
+        c = b.new_context(viewport={'width':w, 'height':h}, has_touch=True, **kw); c.add_init_script(CALM); q = c.new_page(); q.on('pageerror', lambda e: er.append(str(e))); q.goto(URL)
         q.evaluate('d => { localStorage.clear(); for (const k in d) localStorage.setItem(k, typeof d[k] === "string" ? d[k] : JSON.stringify(d[k])); }', data or {}); q.reload(); q.wait_for_function('!!window.__GD'); return q
     ls = lambda q, k: q.evaluate('k => JSON.parse(localStorage.getItem(k) || "null")', k)
     def pick(q, preset): q.evaluate(go_js('pilates')); q.click('#guideCard [data-act=gd-open]'); q.click(f'#guideSel .g-quick [data-k={preset}]')
@@ -106,7 +106,7 @@ with sync_playwright() as p:
     q.evaluate("Object.defineProperty(document, 'hidden', {value:true, configurable:true}); document.dispatchEvent(new Event('visibilitychange'))"); ok('pauses when the phone is put away', not now(q)['on']); q.evaluate("delete document.hidden"); q.click('.gd-play')
     until(q, "s.id === 'picircle' && s.side === 1 && R.t > 13.5"); ok('the circle turns the other way', q.evaluate('__GD.run.stage.dir') == -1); until(q, "s.k === 'side'"); ok('second side: its own announcement', 'andere Bein' in q.evaluate("(__GD.tick(1.2), document.querySelector('.gd-cap').textContent)"))
     until(q, 'false'); q.wait_for_timeout(200); d = q.locator('.gd-fin li').count(); ok('finished: 14 exercises', d == 14 and 'Geschafft' in q.inner_text('.gd-fin'), d); ok('belongs to workout F', 'Workout F' in q.inner_text('#gdBook'), q.inner_text('#gdBook')); q.click('[data-act=gd-book]')
-    L = ls(q, 'mytraining-log-v1'); S = ls(q, 'mytraining-sessions-v1')[today]['F']; ok('entered as workout F with all exercises', L[today] == 'F' and len(S['items']) == 14 and all(i['done'] and i['s'] == 1 for i in S['items']), (L, S)); q.click('[data-act=gd-shut]'); ok('closed, the page works again', not q.evaluate("document.querySelector('#guide').open") and q.evaluate("document.querySelector('#guideCard').textContent").count('Beim letzten Mal') == 1)
+    L = ls(q, 'mytraining-log-v1'); S = ls(q, 'mytraining-sessions-v1')[today]['F']; ok('entered as workout F with all exercises', L[today] == 'F' and len(S['items']) == 14 and all(i['done'] and i['s'] == 1 for i in S['items']), (L, S)); q.click('[data-act=gd-shut]'); ok('counts as a guided workout for the awards', q.evaluate("!!__AW.test.AW.guide && !!__AW.test.measure().at.gd1")); ok('closed, the page works again', not q.evaluate("document.querySelector('#guide').open") and q.evaluate("document.querySelector('#guideCard').textContent").count('Beim letzten Mal') == 1)
 
     # 6) ended early, another choice on the same day
     pick(q, 'none'); [q.click(f'#guideSel .g-ex:has([data-id={i}])') for i in ('pihug', 'pibandrow', 'pisaw')]; begin(q); until(q, "s.k === 'work' && s.id === 'pisaw' && R.t > 1"); q.click('[data-act=gd-quit]'); q.click('[data-act=gd-end]'); ok('only what was done is listed', q.locator('.gd-fin li').all_inner_texts() == ['Rudern mit Band'], q.locator('.gd-fin li').all_inner_texts())

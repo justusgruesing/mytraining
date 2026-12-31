@@ -5,7 +5,7 @@
   python3 tools/test_sync.py
 """
 import base64, datetime, json, sys
-from common import go_js, URL, launch_args, out
+from common import CALM, go_js, URL, launch_args, out
 from playwright.sync_api import sync_playwright
 
 SERVER = 'http://localhost:8787'; errors = []; done = []
@@ -18,7 +18,7 @@ SESS = lambda kg: {'A':{'warm':True, 'items':[{'id':'goblet', 's':4, 'r':10, 'kg
 class Dev:
     """one device: its own browser storage"""
     def __init__(self, b, name, data=None, server=True):
-        self.c = b.new_context(viewport={'width':390, 'height':800}, has_touch=True, is_mobile=True); self.name = name; self.p = self.c.new_page(); self.er = []; self.sent = []
+        self.c = b.new_context(viewport={'width':390, 'height':800}, has_touch=True, is_mobile=True); self.c.add_init_script(CALM); self.name = name; self.p = self.c.new_page(); self.er = []; self.sent = []
         self.p.on('pageerror', lambda e: self.er.append(str(e))); self.p.on('request', lambda r: self.sent.append((r.method, r.url, r.post_data)) if r.url.startswith(SERVER) else None)
         self.p.goto(URL); self.p.evaluate('d => { for (const k in d) localStorage.setItem(k, typeof d[k] === "string" ? d[k] : JSON.stringify(d[k])); }', {**(data or {}), **({'mytraining-sync-url':SERVER} if server else {})}); self.load()
     def load(self): self.p.reload(); self.ready()
@@ -84,6 +84,8 @@ with sync_playwright() as p:
     t.tab('infos'); t.p.click('#bellSet [data-kg="12"]'); t.p.wait_for_timeout(300); t.sync(); a.sync(); ok('bells travel, plan stays', 12 in a.ls('mytraining-bells-v1') and a.plan()['workouts'][0]['title'] == 'Vom iPad', a.ls('mytraining-bells-v1'))
 
     # small equipment, and the Pilates workout which must neither get lost nor come twice
+    seen = lambda d: d.p.evaluate('Object.keys(__AW.test.AW.seen).sort()'); ok('awards: both devices know what was celebrated', seen(a) == seen(t) and len(seen(a)) > 0, (seen(a), seen(t))); a.p.evaluate('__AW.guided()'); t.tab('statistik'); t.p.click('.hc-fig'); t.p.click('[data-act=aw-hair][data-v="3"]'); t.p.click('#profSheet [data-act=prof-close]'); t.p.wait_for_timeout(300); a.sync(); t.sync(); a.sync(); t.sync(); ok('what the calendar cannot tell travels both ways', a.p.evaluate('__AW.test.AW.look.h') == 3 and t.p.evaluate('!!__AW.test.AW.guide'), (a.ls('mytraining-erfolge-v1'), t.ls('mytraining-erfolge-v1')))
+    n = [len([x for x in d.sent if x[0] == 'PUT']) for d in (a, t)]; a.sync(); t.sync(); a.sync(); t.sync(); ok('and then there is peace', n == [len([x for x in d.sent if x[0] == 'PUT']) for d in (a, t)])
     t.tab('infos'); t.p.click('#aidSet [data-id=piring]'); t.p.wait_for_timeout(300); t.sync(); a.sync(); ok('choice of the equipment travels', a.ls('mytraining-aids-v1')['off'] == ['piring'] and a.p.get_attribute('#aidSet [data-id=piring]', 'aria-pressed') == 'false', a.ls('mytraining-aids-v1'))
     F = lambda d: [w['title'] for w in (d.plan() or {'workouts':[]})['workouts']].count('Pilates'); ok('one Pilates workout on both', F(a) == F(t) == 1, (F(a), F(t)))
 

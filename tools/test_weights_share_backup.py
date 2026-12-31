@@ -6,11 +6,11 @@ Gibt die gefundenen Werte und Seitenfehler aus.
 import asyncio, json, datetime
 from playwright.async_api import async_playwright
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from common import go_js, URL, launch_args, out
+from common import CALM, go_js, URL, launch_args, out
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(**launch_args())
-        ctx = await b.new_context(**p.devices['iPhone 13'], accept_downloads=True)
+        ctx = await b.new_context(**p.devices['iPhone 13'], accept_downloads=True); await ctx.add_init_script(CALM)
         pg = await ctx.new_page(); errs=[]
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.on("dialog", lambda d: asyncio.ensure_future(d.accept()))
@@ -44,14 +44,14 @@ async def main():
         d = await dl.value; bp=out('backup.json'); await d.save_as(bp); j=json.load(open(bp))
         print('backup file', d.suggested_filename, sorted(j.keys()), j['bells'], j['log'])
         # friend 2 (fresh device): import shared plan -> calendar stays empty, bells stay default
-        ctx2 = await b.new_context(**p.devices['iPhone 13']); p2 = await ctx2.new_page(); e2=[]
+        ctx2 = await b.new_context(**p.devices['iPhone 13']); await ctx2.add_init_script(CALM); p2 = await ctx2.new_page(); e2=[]
         p2.on("pageerror", lambda e: e2.append(str(e))); p2.on("dialog", lambda d: asyncio.ensure_future(d.accept()))
         await p2.goto(URL); await p2.wait_for_timeout(700)
         await p2.set_input_files('#dataFile', sp); await p2.wait_for_timeout(500)
         print('friend import:', await p2.text_content('.tstat'), '| log', await p2.evaluate("localStorage.getItem('mytraining-log-v1')"), '| bells', await p2.evaluate("localStorage.getItem('mytraining-bells-v1')"))
         print('friend swing', await p2.eval_on_selector_all('details[data-ex="swing"] .gear','g=>g.map(x=>x.textContent)'))
         # restore backup on fresh device
-        ctx3 = await b.new_context(**p.devices['iPhone 13']); p3 = await ctx3.new_page()
+        ctx3 = await b.new_context(**p.devices['iPhone 13']); await ctx3.add_init_script(CALM); p3 = await ctx3.new_page()
         p3.on("dialog", lambda d: asyncio.ensure_future(d.accept()))
         await p3.goto(URL); await p3.wait_for_timeout(700)
         await p3.set_input_files('#dataFile', bp); await p3.wait_for_timeout(500)

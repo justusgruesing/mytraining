@@ -4,7 +4,7 @@
   python3 tools/test_profiles.py
 """
 import datetime, json, sys
-from common import go_js, URL, launch_args, out
+from common import CALM, go_js, URL, launch_args, out
 from playwright.sync_api import sync_playwright
 
 errors = []; done = []
@@ -15,7 +15,7 @@ today = datetime.date.today(); day = lambda n: str(today - datetime.timedelta(da
 LOG = {day(1):'A', day(3):'B'}; SESS = {day(1):{'A':{'warm':True, 'items':[{'id':'goblet', 's':4, 'r':10, 'kg':[16], 'done':True}]}}}
 
 with sync_playwright() as p:
-    b = p.chromium.launch(**launch_args()); c = b.new_context(viewport={'width':390, 'height':800}, has_touch=True, is_mobile=True, accept_downloads=True); pg = c.new_page(); er = []; pg.on('pageerror', lambda e: er.append(str(e)))
+    b = p.chromium.launch(**launch_args()); c = b.new_context(viewport={'width':390, 'height':800}, has_touch=True, is_mobile=True, accept_downloads=True); c.add_init_script(CALM); pg = c.new_page(); er = []; pg.on('pageerror', lambda e: er.append(str(e)))
     ls = lambda k: pg.evaluate('k => JSON.parse(localStorage.getItem(k) || "null")', k); tab = lambda t: pg.evaluate(go_js(t))
     def loaded(): pg.wait_for_function('window.__KB'); pg.wait_for_timeout(150)
     pg.goto(URL); pg.evaluate("([l, s]) => { localStorage.setItem('mytraining-log-v1', l); localStorage.setItem('mytraining-sessions-v1', s); localStorage.setItem('mytraining-bells-v1', '[8,12,16]'); }", [json.dumps(LOG), json.dumps(SESS)]); pg.reload(); loaded()
@@ -29,7 +29,7 @@ with sync_playwright() as p:
     pg.fill('#pfName', ' justus '); pg.click('[data-act=prof-create]'); ok('no name twice', 'gibt es schon' in pg.inner_text('.pr-err')); before = pg.evaluate("JSON.stringify([localStorage.getItem('mytraining-log-v1'), localStorage.getItem('mytraining-sessions-v1'), localStorage.getItem('mytraining-bells-v1')])")
     pg.fill('#pfName', 'Alex'); pg.click('.pcols [data-c="4"]')
     with pg.expect_navigation(): pg.keyboard.press('Tab'); pg.click('[data-act=prof-create]')
-    loaded(); P = ls('mytraining-profiles-v1'); a = P['list'][1]['id']; ok('second profile is active', P['cur'] == a and [x['name'] for x in P['list']] == ['Justus', 'Alex'] and P['list'][1]['c'] == 4 and 'Alex' in pg.inner_text('#who'))
+    loaded(); P = ls('mytraining-profiles-v1'); a = P['list'][1]['id']; ok('second profile is active', P['cur'] == a and [x['name'] for x in P['list']] == ['Justus', 'Alex'] and P['list'][1]['c'] == 4 and 'Alex' in pg.inner_text('#who'), (P, a, pg.inner_text('#who')))
     tab('kalender'); ok('own, empty calendar', pg.locator('.cd.done').count() == 0); ok('bells are taken over', ls('mytraining-bells-v1@' + a) == [8, 12, 16]); ok('data of the first profile untouched', pg.evaluate("JSON.stringify([localStorage.getItem('mytraining-log-v1'), localStorage.getItem('mytraining-sessions-v1'), localStorage.getItem('mytraining-bells-v1')])") == before)
 
     # 3) changes stay in the active profile

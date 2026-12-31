@@ -5,7 +5,7 @@ existing plan, weights in half kilograms, backup, profiles and statistics.
   python3 tools/test_pilates.py
 """
 import datetime, json, sys
-from common import go_js, URL, launch_args, out
+from common import CALM, go_js, URL, launch_args, out
 from playwright.sync_api import sync_playwright
 
 errors = []; done = []
@@ -17,7 +17,7 @@ today = datetime.date.today(); day = lambda n: str(today - datetime.timedelta(da
 with sync_playwright() as p:
     b = p.chromium.launch(**launch_args()); er = []
     def page(w=390, h=800, data=None):
-        c = b.new_context(viewport={'width':w, 'height':h}, has_touch=True, accept_downloads=True); q = c.new_page(); q.on('pageerror', lambda e: er.append(str(e))); q.goto(URL)
+        c = b.new_context(viewport={'width':w, 'height':h}, has_touch=True, accept_downloads=True); c.add_init_script(CALM); q = c.new_page(); q.on('pageerror', lambda e: er.append(str(e))); q.goto(URL)
         q.evaluate('d => { localStorage.clear(); for (const k in d) localStorage.setItem(k, typeof d[k] === "string" ? d[k] : JSON.stringify(d[k])); }', data or {}); q.reload(); q.wait_for_function('window.__FR'); return q
     ls = lambda q, k: q.evaluate('k => JSON.parse(localStorage.getItem(k) || "null")', k); tab = lambda q, t: q.evaluate(go_js(t))
     shown = lambda q: q.locator('#pillist .grp:not([hidden]) .ex').evaluate_all('l => l.map(e => e.id.slice(3))')

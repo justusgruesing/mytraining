@@ -6,7 +6,7 @@ Gibt die gefundenen Werte und Seitenfehler aus.
 import asyncio, json
 from playwright.async_api import async_playwright
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from common import go_js, URL, launch_args, out
+from common import CALM, go_js, URL, launch_args, out
 LOG = {"2026-12-01":"A","2026-12-03":"B","2026-12-05":"C","2026-12-06":"D","2026-12-08":"A","2026-12-10":"B","2026-12-12":"+",
        "2026-12-14":"A","2026-12-16":"B","2026-12-18":"C","2026-12-20":"D","2026-12-21":"A","2026-12-23":"B","2026-12-27":"D","2026-12-28":"A","2026-12-29":"D"}
 async def main():
@@ -14,7 +14,7 @@ async def main():
         b = await p.chromium.launch(**launch_args())
         res = {}
         # 1) fresh device: default plan has D, colours, legend
-        ctx = await b.new_context(**p.devices['iPhone 13']); pg = await ctx.new_page(); errs = []
+        ctx = await b.new_context(**p.devices['iPhone 13']); await ctx.add_init_script(CALM); pg = await ctx.new_page(); errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         await pg.goto(URL + "#plan"); await pg.evaluate(f"localStorage.setItem('mytraining-log-v1', '{json.dumps(LOG)}')"); await pg.reload(); await pg.wait_for_timeout(600)
         res['cards'] = await pg.evaluate("[...document.querySelectorAll('#planTables .ch h3')].map(h => h.textContent)")
@@ -56,7 +56,7 @@ async def main():
         res['heading'] = await pg.evaluate("document.querySelector('#uebungen h2').textContent")
         res['errs1'] = errs; await ctx.close()
         # 2) existing custom plan without mobility -> D added once
-        ctx = await b.new_context(**p.devices['iPhone 13']); pg = await ctx.new_page(); errs = []
+        ctx = await b.new_context(**p.devices['iPhone 13']); await ctx.add_init_script(CALM); pg = await ctx.new_page(); errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         await pg.goto(URL + "#plan")
         old = await pg.evaluate("(() => { const d = JSON.parse(document.getElementById('plan-data').textContent); d.workouts = d.workouts.slice(0,3); d.workouts[0].items[0].dose = '6 × 10'; return JSON.stringify(d); })()")

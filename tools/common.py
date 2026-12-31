@@ -38,3 +38,7 @@ def go_js(where):
     sel = '[data-act=settings]' if where == 'einstellungen' else f'.tabbar a[data-tab={"uebungen" if where in AREAS else where}]'
     area = f"(document.querySelector('#areas [data-v={'heim' if where == 'uebungen' else where}]') || {{click(){{}}}}).click();" if where in AREAS or where == 'uebungen' else ''
     return f"(() => {{ if ('{where}' !== 'einstellungen' || document.querySelector('#app').dataset.tab !== 'einstellungen') (document.querySelector('{sel}') || document.querySelector('.tabbar a[data-tab=infos]')).click(); {area} }})()"
+
+
+# the congratulation after an entry would lie over the next step; tests about something else switch it off
+CALM = "HTMLDialogElement.prototype.showModal = (o => function(){ if (this.id !== 'cheer') return o.call(this); })(HTMLDialogElement.prototype.showModal);"

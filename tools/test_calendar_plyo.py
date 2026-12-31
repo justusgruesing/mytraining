@@ -6,12 +6,12 @@ Gibt die gefundenen Werte und Seitenfehler aus.
 import asyncio, json
 from playwright.async_api import async_playwright
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from common import go_js, URL, launch_args, out
+from common import CALM, go_js, URL, launch_args, out
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(**launch_args())
         res = {}
-        ctx = await b.new_context(**p.devices['iPhone 13']); pg = await ctx.new_page(); errs = []
+        ctx = await b.new_context(**p.devices['iPhone 13']); await ctx.add_init_script(CALM); pg = await ctx.new_page(); errs = []
         pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("dialog", lambda d: asyncio.ensure_future(d.accept()))
         await pg.goto(URL + "#plan"); await pg.wait_for_timeout(600)
         res['tabs'] = await pg.evaluate("[...document.querySelectorAll('.tabbar a')].map(a => a.textContent)")
@@ -67,7 +67,7 @@ async def main():
         res['cleanedCells'] = await pg.evaluate("[...document.querySelectorAll('.cd.done .dk')].map(x => x.textContent)")
         res['errs1'] = errs; await ctx.close()
         # migration: custom plan with A-D only -> E appended once
-        ctx = await b.new_context(**p.devices['iPhone 13']); pg = await ctx.new_page(); errs = []
+        ctx = await b.new_context(**p.devices['iPhone 13']); await ctx.add_init_script(CALM); pg = await ctx.new_page(); errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         await pg.goto(URL + "#plan")
         old = await pg.evaluate("(() => { const d = JSON.parse(document.getElementById('plan-data').textContent); d.workouts = d.workouts.slice(0,4); d.workouts[0].items[0].dose = '6 × 10'; return JSON.stringify(d); })()")

@@ -12,7 +12,7 @@ import json
 import sys
 import pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from common import URL, launch_args, out
+from common import CALM, URL, launch_args, out
 from playwright.async_api import async_playwright
 
 fails = []
@@ -31,7 +31,7 @@ def check(name, ok, info=''):
 
 async def run(p, b, touch):
     who = 'Finger: ' if touch else 'Maus: '
-    ctx = await b.new_context(**(p.devices['iPhone 13'] if touch else {'viewport': {'width': 1100, 'height': 900}}))
+    ctx = await b.new_context(**(p.devices['iPhone 13'] if touch else {'viewport': {'width': 1100, 'height': 900}})); await ctx.add_init_script(CALM)
     pg = await ctx.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('dialog', lambda d: asyncio.ensure_future(d.accept()))
     await pg.goto(URL); await pg.evaluate("s => Object.entries(s).forEach(([k, v]) => localStorage.setItem(k, JSON.stringify(v)))", SEED)

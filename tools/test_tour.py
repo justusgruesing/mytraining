@@ -30,7 +30,7 @@ with sync_playwright() as p:
         hint = pg.is_visible('#tourHint'); ok(f'{name}: hint on the first start only without data', hint == (not full))
         pg.click('.tabbar a[data-tab=infos]'); pg.wait_for_timeout(300); before = pg.evaluate(STORE); pg.click('#tourCard .tourgo'); V = []
         while pg.locator('.tour-card').count() and len(V) < 40: wait(pg); V.append(pg.evaluate(VIEW)); next_(pg)
-        ok(f'{name}: all steps', len(V) == (27 if full else 25), len(V)); ok(f'{name}: card always on the screen', all(v['inside'] for v in V), str([v['title'] for v in V if not v['inside']]))
+        ok(f'{name}: all steps', len(V) == (29 if full else 27), len(V)); ok(f'{name}: card always on the screen', all(v['inside'] for v in V), str([v['title'] for v in V if not v['inside']]))
         ok(f'{name}: every place is visible and not covered by the card', all(v['none'] or (v['hole'][2] > 40 and v['hole'][3] > 30 and v['over'] < 2) for v in V[1:]) and not any(v['none'] for v in V[1:]), str([(v['title'], v['hole'], v['over']) for v in V[1:] if v['none'] or v['over'] >= 2 or v['hole'][3] <= 30]))
         tabs = [v['tab'] for v in V]; ok(f'{name}: goes through all tabs in order', list(dict.fromkeys(tabs[1:])) == ['plan', 'kalender', 'statistik', 'uebungen', 'infos', 'einstellungen'], str(list(dict.fromkeys(tabs[1:]))))
         ok(f'{name}: nothing changed', pg.evaluate(STORE) == before); ok(f'{name}: back at the start', pg.is_visible('#tab-infos') and not pg.evaluate("document.querySelector('main').inert || !!document.querySelector('.tour, .tour-run, .tour-free')")); ok(f'{name}: opened exercise is closed again', pg.locator('#planTables details[open]').count() == 0)
@@ -46,7 +46,7 @@ with sync_playwright() as p:
     pg.click('#tourParts [data-p=kalender]'); wait(pg); v = pg.evaluate(VIEW); ok('one part only', v['where'] == 'Kalender, Schritt 1 von 2' and v['title'] == 'Training eintragen', v['where']); x, y, w, h = v['hole']; pg.touchscreen.tap(x + w/2, y + h*.6); pg.wait_for_timeout(200); ok('a tap on the calendar enters nothing', not pg.evaluate("document.getElementById('daySheet').open") and pg.evaluate("!localStorage.getItem('mytraining-log-v1')"))
     pg.click('.tour-top button'); ok('"Beenden" ends the tour', pg.locator('.tour').count() == 0)
     # body and figures can be tried out
-    pg.click('#tourParts [data-p=statistik]'); wait(pg); next_(pg); pg.wait_for_function("__B3.state.name === 'ready'"); pg.wait_for_timeout(2200); cdp = c.new_cdp_session(pg)
+    pg.click('#tourParts [data-p=statistik]'); wait(pg); [(next_(pg), wait(pg)) for _ in range(3)]; pg.wait_for_function("__B3.state.name === 'ready'"); pg.wait_for_timeout(2200); cdp = c.new_cdp_session(pg)
     def swipe(v, dx):
         x, y, w, h = v['hole']; x0 = x + w/2; y0 = y + h*.45; cdp.send('Input.dispatchTouchEvent', {'type':'touchStart', 'touchPoints':[{'x':x0, 'y':y0}]})
         for i in range(1, 11): cdp.send('Input.dispatchTouchEvent', {'type':'touchMove', 'touchPoints':[{'x':x0 + dx*i/10, 'y':y0}]}); pg.wait_for_timeout(16)
