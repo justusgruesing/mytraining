@@ -11,17 +11,17 @@ Für die App selbst ist dieser Ordner nicht nötig: Sie läuft allein aus `index
 | `3d/barbell3d.js` | Langhantel (`barbell`), Landmine (`landmine`, Stange dreht sich um ein Gelenk am Boden) und der Schwimmer |
 | `3d/cable3d.js` | Kabelturm (`tower`: Turm vor oder neben der Figur, Höhe der Rolle, Kabel und Gewichtsblock, der mit dem Kabel steigt), Griffe (Stange, Seil, Einzelgriff) und die Übungen dazu |
 | `3d/dumbbell3d.js` | Kurzhantel (`dumbbell`: Größe und Zahl nach Gewicht, Ausrichtung nach Griff) und die Übungen dazu |
-| `3d/single3d.js` | Übungen auf einem Bein: Step-up, Step-down, einbeinige Kniebeuge, seitlicher Ausfallschritt, Hüftbrücke, Wadenheben, Copenhagen Plank und einbeinige Beinpresse |
+| `3d/single3d.js` | Übungen auf einem Bein: Step-up, Step-down, einbeinige Kniebeuge, seitlicher Ausfallschritt, Hüftbrücke, Wadenheben, Copenhagen Plank und einbeinige Beinpresse; dazu Wadenheben mit beiden Beinen und an der Maschine |
 | `3d/pilates3d.js` | die 31 Pilates-Übungen samt Redondo-Ball (`ball`), Ring (`ring`), Band und Manschette. `curl(unten, oben)` beschreibt den runden Rücken, `top` lässt den leeren Raum über liegenden Figuren weg |
 | `3d/reformer3d.js` | der Reformer (`reformer`: Rahmen, Schlitten, Federn, Fußstange, Schulterstützen, Seile, Box) und die 16 Übungen dazu. `car` in einer Position ist der Ort des Schlittens; bei Übungen mit Schlaufen rechnet `tied` ihn so aus, dass die Seile gleich lang bleiben |
 | `3d/guide3d.js` | die große Figur im geführten Workout: zerlegt jede Haltung in Richtungen und bewegt sie von einer Übung zur nächsten, über Liegen, Sitzen, Seitlage, Bauchlage, Vierfüßler-, Knie-, Halbknie- und aufrechten Stand (`REST`) |
-| `3d/machines3d.js` | die Trainingsgeräte: Positionen der Figur und die Teile der Geräte (Sitz, Lehne, Hebel, Gewichtsblock) |
+| `3d/machines3d.js` | die Trainingsgeräte: Positionen der Figur und die Teile der Geräte (Sitz, Lehne, Hebel, Gewichtsblock), auch die Rückenstrecker-Bank mit der Scheibe vor der Brust (`bodyKg`: geht auch ohne Gewicht) |
 | `3d/player3d.js` | Abspielen in den Übungskarten: Positionsknöpfe, Blickwinkel, Ziehen zum Drehen |
 | `3d/style3d.css` | Aussehen der Blickwinkel-Knöpfe und der 3D-Figur |
 | `build3d.py` | setzt die Dateien aus `3d/` und die Tabelle der Sprachaufnahmen in `index.html` ein |
 | `stimme/texte.py` | alles, was die vier Stimmen im geführten Workout sagen, dazu `LAUT`: Wörter, die das Sprachmodell sonst falsch ausspricht |
-| `stimme/gehoer.py` | hört jede Aufnahme ab und schreibt Buchstabe für Buchstabe mit, wie sie klingt; daran erkennt `sprechen.py` falsch ausgesprochene Wörter |
-| `stimme/sprechen.py` | vertont die Texte mit vier Stimmen, behält von mehreren Fassungen die mit der saubersten Aussprache und schreibt `stimme/<Stimme>/*.mp3` und `stimme/tabelle.json`; welche Modelle du dafür brauchst, steht am Anfang der Datei |
+| `stimme/gehoer.py` | hört jede Aufnahme ab und schreibt Buchstabe für Buchstabe mit, wie sie klingt und wann; daran erkennt `sprechen.py` falsch ausgesprochene Wörter und Stellen, an denen die Stimme mitten im Satz stockt |
+| `stimme/sprechen.py` | vertont die Texte mit vier Stimmen, behält von mehreren Fassungen die sauberste und flüssigste, schneidet kleine Stockungen heraus und schreibt `stimme/<Stimme>/*.mp3` und `stimme/tabelle.json`; welche Modelle du dafür brauchst, steht am Anfang der Datei |
 | `poses.js` | zeigt ohne Browser Gelenkpositionen und -winkel jeder Position einer Übung |
 | `check_joints.py` | Gelenkcheck aller 3D-Übungen, Bild für Bild |
 | `check_clearance.py` | misst bei Langhantel, Landmine, Kabelturm, Kurzhantel, Butterfly und den kleinen Hanteln für Pilates den Abstand von Stangen, Kabeln, Scheiben und Hanteln zum Körper (Exit-Code 1, wenn etwas darin steckt) |

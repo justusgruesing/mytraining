@@ -36,10 +36,19 @@ A3.slbridge = {theta:30, mat:true, angles:true, note:'Dreh auf „Seite“: Oben
 
 // the ball of the foot stays on the edge of the step, the ankle turns around it
 const ballAt = ft => { const d = sdir(ft); return {ik:[138 - d[0]*15, 168.6 - d[1]*15, 9], k:[1, 0, .1], ft}; };
-const caF = (hip, ft, bent) => ({hip, t:2, h:1, lR:ballAt(ft), lL:{a:bent, b:[0, 0], fa:30}, aR:{a:[180, 178], b:[9, 8]}, aL:{ik:[166.5, 60, -21], k:[-.3, 1, -.4]}, bells:[{h:'R', w:8, d:[0, 1, 0]}]});
-A3.calfraise = {theta:35, angles:true, props:[{box:[127, 178, 172.2, 188.2, -20, 26]}, rod([170, 187, -22], [170, -4, -22], 2.6, 'm-fr', {bar:true})], note:'Dreh auf „Seite“: Dann siehst du den ganzen Weg der Ferse, von unter der Stufe bis auf den Ballen.', frames:[
-  {...caF([121, 85.8, 2], 79, [176, 246]), hold:.35, dur:.9, label:'Der Ballen steht auf der Stufe, die Ferse sinkt so tief es geht'},
-  {...caF([126, 71.2, 2], 137, [176, 246]), hold:.5, dur:1.5, label:'Ganz nach oben auf den Ballen drücken und kurz halten'}
+const ballL = ft => { const q = ballAt(ft); return {...q, ik:[q.ik[0], q.ik[1], -9], k:[1, 0, -.1]}; }, caPost = {ik:[166.5, 60, -21], k:[-.3, 1, -.4]}, caBell = [{h:'R', w:8, d:[0, 1, 0]}];
+const caF = (hip, ft, l) => ({hip, t:2, h:1, lR:ballAt(ft), lL:l, aR:{a:[180, 178], b:[9, 8]}, aL:caPost, bells:[]}), caBent = {a:[176, 246], b:[0, 0], fa:30};
+// the same poses without a weight and with a bell in the free hand
+const calf = (box, one, a, b, la, lb) => { const f = [{...caF(a, 79, one ? caBent : ballL(79)), hold:.35, dur:.9, label:la}, {...caF(b, 137, one ? caBent : ballL(137)), hold:.5, dur:1.5, label:lb}];
+  return {theta:35, angles:true, props:[{box}, rod([170, 187, -22], [170, -4, -22], 2.6, 'm-fr', {bar:true})], note:'Dreh auf „Seite“: Dann siehst du den ganzen Weg der Ferse, von unter der Stufe bis auf den Ballen.', frames:f, loaded:f.map(q => ({...q, bells:caBell}))}; };
+A3.calfraise = calf([127, 178, 172.2, 188.2, -20, 26], true, [121, 85.8, 2], [126, 71.2, 2], 'Der Ballen steht auf der Stufe, die Ferse sinkt so tief es geht', 'Ganz nach oben auf den Ballen drücken und kurz halten');
+A3.calfboth = calf([127, 178, 172.2, 188.2, -26, 26], false, [121, 85.8, 0], [126, 71.2, 0], 'Beide Ballen stehen auf der Stufe, die Fersen sinken so tief es geht', 'Beide Fersen ganz nach oben drücken und kurz halten');
+// standing calf machine: the pads on the shoulders ride up and down on a post in front
+const cmF = (hip, ft) => ({hip, t:2, h:1, lR:ballAt(ft), lL:ballL(ft), ...two([hip[0] + 27, hip[1] - 53, 17], [.1, 1, .35]), bells:[]}), cmY = J => J.sc[1] - 11;
+A3.calfmachine = {theta:35, angles:true, props:[{box:[127, 172, 172.2, 188.2, -26, 26]}, ...['R', 'L'].flatMap(q => { const z = q === 'R' ? 15 : -15; return [rod(J => [J.sc[0] - 9, cmY(J) + 1, z], J => [J.sc[0] + 9, cmY(J) - 1, z], 4, 'm-pa'), rod(J => [J.sc[0] + 9, cmY(J) - 2, z], J => [186, cmY(J) - 2, z], 2.3, 'm-mv'), rod(J => off(mid(J['ha' + q], J['fi' + q]), 0, 5, 0), J => [mid(J['ha' + q], J['fi' + q])[0], cmY(J) - 2, z], 2.1, 'm-mv')]; }),
+    rod(J => [186, cmY(J) - 2, -15], J => [186, cmY(J) - 2, 15], 2.3, 'm-mv'), rod([186, 187, 0], [186, -22, 0], 2.8), rod([186, -22, 0], [212, -22, 0], 2.6), ...stack(212, J => (46 - J.sc[1])*1.6 - 20, -22), base(172, 212)], note:'Dreh auf „Seite“: Die Knie bleiben gestreckt, nur die Fersen gehen auf und ab.', frames:[
+  {...cmF([121, 85.8, 0], 79), hold:.35, dur:.9, label:'Die Polster auf den Schultern, die Ballen auf der Kante, die Fersen sinken tief'},
+  {...cmF([126, 71.2, 0], 137), hold:.5, dur:1.5, label:'Ganz nach oben auf die Ballen drücken und kurz halten'}
 ]};
 
 // a bench across, high enough for the lower leg to pass beneath it

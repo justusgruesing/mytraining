@@ -108,7 +108,7 @@ async def main():
             check(f'Stapel zeigt {v} kg', f['num'] == str(v).replace('.', ','), f['num'])
         check('Mehr Gewicht: höherer Block', h[20] < h[52.5] < h[90], h)
         nums = await pg.evaluate("[...document.querySelectorAll('#machlist .ex')].filter(e => e.querySelector('.m-num')).map(e => [e.id.slice(3), e.querySelector('.m-num').textContent, e.querySelector('.kg-in').value])")
-        check('Zahl im Stapel = eingestelltes Gewicht, alle Maschinen', len(nums) == 19 and all(a == c for _, a, c in nums), nums)
+        check('Zahl im Stapel = eingestelltes Gewicht, alle Maschinen', len(nums) == 25 and all(a == c for _, a, c in nums), nums)
 
         q = "(() => { const p = __P3D.players().find(p => p.ex.id === '%s'), h = p.fig3.props.filter(q => q.cyl && q.num); return {n:h.length, r:+h[0].rr.toFixed(2), t:[...new Set(h.map(q => q.txt.textContent).filter(Boolean))]}; })()"
         r = {}
@@ -117,6 +117,16 @@ async def main():
                 await kg(ex, v); x = await pg.evaluate(q % ex); r[v] = x['r']
                 check(f'{ex}: Kurzhantel mit {v} kg', x['n'] == n and x['t'] == [str(v).replace('.', ',')], x)
             check(f'{ex}: schwerere Hantel ist größer', r[4] < r[12.5] < r[30], r)
+
+        # 4b) optional weight: calf raises with a bell, the back extension bench with a plate in front of the chest
+        disc = "(() => { const p = __P3D.players().find(p => p.ex.id === 'hyperext'), d = p.fig3.props.find(q => q.cyl && q.num); return {on:!!(d.on ? d.on(p.fig3.kg[0]) : 1), r:d.r(p.fig3.kg[0]), t:d.txt ? d.txt.textContent : '', label:p.labelEl.textContent, field:document.querySelector('#ex-hyperext .kg-in').value, minus:document.querySelector('#ex-hyperext [data-d=\"-1\"]').getAttribute('aria-disabled')}; })()"
+        a = await pg.evaluate(disc); check('Rückenstrecker-Bank: zuerst ohne Gewicht', a['field'] == '0' and not a['on'] and a['minus'] == 'true' and 'Gewicht' not in a['label'] and 'Zusatzgewicht' in await pg.inner_text('#ex-hyperext .wsel'), a)
+        await pg.click('#ex-hyperext [data-act=mkg][data-d="1"]'); await pg.wait_for_timeout(200); w = await pg.evaluate(disc); check('Rückenstrecker-Bank: Plus legt die erste Scheibe dazu', w['field'] == '2,5' and w['on'] and w['minus'] is None and 'Gewicht' in w['label'], w)
+        await kg('hyperext', 15); x = await pg.evaluate(disc); check('Rückenstrecker-Bank: schwerere Scheibe ist größer', x['r'] > w['r'], [w['r'], x['r']]); await kg('hyperext', 0); z = await pg.evaluate(disc); check('Rückenstrecker-Bank: mit 0 wieder ohne Gewicht', not z['on'] and z['field'] == '0' and z['label'] == a['label'], z)
+        check('Rückenstrecker-Bank: 0 wird nicht gespeichert', await pg.evaluate("!('hyperext' in JSON.parse(localStorage.getItem('kb-homegym-plan-v1') || '{}').weights)"))
+        await tab('uebungen')
+        a = await fig('#ex-calfboth'); await tap('calfboth', 16); w = await fig('#ex-calfboth'); await tap('calfboth', 16); z = await fig('#ex-calfboth'); check('Wadenheben beidbeinig: Gewicht ist freiwillig', not a['bells'] and [x[0] for x in w['bells']] == [16] and not z['bells'], [a['bells'], w['bells'], z['bells']])
+        a = await fig('#ex-calfraise'); await tap('calfraise', a['bells'][0][0]); z = await fig('#ex-calfraise'); check('Wadenheben einbeinig: Glocke lässt sich abwählen', a['bells'] and not z['bells'], [a['bells'], z['bells']])
 
         # 5) the same exercise in the plan panel: starts with the chosen weight and follows it, both ways
         await tab('uebungen'); await only('goblet', 16); await tab('plan')

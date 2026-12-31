@@ -143,3 +143,67 @@ A3.abductor = {theta:60, props:[...ADSEAT, ...kneePads(-1), ...stack(22, J => (s
   {hip:ADH, t:-8, h:-3, ...openLegs(4), ...adHands, bells:[], hold:.3, dur:1, label:'Die Knie zusammen, die Polster außen an den Knien'},
   {hip:ADH, t:-8, h:-3, ...openLegs(38), ...adHands, bells:[], hold:.5, dur:1.7, label:'Die Knie nach außen drücken und kurz halten'}
 ]};
+
+// pullover machine: the bar swings around the shoulders on two levers; u is its angle (0 = straight up, 90 = straight ahead), POR its radius
+const POS0 = tor(CPH, -6, 0, 54), POR = 56, over = u => { const c = Math.cos(u*D2R), q = Math.sin(u*D2R); return two([POS0[0] + POR*q, POS0[1] - POR*c, 19], [c, q, .55]); };
+const poBar = J => mid(midGrip(J, 'R'), midGrip(J, 'L')), midGrip = (J, k) => V.lerp(J['ha' + k], J['fi' + k], .5), poAngle = J => { const m = poBar(J); return Math.atan2(m[0] - POS0[0], POS0[1] - m[1])/D2R; };
+const poF = u => ({hip:CPH, t:-6, h:-4, ...sitLegs(143), ...over(u), bells:[]});
+A3.pulloverm = {theta:35, pingpong:true, props:[...seat(80, 114), backrest(CPH, -6), ...bars(6, J => off(poBar(J), 0, 0, 40), J => off(poBar(J), 0, 0, -40), {r:2.1}),
+    ...[40, -40].flatMap(z => [rod([POS0[0], POS0[1], z], J => off(poBar(J), 0, 0, z), 2.4, 'm-mv', {dz:z > 0 ? 6 : -6}), rod([POS0[0], POS0[1], z - 3], [POS0[0], POS0[1], z + 3], 4.4), rod([68, POS0[1], z], [POS0[0], POS0[1], z], 2.4)]), rod([68, POS0[1], -40], [68, POS0[1], 40], 2.4),
+    rod([68, POS0[1], 0], [68, 186, 0], 2.6, 'm-fr', {dz:-6}), ...stack(40, J => (poAngle(J) + 12)*.5, 26), rod([40, 120, 0], [68, 120, 0], 2.4, 'm-fr', {dz:-6, fade:58}), base(40, 112)],
+  note:'Dreh auf „Seite“: Dann siehst du den Bogen der Arme. Die Ellbogen bleiben auf dem ganzen Weg fast gleich weit gebeugt.', frames:[
+  {...poF(-10), hold:.3, dur:.7, label:'Die Stange über dem Kopf, der Rücken fest am Polster, eine Dehnung an der Seite'},
+  {...poF(38), hold:0, dur:.6, label:'Im Bogen nach vorn, die Kraft kommt aus dem Rücken'},
+  {...poF(86), hold:0, dur:.7, label:'Im Bogen nach vorn unten, die Schultern bleiben tief'},
+  {...poF(130), hold:.45, dur:.9, label:'Bis vor den Bauch ziehen und kurz halten'}
+]};
+
+// back extension and crunch machine: a roller behind or in front of the upper trunk on two levers that turn beside the hip
+const trunkRoll = (side, down) => z => J => off(V.add(V.add(J.sc, J.B.d, -down), J.B.Fw, side > 0 ? 15.5 : -14.5), 0, 0, z);
+const trunkLever = (at, piv, w = 27) => [rod(at(-20), at(20), 5, 'm-pa'), ...[w, -w].flatMap(z => [rod(at(z > 0 ? 20 : -20), at(z), 2.2, 'm-mv'), rod([piv[0], piv[1], z], at(z), 2.4, 'm-mv', {dz:z > 0 ? 5 : -5}), rod([piv[0], piv[1], z - 3], [piv[0], piv[1], z + 3], 4.4)])];
+const trunkAngle = J => Math.atan2(J.sc[0] - J.hip[0], J.hip[1] - J.sc[1])/D2R;
+// a point in front of the chest of a rounded trunk: fwd out of the chest, down from the shoulders, lat to the right
+const onChest = (hip, t, bend, fwd, down, lat) => { const f = frameAt(hip, t, 0, 0, 0, 0, bend); return V.add(V.add(V.add(f.sc, f.Fw, fwd), f.dT, -down), [0, 0, 1], lat); };
+const BXB = trunkRoll(-1, 6), BXH = [102, 138, 0];
+const bxF = (t, bend) => ({hip:BXH, t, bend, h:t + bend*.5, ...sitLegs(146), aR:{ik:onChest(BXH, t, bend, 13, 15, 3), k:[.3, 1, .5]}, aL:{ik:onChest(BXH, t, bend, 13, 15, -3), k:[.3, 1, -.5]}, bells:[]});
+A3.backextm = {theta:35, props:[...seat(82, 118), ...trunkLever(BXB, [96, 134]), slab([[82, 122], [88, 122], [88, 144], [82, 144]], 13, 'm-pa', {dz:-4}), ...stack(30, J => (34 - trunkAngle(J))*1.05, 40), rod([30, 160, 0], [100, 160, 0], 2.4, 'm-fr', {dz:-8, fade:58}), base(30, 108)],
+  note:'Dreh auf „Seite“: Dann siehst du, wie sich der Rücken aus der Rundung gleichmäßig aufrichtet.', frames:[
+  {...bxF(32, 26), hold:.3, dur:1.1, label:'Vorgebeugt sitzen, das Polster liegt an den Schulterblättern, die Füße stehen fest'},
+  {...bxF(-14, -6), hold:.5, dur:1.6, label:'Den Rücken gegen das Polster strecken, bis du leicht nach hinten geneigt bist'}
+]};
+const ABB = trunkRoll(1, 11), abF = (t, bend) => ({hip:CPH, t, bend, h:t + bend*.62, ...sitLegs(143), aR:{ik:onChest(CPH, t, bend, 21, 14, 14), k:[-.3, 1, .15]}, aL:{ik:onChest(CPH, t, bend, 21, 14, -14), k:[-.3, 1, -.15]}, bells:[]});
+A3.abmachine = {theta:35, props:[...seat(80, 114), backrest(CPH, -6, 2, 36), ...trunkLever(ABB, [106, 128], 34), ...stack(38, J => (trunkAngle(J) + 6)*1.5, 40), rod([38, 120, 0], [80, 120, 0], 2.4, 'm-fr', {dz:-6, fade:58}), base(38, 112)],
+  note:'Dreh auf „Seite“: Die Hüfte bleibt am Platz, nur die Wirbelsäule rollt sich ein.', frames:[
+  {...abF(-6, -2), hold:.3, dur:1, label:'Aufrecht sitzen, das Polster liegt vor der oberen Brust, die Hände halten es'},
+  {...abF(17, 44), hold:.5, dur:1.5, label:'Ausatmen und einrollen: Die Rippen kommen Richtung Becken'}
+]};
+
+// torso rotation: the pelvis stays on the seat, the arms turn a frame around an upright axis above the head
+const RTH = [102, 138, 0], RTS = tor(RTH, 0, 0, 54), rtF = tw => { const c = Math.cos(tw*D2R), q = Math.sin(tw*D2R), at = (f, z) => [RTS[0] + f*c - z*q, RTS[1] + 15, f*q + z*c]; return {hip:RTH, t:0, h:0, tw, hy:tw*.55, ...sitLegs(147, 10), aR:{ik:at(29, 15), k:[-.4*c - q, .5, c - .4*q]}, aL:{ik:at(29, -15), k:[-.4*c + q, .5, -c - .4*q]}, bells:[]}; };
+const rtHand = k => J => midGrip(J, k), rtTop = J => { const a = mid(J.haR, J.haL); return [a[0], 40, a[2]]; }, rtPost = k => J => off(rtHand(k)(J), 0, -9, 0);
+A3.rotationm = {theta:55, pitch:24, pingpong:true, props:[...seat(84, 118, 146, 13), ...[1, -1].map(k => slab([[124, 126], [146, 126], [146, 144], [124, 144]], k > 0 ? [19, 24] : [-24, -19], 'm-pa', {dz:2})), rod([135, 144, -21], [135, 186, -21], 2.2, 'm-fr', {dz:-4}), rod([135, 144, 21], [135, 186, 21], 2.2),
+    rod([60, 38, 0], [102, 38, 0], 2.8, 'm-fr', {dz:-10}), rod([60, 38, 0], [60, 186, 0], 2.8, 'm-fr', {dz:-10}), rod([102, 34, 0], [102, 42, 0], 4.4), rod([102, 40, 0], rtTop, 2.4, 'm-mv'), rod(rtTop, J => mid(rtPost('R')(J), rtPost('L')(J)), 2.4, 'm-mv'), ...bars(4, rtPost('R'), rtPost('L')),
+    ...['R', 'L'].map(k => rod(rtPost(k), J => off(rtHand(k)(J), 0, 8, 0), 2.6, 'm-mv')), ...stack(36, J => (Math.atan2(J.haR[2] + J.haL[2], J.haR[0] + J.haL[0] - 2*RTS[0])/D2R + 40)*.7, 38), rod([36, 120, 0], [60, 120, 0], 2.4, 'm-fr', {dz:-10, fade:58}), base(36, 135)],
+  note:'Die Figur ist leicht von oben gezeigt, damit du die Drehung siehst. Das Becken und die Knie zeigen die ganze Zeit nach vorn.', frames:[
+  {...rtF(-38), hold:.3, dur:.7, label:'Der Oberkörper ist zur Startseite gedreht, die Knie zwischen den Polstern'},
+  {...rtF(0), hold:0, dur:.7, label:'Aus dem Rumpf über die Mitte drehen, die Arme halten nur fest'},
+  {...rtF(38), hold:.4, dur:.9, label:'Bis zur anderen Seite, kurz halten und langsam zurück'}
+]};
+
+// back extension bench at 45 degrees: the feet are held, the hips lie on the pad. Without a weight the arms are crossed on the chest,
+// with one a plate is held in front of it.
+const HXH = [108, 108, 0], HXL = V.norm([-1, 1, 0]), HXN = V.norm([1, 1, 0]), hx = (l, n) => { const q = V.add(V.add(HXH, HXL, l), HXN, n); return [q[0], q[1]]; }, hx3 = (l, n, z) => [...hx(l, n), z];
+const hxLeg = k => ({ik:V.add(V.add(HXH, HXL, 86.5), [0, 0, 1], 9*k), k:[1, 1, .1*k], ft:135}), hxF = (t, bend, f, d, z, out) => { const q = frameAt(HXH, t, 0, 0, 0, 0, bend), k = V.add(V.scale(q.dT, -1), q.Fw, .15); return {hip:HXH, t, bend, h:t + bend*.5, lR:hxLeg(1), lL:hxLeg(-1), aR:{ik:onChest(HXH, t, bend, f, d, z), k:[k[0], k[1], out]}, aL:{ik:onChest(HXH, t, bend, f, d, -z), k:[k[0], k[1], -out]}, bells:[]}; };
+const hpR = kg => Math.min(17, 10.5 + kg*.3), hpAt = d => J => V.add(V.add(J.sc, J.B.Fw, 13.5 + d), J.B.d, -19), hpTint = kg => { const q = PLATES.find(q => kg >= q[0]) || PLATES[5]; return [q[3], q[4], q[0] === 5 ? q[5] : q[4]]; };   // a dark middle, the number is white
+A3.hyperext = {theta:35, top:30, bodyKg:true, props:[slab([hx(1, 9), hx(30, 9), hx(30, 16), hx(1, 16)], 17), rod(hx3(78, -9.5, -17), hx3(78, -9.5, 17), 4.6, 'm-pa'), slab([hx(92, -8), hx(92, 18), hx(95.500, 18), hx(95.500, -8)], 18, 'm-fr'),
+    rod(hx3(93, 19, 0), hx3(16, 19, 0), 2.8, 'm-fr', {dz:-6}), rod(hx3(78, -9.5, 20), hx3(78, 19, 20), 2.2), rod(hx3(78, -9.5, -20), hx3(78, 19, -20), 2.2), rod(hx3(78, 19, -20), hx3(78, 19, 20), 2.2, 'm-fr', {dz:-6}),
+    ...(q => [rod([q[0], q[1], 0], [q[0] + 2, 186, 0], 2.8, 'm-fr', {dz:-6})])(hx(16, 19)), rod([hx(16, 19)[0] + 2, 186, -20], [hx(16, 19)[0] + 2, 186, 20], 2.4), rod([hx(93, 19)[0], 186, 0], [hx(16, 19)[0] + 2, 186, 0], 2.4, 'm-fr', {dz:-8}), rod([hx(93, 19)[0], 186, -20], [hx(93, 19)[0], 186, 20], 2.4),
+    {on:kg => kg > 0, cyl:[hpAt(0), hpAt(4.5)], r:hpR, tint:hpTint, num:kg => String(kg).replace('.', ',')}],
+  note:'Dreh auf „Seite“: Oben bilden Kopf, Rücken und Beine eine Linie, weiter nach hinten gehst du nicht.', frames:[
+  {...hxF(45, 0, 12.5, 13, -3, .8), hold:.35, dur:1.5, label:'Die Hüfte liegt auf dem Polster, die Füße sind eingeklemmt, der Körper ist eine Linie'},
+  {...hxF(134, 22, 12.5, 13, -3, .8), hold:.25, dur:1.3, label:'Langsam nach vorn beugen, so weit der Rücken lang bleibt, dann wieder aufrichten'}
+]};
+A3.hyperext.loaded = [
+  {...hxF(45, 0, 16, 19, 13, .7), hold:.35, dur:1.5, label:'Das Gewicht mit beiden Händen vor der Brust, der Körper ist eine Linie'},
+  {...hxF(134, 22, 16, 19, 13, .7), hold:.25, dur:1.3, label:'Mit dem Gewicht an der Brust nach vorn beugen und wieder aufrichten'}
+];

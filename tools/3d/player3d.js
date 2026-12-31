@@ -45,7 +45,7 @@ class Player3D extends Move3 {
     const svg = root.querySelector('svg.fig'); svg.classList.add('f3');
     this.fig3 = new Fig3(svg, {mat:def.mat, band:def.band, props:def.props, walk:def.walk, pitch:def.pitch, top:def.top, wide:def.wide}); this.tick = 0; this.tickT = 0;
     this.theta = def.theta ?? 35; this.tween = null;
-    this.fig3.w0 = [...new Set(this.frames.flatMap(f => (f.bells || []).map(b => b.w)))].sort((a, b) => a - b);
+    this.fig3.w0 = [...new Set([...this.frames, ...(def.loaded || [])].flatMap(f => (f.bells || []).map(b => b.w)))].sort((a, b) => a - b);
     // the app draws a still frame through fig.draw; a jump resets the elbow memory so the pose is shown exactly
     this.fig = {draw:P => { this.fig3.state = {}; this.lastP = P; this.fig3.draw(P, this.theta); }};
     this.labelEl = root.querySelector('.phase'); this.btn = root.querySelector('.play');
@@ -82,7 +82,7 @@ class Player3D extends Move3 {
   setKg(list){
     const L = (list || []).slice().sort((a, b) => a - b), key = L.join(','); if (key === this.kgKey) return; this.kgKey = key;
     const look = () => this.fig3.w0.map(w => this.fig3.shown(w)).join(), before = look(); let same = !this.ex.mach;
-    if (L.length) this.fig3.kg = L;
+    if (L.length) this.fig3.kg = L; else if (this.def.bodyKg) this.fig3.kg = [0];   // bodyKg: also done without a weight, then nothing is held
     if (this.poses && this.poses.loaded){
       const p = L.length ? this.poses.loaded : this.poses.plain;
       if (p.frames !== this.frames){ const i = this.frames.indexOf(this.lastP); same = false; this.frames = p.frames; this.modes = p.modes; this.fig3.state = {}; this.lastP = this.frames[i] || null; this.fig3.hideBells(!L.length); this.curLabel = ''; if (this.cur >= 0) this.setIdx(this.cur); }

@@ -81,3 +81,11 @@ A3.cablekick = {theta:35, angles:true, props:[...tower('cablekick', 206, 168, an
   {...kick(152, 200), hold:.3, dur:.9, label:'Die Hände am Turm, leicht vorgebeugt, die Schlaufe am Fußgelenk'},
   {...kick(212, 216), hold:.45, dur:1.4, label:'Das Bein nach hinten oben führen, bis das Gesäß fest ist'}
 ]};
+// reverse butterfly: each hand holds the cable of the other side, so the cables cross in front of the chest; the arc is the one of the crossover
+const RBH = [110, 95.6, 0], RBS = tor(RBH, 6, 0, 54), wide = (o, y, r) => { const c = Math.cos(o*D2R), q = Math.sin(o*D2R); return two([RBS[0] + r*c, y, 18 + r*q], [-q, .45, c]); }, rbF = (o, y, r) => ({hip:RBH, t:6, h:4, ...split(124, 96), ...wide(o, y, r), bells:[]});
+A3.cablereverse = {theta:65, pingpong:true, props:[...tower('cablereverse', 186, 40, midHand('L'), {side:1, zd:88}), ...tower('cablereverse', 186, 40, midHand('R'), {side:-1, zd:88}), rod([186, -30, -88], [186, -30, 88], 2.6, 'm-fr', {dz:30, fade:20}), ...stirrup('R', [0, 1, 0]), ...stirrup('L', [0, 1, 0])],
+  note:'Die Seile sind über Kreuz: Die rechte Hand hält den Griff vom linken Turm und umgekehrt. Dreh auf „Hinten“, um die Schulterblätter zu sehen.', frames:[
+  {...rbF(-10, 43, 57), hold:.3, dur:.7, label:'Die Arme fast gestreckt vor der Brust, die Seile über Kreuz'},
+  {...rbF(40, 43, 57), hold:0, dur:.7, label:'In einem weiten Bogen auf Schulterhöhe nach außen ziehen'},
+  {...rbF(88, 43, 57), hold:.45, dur:1, label:'Bis die Arme seitlich stehen, die Schulterblätter kurz zusammenziehen'}
+]};
