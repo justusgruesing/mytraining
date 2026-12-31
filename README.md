@@ -5,7 +5,7 @@ Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Sechs Reiter:
 - **Plan:** Trainingsplan mit drei Workouts pro Woche, einer Mobility- und einer Sprungkraft-Einheit, direkt in der App bearbeitbar: über „Plan bearbeiten“ ganz, über den Stift neben einem Workout nur dieses eine
 - **Kalender:** Trainingstage eintragen, auch mehrere Workouts an einem Tag; jedes Workout hat eine eigene Farbe. Zu jedem Eintrag gehören die Übungen des Workouts mit deinen Werten für Sätze, Wiederholungen und Gewicht. Du hakst ab, was du gemacht hast, änderst Werte, tauschst Übungen oder nimmst weitere dazu. Falsch eingetragen? Training gedrückt halten und auf den richtigen Tag ziehen; Sätze, Gewichte und Haken ziehen mit um. In einen anderen Monat geht es im Tag über „Auf anderen Tag verschieben“
 - **Statistik:** deine Serie, deine Erfolge und deine Auswertung.
-  - **Serie:** Jede Woche mit mindestens einem Training zählt. Eine Sportlerfigur trägt die Zahl auf dem Stirnband und bekommt mit den Wochen immer coolere Looks: am Anfang jede Woche einen, danach in wachsenden Abständen (1, 2, 3, 4, 6, 9, 13, 18, 26, 39, 52 und 104 Wochen). Je acht Wochen gibt es eine Pausenwoche, die von selbst einspringt. Hautton und Haare sind wählbar
+  - **Serie:** Jede Woche mit mindestens einem Training zählt. Eine Sportlerfigur trägt die Zahl auf dem Stirnband und bekommt mit den Wochen immer coolere Looks: am Anfang jede Woche einen, danach in wachsenden Abständen (1, 2, 3, 4, 6, 9, 13, 18, 26, 39, 52 und 104 Wochen). Je acht Wochen gibt es eine Pausenwoche, die von selbst einspringt. Sie sieht aus wie dein Avatar
   - **Erfolge:** 32 Auszeichnungen für Meilensteine, volle Wochen, Vielseitigkeit, Steigerungen und Besonderes, mit Glückwunsch beim Erreichen
   - **Auswertung:** Trainingshäufigkeit pro Woche oder Monat, Planerfüllung und Fortschritt je Übung (Gewicht und Wiederholungen als Linie). Dazu ein drehbarer 3D-Körper: Je dunkler ein Muskel, desto mehr Sätze pro Woche; die Liste daneben beginnt mit den Muskeln, die am seltensten dran waren. Trainings, Muskelgruppen und Fortschritt haben jeweils ihren eigenen Zeitraum
 - **Übungen:** alle 155 Übungen in fünf Bereichen, dazu eine Suche nach Namen, Muskel oder Gerät. Jede Übung hat eine drehbare 3D-Figur (waagerecht ziehen oder Blickwinkel antippen), eine Muskelkarte und Hinweise; Gewicht, Sätze und Wiederholungen stellst du dort ein. Die Regeln eines Bereichs sind eingeklappt.
@@ -21,6 +21,7 @@ Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Sechs Reiter:
 
 Außerdem:
 
+- **Avatar:** Jedes Profil kann sich eine eigene Figur gestalten: Geschlecht, Hautfarbe, 14 Frisuren mit 13 Haarfarben, Bart, Brille, Extras und ein Outfit mit eigenen Farben. Das Porträt steht dann statt des Anfangsbuchstabens bei den Profilen und bei deinen Freunden
 - **Geführtes Workout:** unter Übungen im Bereich Pilates, für die Matte oder den Reformer, oder im Plan über „Geführt trainieren“. Du wählst die Übungen und die Zeit pro Übung. Danach zeigt die App jede Übung im Vollbild, mit einem Timer für die Übung und einem für das ganze Workout. Eine ruhige Stimme erklärt, worauf du achten musst, und führt dich von einer Position in die nächste; eine Glocke zeigt Anfang und Ende jeder Übung an. Am Schluss trägst du das Workout mit einem Tipp in den Kalender ein
 - **Gewicht an der Figur:** Die Figur zeigt das Gewicht, das du bei der Übung wählst: Kettlebells wechseln Farbe, Größe und Zahl, auf Langhantel, Landmine und Beinpresse liegen die passenden Scheiben, Kurzhanteln werden größer und tragen die Zahl, und am Gewichtsstapel von Maschinen und Kabelturm steht sie auch. Bei Langhantel und Landmine steht darunter, welche Scheiben du brauchst
 
@@ -98,7 +99,9 @@ Die 16 Muskelgruppen sind nach Sätzen pro Woche gefärbt: je dunkler das Violet
 
 ### Der Rundgang
 
-Serie und Erfolge entstehen in zwei Objekten. `Hero` zeichnet die Figur als SVG aus wenigen Gelenkpunkten; die Looks stehen in `LOOKS` (`w`: ab dieser Woche, `p`: Haltung, `m`: wie kräftig, dazu Farben und Zubehör). `Awards` rechnet Serie (`streak`) und Erfolge (`measure`) jedes Mal neu aus dem Kalender aus. Deshalb zählen auch ältere Trainings, und eine Korrektur im Kalender wirkt sofort. Ein neuer Erfolg ist eine Zeile in `CATS`. Gefeiert wird nur nach einem eigenen Eintrag (`check`), nicht nach einem Import oder Abgleich (`quiet`).
+`Hero` zeichnet jede Figur als SVG aus wenigen Gelenkpunkten. Was sich an einem Avatar wählen lässt, steht in `OPT`; eine neue Frisur ist ein Eintrag dort und einer in `HAIR` (hinter dem Körper, hinter dem Kopf, davor). Neue Möglichkeiten kommen immer ans Ende, weil gespeicherte Avatare die Nummern verwenden. Die Looks der Serie stehen in `LOOKS` (`w`: ab dieser Woche, `p`: Haltung, `m`: wie kräftig, dazu Farben und Zubehör): Gesicht und Haare kommen vom Avatar, die Kleidung vom Look. `Avatar` ist der Baukasten mit Vorschau und speichert je Profil. Freunde bekommen den Avatar zusammen mit Name und Farbe, auch wenn du keine Statistik teilst.
+
+`Awards` rechnet Serie (`streak`) und Erfolge (`measure`) jedes Mal neu aus dem Kalender aus. Deshalb zählen auch ältere Trainings, und eine Korrektur im Kalender wirkt sofort. Ein neuer Erfolg ist eine Zeile in `CATS`. Gefeiert wird nur nach einem eigenen Eintrag (`check`), nicht nach einem Import oder Abgleich (`quiet`).
 
 Der Abschnitt `guided tour` (Objekt `Tour`) führt durch alle Reiter. Die Schritte stehen in der Liste `ALL`: Reiter (`p`), Bereich im Reiter Übungen (`a`), gezeigte Stelle (`el`), Überschrift (`t`) und Text (`x`), dazu wahlweise `use` (darf ausprobiert werden), `when` (nur unter einer Bedingung, zum Beispiel wenn es schon Trainings gibt), `open` (klappt die erste Übung im Plan auf) und `f` (gehört zusätzlich zum kurzen Rundgang „Freunde“, in dieser Reihenfolge). Kommt eine Funktion in die App, genügt hier eine neue Zeile. Der Rundgang ändert keine Daten; wer die App zum ersten Mal öffnet, bekommt ihn im Plan einmal angeboten.
 
@@ -197,7 +200,8 @@ Nicht im Repository, sondern im Browser-Speicher (`localStorage`) deines Geräts
 | `mytraining-friends-v1` | deine Freunde und offene Einladungen mit der jeweiligen Freigabe |
 | `mytraining-friends-cache-v1` | der zuletzt geladene Stand deiner Freunde |
 | `mytraining-planbak-v1` | dein Plan von vor der letzten Übernahme |
-| `mytraining-erfolge-v1` | was sich nicht aus dem Kalender berechnen lässt: welche Erfolge schon gefeiert sind, volle Wochen mit dem Ziel von damals, Tag des ersten geführten Workouts, Aussehen der Figur |
+| `mytraining-avatar-v1` | der Avatar des Profils als kleine Liste von Zahlen, siehe `Hero.OPT` |
+| `mytraining-erfolge-v1` | was sich nicht aus dem Kalender berechnen lässt: welche Erfolge schon gefeiert sind, volle Wochen mit dem Ziel von damals, Tag des ersten geführten Workouts |
 | `mytraining-tab` | der zuletzt geöffnete Reiter |
 | `mytraining-aids-v1` | welche Pilates-Hilfsmittel du abgewählt hast (`off`) |
 | `mytraining-guide-v1` | die letzte Auswahl im geführten Workout: Übungen, Zeit pro Übung, Stimme und Klänge; gilt nur auf diesem Gerät |

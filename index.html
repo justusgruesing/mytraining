@@ -678,6 +678,35 @@ fieldset.pf{border:0;padding:0;min-width:0}
 .frnote{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:calc(14px + env(safe-area-inset-top));padding:11px 14px;border-radius:10px;background:var(--iron);color:var(--paper)}
 .frnote p{margin:0;flex:1 1 210px;font-size:15.5px;line-height:1.4}
 .frnote .av{box-shadow:0 0 0 2px var(--paper)}
+/* ---------- avatars ---------- */
+.av.pic{overflow:hidden;background:color-mix(in srgb, var(--c) 30%, #fff);border:2px solid var(--c);width:38px;height:38px}
+.av.pic svg{width:100%;height:100%;overflow:hidden}
+.who button .av.pic,.st-who .chip .av.pic{width:32px;height:32px}
+.fb-head .av.pic{width:64px;height:64px;border-width:3px}
+.fr-me{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1080px;margin:0 0 18px;padding:12px 16px;background:var(--paper);border:1px solid var(--rule);border-radius:10px}
+.fr-me .pr-t{flex:1 1 150px}
+.fr-me .av.pic{width:56px;height:56px;border-width:3px}
+.pr-av{display:flex;align-items:center;gap:16px;margin:4px 0 14px}
+.pr-av .av{width:72px;height:72px;font-size:32px}
+.pr-av .av.pic{border-width:3px}
+.av-kit{position:sticky;top:0;z-index:3;background:var(--paper);margin:0 -2px;padding:4px 2px 0}
+.av-top{display:flex;align-items:center;justify-content:center;gap:28px}
+.av-fig{height:min(230px,30vh);aspect-ratio:240/316}
+.av-side{display:flex;flex-direction:column;align-items:center;gap:4px;width:128px;text-align:center}
+.av-side .av.pic{width:92px;height:92px;border-width:4px}
+.av-side small{font-size:13px;line-height:1.25;color:var(--iron-2)}
+.av-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--rule);margin-top:6px}
+.av-tabs button{min-height:46px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--iron-2);font:600 15.5px/1 var(--text);cursor:pointer;margin-bottom:-1px}
+.av-tabs button[aria-selected="true"]{color:var(--iron);border-color:var(--iron)}
+#avOpt{padding-top:14px;min-height:360px}
+.opt .av.pic+span{align-self:center}
+.av-ch{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+.av-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+.av-tiles button{border:2px solid var(--rule);border-radius:12px;background:var(--chalk);color:var(--iron);padding:0 0 6px;font:600 12.5px/1.15 var(--text);font-stretch:90%;cursor:pointer;overflow:hidden;min-width:0}
+.av-tiles svg{height:78px;overflow:hidden;margin-bottom:4px}
+.av-tiles button[aria-pressed="true"]{border-color:var(--iron);background:var(--paper);box-shadow:inset 0 0 0 1px var(--iron)}
+.av-tiles span{display:block;padding:0 3px;hyphens:auto;overflow-wrap:anywhere}
+.pcols button[aria-label="Weiß"],.pcols button[aria-label="Hellblond"]{background-image:radial-gradient(circle,var(--c) 58%,var(--rule) 60%)}
 .frnote .tbtn{border-color:var(--paper);color:var(--paper)}
 .frnote .tlink{color:var(--paper);text-decoration-color:rgba(255,255,255,.45)}
 .topbar+#frNote .frnote{margin-top:calc(22px + env(safe-area-inset-top));margin-right:58px}
@@ -730,7 +759,6 @@ fieldset.pf{border:0;padding:0;min-width:0}
 .hero-looks b{display:block;font-size:14.5px;font-weight:650}
 .hero-looks small{font-size:13px;color:var(--iron-2)}
 .hero-looks .off svg{filter:brightness(0);opacity:.16}
-.aw-hair{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
 .cheer{text-align:center}
 @media (min-width:600px){ .cheer{width:440px} }
 .cheer h3{font:800 38px/1 var(--display);margin:6px 0 6px}
@@ -6238,7 +6266,7 @@ function exportData(kind, some){
       'mytraining: Trainingsplan', 'Plan geteilt, ohne Kalender.');
   } else {
     const who = PROF.list.length > 1 && ME.name ? '-' + ME.name.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : '';
-    sendFile(`mytraining-sicherung${who === '-' ? '' : who}.json`, JSON.stringify({app:'mytraining', v:4, kind:'backup', exported, profile:ME.name, plan, log, sessions:sessData, bells:BELLS, aids:MYAIDS, awards:Awards.data}, null, 1),
+    sendFile(`mytraining-sicherung${who === '-' ? '' : who}.json`, JSON.stringify({app:'mytraining', v:4, kind:'backup', exported, profile:ME.name, plan, log, sessions:sessData, bells:BELLS, aids:MYAIDS, awards:Awards.data, avatar:Avatar.data}, null, 1),
       'mytraining: Sicherung', 'Plan, Gewichte, Glocken und Kalender mit allen Trainingsdetails gesichert.');
   }
 }
@@ -6264,6 +6292,7 @@ function importData(f){
       if (sx) for (const [d, day] of Object.entries(sx)) for (const [k, v] of Object.entries(day)) setSession(d, k, v);
       pruneSessions(); saveSess();
     }
+    if (j.kind === 'backup' && Avatar.clean(j.avatar)){ dataStore(Avatar.KEY).set(Avatar.clean(j.avatar)); Avatar.take(j.avatar); Prof.render(); }
     if (j.kind === 'backup' && j.awards) Awards.take(j.awards); Awards.quiet(!j.awards);
     renderBells(); renderRack(); renderPlan(); renderCal(); renderCardWeights(); if (curTab === 'statistik') renderStatsTab();
     const done = [p ? 'Plan' : '', l ? 'Kalender' : '', b ? 'Glocken' : ''].filter(Boolean);
@@ -6861,7 +6890,7 @@ function showWho(id){ stWho = id && Friends.list().some(f => f.id === id) ? id :
 function renderWho(){
   const L = Friends.list(), box = document.getElementById('stWho'), chip = (id, face, name) => `<button type="button" class="chip" data-act="st-who" data-id="${id}" aria-pressed="${(stWho || '') === id}">${face}${esc(name)}</button>`;
   if (stWho && !L.some(f => f.id === stWho)) stWho = null;
-  box.hidden = !L.length; box.innerHTML = L.length ? chip('', Prof.av(ME), 'Ich') + L.map(f => chip(f.id, Prof.av({name:f.name, c:f.c}), f.name)).join('') : '';
+  box.hidden = !L.length; box.innerHTML = L.length ? chip('', Prof.av(ME), 'Ich') + L.map(f => chip(f.id, Prof.av(f), f.name)).join('') : '';
   document.getElementById('stTitle').textContent = stWho ? `Statistik von ${whoName()}` : 'Statistik'; document.getElementById('stIntro').hidden = !!stWho || RO; document.getElementById('stBack').hidden = !stWho;
 }
 const RANGES = [['4w', '4 Wochen'], ['3m', '3 Monate'], ['12m', '12 Monate'], ['all', 'Gesamt']];
@@ -7149,29 +7178,36 @@ let stResize = 0;
 let stW = innerWidth;
 window.addEventListener('resize', () => { clearTimeout(stResize); stResize = setTimeout(() => { if (innerWidth === stW) return; stW = innerWidth; if (curTab === 'statistik') renderStatsTab(); }, 160); });
 
-/* ---------- the athlete of the weekly streak ---------- */
-// One figure that grows with the number of weeks. LOOKS says from which week on it gets which look: a new one every week at first, then at
-// growing distances. Everything is drawn as SVG from a few joints: `POSES` places arms and legs, `limb` is a tapered capsule in two tones.
-// look: {t: skin tone, h: hair}; the number on the headband is the streak.
+/* ---------- the athlete: avatar of a profile and figure of the weekly streak ---------- */
+// Everything is drawn as SVG from a few joints: POSES places arms and legs, `limb` is a tapered capsule in two tones.
+// An avatar is a small object of choices (OPT lists them). It stands in its own outfit, or as the figure of the streak in one of LOOKS:
+// then the face, the hair and the build stay, the clothes come from the look, and the number on the headband is the streak.
 const Hero = (() => {
-const TONES = [['#F4CFAE', '#DDAE88'], ['#E2AD80', '#C78D60'], ['#C1875A', '#A26A41'], ['#8F5B3A', '#724528'], ['#5E3B28', '#472A1B']];
-const HAIR = ['Kurz', 'Zopf', 'Locken', 'Bob', 'Glatze'], HAIRC = ['#5A3A22', '#4A2F1E', '#33231A', '#241812', '#1B1310'];
+const TONES = [['#F9DEC6', '#E6BD9B'], ['#F4CFAE', '#DDAE88'], ['#E2AD80', '#C78D60'], ['#C98F5F', '#AC7244'], ['#A9714A', '#8A5835'], ['#8F5B3A', '#724528'], ['#5E3B28', '#472A1B']];
+const HAIRC = [['#1B1512', 'Schwarz'], ['#3B2416', 'Dunkelbraun'], ['#5A3A22', 'Braun'], ['#8A5A33', 'Hellbraun'], ['#D9A94E', 'Blond'], ['#EBD9A6', 'Hellblond'], ['#B4502A', 'Rot'], ['#8E9197', 'Grau'], ['#F2F1EC', 'Weiß'], ['#E86FA8', 'Pink'], ['#2D6CD2', 'Blau'], ['#7A4CC3', 'Violett'], ['#2E9A55', 'Grün']];
+const CLOTH = [['#FFFFFF', 'Weiß'], ['#8B939B', 'Grau'], ['#22262C', 'Schwarz'], ['#D5392B', 'Rot'], ['#E8772E', 'Orange'], ['#F0B400', 'Gelb'], ['#2E9A55', 'Grün'], ['#1F9AA5', 'Türkis'], ['#2D6CD2', 'Blau'], ['#5B34C9', 'Violett'], ['#EE7BB0', 'Rosa'], ['#7B4A2F', 'Braun']];
+const OPT = {g:['Männlich', 'Weiblich', 'Divers'], t:TONES, hc:HAIRC, tc:CLOTH, bc:CLOTH, sc:CLOTH,
+  h:['Kurz', 'Sidecut', 'Stoppeln', 'Locken', 'Kurze Locken', 'Bob', 'Lang', 'Wellen', 'Zopf', 'Dutt', 'Zöpfe', 'Irokese', 'Glatze', 'Kopftuch'],
+  b:['Kein Bart', 'Dreitagebart', 'Schnurrbart', 'Kinnbart', 'Vollbart'], gl:['Keine Brille', 'Runde Brille', 'Eckige Brille', 'Sonnenbrille'],
+  tp:['T-Shirt', 'Tanktop', 'Sport-Top', 'Langarm', 'Hoodie'], mo:['Ohne', 'Blitz', 'Stern', 'Herz', 'Kettlebell'], bt:['Shorts', 'Radlerhose', 'Leggings', 'Jogginghose', 'Rock'], x:['Sommersprossen', 'Ohrringe', 'Kopfhörer']};
+const PLAIN = {g:0, t:2, hc:2, h:0, b:0, gl:0, x:0, tp:0, tc:8, mo:0, bt:0, bc:2, sc:8};
+const clean = a => { const o = {}; for (const k in PLAIN){ const v = a && a[k], n = k === 'x' ? 1 << OPT.x.length : OPT[k].length; o[k] = Number.isInteger(v) && v >= 0 && v < n ? v : PLAIN[k]; } return o; };
 const GOLD = '#E9B22E', GOLD2 = '#B98412';
-// w: from this week on, m: how strong, band: colour of the headband, top/c/c2: shirt, its colour, colour of shoes and stripes
+// w: from this week on, p: pose, m: how strong, band: colour of the headband, top/c/c2: shirt, its colour, colour of shoes and stripes
 const LOOKS = [
-  {w:0, n:'Startklar', p:'rest', m:0, top:'tee', c:'#C9CEC8', c2:'#8B939B', face:'calm'},
-  {w:1, n:'Angefangen', p:'thumb', m:.1, band:'#EE7BB0', top:'tee', c:'#FFFFFF', c2:'#EE7BB0', face:'smile'},
-  {w:2, n:'Am Ball', p:'hips', m:.2, band:'#EE7BB0', top:'tee', c:'#EE7BB0', c2:'#EE7BB0', face:'smile', wrist:1},
-  {w:3, n:'In Schwung', p:'flex', m:.32, band:'#2D6CD2', top:'tank', c:'#2D6CD2', c2:'#2D6CD2', face:'grin', wrist:1},
-  {w:4, n:'Eingespielt', p:'bell', m:.42, band:'#2D6CD2', top:'tank', c:'#22262C', c2:'#2D6CD2', face:'grin', wrist:1, bell:['#2D6CD2', 12]},
-  {w:6, n:'Lässig', p:'hips', m:.5, band:'#F0B400', top:'tank', c:'#F0B400', c2:'#F0B400', face:'grin', wrist:1, shades:1},
-  {w:9, n:'Stark', p:'double', m:.66, band:'#F0B400', top:'tank', c:'#22262C', c2:'#F0B400', face:'grin', wrist:1, shades:1},
-  {w:13, n:'Ausgezeichnet', p:'bell', m:.74, band:'#7A4CC3', top:'tank', c:'#7A4CC3', c2:'#7A4CC3', face:'grin', wrist:1, shades:1, medal:1, bell:['#2E9A55', 24]},
-  {w:18, n:'Heldenhaft', p:'hips', m:.82, band:'#2E9A55', top:'tank', c:'#22262C', c2:'#2E9A55', face:'grin', wrist:1, shades:1, cape:'#2E9A55', badge:1},
-  {w:26, n:'Feuer und Flamme', p:'press', m:.88, band:'#D9622B', top:'tank', c:'#D9622B', c2:'#D9622B', face:'grin', wrist:1, shades:1, medal:1, fire:1, bell:['#D9622B', 28]},
-  {w:39, n:'Unaufhaltsam', p:'bar', m:.95, band:'#D5392B', top:'tank', c:'#22262C', c2:'#D5392B', face:'grin', wrist:1, shades:1, cape:'#D5392B', fire:1, bolt:1},
-  {w:52, n:'Ein ganzes Jahr', p:'double', m:1, band:GOLD, top:'tank', c:'#22262C', c2:GOLD, face:'grin', wrist:1, shades:1, medal:1, cape:GOLD, laurel:1, rays:1},
-  {w:104, n:'Legende', p:'bar', m:1, band:GOLD, top:'tank', c:GOLD, c2:GOLD, face:'grin', wrist:1, shades:1, medal:1, cape:'#5B34C9', laurel:1, rays:1, fire:1, stars:1}];
+  {w:0, n:'Startklar', p:'rest', m:0, top:0, c:'#C9CEC8', c2:'#8B939B', face:'calm'},
+  {w:1, n:'Angefangen', p:'thumb', m:.1, band:'#EE7BB0', top:0, c:'#FFFFFF', c2:'#EE7BB0', face:'smile'},
+  {w:2, n:'Am Ball', p:'hips', m:.2, band:'#EE7BB0', top:0, c:'#EE7BB0', c2:'#EE7BB0', face:'smile', wrist:1},
+  {w:3, n:'In Schwung', p:'flex', m:.32, band:'#2D6CD2', top:1, c:'#2D6CD2', c2:'#2D6CD2', face:'grin', wrist:1},
+  {w:4, n:'Eingespielt', p:'bell', m:.42, band:'#2D6CD2', top:1, c:'#22262C', c2:'#2D6CD2', face:'grin', wrist:1, bell:['#2D6CD2', 12]},
+  {w:6, n:'Lässig', p:'hips', m:.5, band:'#F0B400', top:1, c:'#F0B400', c2:'#F0B400', face:'grin', wrist:1, shades:1},
+  {w:9, n:'Stark', p:'double', m:.66, band:'#F0B400', top:1, c:'#22262C', c2:'#F0B400', face:'grin', wrist:1, shades:1},
+  {w:13, n:'Ausgezeichnet', p:'bell', m:.74, band:'#7A4CC3', top:1, c:'#7A4CC3', c2:'#7A4CC3', face:'grin', wrist:1, shades:1, medal:1, bell:['#2E9A55', 24]},
+  {w:18, n:'Heldenhaft', p:'hips', m:.82, band:'#2E9A55', top:1, c:'#22262C', c2:'#2E9A55', face:'grin', wrist:1, shades:1, cape:'#2E9A55', mo:2},
+  {w:26, n:'Feuer und Flamme', p:'press', m:.88, band:'#D9622B', top:1, c:'#D9622B', c2:'#D9622B', face:'grin', wrist:1, shades:1, medal:1, fire:1, bell:['#D9622B', 28]},
+  {w:39, n:'Unaufhaltsam', p:'bar', m:.95, band:'#D5392B', top:1, c:'#22262C', c2:'#D5392B', face:'grin', wrist:1, shades:1, cape:'#D5392B', fire:1, bolt:1},
+  {w:52, n:'Ein ganzes Jahr', p:'double', m:1, band:GOLD, top:1, c:'#22262C', c2:GOLD, face:'grin', wrist:1, shades:1, medal:1, cape:GOLD, laurel:1, rays:1},
+  {w:104, n:'Legende', p:'bar', m:1, band:GOLD, top:1, c:GOLD, c2:GOLD, face:'grin', wrist:1, shades:1, medal:1, cape:'#5B34C9', laurel:1, rays:1, fire:1, stars:1}];
 const levelOf = n => { let l = 0; LOOKS.forEach((x, i) => { if (n >= x.w) l = i; }); return l; };
 const f = v => Math.round(v * 10) / 10;
 function hull(x1, y1, r1, x2, y2, r2){      // outline around two circles
@@ -7179,9 +7215,12 @@ function hull(x1, y1, r1, x2, y2, r2){      // outline around two circles
   return `M${P(x1, y1, r1, a + b)}A${f(r1)} ${f(r1)} 0 1 1 ${P(x1, y1, r1, a - b)}L${P(x2, y2, r2, a - b)}A${f(r2)} ${f(r2)} 0 0 1 ${P(x2, y2, r2, a + b)}Z`;
 }
 const path = (d, c, more = '') => `<path d="${d}" fill="${c}"${more}/>`;
+const line = (d, c, w, more = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${more}/>`;
 const limb = (a, r1, b, r2, [c, s]) => path(hull(a[0], a[1], r1, b[0], b[1], r2), s) + path(hull(a[0] - r1 * .16, a[1] - r1 * .1, r1 * .84, b[0] - r2 * .16, b[1] - r2 * .06, r2 * .84), c);
-const dark = (h, k = .8) => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
-const X = 120, SY = 124, WY = 186, HY = 200, G = 304;
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), lum = h => { const [r, g, b] = rgb(h); return (r * .3 + g * .59 + b * .11) / 255; };
+const dark = (h, k = .8) => '#' + rgb(h).map(v => Math.round(v * k).toString(16).padStart(2, '0')).join('');
+const tones = c => [c, dark(c, lum(c) > .85 ? .87 : lum(c) < .2 ? .72 : .8)], at = (A, B, k) => [A[0] + (B[0] - A[0]) * k, A[1] + (B[1] - A[1]) * k];
+const X = 120, SY = 124, WY = 186, HY = 200, G = 304, INK = '#22262C';
 // elbow and hand of the right (screen left, -1) and left arm; sw is half the width of the shoulders
 const ARM = {
   down:(s, sw) => [[X + s * (sw + 9), 158], [X + s * (sw + 11), 193]],
@@ -7191,88 +7230,208 @@ const ARM = {
   up:(s, sw) => [[X + s * (sw + 17), 90], [X + s * (sw + 12), 50]],
   cheer:(s, sw) => [[X + s * (sw + 25), 92], [X + s * (sw + 37), 52]]};
 const POSES = {rest:['down', 'down'], thumb:['hip', 'thumb'], hips:['hip', 'hip'], flex:['hip', 'flex'], bell:['hip', 'down'], double:['flex', 'flex'], press:['hip', 'up'], bar:['up', 'up'], cheer:['cheer', 'cheer']};
+const STAR = 'M120 144l5.5 10.5 11.8 1.7-8.6 8.3 2 11.7-10.7-5.5-10.5 5.5 2-11.7-8.6-8.3 11.8-1.700z';
+const MOTIF = [null, 'M124 136l-15 21h9l-4 18 17-23h-9.500l5-16z', STAR, 'M120 172c-14-9-17-16-15-22.5 2-6.5 11-7 15 0 4-7 13-6.5 15 0 2 6.5-1 13.5-15 22.500z', 'M112 152c-3.5-10 2-14.5 8-14.500s11.5 4.5 8 14.500c6 3.5 7 13.5 2 19h-20c-5-5.5-4-15.5 2-19zm4-1.500h8c2-6-.5-8.5-4-8.500s-6 2.5-4 8.500z'];
 function bell(x, y, col, n){ return `<g transform="translate(${f(x)} ${f(y)})"><path d="M-9.5 16C-13 3-8-3.5 0-3.500S13 3 9.5 16" fill="none" stroke="#3A3F47" stroke-width="6" stroke-linecap="round"/><circle cy="28" r="17" fill="${dark(col, .84)}"/><circle cx="-1.8" cy="27" r="15" fill="${col}"/><path d="M-10 43h20" stroke="${dark(col, .84)}" stroke-width="4.5" stroke-linecap="round"/><text y="33.5" text-anchor="middle" class="h-num" font-size="17">${n}</text></g>`; }
-function draw(level, streak, look = {}, pose){
-  const L = LOOKS[level], T = TONES[look.t ?? 1], hc = HAIRC[look.t ?? 1], style = look.h ?? 0, m = L.m, sw = 31 + 13 * m, arms = POSES[pose || L.p], p = pose || L.p, c = L.c, cs = dark(c, c === '#FFFFFF' ? .87 : .8), out = [];
-  const legR = 12.5 + 3.5 * m, wide = p === 'hips' || p === 'double' || p === 'bar' || p === 'cheer' ? 5 : 0;
+const dots = (c, L) => `<g fill="${c}">${L.map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="${q[2]}"/>`).join('')}</g>`;
+// hair: [behind the body, behind the head, in front]; c colour, s its shade
+const CAP = 'M88 62C86 38 98 26 120 26S154 38 152 62C150 54 146 46 138 43C124 40 112 42 102 44C94 48 90 54 88 62Z', SHAVED = 'M89.5 60C88 38 101 30 120 30S152 38 150.5 60C149 52 146 47 140 44H100C94 47 91 52 89.5 60Z';
+const braid = (s, c, e, d = lum(c) < .16 ? '#392D26' : e) => Array.from({length:6}, (_, i) => `<ellipse cx="${f(X + s * (33 + i * .9))}" cy="${84 + i * 10}" rx="${f(7.6 - i * .5)}" ry="6.8" fill="${i % 2 ? d : c}"/>`).join('') + path(`M${X + s * 37.5 - 4} 142h8l1.5 13h-11z`, c);
+const HAIR = [
+  (c, s) => ['', '', path('M88 62C84 40 94 25 108 26C110 20 120 21 123 24C138 20 156 32 152 62C150 56 149 52 146 48C130 42 108 42 95 48C91 52 90 56 88 62Z', c) + line('M104 33C110 29 116 29 121 31M127 29C133 29 139 32 143 37', s, 2)],
+  (c, s) => ['', '', path(SHAVED, c, ' opacity=".55"') + path('M95 48C86 30 102 15 124 18C146 16 158 32 149 45C139 39 127 41 116 44C108 46 101 47 95 48Z', c) + line('M103 37C112 29 126 26 140 29', s, 2.2)],
+  (c, s) => ['', '', path(SHAVED, c, ' opacity=".8"')],
+  (c, s) => ['', dots(c, [[92, 50, 14], [100, 34, 15], [120, 27, 17], [140, 34, 15], [148, 50, 14], [89, 66, 10], [151, 66, 10]]), dots(c, [[96, 42, 10], [108, 36, 11], [122, 34, 12], [136, 38, 11], [146, 46, 8]]) + line('M100 32a6 6 0 0 1 8-3M118 24a7 7 0 0 1 9-1M136 32a6 6 0 0 1 7 1', s, 2)],
+  (c, s) => ['', '', path(SHAVED, c, ' opacity=".8"') + dots(c, [[94, 44, 8], [102, 34, 10], [114, 28, 11], [127, 28, 11], [138, 34, 10], [146, 44, 8], [108, 40, 8], [120, 38, 9], [132, 40, 8]]) + line('M104 30a5 5 0 0 1 6-3M122 23a6 6 0 0 1 7 0', s, 1.8)],
+  (c, s) => ['', path('M88 60C86 34 100 26 120 26S154 34 152 60C154 78 156 92 150 104C144 108 136 106 134 100H106C104 106 96 108 90 104C84 92 86 78 88 60Z', c), path('M87 66C84 38 98 25 121 25S155 38 153 66C151 58 147 51 139 47C126 53 106 54 95 51C91 55 89 60 87 66Z', c) + line('M121 28C114 34 104 40 95 43', s, 1.8)],
+  (c, s) => [path('M86 64C82 92 80 120 84 150C94 158 104 154 108 146H132C136 154 146 158 156 150C160 120 158 92 154 64Z', s), path('M86 60C84 34 98 25 120 25S156 34 154 60C157 86 158 106 156 118H84C82 106 83 86 86 60Z', c), path('M87 66C84 38 98 25 121 25S155 38 153 66C151 57 146 49 137 45C131 43 125 42 119 34C115 44 104 50 95 52C91 55 89 60 87 66Z', c) + path('M88 70C82 92 81 116 86 138C92 140 97 136 98 128C95 110 93 92 92 78Z', c) + path('M152 70C158 92 159 116 154 138C148 140 143 136 142 128C145 110 147 92 148 78Z', c) + line('M119 30C114 38 105 44 97 47', s, 1.8)],
+  (c, s) => [path('M84 64C74 84 86 100 76 118C72 134 84 150 98 148C106 152 112 146 114 140H126C128 146 134 152 142 148C156 150 168 134 164 118C154 100 166 84 156 64Z', s), path('M86 60C82 34 98 24 120 24S158 34 154 60C162 78 152 92 160 110C152 120 88 120 80 110C88 92 78 78 86 60Z', c), path('M87 66C83 38 98 24 121 24S157 38 153 66C151 57 146 49 138 45C127 43 121 40 116 33C113 44 104 50 95 52C91 55 89 60 87 66Z', c) + path('M89 70C78 86 90 100 82 116C80 128 88 138 97 134C101 122 92 110 96 96C97 88 94 80 92 76Z', c) + path('M151 70C162 86 150 100 158 116C160 128 152 138 143 134C139 122 148 110 144 96C143 88 146 80 148 76Z', c) + line('M116 28C112 38 104 44 97 47M86 104C85 110 85 116 88 120M154 104C155 110 155 116 152 120', s, 1.8)],
+  (c, s) => ['', `<g class="h-tail">${path('M138 34C166 26 180 50 173 78C170 94 176 100 182 104C164 109 153 94 156 74C157 60 151 48 136 46Z', c)}${line('M150 38C166 42 168 62 164 80', s, 2)}</g>`, path(CAP, c) + line('M106 32C112 36 116 40 118 42M134 32C130 36 128 38 126 41', s, 1.8)],
+  (c, s) => ['', '', `<circle cx="120" cy="17" r="13.5" fill="${c}"/>` + line('M111 14C115 8 124 8 128 13M114 21C118 25 124 24 127 20', s, 2) + path(CAP, c) + line('M104 32C110 35 114 39 116 42M136 32C130 35 126 39 124 42', s, 1.8)],
+  (c, s) => ['', '', path('M88 64C86 38 98 26 120 26S154 38 152 64C150 54 146 47 138 44C130 42 124 40 120 33C116 40 110 42 102 44C94 47 90 54 88 64Z', c) + line('M120 26V34', s, 1.8) + braid(-1, c, s) + braid(1, c, s)],
+  (c, s) => ['', '', path(SHAVED, c, ' opacity=".4"') + path('M107 46C101 30 105 14 104 4C110 8 112 10 114 13C115 7 118 2 122 0C124 6 126 10 127 14C130 10 133 8 137 6C136 18 140 32 133 46C125 42 115 42 107 46Z', c) + line('M114 38C112 28 113 20 114 15M125 38C126 28 126 20 125 14', s, 2)],
+  () => ['', '', line('M100 42Q108 35 118 35', '#fff', 3.5, ' opacity=".35"')],
+  (c, s) => ['', path('M84 64C82 32 98 23 120 23S158 32 156 64C158 88 160 104 168 118C152 134 88 134 72 118C80 104 82 88 84 64Z', s), path('M84 64C82 32 98 23 120 23S158 32 156 64C158 86 156 100 150 112C140 122 100 122 90 112C84 100 82 86 84 64ZM92.5 62C92.5 84 104 101 120 101S147.5 84 147.5 62C147.5 47 135 40 120 40S92.5 47 92.5 62Z', c, ' fill-rule="evenodd"') + path('M88 108C100 122 140 122 152 108C160 114 164 120 166 124C150 136 90 136 74 124C76 120 80 114 88 108Z', c) + line('M96 112C108 120 128 121 146 112M90 122C106 129 134 129 152 121', s, 2)]];
+const BEARD = [() => '', c => path('M90 72C91 92 104 104.5 120 104.500S149 92 150 72C147 82 142 85 134 83.500C128 82.5 124 84 120 84S112 82.5 106 83.500C98 85 93 82 90 72Z', c, ' opacity=".3"'),
+  c => path('M105 90.500C108 83.5 115 83 120 85.500C125 83 132 83.5 135 90.500C129 92 124 90 120 88.500C116 90 111 92 105 90.500Z', c),
+  c => path('M108 88.500C111 83.5 116 83.5 120 85.500C124 83.5 129 83.5 132 88.500C134 97 130 106 120 106.500S106 97 108 88.500Z', c),
+  c => path('M89.5 70C89 94 102 109 120 109S151 94 150.5 70C148 80 143 84 135 83C128 82 124 84.5 120 84.500S112 82 105 83C97 84 92 80 89.5 70Z', c)];
+let uid = 0;
+// O: what is worn and done (see `worn` and LOOKS), A: the avatar
+function figure(A, O, streak, pose, view){
+  const T = TONES[A.t], hc = HAIRC[A.hc][0], hs = lum(hc) < .16 ? '#4A3F38' : dark(hc, .76), fem = A.g === 1, mid = A.g === 2, m = O.m, u = 'h' + ++uid, L = O, scarf = A.h === 13;
+  const sw = fem ? 26.5 + 7.5 * m : mid ? 29 + 10 * m : 31 + 13 * m, w = fem ? 18.5 + 2 * m : mid ? 22 + 2.5 * m : 24 + 3 * m, hw = fem ? 28 + m : mid ? 26.5 + 2 * m : 26 + 3 * m, thin = fem ? .84 : mid ? .93 : 1;
+  const p = pose || L.p, arms = POSES[p], c = L.c, C = tones(c), P = tones(L.pc), out = [], [hBack, hHead, hFront] = HAIR[A.h](hc, hs), long = L.top > 2;
+  const legR = (12.5 + 3.5 * m) * (fem ? .98 : thin), wide = p === 'hips' || p === 'double' || p === 'bar' || p === 'cheer' ? 5 : 0;
   // behind the body
-  if (L.rays) out.push(`<radialGradient id="hr${level}" gradientUnits="userSpaceOnUse" cx="120" cy="140" r="158"><stop offset=".25" stop-color="${GOLD}" stop-opacity=".5"/><stop offset="1" stop-color="${GOLD}" stop-opacity="0"/></radialGradient><g class="h-rays" fill="url(#hr${level})">${Array.from({length:14}, (_, i) => `<path d="M120 140L${f(120 + 158 * Math.cos((i - .24) * Math.PI / 7))} ${f(140 + 158 * Math.sin((i - .24) * Math.PI / 7))}L${f(120 + 158 * Math.cos((i + .24) * Math.PI / 7))} ${f(140 + 158 * Math.sin((i + .24) * Math.PI / 7))}Z"/>`).join('')}</g>`);
-  out.push(`<ellipse cx="120" cy="${G + 5}" rx="${f(56 + wide * 2)}" ry="7" fill="#22262C" opacity=".13"/>`);
+  if (L.rays) out.push(`<radialGradient id="${u}r" gradientUnits="userSpaceOnUse" cx="120" cy="140" r="158"><stop offset=".25" stop-color="${GOLD}" stop-opacity=".5"/><stop offset="1" stop-color="${GOLD}" stop-opacity="0"/></radialGradient><g class="h-rays" fill="url(#${u}r)">${Array.from({length:14}, (_, i) => `<path d="M120 140L${f(120 + 158 * Math.cos((i - .24) * Math.PI / 7))} ${f(140 + 158 * Math.sin((i - .24) * Math.PI / 7))}L${f(120 + 158 * Math.cos((i + .24) * Math.PI / 7))} ${f(140 + 158 * Math.sin((i + .24) * Math.PI / 7))}Z"/>`).join('')}</g>`);
+  if (L.stars) out.push(`<g class="h-stars" fill="${GOLD}">${[[30, 96, 9], [210, 104, 8], [22, 214, 7], [218, 222, 9], [60, 24, 6], [182, 14, 7]].map(([x, y, r]) => `<path d="M${x} ${y - r}L${f(x + r * .28)} ${f(y - r * .28)}L${x + r} ${y}L${f(x + r * .28)} ${f(y + r * .28)}L${x} ${y + r}L${f(x - r * .28)} ${f(y + r * .28)}L${x - r} ${y}L${f(x - r * .28)} ${f(y - r * .28)}Z"/>`).join('')}</g>`);
+  if (!view) out.push(`<ellipse cx="120" cy="${G + 5}" rx="${f(56 + wide * 2)}" ry="7" fill="${INK}" opacity=".13"/>`);
   if (L.bolt) out.push(`<g class="h-bolt" fill="#F0B400"><path d="M40 128l-17 32h12l-7 27 23-36H38l9-23z"/><path d="M200 128l17 32h-12l7 27-23-36h13l-9-23z"/></g>`);
   if (L.cape) out.push(`<g class="h-cape">${path(`M${f(X - sw + 4)} 118C${f(X - sw - 14)} 170 ${f(X - sw - 26)} 232 ${f(X - sw - 24)} 268C${f(X - sw)} 262 ${f(X - 20)} 276 ${X} 268S${f(X + sw)} 262 ${f(X + sw + 28)} 272C${f(X + sw + 24)} 232 ${f(X + sw + 14)} 170 ${f(X + sw - 4)} 118Z`, dark(L.cape, .78))}${path(`M${f(X - sw + 4)} 118C${f(X - sw - 14)} 170 ${f(X - sw - 26)} 232 ${f(X - sw - 24)} 268C${f(X - sw - 8)} 264 ${f(X - sw + 6)} 270 ${f(X - 26)} 272L${f(X - 20)} 118ZM${f(X + sw - 4)} 118C${f(X + sw + 6)} 170 ${f(X + sw + 8)} 230 ${f(X + sw + 6)} 266L${f(X + 26)} 268L${f(X + 16)} 118Z`, L.cape)}</g>`);
-  // legs, shoes, shorts
-  for (const s of [-1, 1]){
-    const hip = [X + s * 13, HY], knee = [X + s * (21 + wide), 246], foot = [X + s * (22 + wide * 1.8), 290];
-    out.push(limb(knee, 9.5 + 1.5 * m, foot, 6.2, T), limb(hip, legR, knee, 9.5 + m, T));
-    out.push(path(hull(foot[0], 280, 7.4, foot[0], 288, 7.4), '#FAFAF8') + `<g transform="translate(${f(foot[0])} 0) scale(${s} 1)"><path d="M-9 300C-10.5 293-9.5 285-7 284H6.500C9 291 18 291.5 20.5 296.5 21.5 299 21 302 21 302H-9Z" fill="${L.c2}"/><path d="M-8 288H4" stroke="${dark(L.c2, .8)}" stroke-width="2.2"/><path d="M7 289.500l4-2.500M10.5 291.500l4-2.5" stroke="#FAFAF8" stroke-width="1.8" stroke-linecap="round"/><path d="M-8 303H20" stroke="#FAFAF8" stroke-width="4.6" stroke-linecap="round"/><path d="M-9 305.500H21" stroke="#3A3F47" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></g>`);
+  if (hBack) out.push(hBack);
+  // legs, shoes, trousers: 0 shorts, 1 cycling shorts, 2 leggings, 3 joggers, 4 skirt
+  const kx = 21 + wide, full = L.bt === 2 || L.bt === 3;
+  if (view !== 'face') for (const s of [-1, 1]){
+    const hip = [X + s * 13, HY], knee = [X + s * kx, 246], foot = [X + s * (22 + wide * 1.8), 290], K = (9.5 + m) * thin, sk = full ? P : T, add = L.bt === 3 ? 2.6 : 0;
+    out.push(limb(knee, K + .5 * m + add, foot, 6.2 * thin + add * .7, sk), limb(hip, legR + (full ? .6 : 0) + add * .5, knee, K + add, sk));
+    if (L.bt === 1) out.push(limb(hip, legR + .8, at(hip, knee, .74), K + 1.2, P), line(`M${f(knee[0] - 7.5)} 233L${f(knee[0] + 7.5)} 233`, L.c2, 2.6, ` transform="rotate(${s * -6} ${f(knee[0])} 233)"`));
+    if (full) out.push(line(`M${f(hip[0] + s * (legR - 1.5))} 206L${f(knee[0] + s * (K - 1 + add))} 246L${f(foot[0] + s * (5 + add * .6))} 278`, L.c2, 3, ' opacity=".9"'));
+    out.push(L.bt === 3 ? line(`M${f(foot[0] - 6.5)} 281H${f(foot[0] + 6.5)}`, P[1], 6) : path(hull(foot[0], 280, 7.4, foot[0], 288, 7.4), '#FAFAF8'));
+    out.push(`<g transform="translate(${f(foot[0])} 0) scale(${s} 1)"><path d="M-9 300C-10.5 293-9.5 285-7 284H6.500C9 291 18 291.5 20.5 296.5 21.5 299 21 302 21 302H-9Z" fill="${L.c2}"/>${line('M-8 288H4', dark(L.c2, .8), 2.2)}${line('M7 289.500l4-2.500M10.5 291.500l4-2.5', lum(L.c2) > .8 ? '#8B939B' : '#FAFAF8', 1.8)}${line('M-8 303H20', '#FAFAF8', 4.6)}${line('M-9 305.500H21', '#3A3F47', 1.6, ' opacity=".5"')}</g>`);
   }
-  const sh = '#3A3F47', shs = '#2A2E35', kx = 21 + wide;
-  out.push(path(`M${f(X - 27 - 2 * m)} 188H${f(X + 27 + 2 * m)}L${f(X + kx + legR - 1)} 234L${f(X + 5)} 236L${X} 212L${f(X - 5)} 236L${f(X - kx - legR + 1)} 234Z`, sh, ' stroke-linejoin="round"') + path(`M${f(X + 16)} 188H${f(X + 27 + 2 * m)}L${f(X + kx + legR - 1)} 234L${f(X + kx + 2)} 235Z`, shs) + `<path d="M${f(X - 26 - 2 * m)} 192L${f(X - kx - legR + 3)} 233M${f(X + 26 + 2 * m)} 192L${f(X + kx + legR - 3)} 233" stroke="${L.c2}" stroke-width="3.5" fill="none"/>`);
+  if (view !== 'face'){
+    if (L.bt === 0) out.push(path(`M${f(X - hw - 1)} 188H${f(X + hw + 1)}L${f(X + kx + legR - 1)} 234L${f(X + 5)} 236L${X} 212L${f(X - 5)} 236L${f(X - kx - legR + 1)} 234Z`, P[0]) + path(`M${f(X + 16)} 188H${f(X + hw + 1)}L${f(X + kx + legR - 1)} 234L${f(X + kx + 2)} 235Z`, P[1]) + line(`M${f(X - hw)} 192L${f(X - kx - legR + 3)} 233M${f(X + hw)} 192L${f(X + kx + legR - 3)} 233`, L.c2, 3.5));
+    else if (L.bt === 4) out.push(path(`M${f(X - hw)} 188H${f(X + hw)}L${f(X + hw + 17)} 228C${f(X + hw)} 236 ${f(X - hw)} 236 ${f(X - hw - 17)} 228Z`, P[0]) + path(`M${f(X + 12)} 188H${f(X + hw)}L${f(X + hw + 17)} 228C${f(X + hw + 8)} 232 ${f(X + 24)} 233 ${f(X + 20)} 233.500Z`, P[1]) + line(`M${f(X - 14)} 200L${f(X - 20)} 231M${X} 200V233M${f(X + 14)} 200L${f(X + 20)} 231`, P[1], 2) + line(`M${f(X - hw - 15.5)} 227C${f(X - hw)} 234 ${f(X + hw)} 234 ${f(X + hw + 15.5)} 227`, L.c2, 3));
+    else out.push(path(`M${f(X - hw)} 188H${f(X + hw)}L${f(X + 13 + legR)} 208L${f(X + 4)} 214L${X} 210L${f(X - 4)} 214L${f(X - 13 - legR)} 208Z`, P[0]) + path(`M${f(X + 15)} 188H${f(X + hw)}L${f(X + 13 + legR)} 208L${f(X + 16)} 211Z`, P[1]));
+  }
   // neck and trunk
-  const w = 24 + 3 * m, body = `M${f(X - sw)} ${SY - 7}C${f(X - sw - 7)} 134 ${f(X - sw + 1)} 152 ${f(X - w - 2)} ${WY - 18}L${f(X - w - 2)} 193H${f(X + w + 2)}L${f(X + w + 2)} ${WY - 18}C${f(X + sw - 1)} 152 ${f(X + sw + 7)} 134 ${f(X + sw)} ${SY - 7}C${f(X + sw - 10)} 111 ${f(X + 16)} 111 ${X + 11} 108H${X - 11}C${f(X - 16)} 111 ${f(X - sw + 10)} 111 ${f(X - sw)} ${SY - 7}Z`, id = 'hb' + level + (pose || '');
-  const top = [path(hull(X, 96, 10 + 3 * m, X, 112, 12 + 4 * m), T[1]), path(body, L.top === 'tank' ? T[0] : c)];
-  top.push(`<clipPath id="${id}"><path d="${body}"/></clipPath><g clip-path="url(#${id})">`);
-  if (L.top === 'tank') top.push(path(`M${f(X - sw * .74)} 100L${f(X - sw * .52)} 128C${f(X - sw * .7)} 142 ${f(X - sw - 6)} 146 ${f(X - sw - 8)} 152V200H${f(X + sw + 8)}V152C${f(X + sw + 6)} 146 ${f(X + sw * .7)} 142 ${f(X + sw * .52)} 128L${f(X + sw * .74)} 100H${f(X + sw * .4)}C${f(X + sw * .36)} 126 ${f(X - sw * .36)} 126 ${f(X - sw * .4)} 100Z`, c));
-  else top.push(path(`M${X - 13} 104Q${X} 122 ${X + 13} 104Z`, T[0]));
-  top.push(path(`M${f(X + w * .5)} 118C${f(X + w + 2)} 140 ${f(X + w * .55)} 170 ${f(X + w * .5)} 200H${f(X + sw + 12)}V100Z`, '#22262C', ' opacity=".12"'));
-  if (m > .25) top.push(`<path d="M${f(X - sw * .66)} 141Q${f(X - sw * .3)} 150 ${X} 142Q${f(X + sw * .3)} 150 ${f(X + sw * .66)} 141M${X} 143V182" stroke="#22262C" stroke-width="2" fill="none" opacity="${f(.1 + .14 * m)}" stroke-linecap="round"/>`);
-  if (L.badge) top.push(path('M120 146l5.5 10.5 11.8 1.7-8.6 8.3 2 11.7-10.7-5.5-10.5 5.5 2-11.7-8.6-8.3 11.8-1.700z', L.c2));
+  const nk = (10 + 3 * m) * (fem ? .8 : thin), body = fem
+    ? `M${f(X - sw)} ${SY - 7}C${f(X - sw - 4)} 134 ${f(X - sw - .5)} 147 ${f(X - w - 1)} 162C${f(X - w + 1)} 172 ${f(X - w - 5)} 182 ${f(X - hw)} 193H${f(X + hw)}C${f(X + w + 5)} 182 ${f(X + w - 1)} 172 ${f(X + w + 1)} 162C${f(X + sw + .5)} 147 ${f(X + sw + 4)} 134 ${f(X + sw)} ${SY - 7}C${f(X + sw - 9)} 111 ${f(X + 14)} 111 ${X + 9} 108H${X - 9}C${f(X - 14)} 111 ${f(X - sw + 9)} 111 ${f(X - sw)} ${SY - 7}Z`
+    : `M${f(X - sw)} ${SY - 7}C${f(X - sw - 7 * thin)} 134 ${f(X - sw + 1)} 152 ${f(X - w - 2)} ${WY - 18}L${f(X - w - 2)} 193H${f(X + w + 2)}L${f(X + w + 2)} ${WY - 18}C${f(X + sw - 1)} 152 ${f(X + sw + 7 * thin)} 134 ${f(X + sw)} ${SY - 7}C${f(X + sw - 10)} 111 ${f(X + 16)} 111 ${X + 11} 108H${X - 11}C${f(X - 16)} 111 ${f(X - sw + 10)} 111 ${f(X - sw)} ${SY - 7}Z`;
+  const top = [], strap = `M${f(X - sw * .74)} 100L${f(X - sw * .52)} 128C${f(X - sw * .7)} 142 ${f(X - sw - 6)} 146 ${f(X - sw - 8)} 152V`, strap2 = `V152C${f(X + sw + 6)} 146 ${f(X + sw * .7)} 142 ${f(X + sw * .52)} 128L${f(X + sw * .74)} 100H${f(X + sw * .4)}C${f(X + sw * .36)} 126 ${f(X - sw * .36)} 126 ${f(X - sw * .4)} 100Z`;
+  if (L.top === 4) top.push(path(`M${X - 27} 112C${X - 30} 92 ${X - 16} 86 ${X} 86S${X + 30} 92 ${X + 27} 112C${X + 16} 122 ${X - 16} 122 ${X - 27} 112Z`, C[1]));
+  top.push(path(hull(X, 96, nk, X, 112, nk * 1.170), T[1]), path(body, L.top === 1 || L.top === 2 ? T[0] : c), `<clipPath id="${u}"><path d="${body}"/></clipPath><g clip-path="url(#${u})">`);
+  if (L.top === 1) top.push(path(`${strap}200H${f(X + sw + 8)}${strap2}`, c));
+  else if (L.top === 2) top.push(path(`${strap}156H${f(X + sw + 8)}${strap2}`, c) + path(`M${X - 60} 151H${X + 60}V157H${X - 60}Z`, C[1]) + line(`M${X} 166V184M${X - 9} 168C${X - 11} 174 ${X - 11} 180 ${X - 9} 186M${X + 9} 168C${X + 11} 174 ${X + 11} 180 ${X + 9} 186`, T[1], 1.8, ` opacity="${f(.35 + .5 * m)}"`));
+  else top.push(path(`M${X - 13} 104Q${X} ${L.top === 4 ? 118 : 122} ${X + 13} 104Z`, T[0]));
+  top.push(path(`M${f(X + w * .5)} 118C${f(X + w + 2)} 140 ${f(X + w * .55)} 170 ${f(X + w * .5)} 200H${f(X + sw + 12)}V100Z`, INK, ' opacity=".12"'));
+  if (fem && L.top !== 4) top.push(line(`M${f(X - sw * .74)} 145Q${f(X - sw * .38)} 155 ${X - 1.5} 146.500Q${f(X + sw * .38)} 155 ${f(X + sw * .74)} 145`, INK, 1.8, ' opacity=".2"'));
+  else if (m > .25 && L.top < 2) top.push(line(`M${f(X - sw * .66)} 141Q${f(X - sw * .3)} 150 ${X} 142Q${f(X + sw * .3)} 150 ${f(X + sw * .66)} 141M${X} 143V182`, INK, 2, ` opacity="${f(.1 + .14 * m)}"`));
+  if (L.mo && L.top !== 2) top.push(path(MOTIF[L.mo], L.mc || (lum(c) > .6 ? INK : '#FFFFFF'), ' fill-rule="evenodd"'));
+  if (L.top === 4) top.push(line(`M${X - 8} 116V134M${X + 8} 116V130`, lum(c) > .6 ? '#8B939B' : '#FAFAF8', 2.2) + path(`M${X - 17} 172H${X + 17}L${X + 21} 190H${X - 21}Z`, C[1]));
+  if (long) top.push(path(`M${X - 60} 189H${X + 60}V196H${X - 60}Z`, C[1]));
   top.push('</g>');
-  if (L.medal) top.push(`<path d="M${X - 14} 109L${X} 146L${X + 14} 109" stroke="${L.c === '#D9622B' ? '#FAFAF8' : '#D5392B'}" stroke-width="5" fill="none" stroke-linejoin="round"/><circle cx="${X}" cy="154" r="12" fill="${GOLD2}"/><circle cx="${X - .8}" cy="153.2" r="10.2" fill="${GOLD}"/><path d="M${X - 3} 149.500l3.5-2.500v13" stroke="#7A5608" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`);
+  if (L.medal) top.push(line(`M${X - 14} 109L${X} 146L${X + 14} 109`, L.c === '#D9622B' ? '#FAFAF8' : '#D5392B', 5, ' stroke-linecap="butt"') + `<circle cx="${X}" cy="154" r="12" fill="${GOLD2}"/><circle cx="${X - .8}" cy="153.2" r="10.2" fill="${GOLD}"/>` + line(`M${X - 3} 149.500l3.5-2.500v13`, '#7A5608', 2.6));
   // arms; what is held lies behind the hand
-  const hold = [];
+  const hold = [], armG = [];
   if (p === 'bar'){ const y = ARM.up(1, sw)[1][1] - 1; hold.push(`<path d="M12 ${y}H228" stroke="#8B939B" stroke-width="6" stroke-linecap="round"/>${[-1, 1].map(s => `<rect x="${f(X + s * 92 - 5)}" y="${y - 29}" width="10" height="58" rx="4" fill="${L.rays ? GOLD : '#D5392B'}"/><rect x="${f(X + s * 104 - 4.5)}" y="${y - 21}" width="9" height="42" rx="4" fill="${L.rays ? GOLD2 : '#3A3F47'}"/>`).join('')}`); }
   arms.forEach((a, i) => {
-    const s = i ? 1 : -1, S = [X + s * (sw - 3), SY - 1], [E, H] = ARM[a](s, sw), r = 8.5 + 5 * m, up = a === 'flex' || a === 'up' || a === 'cheer', g = [];
+    const s = i ? 1 : -1, S = [X + s * (sw - 3), SY - 1], [E, H] = ARM[a](s, sw), r = (8.5 + 5 * m) * thin, up = a === 'flex' || a === 'up' || a === 'cheer', g = [], sk = long ? C : T, add = L.top === 4 ? 2.2 : long ? .8 : 0;
     if (L.bell && i === 1) hold.push(a === 'down' ? bell(H[0], H[1] + 5, ...L.bell) : `<g transform="translate(${f(H[0])} ${f(H[1])}) rotate(180)">${bell(0, 4, ...L.bell).replace('text-anchor', 'transform="rotate(180 0 27.5)" text-anchor')}</g>`);
-    g.push(limb(S, r, E, 7 + 1.5 * m, T));
-    if (a === 'flex' && m > .25) g.push(`<ellipse cx="${f((S[0] + E[0]) / 2 + s * 2)}" cy="${f((S[1] + E[1]) / 2 - 5 - 3 * m)}" rx="${f(9 + 3 * m)}" ry="${f(6 + 4.5 * m)}" fill="${T[0]}"/>`);
-    g.push(limb(E, 7 + 2 * m, H, 5.2 + m, T));
-    if (L.top === 'tee' && !up) g.unshift(''), g.push(path(hull(S[0], S[1], r + 2.6, S[0] + (E[0] - S[0]) * .42, S[1] + (E[1] - S[1]) * .42, r + 2), cs) + path(hull(S[0] - 1.5, S[1] - 1, r + .8, S[0] + (E[0] - S[0]) * .42 - 1.5, S[1] + (E[1] - S[1]) * .42 - .6, r + .4), c));
-    if (L.wrist){ const k = .74, q = .9, A = [E[0] + (H[0] - E[0]) * k, E[1] + (H[1] - E[1]) * k], B = [E[0] + (H[0] - E[0]) * q, E[1] + (H[1] - E[1]) * q]; g.push(`<path d="M${f(A[0])} ${f(A[1])}L${f(B[0])} ${f(B[1])}" stroke="${L.band}" stroke-width="${f(14 + 3 * m)}"/>`); }
-    g.push(`<circle cx="${f(H[0])}" cy="${f(H[1])}" r="${f(8.2 + m)}" fill="${T[1]}"/><circle cx="${f(H[0] - 1)}" cy="${f(H[1] - .8)}" r="${f(7 + m)}" fill="${T[0]}"/>`);
-    if (a === 'thumb') g.push(`<path d="M${f(H[0] - s * 3)} ${f(H[1] - 5)}V${f(H[1] - 15)}" stroke="${T[0]}" stroke-width="6.5" stroke-linecap="round"/>`);
-    if (up || (L.bell && i)) g.push(`<path d="M${f(H[0] - 4)} ${f(H[1] - 2)}h8M${f(H[0] - 4)} ${f(H[1] + 2)}h8" stroke="${T[1]}" stroke-width="1.5" stroke-linecap="round"/>`);
-    top.push({s, g:g.join('')});
+    g.push(limb(S, r + add, E, (7 + 1.5 * m) * thin + add, sk));
+    if (a === 'flex' && m > .25) g.push(`<ellipse cx="${f((S[0] + E[0]) / 2 + s * 2)}" cy="${f((S[1] + E[1]) / 2 - (5 + 3 * m) * thin)}" rx="${f((9 + 3 * m) * thin)}" ry="${f((6 + 4.5 * m) * thin)}" fill="${sk[0]}"/>`);
+    g.push(limb(E, (7 + 2 * m) * thin + add, at(E, H, long ? .88 : 1), (5.2 + m) * thin + add, sk));
+    if (long){ const Q = at(E, H, .8), R = at(E, H, .92); g.push(`<path d="M${f(Q[0])} ${f(Q[1])}L${f(R[0])} ${f(R[1])}" stroke="${C[1]}" stroke-width="${f((13 + 2 * m) * thin + add)}"/>`); }
+    if (L.top === 0 && !(up && O.lv)) g.push(path(hull(S[0], S[1], r + 2.6, S[0] + (E[0] - S[0]) * .42, S[1] + (E[1] - S[1]) * .42, r + 2), C[1]) + path(hull(S[0] - 1.5, S[1] - 1, r + .8, S[0] + (E[0] - S[0]) * .42 - 1.5, S[1] + (E[1] - S[1]) * .42 - .6, r + .4), c));
+    if (L.wrist && !long){ const Q = at(E, H, .74), R = at(E, H, .9); g.push(`<path d="M${f(Q[0])} ${f(Q[1])}L${f(R[0])} ${f(R[1])}" stroke="${L.band}" stroke-width="${f((14 + 3 * m) * thin)}"/>`); }
+    const hr = (8.2 + m) * (fem ? .9 : 1); g.push(`<circle cx="${f(H[0])}" cy="${f(H[1])}" r="${f(hr)}" fill="${T[1]}"/><circle cx="${f(H[0] - 1)}" cy="${f(H[1] - .8)}" r="${f(hr - 1.2)}" fill="${T[0]}"/>`);
+    if (a === 'thumb') g.push(line(`M${f(H[0] - s * 3)} ${f(H[1] - 5)}V${f(H[1] - 15)}`, T[0], 6.5));
+    if (up || (L.bell && i)) g.push(line(`M${f(H[0] - 4)} ${f(H[1] - 2)}h8M${f(H[0] - 4)} ${f(H[1] + 2)}h8`, T[1], 1.5));
+    armG.push(g.join(''));
   });
-  const armG = top.filter(x => typeof x === 'object').map(x => x.g), rest = top.filter(x => typeof x === 'string');
   // head
-  const hd = [], hy = 64, tail = L.band ? `<g class="h-tail">${path('M146 52C160 48 170 56 182 50C178 58 184 62 180 68C168 66 158 66 147 60Z', dark(L.band, .8))}${path('M146 54C156 60 160 72 172 78C164 80 164 88 158 88C152 76 148 68 144 62Z', L.band)}</g>` : '';
-  if (style === 1) hd.push(`<g class="h-tail">${path('M140 36C166 28 178 50 172 76C170 92 176 98 180 102C164 106 154 92 156 74C157 60 152 48 138 46Z', hc)}</g>`);
-  if (style === 3) hd.push(path('M88 60C86 34 100 26 120 26S154 34 152 60C154 78 156 92 150 104C144 108 136 106 134 100H106C104 106 96 108 90 104C84 92 86 78 88 60Z', hc));
-  if (style === 2) hd.push(`<g fill="${hc}">${[[92, 50, 14], [100, 34, 15], [120, 27, 17], [140, 34, 15], [148, 50, 14], [89, 66, 10], [151, 66, 10]].map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="${q[2]}"/>`).join('')}</g>`);
-  hd.push(tail, `<circle cx="${X - 29}" cy="72" r="6" fill="${T[1]}"/><circle cx="${X + 29}" cy="72" r="6" fill="${T[1]}"/>`);
-  hd.push(path(`M${X - 30} 58C${X - 30} 38 ${X - 18} 31 ${X} 31S${X + 30} 38 ${X + 30} 58C${X + 31} 82 ${X + 18} 101 ${X} 101S${X - 31} 82 ${X - 30} 58Z`, T[1]), path(`M${X - 30} 58C${X - 30} 38 ${X - 18} 31 ${X} 31S${X + 27} 38 ${X + 26} 58C${X + 26} 80 ${X + 14} 98 ${X - 2} 99.500S${X - 31} 82 ${X - 30} 58Z`, T[0]));
-  if (style === 0) hd.push(path('M88 62C84 40 94 25 108 26C110 20 120 21 123 24C138 20 156 32 152 62C150 56 149 52 146 48C130 42 108 42 95 48C91 52 90 56 88 62Z', hc));
-  if (style === 1 || style === 3) hd.push(path('M88 62C86 38 98 26 120 26S154 38 152 62C150 54 146 46 138 43C124 40 112 42 102 44C94 48 90 54 88 62Z', hc));
-  if (style === 2) hd.push(`<g fill="${hc}">${[[96, 42, 10], [108, 36, 11], [122, 34, 12], [136, 38, 11], [146, 46, 8]].map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="${q[2]}"/>`).join('')}</g>`);
-  if (style === 4) hd.push('<path d="M100 42Q108 35 118 35" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".35"/>');
+  const hd = [], tail = L.band ? `<g class="h-tail">${path('M146 52C160 48 170 56 182 50C178 58 184 62 180 68C168 66 158 66 147 60Z', dark(L.band, .8))}${path('M146 54C156 60 160 72 172 78C164 80 164 88 158 88C152 76 148 68 144 62Z', L.band)}</g>` : '';
+  hd.push(hHead, tail); if (!scarf) hd.push(`<circle cx="${X - 29}" cy="72" r="6" fill="${T[1]}"/><circle cx="${X + 29}" cy="72" r="6" fill="${T[1]}"/>`);
+  hd.push(fem ? path(`M${X - 30} 58C${X - 30} 38 ${X - 18} 31 ${X} 31S${X + 30} 38 ${X + 30} 58C${X + 30} 78 ${X + 15} 100.5 ${X} 100.500S${X - 30} 78 ${X - 30} 58Z`, T[1]) + path(`M${X - 30} 58C${X - 30} 38 ${X - 18} 31 ${X} 31S${X + 27} 38 ${X + 26} 58C${X + 25} 77 ${X + 12} 98 ${X - 2} 99S${X - 30} 78 ${X - 30} 58Z`, T[0])
+    : path(`M${X - 30} 58C${X - 30} 38 ${X - 18} 31 ${X} 31S${X + 30} 38 ${X + 30} 58C${X + 31} 82 ${X + 18} 101 ${X} 101S${X - 31} 82 ${X - 30} 58Z`, T[1]) + path(`M${X - 30} 58C${X - 30} 38 ${X - 18} 31 ${X} 31S${X + 27} 38 ${X + 26} 58C${X + 26} 80 ${X + 14} 98 ${X - 2} 99.500S${X - 31} 82 ${X - 30} 58Z`, T[0]));
+  if (A.x & 1) hd.push(`<g fill="${T[1]}">${[[101, 85], [105, 88], [108, 84.5], [132, 84.5], [135, 88], [139, 85]].map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="1.3"/>`).join('')}</g>`);
+  if (!fem) hd.push(BEARD[A.b](hc));
+  hd.push(hFront);
+  if (A.x & 2 && !scarf) hd.push(`<circle cx="${X - 30}" cy="79.5" r="2.6" fill="${GOLD}"/><circle cx="${X + 30}" cy="79.5" r="2.6" fill="${GOLD}"/>`);
   if (L.fire) hd.push(`<g class="h-fire">${path('M96 46C88 30 100 26 98 12C108 18 108 26 112 30C112 18 120 12 119 0C132 8 130 22 133 30C137 26 137 20 144 16C143 28 152 32 144 46Z', '#E8622A')}${path('M103 46C99 36 107 32 106 24C112 28 113 33 116 36C117 28 122 24 121 16C129 22 127 30 130 37C133 34 134 31 137 29C137 36 141 40 137 46Z', '#F7B52C')}</g>`);
   if (L.band){
-    const b = 'M89.5 49C104 41.5 136 41.5 150.5 49L151 66C136 58.5 104 58.5 89 66Z';
-    hd.push(path(b, L.band), path('M136 44.500C142 46 146 47 150.5 49L151 66C147 64 142 62.4 137 61.300Z', dark(L.band, .8)), `<path d="M90 52C104 44.5 136 44.5 150 52" stroke="#fff" stroke-width="1.6" fill="none" opacity=".45"/>`);
+    hd.push(path('M89.5 49C104 41.5 136 41.5 150.5 49L151 66C136 58.5 104 58.5 89 66Z', L.band), path('M136 44.500C142 46 146 47 150.5 49L151 66C147 64 142 62.4 137 61.300Z', dark(L.band, .8)), line('M90 52C104 44.5 136 44.5 150 52', '#fff', 1.6, ' opacity=".45"'));
     if (L.laurel) hd.push(`<g fill="#2E9A55">${[-1, 1].map(s => [0, 1, 2, 3].map(i => `<ellipse cx="${f(X + s * (31 + i * .5 - i * i * 1.3))}" cy="${f(58 - i * 9)}" rx="3.6" ry="7.5" transform="rotate(${s * (28 - i * 4)} ${f(X + s * (31 + i * .5 - i * i * 1.3))} ${f(58 - i * 9)})"/>`).join('')).join('')}</g>`);
-    hd.push(`<text x="120" y="${String(streak).length > 2 ? 57.5 : 58}" text-anchor="middle" class="h-num" font-size="${String(streak).length > 2 ? 15 : 17.5}"${L.band === '#F0B400' || L.band === GOLD ? ' fill="#22262C"' : ''}>${streak}</text>`);
+    hd.push(`<text x="120" y="${String(streak).length > 2 ? 57.5 : 58}" text-anchor="middle" class="h-num" font-size="${String(streak).length > 2 ? 15 : 17.5}"${L.band === '#F0B400' || L.band === GOLD ? ` fill="${INK}"` : ''}>${streak}</text>`);
   }
-  if (L.shades) hd.push(`<path d="M91 71.500H149" stroke="#22262C" stroke-width="3.5"/><path d="M96 70.500h20c1.5 0 2 1 1.8 2.5-.8 6.5-4 10.5-10.3 10.500S96.5 80 95 73.500c-.3-1.8-.2-3 1-3zM124 70.500h20c1.2 0 1.3 1.2 1 3-1.5 6.5-6.2 10-12.5 10s-9.5-4-10.3-10.500c-.2-1.5.3-2.5 1.8-2.500z" fill="#22262C"/><path d="M101 73.500l5 6M129 73.500l5 6" stroke="#fff" stroke-width="2.2" opacity=".5" stroke-linecap="round"/>`);
-  else hd.push(`<ellipse cx="109" cy="77" rx="3.2" ry="4.4" fill="#22262C"/><ellipse cx="131" cy="77" rx="3.2" ry="4.4" fill="#22262C"/><circle cx="110.2" cy="75.4" r="1.1" fill="#fff"/><circle cx="132.2" cy="75.4" r="1.1" fill="#fff"/><path d="M103.5 69.500Q109 66.5 114 69M126 69Q131 66.5 136.5 69.5" stroke="${hc}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`);
-  hd.push(`<path d="M120 80Q122.5 84 119 85" stroke="${T[1]}" stroke-width="2" fill="none" stroke-linecap="round"/>`);
-  const face = pose === 'cheer' ? 'open' : L.face;
-  hd.push(face === 'calm' ? '<path d="M113 91.500H126" stroke="#22262C" stroke-width="2.6" stroke-linecap="round"/>' : face === 'smile' ? '<path d="M110.5 89Q120 97.5 129.5 89" stroke="#22262C" stroke-width="2.6" fill="none" stroke-linecap="round"/>' : `<path d="M108 87.500Q120 91 132 87.500Q${face === 'open' ? '130 100 120 100T108 87.5' : '129 97 120 97T108 87.5'}Z" fill="${face === 'open' ? '#7A2420' : '#fff'}" stroke="#22262C" stroke-width="2.2" stroke-linejoin="round"/>`);
-  if (L.stars) out.push(`<g class="h-stars" fill="${GOLD}">${[[30, 96, 9], [210, 104, 8], [22, 214, 7], [218, 222, 9], [60, 24, 6], [182, 14, 7]].map(([x, y, r]) => `<path d="M${x} ${y - r}L${f(x + r * .28)} ${f(y - r * .28)}L${x + r} ${y}L${f(x + r * .28)} ${f(y + r * .28)}L${x} ${y + r}L${f(x - r * .28)} ${f(y + r * .28)}L${x - r} ${y}L${f(x - r * .28)} ${f(y - r * .28)}Z"/>`).join('')}</g>`);
-  const upArms = arms.some(a => a === 'up' || a === 'cheer');      // raised arms pass in front of the cape but beside the head
-  return `<svg class="hero" viewBox="0 0 240 316" role="img" aria-label="${L.band ? `Sportler mit Stirnband, darauf die Zahl ${streak}. Look: ${L.n}` : 'Sportler ohne Stirnband'}">${out.join('')}<g class="h-up">${rest.join('')}${upArms ? hold.join('') + armG.join('') + hd.join('') : hd.join('') + hold.join('') + armG.join('')}</g></svg>`;
+  const gl = L.shades ? 3 : A.gl, brow = A.h === 13 ? '#3B2416' : lum(hc) > .75 ? dark(hc, .72) : lum(hc) < .16 ? '#2B2320' : hc;
+  if (gl === 3) hd.push(line('M91 71.500H149', INK, 3.5, ' stroke-linecap="butt"') + `<path d="M96 70.500h20c1.5 0 2 1 1.8 2.5-.8 6.5-4 10.5-10.3 10.500S96.5 80 95 73.500c-.3-1.8-.2-3 1-3zM124 70.500h20c1.2 0 1.3 1.2 1 3-1.5 6.5-6.2 10-12.5 10s-9.5-4-10.3-10.500c-.2-1.5.3-2.5 1.8-2.500z" fill="${INK}"/>` + line('M101 73.500l5 6M129 73.500l5 6', '#fff', 2.2, ' opacity=".5"'));
+  else {
+    hd.push(`<ellipse cx="109" cy="77" rx="3.2" ry="4.4" fill="${INK}"/><ellipse cx="131" cy="77" rx="3.2" ry="4.4" fill="${INK}"/><circle cx="110.2" cy="75.4" r="1.1" fill="#fff"/><circle cx="132.2" cy="75.4" r="1.1" fill="#fff"/>` + line('M103.5 69.500Q109 66.5 114 69M126 69Q131 66.5 136.5 69.5', brow, fem ? 2 : 2.6));
+    if (fem) hd.push(line('M105.8 74.500L102.8 72.800M106 77L102.5 76.500M134.2 74.500L137.2 72.800M134 77L137.5 76.5', INK, 1.5));
+    if (gl === 1) hd.push(`<g fill="#fff" fill-opacity=".22" stroke="${INK}" stroke-width="2.2"><circle cx="108.5" cy="77" r="9"/><circle cx="131.5" cy="77" r="9"/></g>` + line('M117.5 76Q120 74.5 122.5 76M99.5 75.500L92 73.500M140.5 75.500L148 73.5', INK, 2.2));
+    if (gl === 2) hd.push(`<g fill="#fff" fill-opacity=".22" stroke="${INK}" stroke-width="2.4"><rect x="98.5" y="70" width="19" height="14" rx="3.5"/><rect x="122.5" y="70" width="19" height="14" rx="3.5"/></g>` + line('M117.5 75.500H122.500M98.5 75L92 73.500M141.5 75L148 73.5', INK, 2.4));
+  }
+  hd.push(line('M120 80Q122.5 84 119 85', T[1], 2));
+  const face = pose === 'cheer' ? 'open' : L.face, y = !fem && A.b === 2 ? 1.5 : 0;
+  hd.push(`<g${y ? ` transform="translate(0 ${y})"` : ''}>` + (face === 'calm' ? line('M113 91.500H126', INK, 2.6) : face === 'smile' ? line('M110.5 89Q120 97.5 129.5 89', fem ? '#A33A3A' : INK, 2.6) : `<path d="M108 87.500Q120 91 132 87.500Q${face === 'open' ? '130 100 120 100T108 87.5' : '129 97 120 97T108 87.5'}Z" fill="${face === 'open' ? '#7A2420' : '#fff'}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>`) + '</g>');
+  if (A.x & 4) hd.push(line('M88 72C82 14 158 14 152 72', INK, 5, L.band ? ' opacity=".96"' : '') + `<rect x="81" y="63" width="12" height="21" rx="6" fill="${INK}"/><rect x="147" y="63" width="12" height="21" rx="6" fill="${INK}"/><rect x="83" y="67" width="4" height="13" rx="2" fill="${L.c2}"/><rect x="153" y="67" width="4" height="13" rx="2" fill="${L.c2}"/>`);
+  const upArms = arms.some(a => a === 'up' || a === 'cheer');      // raised arms pass beside the head
+  return out.join('') + `<g class="h-up">${top.join('')}${upArms ? hold.join('') + armG.join('') + hd.join('') : hd.join('') + hold.join('') + armG.join('')}</g>`;
 }
-return {draw, LOOKS, TONES, HAIR, levelOf, next:n => LOOKS.find(l => l.w > n) || null};
+// the clothes of a look of the streak; how much they cover follows the avatar: long sleeves and long trousers stay long
+const dressed = (l, A) => { const L = LOOKS[l]; return {...L, lv:1, top:A.tp > 2 ? 3 : L.top, bt:A.bt, pc:'#3A3F47', mc:L.c2}; };
+const worn = A => ({m:.36, p:'hips', face:'smile', top:A.tp, c:CLOTH[A.tc][0], mo:A.mo, bt:A.bt, pc:CLOTH[A.bc][0], c2:CLOTH[A.sc][0]});
+function draw(level, streak, look, pose){ const A = clean(look), L = LOOKS[level]; return `<svg class="hero" viewBox="0 0 240 316" role="img" aria-label="${L.band ? `Figur mit Stirnband, darauf die Zahl ${streak}. Look: ${L.n}` : 'Figur ohne Stirnband'}">${figure(A, dressed(level, A), streak, pose)}</svg>`; }
+// the avatar in its own clothes; part: a section of it as a picture for the choices
+const VIEW = {all:'0 0 240 316', face:'63 8 114 114', head:'62 -4 116 116', top:'58 96 124 104', legs:'66 180 108 132'};
+const own = (look, part = 'all', pose) => { const A = clean(look); return `<svg class="hero" viewBox="${VIEW[part]}" aria-hidden="true">${figure(A, {...worn(A), ...(part === 'face' || part === 'head' ? {p:'rest'} : {})}, 0, pose, part === 'face' || part === 'head' || part === 'top' ? 'face' : part === 'legs' ? 'legs' : '')}</svg>`; };
+return {draw, own, clean, LOOKS, OPT, PLAIN, levelOf, next:n => LOOKS.find(l => l.w > n) || null};
+})();
+/* ---------- avatars: one for every profile ---------- */
+// Without an avatar a profile shows its initial as before. The first version of the streak only knew skin tone and hair (AW.look);
+// whoever had chosen them keeps them.
+const Avatar = (() => {
+const KEY = 'mytraining-avatar-v1', store = dataStore(KEY), memo = new Map(), TABS = [['body', 'Figur'], ['hair', 'Haare'], ['face', 'Gesicht'], ['wear', 'Outfit']];
+const fromOld = l => ({...Hero.PLAIN, t:[1, 2, 3, 5, 6][l.t], hc:[2, 2, 1, 0, 0][l.t], h:[0, 8, 3, 5, 12][l.h]});
+const toOld = a => ({t:[0, 0, 1, 2, 3, 3, 4][a.t], h:[0, 0, 4, 2, 2, 3, 3, 3, 1, 1, 1, 0, 4, 3][a.h]});      // for friends whose app does not know avatars yet
+const read = o => o && typeof o === 'object' ? {...Hero.clean(o), at:Number.isFinite(o.at) ? o.at : 0} : null;
+function get(id = CUR){
+  if (!memo.has(id)){ const l = (keyStore(pKey('mytraining-erfolge-v1', id)).get() || {}).look; memo.set(id, read(keyStore(pKey(KEY, id)).get()) || (l && l.at > 0 && [0, 1, 2, 3, 4].includes(l.t) && [0, 1, 2, 3, 4].includes(l.h) ? {...fromOld(l), at:l.at} : null)); }
+  return memo.get(id);
+}
+// the clothes of an avatar are its own, except in the figure of the streak
+const face = (a, c) => `<span class="av pic" style="--c:${PCOL[c][0]}" aria-hidden="true">${Hero.own(a, 'face')}</span>`;
+function put(id, a){ const o = {...Hero.clean(a), at:Date.now()}, ok = id === CUR ? store.set(o) : keyStore(pKey(KEY, id)).set(o); if (ok) memo.set(id, o); return ok; }
+
+/* the kit: a preview on top, choices as small pictures below. draft only becomes the avatar with „Speichern“ */
+let draft = null, who = null, tab = 'body', chosen = new Set();
+const $ = x => document.querySelector('#profSheet ' + x);
+const chips = (k, L, label) => `<div class="pf"><span>${label}</span><div class="chips av-ch" role="group" aria-label="${label}">${L.map((n, i) => `<button type="button" class="chip" data-act="av-set" data-k="${k}" data-v="${i}" aria-pressed="${draft[k] === i}">${n}</button>`).join('')}</div></div>`;
+const swatches = (k, L, label) => `<div class="pf"><span>${label}</span><div class="pcols" role="group" aria-label="${label}">${L.map(([c, n], i) => `<button type="button" style="--c:${c}" data-act="av-set" data-k="${k}" data-v="${i}" aria-label="${n[0] === '#' ? `Hautton ${i + 1}` : n}" aria-pressed="${draft[k] === i}"></button>`).join('')}</div></div>`;
+const tiles = (k, label, part, more = {}) => `<div class="pf"><span>${label}</span><div class="av-tiles" role="group" aria-label="${label}">${Hero.OPT[k].map((n, i) => `<button type="button" data-act="av-set" data-k="${k}" data-v="${i}" aria-pressed="${draft[k] === i}">${Hero.own({...draft, ...more, [k]:i}, part)}<span>${n}</span></button>`).join('')}</div></div>`;
+const panel = () => ({
+  body:() => chips('g', Hero.OPT.g, 'Geschlecht') + swatches('t', Hero.OPT.t, 'Hautfarbe'),
+  hair:() => tiles('h', 'Frisur', 'head') + swatches('hc', Hero.OPT.hc, draft.h === 13 ? 'Farbe des Kopftuchs' : 'Haarfarbe'),
+  face:() => (draft.g === 1 ? '' : tiles('b', 'Bart', 'head', {gl:0})) + tiles('gl', 'Brille', 'head') + `<div class="pf"><span>Extras</span><div class="chips av-ch" role="group" aria-label="Extras">${Hero.OPT.x.map((n, i) => `<button type="button" class="chip" data-act="av-x" data-v="${1 << i}" aria-pressed="${!!(draft.x & 1 << i)}">${n}</button>`).join('')}</div></div>`,
+  wear:() => tiles('tp', 'Oberteil', 'top') + swatches('tc', Hero.OPT.tc, 'Farbe des Oberteils') + (draft.tp === 2 ? '' : chips('mo', Hero.OPT.mo, 'Motiv')) + tiles('bt', 'Hose', 'legs') + swatches('bc', Hero.OPT.bc, 'Farbe der Hose') + swatches('sc', Hero.OPT.sc, 'Farbe der Schuhe')})[tab]();
+function draw(){
+  const p = PROF.list.find(x => x.id === who); $('#avFig').innerHTML = Hero.own(draft); $('#avPic').innerHTML = face(draft, p.c); $('#avOpt').innerHTML = panel();
+  document.querySelectorAll('#profSheet .av-tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === tab));
+}
+function open(id = CUR){
+  const p = PROF.list.find(x => x.id === id); if (!p || p.view) return;
+  who = id; draft = {...(get(id) || Hero.PLAIN)}; tab = 'body'; chosen = new Set(get(id) ? ['h'] : []);
+  Prof.sheet(`<h3 id="profTitle">${p.name && Prof.many ? `Avatar von ${esc(p.name)}` : 'Dein Avatar'}</h3>
+    <div class="av-kit"><div class="av-top"><div class="av-fig" id="avFig"></div><div class="av-side"><div id="avPic"></div><small>${Friends.on ? 'So sehen dich deine Freunde' : 'Dein Porträt'}</small><button type="button" class="tlink" data-act="av-dice">Zufällig</button></div></div>
+    <div class="av-tabs" role="tablist" aria-label="Was möchtest du ändern?">${TABS.map(([v, n]) => `<button type="button" role="tab" data-act="av-tab" data-v="${v}">${n}</button>`).join('')}</div></div>
+    <div id="avOpt" role="tabpanel"></div><p class="pr-err" role="alert"></p><div class="sh-foot"><button type="button" class="tlink" data-act="prof-close">Abbrechen</button><button type="button" class="tbtn solid" data-act="av-save">Speichern</button></div>`);
+  draw();
+}
+function dice(){
+  const n = k => Math.floor(Math.random() * Hero.OPT[k].length), pick = L => L[Math.floor(Math.random() * L.length)];
+  draft = {...draft, g:n('g'), t:n('t'), hc:pick([0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 9, 10, 11]), h:pick([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]), b:0, gl:pick([0, 0, 0, 1, 2, 3]), x:pick([0, 0, 0, 1, 2, 4]), tp:n('tp'), tc:n('tc'), mo:pick([0, 0, 1, 2, 3, 4]), bt:n('bt'), bc:n('bc'), sc:n('sc')};
+  if (draft.g !== 1) draft.b = pick([0, 0, 0, 1, 2, 3, 4]); chosen.add('h'); draw();
+}
+function act(a, bt){
+  const v = +bt.dataset.v, k = bt.dataset.k;
+  if (a === 'av-open'){ if (bt.dataset.id) Prof.keep(); open(bt.dataset.id || CUR); return; }
+  if (!draft) return;
+  if (a === 'av-tab'){ tab = bt.dataset.v; draw(); document.getElementById('profSheet').scrollTop = 0; }
+  else if (a === 'av-dice') dice();
+  else if (a === 'av-set'){
+    draft[k] = v; chosen.add(k); if (k === 'g' && !chosen.has('h')) draft.h = v === 1 ? 8 : v === 2 ? 5 : 0;      // a first suggestion, until a hairstyle is chosen
+    draw(); focusSel(`#profSheet [data-act="av-set"][data-k="${k}"][data-v="${v}"]`);
+  }
+  else if (a === 'av-x'){ draft.x ^= v; draw(); focusSel(`#profSheet [data-act="av-x"][data-v="${v}"]`); }
+  else if (a === 'av-save'){
+    if (!put(who, draft)){ Prof.fail('Der Speicher auf diesem Gerät ist voll. Der Avatar wurde nicht gespeichert.'); return; }
+    draft = null; Prof.close(); Prof.render(); if (curTab === 'statistik') renderStatsTab();
+  }
+}
+const start = () => { if (!RO && !keyStore(pKey(KEY)).get() && get()) store.set(get()); };      // what was chosen in the first version becomes an avatar
+return {KEY, get, look:id => get(id) || Hero.PLAIN, face, act, open, start, clean:read, fromOld, toOld, get data(){ return read(keyStore(pKey(KEY)).get()); },
+  take(v){ const o = read(v); if (o) keyStore(pKey(KEY)).set(o); else keyStore(pKey(KEY)).del(); memo.delete(CUR); }, get draft(){ return draft; }};
 })();
 /* ---------- weekly streak and awards ---------- */
 // Both are worked out from the calendar whenever they are needed, so older trainings count and a corrected entry corrects them as well.
 // AW only keeps what the calendar cannot tell: seen = awards you were already congratulated on, goal = weeks in which you did as many trainings
 // as your plan had at that time, with that number, guide = day of the first guided workout, st = streak (its first week) and the look celebrated last,
-// look = skin tone and hair of the athlete.
+// look = skin tone and hair from before there were avatars; it is only passed on, so that devices with an older version agree with this one.
 const Awards = (() => {
 const f1 = v => Math.round(v * 10) / 10, KEY = 'mytraining-erfolge-v1', store = dataStore(KEY), dlg = document.getElementById('cheer'), isDay = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
-const cleanLook = l => ({t:Hero.TONES[l && l.t] ? l.t : 1, h:Hero.HAIR[l && l.h] ? l.h : 0, at:l && Number.isFinite(l.at) ? l.at : 0});
+const cleanLook = l => ({t:l && [0, 1, 2, 3, 4].includes(l.t) ? l.t : 1, h:l && [0, 1, 2, 3, 4].includes(l.h) ? l.h : 0, at:l && Number.isFinite(l.at) ? l.at : 0});
 const clean = o => ({seen:Object.fromEntries(Object.entries(o && o.seen && typeof o.seen === 'object' ? o.seen : {}).filter(([k, v]) => /^[a-z0-9]{1,8}$/.test(k) && isDay(v)).sort(([a], [b]) => a < b ? -1 : 1).slice(0, 200)),
   goal:Object.fromEntries(Object.entries(o && o.goal && typeof o.goal === 'object' ? o.goal : {}).filter(([k, v]) => isDay(k) && Number.isInteger(v) && v > 0 && v < 20).sort(([a], [b]) => a < b ? -1 : 1).slice(-520)), guide:o && isDay(o.guide) ? o.guide : '', st:{k:o && o.st && isDay(o.st.k) ? o.st.k : '', l:o && o.st && Hero.LOOKS[o.st.l] ? o.st.l : 0}, look:cleanLook(o && o.look)});
 let AW = clean(store.get()), known = !!store.get();
@@ -7380,16 +7539,14 @@ function awardCard(M, name){
 // for the tab Statistik; for a friend the same numbers are worked out from what he shares
 function html(list){
   const name = stWho ? whoName() : RO ? ME.name || 'dieser Person' : '', S = streak(list), M = measure(list, stWho ? null : AW);
-  return heroCard(S, name, stWho ? Friends.look2(stWho) : AW.look) + awardCard(M, name);
+  return heroCard(S, name, stWho ? Friends.look2(stWho) : Avatar.look()) + awardCard(M, name);
 }
 function looks(){
-  const {S} = mine(), L = AW.look;
+  const {S} = mine(), L = Avatar.look();
   Prof.sheet(`<h3 id="profTitle">Deine Figur</h3><p class="sh-sub">Eine Woche zählt, sobald du mindestens einmal trainiert hast. Für je ${FREE} Wochen bekommst du eine Pausenwoche: Fällt einmal eine ganze Woche aus, springt sie von selbst ein, und die Serie bleibt.</p>
     <ul class="hero-looks">${Hero.LOOKS.slice(1).map((l, i) => { const on = S.best >= l.w; return `<li class="${on ? '' : 'off'}${Hero.levelOf(S.n) === i + 1 ? ' now' : ''}">${Hero.draw(i + 1, l.w, L)}<b>${on ? l.n : '?'}</b><small>ab ${l.w} ${weeksW(l.w)}</small></li>`; }).join('')}</ul>
-    ${RO ? '' : `<div class="pf"><span>Hautton</span><div class="pcols" role="group" aria-label="Hautton">${Hero.TONES.map(([c], i) => `<button type="button" style="--c:${c}" data-act="aw-tone" data-v="${i}" aria-label="Hautton ${i + 1}" aria-pressed="${i === L.t}"></button>`).join('')}</div></div><div class="pf"><span>Haare</span><div class="chips aw-hair" role="group" aria-label="Haare">${Hero.HAIR.map((h, i) => `<button type="button" class="chip" data-act="aw-hair" data-v="${i}" aria-pressed="${i === L.h}">${h}</button>`).join('')}</div></div>`}
-    <div class="sh-foot"><span></span><button type="button" class="tbtn solid" data-act="prof-close">Fertig</button></div>`);
+    <div class="sh-foot">${RO ? '<span></span>' : `<button type="button" class="tbtn" data-act="av-open">${Avatar.get() ? 'Avatar ändern' : 'Avatar gestalten'}</button>`}<button type="button" class="tbtn solid" data-act="prof-close">Fertig</button></div>`);
 }
-function restyle(k, v){ const y = document.getElementById('profSheet').scrollTop; set({...AW, look:{...AW.look, [k]:v, at:Date.now()}}); looks(); document.getElementById('profSheet').scrollTop = y; focusSel(`[data-act="${k === 't' ? 'aw-tone' : 'aw-hair'}"][data-v="${v}"]`); if (curTab === 'statistik') renderStatsTab(); }
 
 /* congratulations: once, after you entered something yourself */
 function check(){
@@ -7398,7 +7555,7 @@ function check(){
   set({...AW, seen:{...AW.seen, ...Object.fromEntries(fresh.map(a => [a.id, a.at]))}, goal:M.goals, st:S.n ? {k:S.from, l:Math.max(was, lv)} : AW.st});      // an entry taken back and made again is not celebrated twice
   if (!fresh.length && !look) return;
   const show = fresh.slice(-4), t = look && !fresh.length ? (S.n === 1 ? 'Serie gestartet!' : `${S.n} Wochen in Folge!`) : fresh.length === 1 ? 'Glückwunsch!' : fresh.length ? `Glückwunsch, ${fresh.length} neue Erfolge!` : '';
-  dlg.innerHTML = `<div class="sh-in"><div class="ch-fig">${reduce ? '' : `<div class="confetti" aria-hidden="true">${Array.from({length:26}, (_, i) => `<i style="--x:${(i * 37 % 100)}%;--d:${(i * 53 % 90) / 100}s;--r:${i * 47 % 360}deg;--c:${COL[i % 8]}"></i>`).join('')}</div>`}${Hero.draw(Math.max(1, lv), S.n, AW.look, 'cheer')}</div>
+  dlg.innerHTML = `<div class="sh-in"><div class="ch-fig">${reduce ? '' : `<div class="confetti" aria-hidden="true">${Array.from({length:26}, (_, i) => `<i style="--x:${(i * 37 % 100)}%;--d:${(i * 53 % 90) / 100}s;--r:${i * 47 % 360}deg;--c:${COL[i % 8]}"></i>`).join('')}</div>`}${Hero.draw(Math.max(1, lv), S.n, Avatar.look(), 'cheer')}</div>
     <h3 id="cheerT">${t}</h3>${look ? `<p class="ch-look">${S.n === 1 ? 'Deine Serie läuft: 1 Woche.' : `${S.n} Wochen in Folge.`} Neuer Look: <b>${esc(look.n)}</b></p>` : ''}
     ${show.length ? `<ul class="aw-next">${show.map(a => `<li>${medal(a, true, 48)}<span><b>${esc(a.n)}</b><small>${esc(a.x)}</small></span></li>`).join('')}</ul>` : ''}
     <div class="sh-foot"><button type="button" class="tlink" data-act="aw-go">Zu deinen Erfolgen</button><button type="button" class="tbtn solid" data-act="aw-ok">Weiter</button></div></div>`;
@@ -7408,11 +7565,10 @@ let timer = 0; const soon = () => { clearTimeout(timer); timer = setTimeout(chec
 const shut = () => { if (dlg.open) dlg.close(); dlg.innerHTML = ''; };
 dlg.addEventListener('click', e => { if (e.target === dlg) shut(); }); dlg.addEventListener('cancel', e => { e.preventDefault(); shut(); });
 function act(a, bt){
-  if (a === 'aw-looks') looks(); else if (a === 'aw-tone') restyle('t', +bt.dataset.v); else if (a === 'aw-hair') restyle('h', +bt.dataset.v);
-  else if (a === 'aw-ok') shut(); else if (a === 'aw-go'){ shut(); if (stWho) showWho(null); showTab('statistik', true); document.getElementById('stHero').scrollIntoView({block:'start', behavior:'instant'}); }
+  if (a === 'aw-looks') looks(); else if (a === 'aw-ok') shut(); else if (a === 'aw-go'){ shut(); if (stWho) showWho(null); showTab('statistik', true); document.getElementById('stHero').scrollIntoView({block:'start', behavior:'instant'}); }
 }
 function start(){ if (!known) quiet(true); }
-return {html, act, soon, check, quiet, start, cleanLook, streak, guided(){ if (!AW.guide) set({...AW, guide:day()}); }, get data(){ return known ? AW : null; }, get look(){ return AW.look; },
+return {html, act, soon, check, quiet, start, cleanLook, streak, guided(){ if (!AW.guide) set({...AW, guide:day()}); }, get data(){ return known ? AW : null; },
   take(v){ AW = merge(AW, clean(v)); known = true; keyStore(pKey(KEY)).set(AW); }, KEY, test:{measure:() => measure(sessionList(), AW), streak:() => streak(sessionList()), ALL, clean, merge, get AW(){ return AW; }}};
 })();
 
@@ -7525,7 +7681,7 @@ const ALL = [
   {p:'freunde', f:1, when:() => Friends.on, el:() => [q('[data-act=fr-inv]'), q('[data-act=fr-join]')], t:'Mit Freunden verbinden', x:'„Freund einladen“ gibt dir einen Code für genau eine Person. Hat dich jemand eingeladen, fügst du seine Nachricht unter „Einladung annehmen“ ein.'},
   {p:'freunde', f:2, when:() => Friends.on, el:() => [q(friends() ? '#frCard .fb' : '#freunde h2')], t:'Was Freunde sehen', x:() => friends() ? 'Jede Tafel zeigt die letzten 30 Tage und die Muskeln der letzten Woche. Tipp darauf für die ganze Statistik. Unter „Mehr“ bestimmst du, was dieser Freund von dir sieht.' : 'Jeder Freund bekommt hier eine Tafel mit seinen Trainings und den Muskeln der letzten Woche. Was er von dir sieht, bestimmst du beim Verbinden und kannst es später ändern.'},
   {p:'einstellungen', at:'infos', el:'.setbtn', t:'Einstellungen', x:'Das Zahnrad findest du oben rechts in jedem Bereich.'},
-  {p:'einstellungen', el:'#profCard', t:'Profile für mehrere Personen', x:'Nutzt ihr das Gerät zu mehreren, legst du hier für jede Person ein Profil an. Jedes hat seinen eigenen Plan und Kalender.'},
+  {p:'einstellungen', el:'#profCard', t:'Profile für mehrere Personen', x:'Nutzt ihr das Gerät zu mehreren, legst du hier für jede Person ein Profil an. Jedes hat seinen eigenen Plan und Kalender, und mit „Avatar gestalten“ ein eigenes Gesicht.'},
   {p:'einstellungen', when:() => Sync.on, el:'#syncCard', t:'Auf mehreren Geräten', x:'Mit einem Code hältst du dein Training auf deinen eigenen Geräten gleich, zum Beispiel auf iPhone und iPad.'},
   {p:'einstellungen', el:'#bakCard', t:'Daten sichern', x:'Leg ab und zu eine Sicherung an, zum Beispiel vor einem Gerätewechsel. Über „Datei öffnen“ spielst du sie wieder ein.'},
   {p:'infos', z:true, el:'#tourCard', t:'Geschafft', x:'Den Rundgang findest du jederzeit hier, auch für einzelne Bereiche. Viel Spaß beim Training!'}
@@ -7612,11 +7768,11 @@ return {start, seen, get on(){ return !!box; }, steps: ALL.length};
 })();
 
 /* ---------- profiles: choose, add, change ---------- */
-const DATA_KEYS = [PLAN_KEY, LOG_KEY, SESS_KEY, BELLS_KEY, AIDS_KEY, Awards.KEY, 'mytraining-mobility-v1', 'mytraining-plyo-v1', 'mytraining-pilates-v1', 'mytraining-sync-v1', 'mytraining-friends-v1', 'mytraining-friends-cache-v1', 'mytraining-planbak-v1'];
+const DATA_KEYS = [PLAN_KEY, LOG_KEY, SESS_KEY, BELLS_KEY, AIDS_KEY, Awards.KEY, Avatar.KEY, 'mytraining-mobility-v1', 'mytraining-plyo-v1', 'mytraining-pilates-v1', 'mytraining-sync-v1', 'mytraining-friends-v1', 'mytraining-friends-cache-v1', 'mytraining-planbak-v1'];
 const Prof = (() => {
 const $ = x => document.querySelector(x), dlg = $('#profSheet'), fileIn = $('#profFile'), many = () => PROF.list.length > 1;
 const label = p => p.name || (many() ? 'Ohne Namen' : 'Mein Profil');
-const av = p => `<span class="av" style="--c:${PCOL[p.c][0]}" aria-hidden="true">${esc((p.name[0] || 'M').toUpperCase())}</span>`;
+const av = p => { const a = 'a' in p ? p.a : PROF.list.includes(p) ? Avatar.get(p.id) : null; return a ? Avatar.face(a, p.c) : `<span class="av" style="--c:${PCOL[p.c][0]}" aria-hidden="true">${esc((p.name[0] || 'M').toUpperCase())}</span>`; };      // a: the avatar of a friend
 let edit = null, col = 0, incoming = null, note = '';
 const saveList = () => profStore.set(PROF);
 function sheetHTML(html, focus){
@@ -7635,7 +7791,7 @@ function render(){
   const sub = p => [p.id === CUR ? 'aktiv' : '', p.view ? 'nur zum Ansehen' : '', Sync.on ? (keyStore(pKey('mytraining-sync-v1', p.id)).get() ? 'mit Abgleich' : p.view ? 'nicht mehr verbunden' : 'nur auf diesem Gerät') : ''].filter(Boolean).join(', ');
   $('#profCard').innerHTML = `<h3>Profile</h3><p>Nutzt ihr dieses Gerät zu mehreren, bekommt jede Person ein eigenes Profil mit eigenem Plan, Kalender, eigenen Gewichten und Glocken. ${many() ? 'Gewechselt wird oben auf jeder Seite.' : ''}</p>
     <ul class="pr-list">${PROF.list.map(p => `<li>${av(p)}<span class="pr-t"><span class="pr-name">${esc(label(p))}</span><small>${sub(p)}</small></span>${p.id === CUR ? '' : `<button type="button" class="tlink" data-act="prof-go" data-id="${p.id}">Wechseln</button>`}<button type="button" class="tlink" data-act="prof-edit" data-id="${p.id}" aria-label="${escA(label(p))} bearbeiten">Bearbeiten</button></li>`).join('')}</ul>
-    <div class="pr-acts"><button type="button" class="tbtn" data-act="prof-add">Profil hinzufügen</button><button type="button" class="tlink" data-act="prof-file">Sicherung als neues Profil öffnen</button></div><p class="pr-msg" role="status">${esc(note)}</p>`;
+    <div class="pr-acts">${RO ? '' : `<button type="button" class="tbtn${Avatar.get() ? '' : ' solid'}" data-act="av-open">${Avatar.get() ? 'Avatar ändern' : 'Avatar gestalten'}</button>`}<button type="button" class="tbtn" data-act="prof-add">Profil hinzufügen</button><button type="button" class="tlink" data-act="prof-file">Sicherung als neues Profil öffnen</button></div><p class="pr-msg" role="status">${esc(note)}</p>`;
   Sync.render(); Friends.render();
 }
 function menu(){
@@ -7653,7 +7809,7 @@ function add(file){
 // writes the data of a new profile; nothing is left behind if the storage is full
 function create(name, c, data, view){
   let id; do id = 'p' + Math.random().toString(36).slice(2, 9); while (PROF.list.some(p => p.id === id));
-  const all = {[PLAN_KEY]:data.plan, [LOG_KEY]:data.log, [SESS_KEY]:data.sessions, [BELLS_KEY]:data.bells, [AIDS_KEY]:data.aids, [Awards.KEY]:data.awards, 'mytraining-mobility-v1':1, 'mytraining-plyo-v1':1, 'mytraining-pilates-v1':1, 'mytraining-sync-v1':data.sync};
+  const all = {[PLAN_KEY]:data.plan, [LOG_KEY]:data.log, [SESS_KEY]:data.sessions, [BELLS_KEY]:data.bells, [AIDS_KEY]:data.aids, [Awards.KEY]:data.awards, [Avatar.KEY]:data.avatar, 'mytraining-mobility-v1':1, 'mytraining-plyo-v1':1, 'mytraining-pilates-v1':1, 'mytraining-sync-v1':data.sync};
   const ok = Object.entries(all).every(([k, v]) => v == null || keyStore(pKey(k, id)).set(v));
   if (ok){ PROF.list.push({id, name, c, view:!!view}); if (saveList()) return id; PROF.list.pop(); }
   for (const k of DATA_KEYS) keyStore(pKey(k, id)).del();
@@ -7677,8 +7833,10 @@ function doCreate(){
 function editSheet(id){
   edit = PROF.list.find(p => p.id === id); if (!edit) return; col = edit.c;
   const last = !many() ? '' : `<button type="button" class="tlink danger" data-act="prof-del">Profil löschen</button>`;
-  sheetHTML(`<h3 id="profTitle">Profil bearbeiten</h3><p class="sh-sub">${edit.view ? 'Name und Farbe kommen von der Person, deren Training du ansiehst.' : 'Name und Farbe sieht man oben auf jeder Seite.'}</p>${edit.view ? '' : nameField('pfName', 'Name', edit.name) + colours() + (last && `<p class="pr-del">${last}</p>`)}${edit.view ? `<div class="sh-foot">${last}<button type="button" class="tbtn" data-act="prof-close">Schließen</button></div>` : foot('', 'prof-save', 'Speichern')}`, edit.view ? '' : '#pfName');
+  sheetHTML(`<h3 id="profTitle">Profil bearbeiten</h3><p class="sh-sub">${edit.view ? 'Name und Farbe kommen von der Person, deren Training du ansiehst.' : 'Name und Farbe sieht man oben auf jeder Seite.'}</p>${edit.view ? '' : `<div class="pr-av">${av(edit)}<button type="button" class="tbtn" data-act="av-open" data-id="${edit.id}">${Avatar.get(edit.id) ? 'Avatar ändern' : 'Avatar gestalten'}</button></div>` + nameField('pfName', 'Name', edit.name) + colours() + (last && `<p class="pr-del">${last}</p>`)}${edit.view ? `<div class="sh-foot">${last}<button type="button" class="tbtn" data-act="prof-close">Schließen</button></div>` : foot('', 'prof-save', 'Speichern')}`, edit.view ? '' : '#pfName');
 }
+// name and colour typed so far are not lost when somebody goes on to the avatar
+function keep(){ const f = dlg.querySelector('#pfName'); if (!f || !edit) return; const name = cleanName(f.value); if ((name || !many()) && !PROF.list.some(p => p !== edit && p.name && p.name.toLowerCase() === name.toLowerCase())){ edit.name = name; edit.c = col; saveList(); render(); if (edit === ME){ Sync.changed(); Friends.changed(); } } }
 function doSave(){
   const name = cleanName(dlg.querySelector('#pfName').value);
   if (!name && many()){ fail('Gib dem Profil einen Namen.'); return; }
@@ -7700,7 +7858,7 @@ fileIn.addEventListener('change', () => {
     let j = null; try { j = JSON.parse(t); } catch(e){}
     const p = j && cleanPlan(j.plan ? j.plan : j), l = j && j.log ? cleanLog(j.log) : null;
     if (!p && !l){ note = 'Die Datei enthält keinen Plan und keinen Kalender von mytraining.'; render(); return; }
-    add({name:cleanName(j.profile), data:{plan:p, log:l, sessions:j.sessions ? cleanSessions(j.sessions) : null, bells:cleanBells(j.bells), aids:j.aids ? cleanAids(j.aids) : null, awards:j.awards ? Awards.test.clean(j.awards) : null}});
+    add({name:cleanName(j.profile), data:{plan:p, log:l, sessions:j.sessions ? cleanSessions(j.sessions) : null, bells:cleanBells(j.bells), aids:j.aids ? cleanAids(j.aids) : null, awards:j.awards ? Awards.test.clean(j.awards) : null, avatar:Avatar.clean(j.avatar)}});
   }).catch(() => { note = 'Die Datei konnte nicht gelesen werden.'; render(); });
 });
 dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
@@ -7720,7 +7878,7 @@ function act(a, bt){
 }
 // also used by the friends: they need a name to show
 function myName(name){ ME.name = name; saveList(); render(); Sync.changed(); }
-return {act, render, sheet:sheetHTML, close, fail, foot, create, go, label, av, nameField, myName, get many(){ return many(); }, get open(){ return dlg.open; }};
+return {act, render, keep, sheet:sheetHTML, close, fail, foot, create, go, label, av, nameField, myName, get many(){ return many(); }, get open(){ return dlg.open; }};
 })();
 
 /* ---------- sync between devices ---------- */
@@ -7789,7 +7947,7 @@ async function call(k, method, opt = {}){
 /* parts of the profile and when they were changed: S.t time, S.h fingerprint of what was last seen */
 const stable = v => v && typeof v === 'object' ? Array.isArray(v) ? `[${v.map(stable)}]` : `{${Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + stable(v[k]))}}` : JSON.stringify(v === undefined ? null : v);
 function print(v){ const s = stable(v); let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < s.length; i++){ const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); }
-function parts(){ const u = {plan:isCustom() ? plan : null, bells:BELLS, aids:MYAIDS, meta:{n:ME.name, c:ME.c}, ...(Awards.data ? {aw:Awards.data} : {})}; for (const d of Object.keys(log)) if (log[d]) u['d:' + d] = {k:log[d], s:sessData[d] || null}; return Object.assign(u, Friends.units()); }
+function parts(){ const u = {plan:isCustom() ? plan : null, bells:BELLS, aids:MYAIDS, meta:{n:ME.name, c:ME.c}, ...(Awards.data ? {aw:Awards.data} : {}), ...(Avatar.data ? {av:Avatar.data} : {})}; for (const d of Object.keys(log)) if (log[d]) u['d:' + d] = {k:log[d], s:sessData[d] || null}; return Object.assign(u, Friends.units()); }
 const keep = () => box.set(S);
 // notices what was changed since the last look; at the start of the app only by a hair, because a real change elsewhere should win
 function touch(start){
@@ -7810,12 +7968,13 @@ function take(list){
   if (list.bells){ const std = !isCustom(); BELLS = cleanBells(list.bells.v) || STD_BELLS.slice(); put(BELLS_KEY, BELLS); DEFAULT_PLAN = buildDefault(); DEFAULT_CANON = canon(DEFAULT_PLAN); if (std) plan = clone(DEFAULT_PLAN); }
   if (list.aids){ MYAIDS = cleanAids(list.aids.v); put(AIDS_KEY, MYAIDS); renderAids(); }
   if (list.plan){ plan = list.plan.v && cleanPlan(list.plan.v) || clone(DEFAULT_PLAN); put(PLAN_KEY, isCustom() ? plan : null); }
+  if (list.av) Avatar.take(list.av.v);
   if (list.aw && list.aw.v) Awards.take(list.aw.v); if (list.aw || Object.keys(list).some(k => k.startsWith('d:'))) Awards.quiet(!list.aw);
   const fr = Object.keys(list).filter(k => k.startsWith('f:')); if (fr.length) Friends.take(fr.map(k => [k.slice(2), list[k].v]));
   const u = parts(); for (const k in list){ S.t[k] = list[k].t; S.h[k] = k === 'aw' ? print(list[k].v) : k in u ? print(u[k]) : '-'; }      // awards are joined, not replaced: what only this device has goes back
   if (list.plan || list.bells){ renderBells(); renderRack(); renderPlan(); renderCardWeights(); syncFigs(); }
-  if (days.length || list.plan){ renderCal(); if (curTab === 'statistik') renderStatsTab(); }
-  if (list.meta || list.bells) Prof.render();
+  if (days.length || list.plan) renderCal(); if ((days.length || list.plan || list.av) && curTab === 'statistik') renderStatsTab();
+  if (list.meta || list.bells || list.av) Prof.render();
   Friends.changed();
 }
 async function cycle(force){
@@ -7833,7 +7992,7 @@ async function cycle(force){
         const list = {}, ok = r => r && Number.isFinite(r.t), own = parts(), full = v => (JSON.stringify(v || 0).match(/"id":/g) || []).length; let ahead = false;
         for (const k of new Set([...Object.keys(doc.u), ...Object.keys(S.t)])){
           const r = doc.u[k], mine = S.t[k] || 0;
-          if (!/^(plan|bells|aids|meta|aw)$|^[df]:/.test(k)){ if (ok(r)) (S.x = S.x || {})[k] = r; continue; }      // from a newer version of the app: pass it on untouched
+          if (!/^(plan|bells|aids|meta|aw|av)$|^[df]:/.test(k)){ if (ok(r)) (S.x = S.x || {})[k] = r; continue; }      // from a newer version of the app: pass it on untouched
           if (!ok(r)){ if (mine) ahead = true; continue; }
           if (r.t === mine && full(own[k]) > full(r.v)) ahead = true;
           else if (r.t > mine || (r.t === mine && S.h[k] !== (r.v === null && k !== 'plan' ? '-' : print(r.v)))) list[k] = r; else if (r.t < mine) ahead = true;
@@ -7964,7 +8123,7 @@ function cleanEntry(o){
   if (o.gone) return {gone:1, ...way}; if (!way) return null;
   return {n:cleanName(o.n), c:PCOL[o.c] ? o.c : 0, sh:[0, 1, 2].includes(o.sh) ? o.sh : 0, at:num(o.at), ...way, up:o.up ? 1 : 0, out:cleanPlans(o.out), got:cleanGot(o.got), done:o.done && (o.done.r === 'y' || o.done.r === 'n') ? {r:o.done.r, at:num(o.done.at), ...(o.done.part ? {part:1} : {})} : null};
 }
-const cleanDoc = d => ({n:cleanName(d.n), c:PCOL[d.c] ? d.c : 0, sh:[0, 1, 2].includes(d.sh) ? d.sh : 0, st:d.st && typeof d.st === 'object' ? {log:cleanLog(d.st.log), sess:cleanSessions(d.st.sess), plan:cleanPlan(d.st.plan) || clone(DEFAULT_PLAN), look:Awards.cleanLook(d.st.look)} : null, out:cleanPlans([...(Array.isArray(d.out) ? d.out : []), ...(Array.isArray(d.parts) ? d.parts : []).map(o => o && {...o, part:1})]), got:cleanGot(d.got)});
+const cleanDoc = d => ({n:cleanName(d.n), c:PCOL[d.c] ? d.c : 0, a:d.a && typeof d.a === 'object' ? Hero.clean(d.a) : null, sh:[0, 1, 2].includes(d.sh) ? d.sh : 0, st:d.st && typeof d.st === 'object' ? {log:cleanLog(d.st.log), sess:cleanSessions(d.st.sess), plan:cleanPlan(d.st.plan) || clone(DEFAULT_PLAN), look:Awards.cleanLook(d.st.look)} : null, out:cleanPlans([...(Array.isArray(d.out) ? d.out : []), ...(Array.isArray(d.parts) ? d.parts : []).map(o => o && {...o, part:1})]), got:cleanGot(d.got)});
 const load = o => Object.fromEntries(Object.entries(o && o.l && typeof o.l === 'object' ? o.l : {}).filter(([k]) => is(k, 12)).map(([k, v]) => [k, cleanEntry(v)]).filter(([, v]) => v));
 const FR = {l:on ? load(raw.get()) : {}}, C = on && cacheBox.get() || {}, news = [], later = new Set(), lost = new Set();
 if (C._v !== DATA_VER) for (const id in C) if (C[id] && C[id].rev) C[id].rev = 0; delete C._v;
@@ -7973,7 +8132,7 @@ const cache = id => C[id] || (C[id] = {rev:0}), keepCache = () => cacheBox.set({
 const hue = e => e.c === ME.c ? (e.c + 2) % PCOL.length : e.c;      // a friend with my colour is shown in another one, so the two can be told apart
 let busy = null, again = false, timer = 0, last = 0, state = '', want = false, note = '', offer = null;
 const put = (id, e) => { FR.l[id] = cleanEntry(e); const ok = box.set(FR); if (FR.l[id].gone){ delete C[id]; keepCache(); } return ok; };
-const live = () => Object.entries(FR.l).filter(([, e]) => !e.gone), list = () => live().filter(([, e]) => e.s).map(([id, e]) => ({id, name:show(e), c:hue(e)}));
+const live = () => Object.entries(FR.l).filter(([, e]) => !e.gone), list = () => live().filter(([, e]) => e.s).map(([id, e]) => ({id, name:show(e), c:hue(e), a:face2(id)}));
 const inbox = () => list().flatMap(f => (((C[f.id] || {}).doc || {}).out || []).filter(o => !FR.l[f.id].got[o.id]).map(o => ({...f, o})));
 
 /* mailboxes */
@@ -7985,7 +8144,7 @@ const wipe = k => call(k, 'DELETE', {headers:{'x-write':k.write}}).catch(e => { 
 function sendable(keys){ const P = keys ? {...plan, warm:[], week:[], workouts:plan.workouts.filter(w => keys.includes(w.key))} : plan, ids = new Set([...P.warm, ...P.workouts.flatMap(w => w.items)].map(x => x.id)); return cleanPlan({...P, weights:{}, doses:Object.fromEntries(Object.entries(plan.doses).filter(([id]) => ids.has(id)))}); }
 function mine(e){
   const bare = () => Object.fromEntries(Object.entries(sessData).map(([d, day]) => [d, Object.fromEntries(Object.entries(day).map(([k, s]) => [k, {...s, items:s.items.map(x => ({...x, kg:[]}))}]))]));
-  return JSON.parse(JSON.stringify({n:ME.name, c:ME.c, sh:e.sh, st:e.sh ? {log, sess:e.sh === 2 ? sessData : bare(), plan:sendable(), look:{t:Awards.look.t, h:Awards.look.h}} : null, out:e.out.filter(o => !o.part), ...(e.out.some(o => o.part) ? {parts:e.out.filter(o => o.part)} : {}), got:e.got}));      // single workouts travel apart: an app that does not know them yet would replace the whole plan
+  return JSON.parse(JSON.stringify({n:ME.name, c:ME.c, sh:e.sh, st:e.sh ? {log, sess:e.sh === 2 ? sessData : bare(), plan:sendable(), look:Avatar.toOld(Avatar.look())} : null, ...(Avatar.get() ? {a:Hero.clean(Avatar.get())} : {}), out:e.out.filter(o => !o.part), ...(e.out.some(o => o.part) ? {parts:e.out.filter(o => o.part)} : {}), got:e.got}));      // single workouts travel apart: an app that does not know them yet would replace the whole plan
 }
 async function publish(id){
   const e = FR.l[id], c = cache(id), u = mine(e), h = print(u); if (c.pub && c.pub.h === h) return;
@@ -8046,7 +8205,7 @@ async function drop(id){
   await Promise.race([Promise.all(Object.values(L).map(async e => { try { if (e.inv) await wipe(await meeting(e.inv)); else if (e.s) await Promise.all([wipe(await chan(e.s, 'a')), wipe(await chan(e.s, 'b'))]); } catch(x){} })), new Promise(f => setTimeout(f, 3000))]);
 }
 const data = id => { const d = (C[id] || {}).doc; return d && d.st || null; };
-const look2 = id => (data(id) || {}).look, name = id => FR.l[id] ? show(FR.l[id]) : '', noKg = id => ((C[id] || {}).doc || {}).sh === 1;
+const face2 = id => ((C[id] || {}).doc || {}).a || null, look2 = id => face2(id) || Avatar.fromOld((data(id) || {}).look || {t:1, h:0}), name = id => FR.l[id] ? show(FR.l[id]) : '', noKg = id => ((C[id] || {}).doc || {}).sh === 1;
 const empty = id => (C[id] || {}).doc ? `${name(id)} teilt gerade keine Statistik mit dir.` : `Sobald ${name(id)} die App öffnet, erscheint hier die Statistik.`;
 const look = id => { const i = news.findIndex(n => n.id === id); if (i >= 0){ news.splice(i, 1); drawNote(); } if (Date.now() - last > 15000) run(); };
 
@@ -8075,7 +8234,7 @@ function board(id, e, waiting){
   const b = (act, t, more = '') => `<button type="button" class="tlink" data-act="${act}" data-id="${id}"${more}>${t}</button>`, f = figures(id), p = waiting.find(x => x.id === id), n = show(e);
   const trainings = v => v === 1 ? 'Training' : 'Trainings';
   const tag = f ? ['button type="button" data-act="fr-stat"', 'button'] : ['div', 'div'];
-  return `<li class="fb" data-id="${id}"><${tag[0]} class="fb-main" data-id="${id}"><span class="fb-head">${Prof.av({name:e.n, c:hue(e)})}<span class="pr-t"><span class="pr-name">${esc(n)}</span><small>${esc(lineOf(id, e))}</small></span></span>
+  return `<li class="fb" data-id="${id}"><${tag[0]} class="fb-main" data-id="${id}"><span class="fb-head">${Prof.av({name:e.n, c:hue(e), a:face2(id)})}<span class="pr-t"><span class="pr-name">${esc(n)}</span><small>${esc(lineOf(id, e))}</small></span></span>
     ${f ? `<span class="fb-in"><span class="fb-body" data-c="${escA(JSON.stringify(f.colors))}" role="img" aria-label="Körper mit den Muskeln, die ${escA(n)} in den letzten 7 Tagen trainiert hat"><i></i><i></i></span><span class="fb-num"><b>${f.month}</b><span>${trainings(f.month)}<small>in den letzten 30&nbsp;Tagen</small></span><span class="fb-wk">${f.week || 'Keins'} in den letzten 7&nbsp;Tagen${f.streak ? `<br>Serie: ${f.streak} ${f.streak === 1 ? 'Woche' : 'Wochen'}` : ''}</span></span></span><span class="fb-go">Ganze Statistik ansehen</span>` : ''}</${tag[1]}>
     <div class="fb-acts">${p ? `<button type="button" class="tbtn solid" data-act="fr-plan" data-id="${id}" data-o="${p.o.id}">${p.o.part ? 'Workout ansehen' : 'Plan ansehen'}</button>` : ''}${b('share', 'Plan schicken')}${b('fr-edit', 'Mehr', ` aria-label="Mehr zu ${escA(n)}"`)}</div></li>`;
 }
@@ -8085,7 +8244,8 @@ function render(){
   drawNote(); renderWho();
   const waiting = inbox(), b = (act, id, t) => `<button type="button" class="tlink" data-act="${act}" data-id="${id}">${t}</button>`;
   const L = live().sort(([, a], [, c]) => a.at - c.at), F = L.filter(([, e]) => !e.inv), I = L.filter(([, e]) => e.inv);
-  card.innerHTML = `${F.length ? `<ul class="fr-grid">${F.map(([id, e]) => board(id, e, waiting)).join('')}</ul>` : '<p class="plyo-lede">Verbinde dich mit einem Freund: Ihr seht gegenseitig, wie oft und was ihr trainiert, und könnt euch Trainingspläne schicken. Was jemand von dir sieht, bestimmst du für jeden einzeln.</p>'}
+  card.innerHTML = `<div class="fr-me">${Prof.av(ME)}<span class="pr-t"><span class="pr-name">${esc(ME.name || 'Dein Profil')}</span><small>${Avatar.get() ? 'So sehen dich deine Freunde' : 'Mit einem Avatar erkennen dich deine Freunde sofort'}</small></span><button type="button" class="tbtn${Avatar.get() ? '' : ' solid'}" data-act="av-open">${Avatar.get() ? 'Ändern' : 'Avatar gestalten'}</button></div>
+    ${F.length ? `<ul class="fr-grid">${F.map(([id, e]) => board(id, e, waiting)).join('')}</ul>` : '<p class="plyo-lede">Verbinde dich mit einem Freund: Ihr seht gegenseitig, wie oft und was ihr trainiert, und könnt euch Trainingspläne schicken. Was jemand von dir sieht, bestimmst du für jeden einzeln.</p>'}
     ${I.length ? `<div class="pcard fr-open"><h3>Offene Einladungen</h3><ul class="pr-list">${I.map(([id, e]) => `<li class="fr-li"><span class="av wait" aria-hidden="true">?</span><span class="pr-t"><span class="pr-name">Offene Einladung</span><small>${esc(lineOf(id, e))}</small></span><span class="fr-b">${(lost.has(id) ? '' : b('fr-code', id, 'Code zeigen')) + b('fr-back', id, lost.has(id) ? 'Entfernen' : 'Zurückziehen')}</span></li>`).join('')}</ul></div>` : ''}
     <div class="pcard fr-add"><h3>${F.length ? 'Noch jemanden einladen' : 'Freunde einladen'}</h3><p>Eine Einladung gilt für genau eine Person. Hast du selbst eine bekommen, nimmst du sie hier an.</p><div class="pr-acts"><button type="button" class="tbtn${F.length ? '' : ' solid'}" data-act="fr-inv">Freund einladen</button><button type="button" class="tbtn" data-act="fr-join">Einladung annehmen</button><button type="button" class="tlink" data-act="tour" data-p="freunde">Kurz erklärt</button></div></div>
     <p class="pr-msg" role="status">${esc(note || (L.length && state === 'net' ? 'Keine Verbindung. Neues von deinen Freunden kommt, sobald du online bist.' : state === 'full' ? 'Der Speicher auf dem Server ist voll.' : ''))}</p>`;
@@ -8547,6 +8707,7 @@ document.addEventListener('click', ev => {
   else if (act.startsWith('sync-')) Sync.act(act, bt);
   else if (act.startsWith('fr-')) Friends.act(act, bt);
   else if (act.startsWith('aw-')) Awards.act(act, bt);
+  else if (act.startsWith('av-')) Avatar.act(act, bt);
   else if (act === 'st-who') showWho(bt.dataset.id || null);
   else if (act === 'setw'){ setWeight(bt.dataset.ex, +bt.dataset.kg); }
   else if (act === 'mkg'){ if (bt.tagName === 'BUTTON' && bt.getAttribute('aria-disabled') !== 'true') setKg(bt.dataset.ex, kgStep(bt.dataset.ex, wOf(bt.dataset.ex)[0], +bt.dataset.d)); }
@@ -8612,7 +8773,7 @@ document.addEventListener('change', ev => {
 });
 
 renderPlan();
-figsOn = true; Awards.start();
+figsOn = true; Avatar.start(); Awards.start();
 {
   const h = location.hash.slice(1);
   let start = null; try { start = localStorage.getItem(TAB_KEY); } catch(e){}
@@ -8638,7 +8799,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
 if (!reduce) ensureLoop();
 setTimeout(makeRest, 300);
 Prof.render(); Sync.start(); Friends.start();
-window.__AW = Awards; window.__HERO = Hero; window.__B3 = B3; window.__SYNC = Sync; window.__FR = Friends;
+window.__AV = Avatar; window.__AW = Awards; window.__HERO = Hero; window.__B3 = B3; window.__SYNC = Sync; window.__FR = Friends;
 window.__KB = {EX, prepareFrames, Figure, interp, get players(){ return window.__P3D.players(); }};
 })();
 </script>
