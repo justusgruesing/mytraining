@@ -104,7 +104,7 @@ async def main():
         tiles = await pg.inner_text('.st-tiles')
         check('Kacheln zeigen 2 Trainings', tiles.split('\n')[1].strip() == '2', tiles.replace('\n', ' | '))
         check('Häufigkeit gezeichnet', await pg.locator('#stFreq svg path, #stFreq svg rect:not(.hit)').count() > 0)
-        mus = await pg.inner_text('#stMus .mlist')
+        mus = await pg.inner_text('#stMus .mlist:not(.hlist)')
         check('Muskelgruppen gelistet', 'Gesäß' in mus and 'heute' in mus)
         opts = await pg.evaluate("[...document.querySelectorAll('select[data-act=st-ex] option')].map(o => o.value)")
         check('Fortschritt nur aus Einträgen mit Details', 'deadlift' in opts and 'curl' in opts, opts[:6])
@@ -113,7 +113,7 @@ async def main():
         check('Blasse Säulen hinter der Linie', await pg.locator('#stProg .bg path').count() == 2)
         check('Hinweis bei nur einem Training', 'zweiten Training' in await pg.inner_text('#stProg'))
         # both numbers per muscle group match the table below the list
-        nums = await pg.evaluate("[...document.querySelectorAll('.mrow')].map(r => [r.querySelector('.mname').textContent, r.querySelector('.mnum.m b').textContent, r.querySelector('.mnum.s b').textContent])")
+        nums = await pg.evaluate("[...document.querySelectorAll('.mrow:not(.hrow)')].map(r => [r.querySelector('.mname').textContent, r.querySelector('.mnum.m b').textContent, r.querySelector('.mnum.s b').textContent])")
         tab = await pg.evaluate("[...document.querySelectorAll('#stMus tbody tr')].map(r => [r.cells[0].textContent, r.cells[1].textContent, r.cells[2].textContent])")
         check('Beide Zahlen je Muskelgruppe', nums == tab and any(n[1] != '0' and n[2] != '0' for n in nums), nums[0])
 

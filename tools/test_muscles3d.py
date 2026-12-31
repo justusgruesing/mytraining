@@ -45,7 +45,7 @@ with sync_playwright() as p:
                 for k in e['sec']:
                     if k not in e['prim']: m.setdefault(k, [0, 0])[1] += x['s']
         return m
-    ROWS = "[...document.querySelectorAll('.mrow')].map(r => ({m:r.dataset.m, main:+r.querySelector('.mnum.m b').textContent, sup:+r.querySelector('.mnum.s b').textContent, wk:parseFloat(r.querySelector('.mwk').firstChild.data.replace(',', '.')), c:getComputedStyle(r.querySelector('i')).backgroundColor}))"
+    ROWS = "[...document.querySelectorAll('.mrow:not(.hrow)')].map(r => ({m:r.dataset.m, main:+r.querySelector('.mnum.m b').textContent, sup:+r.querySelector('.mnum.s b').textContent, wk:parseFloat(r.querySelector('.mwk').firstChild.data.replace(',', '.')), c:getComputedStyle(r.querySelector('i')).backgroundColor}))"
     for key, days, weeks in (('7', 7, 1), ('14', 14, 2), ('28', 28, 4), ('91', 61, 61/7), ('all', 61, 61/7)):
         pg.click(f'[data-act=st-mrange][data-r="{key}"]'); R = pg.evaluate(ROWS); E = expect(days); val = {k:(v[0] + v[1]/2)/weeks for k, v in E.items()}
         good = len(R) == 16 and all([r['main'], r['sup']] == E.get(r['m'], [0, 0]) and abs(r['wk'] - val.get(r['m'], 0)) <= (.06 if val.get(r['m'], 0) < 10 else .51) for r in R)

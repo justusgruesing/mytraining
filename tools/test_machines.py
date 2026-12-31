@@ -116,7 +116,7 @@ async def main():
         await pg.click('.tabbar a[data-tab=statistik]'); await pg.select_option('select[data-act=st-ex]', 'latpull'); await pg.wait_for_timeout(150)
         tx = await pg.inner_text('#stProg')
         check('Fortschritt mit Gerätegewicht', 'Höchstes Gewicht: 57,5' in tx and 'Glocke' not in tx)
-        nums = await pg.evaluate("Object.fromEntries([...document.querySelectorAll('.mrow')].map(r => [r.querySelector('.mname').textContent, +r.querySelector('.mnum.m b').textContent]))")
+        nums = await pg.evaluate("Object.fromEntries([...document.querySelectorAll('.mrow:not(.hrow)')].map(r => [r.querySelector('.mname').textContent, +r.querySelector('.mnum.m b').textContent]))")
         check('Muskeln zählen mit', nums['breiter Rückenmuskel'] == 3 and nums['Gesäß'] == 3, {k: v for k, v in nums.items() if v})
 
         # 7) backup and import on another device

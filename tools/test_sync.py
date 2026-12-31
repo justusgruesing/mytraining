@@ -98,6 +98,20 @@ with sync_playwright() as p:
     a.mark(D[2], 'A'); a.mark(D[3], 'A'); t.p.evaluate("""() => { const f = window.fetch; let once = true; window.__late = null; window.fetch = async (u, o) => { if (once && o && o.method === 'PUT'){ once = false; await new Promise(r => window.__late = r); } return f(u, o); }; }""")
     t.tab('uebungen'); t.p.click('#ex-goblet .wbtn[data-kg="8"]'); t.p.wait_for_function('!!window.__late', timeout=9000); st = a.log(); a.sync(); t.p.evaluate('__late()'); t.idle(); t.p.wait_for_timeout(300); t.idle(); a.sync(); t.sync(); ok('a collision loses nothing', a.log() == st == t.log() and a.plan() == t.plan() and '8' in json.dumps(a.plan()['weights'].get('goblet')), (st, a.log(), t.log(), a.plan()['weights'], t.plan()['weights']))
 
+    # 5b) cardio trainings
+    C = lambda d: d.ls('mytraining-kardio-v1') or {}
+    def cardio(d, day, sport, **v):
+        d.tab('kalender'); d.p.click('[data-act=cal-today]')
+        for _ in range(2):
+            if d.p.locator(f'.cd[data-date="{day}"]').count(): break
+            d.p.click('[data-act=cal-prev]')
+        d.p.click(f'.cd[data-date="{day}"]'); d.p.click('#daySheet [data-act=card-pick]'); d.p.click(f'.k-grid [data-s={sport}]')
+        for k, x in v.items(): d.p.locator(f'.k-sec input[data-f={k}]').last.fill(str(x))
+        d.p.click('#daySheet [data-act=day-close]'); d.p.wait_for_timeout(100)
+    cardio(a, D[1], 'run', min='31', km='5,1'); a.sync(); t.sync(); ok('cardio travels', C(a) == C(t) == {D[1]:[{'s':'run', 'min':31, 'km':5.1}]}, (C(a), C(t))); t.tab('kalender'); ok('and is shown at once', t.p.locator(f'.cd[data-date="{D[1]}"] .ci').count() == 1)
+    a.c.set_offline(True); t.c.set_offline(True); cardio(a, D[2], 'swim', m='1000'); cardio(t, D[3], 'foot', goal='2'); a.c.set_offline(False); t.c.set_offline(False); a.sync(); t.sync(); a.sync(); ok('both offline: different days are joined', C(a) == C(t) and sorted(C(a)) == sorted([D[1], D[2], D[3]]), (C(a), C(t)))
+    t.tab('kalender'); t.p.click(f'.cd[data-date="{D[2]}"]'); t.p.click('.k-sec [data-act=card-del]'); t.p.click('#daySheet [data-act=day-close]'); t.p.wait_for_timeout(200); t.sync(); a.sync(); t.sync(); ok('deleting travels, workouts of that day stay', D[2] not in C(a) and D[2] not in C(t) and D[2] in a.log(), (C(a), a.log())); n = [len([x for x in d.sent if x[0] == 'PUT']) for d in (a, t)]; a.sync(); t.sync(); a.sync(); ok('and then there is peace again', n == [len([x for x in d.sent if x[0] == 'PUT']) for d in (a, t)])
+
     # 6) nothing is redrawn under the finger
     t.tab('plan'); t.p.click('[data-act=edit]'); a.mark(D[4], 'A'); a.sync(); before = t.log(); s = t.p.evaluate("(async () => { document.dispatchEvent(new Event('visibilitychange')); await new Promise(r => setTimeout(r, 900)); return __SYNC.state.state; })()"); ok('waits while the plan is edited', s in ('later', 'ok') and t.log() == before, s); t.p.click('[data-act=edit]'); t.sync(); ok('and takes it afterwards', t.log() == a.log(), (t.log(), a.log()))
 
@@ -128,6 +142,16 @@ with sync_playwright() as p:
         o2.sync(); o2.mark(D[0], 'A'); o2.sync(); m.sync(); ok('the older one does no harm', [len(w['items']) for w in m.plan()['workouts'] if w['title'] == 'Pilates'] == [14] and D[0] in m.log())
         o2.p.goto(URL); o2.ready(); o2.sync(); o2.sync(); m.sync(); g = lambda d: [len(w['items']) for w in d.plan()['workouts'] if w['title'] == 'Pilates']; ok('after its update everything is there, once', g(o2) == g(m) == [14], (g(o2), g(m), [w['title'] for w in o2.plan()['workouts']])); ok('and the choice of the first one counts', o2.ls('mytraining-aids-v1')['off'] == m.ls('mytraining-aids-v1')['off'] == ['piball'], (o2.ls('mytraining-aids-v1'), m.ls('mytraining-aids-v1')))
         ok('no errors with mixed versions', not m.er and not o2.er, (m.er, o2.er))
+
+    # 8c) a device with the version before cardio in between: it passes on what it does not know, and the new choices of the avatar survive
+    try: open(out('old35.html'), 'w', encoding='utf-8').write(subprocess.run(['git', 'show', '0fbf886:index.html'], capture_output=True, check=True, text=True).stdout); old = True
+    except Exception: old = False; print('note: old version not in the repository, skipped')
+    if old:
+        AV = {'g':1, 't':2, 'hc':2, 'h':23, 'b':0, 'gl':0, 'x':8, 'tp':5, 'tc':8, 'mo':6, 'bt':6, 'bc':2, 'sc':8, 'hw':1, 'kc':4, 'sh':3, 'at':5}
+        m = Dev(b, 'new', {'mytraining-kardio-v1':{D[1]:[{'s':'bike', 'km':20}]}, 'mytraining-avatar-v1':AV, 'mytraining-log-v1':{D[0]:'A'}}); m.tab('einstellungen'); m.p.click('[data-act=sync-new]'); m.p.wait_for_selector('.scode'); c9 = m.p.get_attribute('.scode', 'data-code'); m.p.click('[data-act=prof-close]')
+        o2 = Dev(b, 'v35'); o2.p.goto(URL + 'tools/out/old35.html'); o2.p.evaluate("() => { localStorage.clear(); localStorage.setItem('mytraining-sync-url', '%s'); }" % SERVER); o2.load(); o2.tab('einstellungen'); o2.p.click('[data-act=sync-join]'); o2.p.fill('#syIn', c9); o2.p.click('[data-act=sync-do]'); o2.p.wait_for_function("!document.querySelector('#profSheet').open"); o2.sync()
+        o2.mark(D[2], 'B'); o2.sync(); m.sync(); o2.sync(); m.sync(); g = {k:v for k, v in (m.ls('mytraining-avatar-v1') or {}).items() if k != 'at'}; ok('an older version in between takes nothing away', m.log() == {D[0]:'A', D[2]:'B'} and C(m) == {D[1]:[{'s':'bike', 'km':20}]} and g == {k:v for k, v in AV.items() if k != 'at'}, (m.log(), C(m), g))
+        o2.p.goto(URL); o2.ready(); o2.sync(); o2.sync(); m.sync(); o2.sync(); ok('after its update it has everything too', C(o2) == C(m) and {k:v for k, v in (o2.ls('mytraining-avatar-v1') or {}).items() if k != 'at'} == g, (C(o2), o2.ls('mytraining-avatar-v1'))); ok('no errors beside the older version', not m.er and not o2.er, (m.er, o2.er))
 
     # 9) ending: here only, then everywhere
     t.sync(); t.tab('einstellungen'); t.p.click('[data-act=sync-stop]'); t.p.click('[data-act=sync-off]'); t.p.wait_for_function("!document.querySelector('#profSheet').open"); keep = t.log(); ok('ended here: data stays, others go on', keep == a.log() and t.ls('mytraining-sync-v1') is None and a.sync() == 'ok'); n = len(t.sent); t.mark(D[1], 'B'); t.p.wait_for_timeout(2300); ok('nothing is sent any more', len(t.sent) == n)

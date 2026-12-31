@@ -43,7 +43,7 @@ with sync_playwright() as p:
     # 3) settings
     tab(q, 'kalender'); q.click('.setbtn'); ok('the gear opens the settings from anywhere', now(q) == ['einstellungen', None] and all(q.is_visible(x) for x in ('#profCard', '#bakCard', '#aboutCard')) and not q.is_visible('.setbtn'), now(q)); q.click('[data-act=set-back]'); ok('back to where you were', now(q) == ['kalender', 'kalender'])
     ok('no backup buttons left elsewhere', q.locator('[data-act=export]').count() == 1 and q.locator('[data-act=import]').count() == 1); q.click('.setbtn'); r = q.context.new_page(); r.goto(URL); r.wait_for_function('window.__FR'); ok('the next start does not begin in the settings', now(r)[0] == 'kalender', now(r)); r.close()
-    tab(q, 'infos'); ok('Infos: tour, equipment, theory', all(q.locator(x).count() for x in ('#tab-infos #tourCard', '#tab-infos #bellSet', '#tab-infos #aidSet', '#tab-infos #steigern')) and q.locator('#steigern .plyo-rules > div').count() == 6 and not q.locator('#tab-infos #profCard').count())
+    tab(q, 'infos'); ok('Infos: tour, equipment, theory', all(q.locator(x).count() for x in ('#tab-infos #tourCard', '#tab-infos #bellSet', '#tab-infos #aidSet', '#tab-infos #steigern')) and q.locator('#steigern .plyo-rules > div').count() == 7 and not q.locator('#tab-infos #profCard').count())
     tab(q, 'freunde'); ok('without a storage the tab Freunde says so', q.is_visible('#frOff') and not q.is_visible('#frCard'))
 
     # 4) sharing single workouts as a file

@@ -40,7 +40,7 @@ with sync_playwright() as p:
 
     # 2) first training: congratulations once
     ok('nothing pops up without a reason', not cheer(q)); tab(q, 'statistik'); ok('streak and awards are there from the start', q.is_visible('#stHero') and q.is_visible('#stAw') and '0' in q.inner_text('.hc-n')); mark(q, T.isoformat(), 'A'); ok('first training: congratulations and first look', cheer(q) and 'Erstes Training' in q.inner_text('#cheer') and 'Angefangen' in q.inner_text('#cheer'), q.inner_text('#cheer') if cheer(q) else ''); q.screenshot(path=out('cheer.png'))
-    q.click('[data-act=aw-go]'); ok('leads to the awards', q.is_visible('#stHero') and not cheer(q) and '1 von 32' in q.inner_text('#stAw')); mark(q, T.isoformat(), 'A'); ok('taken back: award and streak are gone', M(q)['V'] == {} or not M(q)['at'].get('tr1')); mark(q, T.isoformat(), 'A'); ok('entered again: not celebrated twice', not cheer(q) and M(q)['at'].get('tr1') == T.isoformat())
+    q.click('[data-act=aw-go]'); ok('leads to the awards', q.is_visible('#stHero') and not cheer(q) and '1 von 44' in q.inner_text('#stAw')); mark(q, T.isoformat(), 'A'); ok('taken back: award and streak are gone', M(q)['V'] == {} or not M(q)['at'].get('tr1')); mark(q, T.isoformat(), 'A'); ok('entered again: not celebrated twice', not cheer(q) and M(q)['at'].get('tr1') == T.isoformat())
     q.reload(); q.wait_for_function('window.__AW'); q.wait_for_timeout(600); ok('nor after a restart', not cheer(q))
 
     # 3) somebody with older trainings
@@ -51,7 +51,7 @@ with sync_playwright() as p:
     q = page({'mytraining-log-v1':log, 'mytraining-sessions-v1':sess}); q.wait_for_timeout(500); m = M(q); ok('older trainings count, without a flood of messages', not cheer(q) and m['at']['tr10'] == wk(2, 0) and len(aw(q)['seen']) == len(m['at']), m['at'])
     ok('full weeks by the plan', m['V']['wk'] == 5 and m['at']['wk4'] == wk(2), m['V']); ok('areas, muscles, exercises', m['V']['ar'] == 5 and m['V']['mu'] == 16 and m['V']['ex'] >= 25, m['V']); ok('a higher weight counts as a step up', m['V']['up'] == 1 and m['at']['up1'] == wk(2), m['at'].get('up1'))
     ok('tonnes: weight × sets × repetitions, both sides', abs(m['V']['kg']*1000 - sum(5*10*(16 if n > 2 else 24) + 2*3*10*24 + 3*10*80 for n in range(1, 6))) < 1, m['V']['kg'])
-    tab(q, 'statistik'); ok('streak goes on until Sunday', 'fehlt noch ein Workout' in q.inner_text('#stHero') and q.locator('.hc-w .on').count() == 5 and q.locator('.hc-w .open').count() == 1, q.inner_text('#stHero')); ok('the nearest goals come next', q.locator('#stAw .aw-next li').count() == 2); q.click('.aw-all summary'); ok('all awards on demand', q.locator('.aw-all .aw-grid li').count() == 32)
+    tab(q, 'statistik'); ok('streak goes on until Sunday', 'fehlt noch ein Workout' in q.inner_text('#stHero') and q.locator('.hc-w .on').count() == 5 and q.locator('.hc-w .open').count() == 1, q.inner_text('#stHero')); ok('the nearest goals come next', q.locator('#stAw .aw-next li').count() == 2); q.click('.aw-all summary'); ok('all awards on demand', q.locator('.aw-all .aw-grid li').count() == 44)
     tab(q, 'plan'); q.click('[data-act=edit]')
     for i in range(7): q.select_option(f'[data-act=day][data-d="{i}"]', 'A')
     q.click('[data-act=edit]'); ok('a new plan does not take full weeks away', M(q)['V']['wk'] == 5, M(q)['V']); q.evaluate('__AW.check()')
