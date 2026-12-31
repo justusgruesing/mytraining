@@ -368,7 +368,10 @@ html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 #material .rack{margin-top:36px}
 #steigern .plyo-rules{max-width:none}
 @media (min-width:1000px){ #steigern .plyo-rules{grid-template-columns:repeat(3,minmax(0,1fr))} }
-.ch .shw{margin-left:auto;align-self:flex-start;flex:none;width:38px;height:38px}
+.ch-b{margin-left:auto;align-self:flex-start;flex:none;display:flex;gap:8px}
+.ch .shw{flex:none;width:38px;height:38px}
+.ed-bar{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-18px -22px 14px;padding:10px 22px;background:var(--paper);border-bottom:1px solid var(--rule);border-radius:6px 6px 0 0;font-weight:650}
+.plan .card.ed-one{border-color:var(--iron-2)}
 .shw svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .plyo-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:900px}
 .plyo-rules > div{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:16px 18px}
@@ -795,7 +798,7 @@ button.fb-main{cursor:pointer}
 .fr-plan li{display:flex;justify-content:space-between;gap:14px;padding:4px 0;font-size:15px;line-height:1.35}
 .fr-plan li span{color:var(--iron-2);text-align:right;flex:none;max-width:50%}
 /* a profile that is only looked at */
-.ro [data-act=edit],.ro [data-act=import],.ro [data-act=reset],.ro .cal-move,.ro .sh-opts,.ro .sh-hint,.ro .lg-acts,.ro .lg-ed,.ro [data-act=day-clear]{display:none!important}
+.ro [data-act=edit],.ro [data-act=edit-one],.ro [data-act=import],.ro [data-act=reset],.ro .cal-move,.ro .sh-opts,.ro .sh-hint,.ro .lg-acts,.ro .lg-ed,.ro [data-act=day-clear]{display:none!important}
 .ro .wsel,.ro .bs-chips,.ro .lg-chk{pointer-events:none}
 
 /* ---------- guided tour ---------- */
@@ -5798,7 +5801,7 @@ function buildDefault(){
 }
 let DEFAULT_PLAN = buildDefault(), DEFAULT_CANON = canon(DEFAULT_PLAN);
 let plan = cleanPlan(planStore.get()) || clone(DEFAULT_PLAN);
-let editing = false, saveOK = true, toolMsg = '';
+let editing = false, edKey = null, saveOK = true, toolMsg = '';      // editing: the whole plan; edKey: only this workout
 const isCustom = () => canon(plan) !== DEFAULT_CANON;
 if (!isCustom()) planStore.del();
 // New ready-made workouts are added once to a plan of your own. With the sync on this waits until the plan of your other devices is
@@ -6072,7 +6075,7 @@ function renderAids(){
 }
 function toggleAid(id){
   const off = hasAid(id) ? [...MYAIDS.off, id] : MYAIDS.off.filter(x => x !== id); MYAIDS = cleanAids({...MYAIDS, off}); aidStore.set(MYAIDS);
-  renderAids(); if (editing) renderPlan(); focusSel(`#aidSet [data-id="${id}"]`);
+  renderAids(); if (editing || edKey) renderPlan(); focusSel(`#aidSet [data-id="${id}"]`);
 }
 function renderPil(){
   if (pilOnly !== 'all' && !hasAid(pilOnly)) pilOnly = 'all';
@@ -6179,15 +6182,15 @@ function renderWarm(){
 }
 function renderCards(){
   cardsEl.innerHTML = plan.workouts.map((w, wi) => {
-    const lab = labels(w.items);
-    const head = editing
-      ? `<div class="ch"><span class="key" aria-hidden="true" style="--wc:${wc(w.key)}">${w.key}</span><div class="ch-ed"><label><span>Name von Workout ${w.key}</span><input type="text" data-act="title" data-wi="${wi}" value="${escA(w.title)}"></label><label><span>Dauer</span><input type="text" data-act="time" data-wi="${wi}" value="${escA(w.time)}" placeholder="ca. 45 Minuten"></label></div></div>`
-      : `<div class="ch"><span class="key" aria-hidden="true" style="--wc:${wc(w.key)}">${w.key}</span><div><h3>Workout ${w.key}${w.title ? ': ' + esc(w.title) : ''}</h3>${w.time ? `<p class="sub">${esc(w.time)}</p>` : ''}</div>${w.items.length ? `<button type="button" class="ib shw" data-act="share" data-k="${w.key}" aria-label="Workout ${w.key} teilen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.500V4M8 7.500 12 3.500l4 4M6.500 11H5.500v9h13v-9h-1"/></svg></button>` : ''}</div>`;
-    const body = editing
+    const lab = labels(w.items), one = !editing && w.key === edKey, ed = editing || one;
+    const head = ed
+      ? `${one ? `<div class="ed-bar"><span>Workout ${w.key} bearbeiten</span><button type="button" class="tbtn solid" data-act="edit-one" data-k="${w.key}">Fertig</button></div>` : ''}<div class="ch"><span class="key" aria-hidden="true" style="--wc:${wc(w.key)}">${w.key}</span><div class="ch-ed"><label><span>Name von Workout ${w.key}</span><input type="text" data-act="title" data-wi="${wi}" value="${escA(w.title)}"></label><label><span>Dauer</span><input type="text" data-act="time" data-wi="${wi}" value="${escA(w.time)}" placeholder="ca. 45 Minuten"></label></div></div>`
+      : `<div class="ch"><span class="key" aria-hidden="true" style="--wc:${wc(w.key)}">${w.key}</span><div><h3>Workout ${w.key}${w.title ? ': ' + esc(w.title) : ''}</h3>${w.time ? `<p class="sub">${esc(w.time)}</p>` : ''}</div><span class="ch-b"><button type="button" class="ib shw" data-act="edit-one" data-k="${w.key}" aria-label="Workout ${w.key} bearbeiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.500l1-4.300L16 4.700a2.1 2.1 0 0 1 3 3L8.7 18.200zM14 6.700l3 3"/></svg></button>${w.items.length ? `<button type="button" class="ib shw" data-act="share" data-k="${w.key}" aria-label="Workout ${w.key} teilen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.500V4M8 7.5 12 3.500l4 4M6.5 11H5.500v9h13v-9h-1"/></svg></button>` : ''}</span></div>`;
+    const body = ed
       ? `<ol class="pl">${w.items.map((x, i) => editItem(x, lab[i], wi, i, w.items.length)).join('')}${addRow(wi)}</ol><button type="button" class="tlink danger delw" data-act="delw" data-wi="${wi}">Workout ${w.key} löschen</button>`
-      : w.items.length ? `<ol class="pl">${w.items.map((x, i) => viewItem(x, lab[i])).join('')}</ol>` : `<p class="empty">Noch keine Übungen. Über „Plan bearbeiten“ fügst du welche hinzu.</p>`;
-    const guided = !editing && w.items.filter(x => byId[x.id] && PIL.includes(byId[x.id].group) && hasAid(byId[x.id].group)).length > 2 ? `<button type="button" class="tbtn gd-plan" data-act="gd-plan" data-k="${w.key}">Geführt trainieren</button>` : '';
-    return `<div class="card">${head}${guided}${body}</div>`;
+      : w.items.length ? `<ol class="pl">${w.items.map((x, i) => viewItem(x, lab[i])).join('')}</ol>` : `<p class="empty">Noch keine Übungen. Tipp auf den Stift, um welche hinzuzufügen.</p>`;
+    const guided = !ed && w.items.filter(x => byId[x.id] && PIL.includes(byId[x.id].group) && hasAid(byId[x.id].group)).length > 2 ? `<button type="button" class="tbtn gd-plan" data-act="gd-plan" data-k="${w.key}">Geführt trainieren</button>` : '';
+    return `<div class="card${one ? ' ed-one' : ''}" data-k="${w.key}">${head}${guided}${body}</div>`;
   }).join('') + (editing && plan.workouts.length < LETTERS.length ? `<button type="button" class="addw" data-act="addw">+ Workout hinzufügen</button>` : '');
 }
 function renderPlan(){
@@ -6276,11 +6279,15 @@ planEl.addEventListener('toggle', ev => { const d = ev.target; if (d.matches && 
 planEl.addEventListener('click', ev => {
   const bt = ev.target.closest('button[data-act]'); if (!bt) return;
   const act = bt.dataset.act;
-  if (act === 'edit'){ editing = !editing; renderPlan(); focusSel('[data-act="edit"]'); return; }
+  if (act === 'edit'){ editing = !editing; edKey = null; renderPlan(); focusSel('[data-act="edit"]'); return; }
+  if (act === 'edit-one'){      // only this workout; it stays where it is on the screen, unless its top is out of sight
+    const k = bt.dataset.k, card = () => cardsEl.querySelector(`.card[data-k="${k}"]`), y = card().getBoundingClientRect().top; edKey = edKey === k ? null : k; renderPlan();
+    window.scrollBy({top:card().getBoundingClientRect().top - Math.max(12, y), behavior:'instant'}); const b = card().querySelector('[data-act="edit-one"]'); if (b) b.focus({preventScroll:true}); return;
+  }
   if (act === 'file'){ saveFile(); return; }
   if (act === 'reset'){
     if (!confirm('Alle Änderungen am Plan, an den Gewichten und an Sätzen × Wiederholungen verwerfen und den Standardplan wiederherstellen?')) return;
-    plan = clone(DEFAULT_PLAN); persist(); renderPlan();
+    plan = clone(DEFAULT_PLAN); edKey = null; persist(); renderPlan();
     renderCardWeights(); renderRack();
     focusSel('[data-act="edit"]'); return;
   }
@@ -6292,7 +6299,7 @@ planEl.addEventListener('click', ev => {
   if (act === 'delw'){
     const w = plan.workouts[+bt.dataset.wi];
     if (!w || !confirm(`Workout ${w.key}${w.title ? ' (' + w.title + ')' : ''} löschen?`)) return;
-    plan.workouts.splice(+bt.dataset.wi, 1); plan.week = plan.week.map(k => k === w.key ? '' : k);
+    plan.workouts.splice(+bt.dataset.wi, 1); plan.week = plan.week.map(k => k === w.key ? '' : k); if (edKey === w.key) edKey = null;
     persist(); renderPlan(); focusSel('[data-act="edit"]'); return;
   }
   const li = bt.closest('li[data-wi]'); if (!li) return;
@@ -7493,7 +7500,7 @@ const ALL = [
   {p:'plan', el:'#week', t:'Deine Woche', x:'Hier siehst du, an welchem Tag welches Workout dran ist. Jedes Workout hat einen Buchstaben und eine eigene Farbe.'},
   {p:'plan', el:() => { const d = firstEx(); return d ? [d.querySelector('summary')] : []; }, t:'Übung aufklappen', x:'Unter der Woche stehen die Workouts mit ihren Übungen. Tipp auf eine Übung, dann klappt sie auf und zeigt Animation, Muskeln und Hinweise.'},
   {p:'plan', open:true, el:() => { const d = firstEx(); return d ? [...d.querySelectorAll('.xp-text .wsel')] : []; }, t:'Gewicht, Sätze, Wiederholungen', x:'In der aufgeklappten Übung stellst du dein Gewicht und deine Vorgabe ein. Das gilt überall in der App, auch die Figur zeigt dein Gewicht.'},
-  {p:'plan', el:'#planTools', t:'Plan anpassen', x:'Mit „Plan bearbeiten“ tauschst du Übungen, änderst die Reihenfolge, legst eigene Workouts an und gibst ihnen feste Tage.'},
+  {p:'plan', el:'#planTools', t:'Plan anpassen', x:'Mit „Plan bearbeiten“ tauschst du Übungen, änderst die Reihenfolge, legst eigene Workouts an und gibst ihnen feste Tage. Der Stift neben einem Workout ändert nur dieses eine.'},
   {p:'plan', f:4, el:'#planTools [data-act=share]', t:'Plan teilen', x:() => Friends.on ? 'Hier schickst du den ganzen Plan oder einzelne Workouts an Freunde. Sie sehen eine Vorschau und können sie übernehmen oder ablehnen. Deine Gewichte und dein Kalender gehen nicht mit.' : 'Damit gibst du den ganzen Plan oder einzelne Workouts als Datei weiter, nicht deinen Kalender.'},
   {p:'kalender', el:'#cal .cal-grid', t:'Training eintragen', x:'Tipp auf einen Tag und wähl dein Workout. Die Übungen sind schon abgehakt. Lief etwas anders, änderst du dort Sätze, Wiederholungen, Gewicht oder die Übung.'},
   {p:'kalender', el:'#cal .cal-grid', t:'Training verschieben', x:'Am falschen Tag eingetragen? Halt das Training gedrückt und zieh es auf den richtigen Tag.'},
@@ -7575,7 +7582,7 @@ function onKey(e){
 const follow = () => place(false);
 function start(part){
   if (box) return;
-  if (editing){ editing = false; renderPlan(); }
+  if (editing || edKey){ editing = false; edKey = null; renderPlan(); }
   if (stWho) showWho(null);
   list = ALL.filter(s => (!part || (part === 'freunde' ? s.f : s.p === part && !s.z)) && (!s.when || s.when())); if (part === 'freunde') list.sort((a, b) => a.f - b.f); from = {tab:curTab, area:curArea, before, y:scrollY, focus:document.activeElement};
   seen();
@@ -7794,7 +7801,7 @@ function touch(start){
   if (any){ S.dirty = true; keep(); } return any;
 }
 // not while somebody is typing, dragging or reading something that would be redrawn under the finger
-const engaged = () => editing || Tour.on || !!document.querySelector('dialog[open]') || !!drag || (document.activeElement && document.activeElement.matches('input, select, textarea'));
+const engaged = () => editing || !!edKey || Tour.on || !!document.querySelector('dialog[open]') || !!drag || (document.activeElement && document.activeElement.matches('input, select, textarea'));
 function take(list){
   const put = (key, v) => v == null ? keyStore(pKey(key)).del() : keyStore(pKey(key)).set(v), days = Object.keys(list).filter(k => /^d:\d{4}-\d\d-\d\d$/.test(k));
   for (const k of days){ const d = k.slice(2), v = list[k].v, l = v && cleanLog({[d]:v.k})[d]; delete log[d]; delete sessData[d]; if (l){ log[d] = l; const s = cleanSessions({[d]:v.s || {}})[d]; if (s) sessData[d] = s; } }
@@ -8185,7 +8192,7 @@ function takeSheet(x){
     ${need.length ? `<p class="txt">Für Pilates brauchst du dabei: ${need.map(a => esc(a.name)).join(', ')}.</p>` : ''}<p class="txt">${free < W.length ? `Dein Plan kann höchstens ${LETTERS.length} Workouts haben, frei ${free === 1 ? 'ist noch eines' : free ? `sind noch ${free}` : 'ist keines mehr'}. ` : ''}Deine Gewichte und dein Kalender bleiben, und den bisherigen Plan kannst du im Reiter Plan zurückholen.</p><p class="pr-err" role="alert"></p><div class="sh-foot">${x.id ? `<button type="button" class="tlink" data-act="fr-no" data-id="${x.id}" data-o="${x.oid}">Ablehnen</button>` : ''}<button type="button" class="tlink" data-act="prof-close">${x.id ? 'Später' : 'Abbrechen'}</button><button type="button" class="tbtn solid" data-act="fr-ok">Übernehmen</button></div>`);
 }
 const answer = (id, oid, r) => { const e = FR.l[id]; put(id, {...e, got:{...e.got, [oid]:r}}); render(); soon(100); };
-function redraw(msg){ editing = false; persist(); renderPlan(); renderWeek(); renderCardWeights(); renderRack(); renderCal(); if (curTab === 'statistik') renderStatsTab(); toolMsg = msg; renderTools(); }
+function redraw(msg){ editing = false; edKey = null; persist(); renderPlan(); renderWeek(); renderCardWeights(); renderRack(); renderCal(); if (curTab === 'statistik') renderStatsTab(); toolMsg = msg; renderTools(); }
 const idsOf = (L, warm = []) => new Set([...warm, ...L.flatMap(w => w.items)].map(i => i.id));
 function adopt(){
   const x = got; if (!x || x.id && !inbox().some(y => y.id === x.id && y.o.id === x.oid)) return; const p = x.plan, from = x.name ? ` von ${esc(x.name)}` : ''; let next, msg;

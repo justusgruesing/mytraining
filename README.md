@@ -2,7 +2,7 @@
 
 Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Sechs Reiter:
 
-- **Plan:** Trainingsplan mit drei Workouts pro Woche, einer Mobility- und einer Sprungkraft-Einheit, direkt in der App bearbeitbar
+- **Plan:** Trainingsplan mit drei Workouts pro Woche, einer Mobility- und einer Sprungkraft-Einheit, direkt in der App bearbeitbar: über „Plan bearbeiten“ ganz, über den Stift neben einem Workout nur dieses eine
 - **Kalender:** Trainingstage eintragen, auch mehrere Workouts an einem Tag; jedes Workout hat eine eigene Farbe. Zu jedem Eintrag gehören die Übungen des Workouts mit deinen Werten für Sätze, Wiederholungen und Gewicht. Du hakst ab, was du gemacht hast, änderst Werte, tauschst Übungen oder nimmst weitere dazu. Falsch eingetragen? Training gedrückt halten und auf den richtigen Tag ziehen; Sätze, Gewichte und Haken ziehen mit um. In einen anderen Monat geht es im Tag über „Auf anderen Tag verschieben“
 - **Statistik:** deine Serie, deine Erfolge und deine Auswertung.
   - **Serie:** Jede Woche mit mindestens einem Training zählt. Eine Sportlerfigur trägt die Zahl auf dem Stirnband und bekommt mit den Wochen immer coolere Looks: am Anfang jede Woche einen, danach in wachsenden Abständen (1, 2, 3, 4, 6, 9, 13, 18, 26, 39, 52 und 104 Wochen). Je acht Wochen gibt es eine Pausenwoche, die von selbst einspringt. Hautton und Haare sind wählbar
