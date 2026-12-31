@@ -1,2214 +1,8502 @@
 {
- "allgemein": {
-  "v": "665116a5",
-  "c": {
-   "hello": [
-    0.4,
-    6.89,
-    "Schön, dass du da bist. Leg dir die Matte zurecht und alles, was du gleich brauchst."
+ "texte": {
+  "allgemein": {
+   "hello": "Schön, dass du da bist. Leg dir die Matte zurecht und alles, was du gleich brauchst.",
+   "breathe": "Atme tief durch die Nase ein und langsam durch den Mund wieder aus. Lass dabei die Schultern sinken.",
+   "first": "Wir beginnen.",
+   "next1": "Als Nächstes:",
+   "next2": "Weiter geht es:",
+   "next3": "Und jetzt:",
+   "last": "Und jetzt die letzte Übung:",
+   "rest1": "Lass kurz locker und atme einmal tief durch.",
+   "rest2": "Sehr schön. Nimm dir einen Atemzug Pause.",
+   "rest3": "Gut gemacht. Kurz lösen.",
+   "ten": "Noch zehn Sekunden.",
+   "end": "Das war die letzte Übung. Bleib noch einen Moment ganz ruhig und spür nach.",
+   "end2": "Atme noch einmal tief ein und lang wieder aus. Schön, dass du dir die Zeit genommen hast.",
+   "off_piball": "Leg den Ball zur Seite.",
+   "off_piband": "Leg das Band zur Seite.",
+   "off_piring": "Leg den Ring zur Seite.",
+   "off_pihantel": "Leg die Hanteln zur Seite.",
+   "off_picuff": "Leg die Manschette wieder ab.",
+   "move_sup": "Leg dich auf den Rücken.",
+   "move_sit_sup": "Roll dich langsam auf den Rücken ab, Wirbel für Wirbel.",
+   "move_sit": "Komm in den aufrechten Sitz.",
+   "move_sup_sit": "Roll dich über die Seite auf und komm in den Sitz.",
+   "move_prone": "Leg dich in Ruhe auf den Bauch.",
+   "move_sup_prone": "Dreh dich über die Seite auf den Bauch.",
+   "move_quad": "Komm in den Vierfüßlerstand.",
+   "move_prone_quad": "Drück dich aus der Bauchlage hoch in den Vierfüßlerstand.",
+   "move_side": "Leg dich lang auf die linke Seite.",
+   "move_sup_side": "Roll dich sanft auf die linke Seite.",
+   "stay": "Bleib gleich auf dieser Seite.",
+   "move_kneel": "Komm hoch in den aufrechten Kniestand.",
+   "move_quad_kneel": "Richte dich auf und komm in den aufrechten Kniestand.",
+   "off_bell": "Stell die Glocke zur Seite.",
+   "move_half": "Knie dich hin und stell einen Fuß vor dir auf.",
+   "move_quad_half": "Stell einen Fuß nach vorn zwischen die Hände und richte dich auf.",
+   "move_stand": "Komm in Ruhe in den Stand.",
+   "move_half_stand": "Drück dich aus dem vorderen Fuß hoch und komm in den Stand.",
+   "rf_hello": "Schön, dass du da bist. Schau zuerst, ob die Federn eingehängt sind und die Fußstange fest sitzt.",
+   "rf_safe": "Trag rutschfeste Socken und halt Haare und Kleidung von den Federn fern.",
+   "rf_end": "Hol den Schlitten ganz heran und steig langsam ab. Schön, dass du dir die Zeit genommen hast.",
+   "rf_sp3": "Stell die Federn auf schwer, drei bis vier Stück.",
+   "rf_sp2": "Stell die Federn auf mittel, etwa zwei Stück.",
+   "rf_sp1": "Stell die Federn auf leicht, eine Feder reicht.",
+   "rf_box": "Stell die Box wieder zur Seite.",
+   "rf_bar": "Stell die Fußstange wieder auf.",
+   "move_rl": "Leg dich auf den Schlitten, die Schultern an den Schulterstützen.",
+   "move_rh": "Knie dich auf den Schlitten und fass die Fußstange.",
+   "move_rk": "Knie dich aufrecht auf den Schlitten, mit Blick zur Fußstange. Nimm die Schlaufen in die Hände.",
+   "move_rp": "Knie dich auf den Schlitten, mit Blick zu den Seilen.",
+   "move_rb": "Stell die Box längs auf den Schlitten und leg dich mit dem Bauch darauf, den Kopf zu den Seilen.",
+   "move_rf": "Stell dich neben den Reformer, auf Höhe der Fußstange.",
+   "move_rx": "Klapp die Fußstange herunter. Steig zuerst auf die feste Plattform, dann auf den Schlitten.",
+   "move_rs": "Setz dich seitlich auf den Schlitten, die Beine angewinkelt neben dir."
+  },
+  "energisch": {
+   "hello": "Hallo, schön, dass du da bist! Hol dir die Matte und alles, was du gleich brauchst.",
+   "breathe": "Einmal tief einatmen und kräftig wieder ausatmen. Schultern locker, gleich geht es los!",
+   "first": "Los geht es!",
+   "next1": "Weiter geht es mit:",
+   "next2": "Als Nächstes kommt:",
+   "next3": "Und jetzt:",
+   "last": "Noch einmal alles geben! Jetzt kommt die letzte Übung:",
+   "rest1": "Stark! Kurz die Muskeln lockern.",
+   "rest2": "Super gemacht! Einmal tief durchatmen.",
+   "rest3": "Sehr gut! Bleib dabei.",
+   "ten": "Noch zehn Sekunden, gleich geschafft!",
+   "end": "Geschafft, das war die letzte Übung! Richtig stark.",
+   "end2": "Atme noch einmal tief durch. Du kannst stolz auf dich sein. Bis zum nächsten Mal!",
+   "rf_hello": "Hallo, schön, dass du da bist! Schau zuerst, ob die Federn eingehängt sind und die Fußstange fest sitzt.",
+   "rf_end": "Hol den Schlitten ganz heran und steig langsam ab. Klasse gemacht, bis zum nächsten Mal!"
+  },
+  "pihundred": {
+   "pos": "sup",
+   "name": "Die Hundert",
+   "setup": "Streck die Beine schräg nach oben und roll Kopf und Schultern auf. Der Blick geht zum Bauch, die Arme schweben lang neben dir.",
+   "h": [
+    "Pump die Arme klein und kräftig auf und ab. Fünf Schläge einatmen, fünf Schläge ausatmen.",
+    "Dein unterer Rücken bleibt auf der Matte. Hebt er ab, streck die Beine höher.",
+    "Zieh den Bauchnabel sanft nach innen. Die Schultern bleiben weit weg von den Ohren.",
+    "Wird der Nacken müde, leg den Kopf ab und pump einfach weiter.",
+    "Atme ruhig weiter. Der Oberkörper bleibt ganz still, nur die Arme bewegen sich."
+   ]
+  },
+  "pirollup": {
+   "pos": "sup",
+   "name": "Aufrollen",
+   "setup": "Leg dich ganz lang hin, die Arme über dem Kopf. Die Rippen sinken in die Matte.",
+   "h": [
+    "Ausatmen, die Arme zur Decke führen und Wirbel für Wirbel aufrollen.",
+    "Streck dich mit rundem Rücken über die Beine und roll genauso langsam wieder ab.",
+    "Arbeite ohne Schwung. Die Fersen bleiben am Boden.",
+    "Kommst du nicht ganz hoch, beug die Knie ein wenig.",
+    "Leg beim Abrollen jeden Wirbel einzeln ab, vom Becken bis zum Kopf."
+   ]
+  },
+  "picircle": {
+   "pos": "sup",
+   "name": "Beinkreise",
+   "setup": "Ein Bein liegt lang auf der Matte, das andere streckst du zur Decke. Die Arme liegen ruhig neben dir.",
+   "h": [
+    "Kreis das Bein über die Mitte, nach unten und außen herum wieder nach oben.",
+    "Mach den Kreis nur so groß, dass dein Becken ganz still liegt.",
+    "Und jetzt kreist du in die andere Richtung.",
+    "Zieht es hinten im Bein, beug das Knie ein wenig.",
+    "Atme gleichmäßig. Ein Kreis, ein Atemzug."
    ],
-   "breathe": [
-    7.69,
-    8.26,
-    "Atme tief durch die Nase ein und langsam durch den Mund wieder aus. Lass dabei die Schultern sinken."
+   "side": "Zieh das Bein sanft heran und leg es ab. Jetzt streckst du das andere Bein zur Decke.",
+   "a": [
+    0,
+    2,
+    1
    ],
-   "first": [
-    16.35,
-    0.8,
-    "Wir beginnen."
+   "b": [
+    3,
+    2,
+    4
    ],
-   "next1": [
-    17.55,
-    1.06,
-    "Als Nächstes:"
+   "rev": 2
+  },
+  "piarcs": {
+   "pos": "sup",
+   "name": "Armbögen",
+   "setup": "Heb die Knie im rechten Winkel über die Hüfte. Die Hanteln hältst du senkrecht über den Schultern.",
+   "h": [
+    "Einatmen und die Arme langsam hinter den Kopf senken. Ausatmen und zurück zur Decke führen.",
+    "Die Rippen bleiben unten, der Rücken bleibt liegen.",
+    "Geh nur so weit, wie du die Mitte fest halten kannst.",
+    "Werden die Beine müde, stell die Füße auf.",
+    "Die Arme bleiben lang, die Schultern bleiben tief."
+   ]
+  },
+  "pisls": {
+   "pos": "sup",
+   "name": "Beinstrecken im Wechsel",
+   "setup": "Roll Kopf und Schultern auf. Zieh ein Knie zur Brust und streck das andere Bein schräg nach vorn.",
+   "h": [
+    "Wechsle fließend die Beine. Bei jedem Strecken atmest du aus.",
+    "Dein Oberkörper bleibt ruhig oben und schaukelt nicht.",
+    "Streck das Bein nur so tief, dass der untere Rücken liegen bleibt.",
+    "Die Ellbogen sind weit, der Nacken ist lang.",
+    "Wird es zu viel, leg den Kopf ab und mach mit den Beinen weiter."
+   ]
+  },
+  "pidls": {
+   "pos": "sup",
+   "name": "Arme und Beine strecken",
+   "setup": "Zieh beide Knie zur Brust und roll Kopf und Schultern auf. Die Hände liegen an den Schienbeinen.",
+   "h": [
+    "Einatmen und Arme und Beine lang voneinander wegstrecken.",
+    "Ausatmen, die Arme außen herum kreisen und wieder klein werden.",
+    "Dein Kopf bleibt immer auf derselben Höhe, auch wenn die Arme nach hinten gehen.",
+    "Kommst du ins Hohlkreuz, streck die Beine höher.",
+    "Spür, wie deine Mitte dich hält, wenn du ganz lang wirst."
+   ]
+  },
+  "picriss": {
+   "pos": "sup",
+   "name": "Drehen im Wechsel",
+   "setup": "Leg die Fingerspitzen neben den Kopf, die Ellbogen sind weit. Roll Kopf und Schultern auf und heb beide Knie an.",
+   "h": [
+    "Dreh eine Schulter zum gegenüberliegenden Knie und streck das andere Bein lang.",
+    "Halt kurz und wechsle langsam über die Mitte zur anderen Seite.",
+    "Es dreht sich der ganze Brustkorb, nicht nur der Ellbogen.",
+    "Zieh nicht am Kopf. Er liegt ganz leicht in deinen Händen.",
+    "Atme bei jeder Drehung aus und lass dir Zeit."
+   ]
+  },
+  "pibandpress": {
+   "pos": "sup",
+   "name": "Beine strecken gegen das Band",
+   "setup": "Zieh die Knie über den Bauch und leg das Band um beide Fußsohlen. Wickel es einmal um jeden Fuß, damit es nicht abrutscht.",
+   "h": [
+    "Ausatmen und die Beine schräg nach oben ins Band strecken.",
+    "Komm langsam zurück und brems den Zug mit den Beinen.",
+    "Dein unterer Rücken bleibt die ganze Zeit liegen.",
+    "Die Ellbogen liegen auf der Matte, die Schultern bleiben schwer.",
+    "Zieht es im Rücken, streck die Beine höher."
+   ]
+  },
+  "piballtap": {
+   "pos": "sup",
+   "name": "Zehen tippen mit Ball",
+   "setup": "Leg den Ball unter dein Kreuzbein und heb beide Knie über die Hüfte. Die Arme liegen seitlich neben dir.",
+   "h": [
+    "Ausatmen und einen Fuß langsam Richtung Matte senken. Einatmen, wieder hoch und wechseln.",
+    "Dein Becken bleibt ganz ruhig auf dem Ball.",
+    "Senk den Fuß nur so weit, dass du nicht ins Hohlkreuz kommst.",
+    "Der Winkel im Knie bleibt immer gleich.",
+    "Die Arme geben dir Halt, die Schultern bleiben locker."
+   ]
+  },
+  "piringlower": {
+   "pos": "sup",
+   "name": "Beine senken mit Ring",
+   "setup": "Streck die Beine zur Decke und klemm den Ring zwischen die Fußgelenke. Dann roll Kopf und Schultern auf, die Fingerspitzen liegen neben dem Kopf.",
+   "h": [
+    "Einatmen, den Ring drücken und die Beine langsam senken. Ausatmen und wieder nach oben.",
+    "Geh nur so tief, wie dein unterer Rücken liegen bleibt.",
+    "Der Druck auf den Ring bleibt die ganze Zeit.",
+    "Leichter wird es mit gebeugten Knien und abgelegtem Kopf.",
+    "Halt den Nacken lang und zieh nicht am Kopf."
+   ]
+  },
+  "piringinner": {
+   "pos": "sup",
+   "name": "Ring drücken mit den Knien",
+   "setup": "Stell die Füße auf und klemm den Ring zwischen die Knie. Die Arme liegen neben dir.",
+   "h": [
+    "Ausatmen und mit beiden Beinen gleichmäßig drücken. Drei Sekunden halten.",
+    "Löse langsam, ohne den Ring zu verlieren.",
+    "Dein Becken bleibt ruhig liegen, das Gesäß bleibt locker.",
+    "Atme beim Halten weiter.",
+    "Spür, wie die Innenseiten deiner Oberschenkel arbeiten."
+   ]
+  },
+  "piballbridge": {
+   "pos": "sup",
+   "name": "Brücke mit Ball",
+   "setup": "Stell die Füße hüftbreit auf und klemm den Ball zwischen die Knie. Die Arme liegen neben dir.",
+   "h": [
+    "Ausatmen, den Ball leicht drücken und das Becken Wirbel für Wirbel hochrollen.",
+    "Drück oben zwei Sekunden etwas kräftiger und roll dann langsam ab.",
+    "Der Druck auf den Ball bleibt die ganze Zeit.",
+    "Schultern und Nacken bleiben locker.",
+    "Heb das Becken nur so hoch, dass du nicht ins Hohlkreuz kommst."
+   ]
+  },
+  "pibridge": {
+   "pos": "sup",
+   "name": "Die Schulterbrücke",
+   "setup": "Stell die Füße hüftbreit auf. Die Arme liegen neben dir, der Nacken ist lang.",
+   "h": [
+    "Roll das Becken Wirbel für Wirbel hoch, bis Schultern, Hüfte und Knie eine Linie bilden.",
+    "Streck ein Bein, kick es zur Decke und senk es langsam wieder.",
+    "Dein Becken bleibt oben und kippt nicht zur Seite.",
+    "Drück dich fest in den Fuß, der auf dem Boden steht.",
+    "Ist das zu schwer, bleib in der Brücke, mit beiden Füßen am Boden.",
+    "Roll von oben nach unten ab, Wirbel für Wirbel."
    ],
-   "next2": [
-    19.01,
-    1.08,
-    "Weiter geht es:"
+   "side": "Roll langsam ab und lass kurz locker. Gleich kickst du mit dem anderen Bein.",
+   "a": [
+    0,
+    1,
+    2
    ],
-   "next3": [
-    20.49,
-    0.82,
-    "Und jetzt:"
+   "b": [
+    3,
+    4,
+    5
+   ]
+  },
+  "piteaser": {
+   "pos": "sup",
+   "name": "Der Teaser",
+   "setup": "Streck die Beine schräg nach oben, die Arme liegen lang über dem Kopf.",
+   "h": [
+    "Ausatmen und mit den Armen voran aufrollen, bis du auf dem Gesäß balancierst.",
+    "Halt kurz, mach den Rücken lang und roll langsam wieder ab.",
+    "Die Beine bleiben ruhig in der Luft. Arbeite ganz ohne Schwung.",
+    "Das ist eine schwere Übung. Mit gebeugten Knien wird sie leichter.",
+    "Lass dir Zeit. Wenige, saubere Wiederholungen reichen."
+   ]
+  },
+  "pirolling": {
+   "pos": "sit",
+   "name": "Rollen wie ein Ball",
+   "setup": "Setz dich vorn auf die Matte und mach dich klein und rund. Die Hände liegen an den Schienbeinen, die Füße schweben.",
+   "h": [
+    "Einatmen und zurückrollen. Ausatmen und wieder hoch ins Gleichgewicht.",
+    "Roll nur bis auf die Schulterblätter, nie auf den Nacken.",
+    "Deine runde Form bleibt die ganze Zeit gleich. Der Schwung kommt aus dem Bauch.",
+    "Halt oben kurz inne, ohne die Füße abzusetzen.",
+    "Das Kinn bleibt nah an der Brust, die Schultern sind locker."
+   ]
+  },
+  "pispine": {
+   "pos": "sit",
+   "name": "Die Wirbelsäule dehnen",
+   "setup": "Sitz ganz aufrecht, die Beine etwas weiter als hüftbreit. Streck die Arme nach vorn.",
+   "h": [
+    "Ausatmen und vom Kopf her Wirbel für Wirbel nach vorn rollen.",
+    "Einatmen und vom Becken her wieder aufrichten.",
+    "Stell dir vor, du beugst dich über einen großen Ball.",
+    "Das Becken bleibt senkrecht. Du klappst nicht aus der Hüfte.",
+    "Fällt dir das Sitzen schwer, beug die Knie ein wenig."
+   ]
+  },
+  "pisaw": {
+   "pos": "sit",
+   "name": "Die Säge",
+   "setup": "Öffne die Beine weiter als schulterbreit und streck die Arme zur Seite.",
+   "h": [
+    "Dreh dich aus der Taille zur Seite und führ die Hand am kleinen Zeh vorbei.",
+    "Dreimal sanft nachfedern und dabei ausatmen. Dann aufrichten und zur anderen Seite.",
+    "Beide Sitzknochen bleiben schwer am Boden.",
+    "Erst drehen, dann beugen. Wie weit du kommst, ist nicht wichtig.",
+    "Richte dich nach jeder Seite wieder ganz lang auf."
+   ]
+  },
+  "pibandroll": {
+   "pos": "sit",
+   "name": "Abrollen mit Band",
+   "setup": "Streck die Beine aus, leg das Band um die Fußsohlen und halt beide Enden fest.",
+   "h": [
+    "Ausatmen, das Becken kippen und Wirbel für Wirbel nach hinten abrollen.",
+    "Roll so weit, wie dein Rücken rund bleibt. Dann komm genauso wieder hoch.",
+    "Das Band hilft dir nur. Die Arbeit macht dein Bauch.",
+    "Zieh dich nicht mit den Armen hoch.",
+    "Die Schultern bleiben tief, der Nacken bleibt lang."
+   ]
+  },
+  "pibandrow": {
+   "pos": "sit",
+   "name": "Rudern mit Band",
+   "setup": "Sitz aufrecht mit langen Beinen und leg das Band um die Fußsohlen. Die Arme sind lang.",
+   "h": [
+    "Ausatmen und die Ellbogen eng am Körper nach hinten ziehen.",
+    "Zieh die Schulterblätter sanft zusammen und streck die Arme langsam wieder aus.",
+    "Dein Oberkörper bleibt senkrecht und lehnt sich nicht zurück.",
+    "Werde mit jedem Zug ein Stück länger, als zöge dich ein Faden nach oben.",
+    "Fällt dir das Sitzen schwer, beug die Knie ein wenig."
+   ]
+  },
+  "piballcurl": {
+   "pos": "sit",
+   "name": "Zurücklehnen mit Ball",
+   "setup": "Stell die Füße auf und leg den Ball hinter deinen unteren Rücken. Die Arme zeigen nach vorn.",
+   "h": [
+    "Ausatmen, den Bauch einziehen und rund in den Ball lehnen.",
+    "Geh nur so weit zurück, wie dein Bauch fest bleibt. Dann roll wieder auf.",
+    "Der Ball stützt dich nur. Halten musst du dich selbst.",
+    "Die Schultern bleiben weit weg von den Ohren.",
+    "Je langsamer du wirst, desto mehr arbeitet dein Bauch."
+   ]
+  },
+  "piswan": {
+   "pos": "prone",
+   "name": "Der Schwan",
+   "setup": "Leg die Hände neben die Schultern. Die Beine sind lang, das Schambein bleibt auf der Matte.",
+   "h": [
+    "Einatmen, den Scheitel nach vorn und oben ziehen und die Brust heben.",
+    "Ausatmen und langsam wieder ablegen, vom Bauch bis zur Stirn.",
+    "Komm nur so hoch, wie es im unteren Rücken angenehm ist.",
+    "Die Hände helfen nur wenig. Die Arbeit macht dein Rücken.",
+    "Die Schultern sinken weg von den Ohren, der Nacken bleibt lang."
+   ]
+  },
+  "piswim": {
+   "pos": "prone",
+   "name": "Schwimmen",
+   "setup": "Streck Arme und Beine lang aus und heb sie ein kleines Stück vom Boden. Der Blick geht zur Matte.",
+   "h": [
+    "Wechsle klein und schnell. Rechter Arm und linkes Bein, dann umgekehrt.",
+    "Werde lang, nicht hoch. Der Bauch bleibt fest.",
+    "Fünf Wechsel einatmen, fünf Wechsel ausatmen.",
+    "Dein Nacken bleibt lang, das Gesicht schaut zum Boden.",
+    "Brauchst du eine Pause, leg kurz ab und steig dann wieder ein."
+   ]
+  },
+  "pilegpull": {
+   "pos": "quad",
+   "name": "Beinheben im Stütz",
+   "setup": "Die Hände stehen unter den Schultern. Streck beide Beine nach hinten, bis dein Körper eine Linie bildet.",
+   "h": [
+    "Heb ein gestrecktes Bein eine Fußlänge an, setz es leise ab und wechsle.",
+    "Dein Becken bleibt auf einer Höhe und dreht sich nicht.",
+    "Sinkst du ins Hohlkreuz, setz die Knie kurz ab.",
+    "Schieb den Boden kräftig von dir weg, der Nacken bleibt lang.",
+    "Beim Heben ausatmen, beim Absetzen einatmen."
+   ]
+  },
+  "picuffkick": {
+   "pos": "quad",
+   "name": "Beinstrecken im Vierfüßlerstand",
+   "setup": "Die Manschette sitzt über dem Fußgelenk. Die Hände stehen unter den Schultern, die Knie unter der Hüfte.",
+   "h": [
+    "Ausatmen und das Bein nach hinten strecken, bis auf Hüfthöhe.",
+    "Kurz halten und das Knie langsam wieder heranziehen.",
+    "Heb das Bein nicht höher als die Hüfte, sonst knickt der Rücken ein.",
+    "Stell dir vor, auf deinem Becken steht ein Glas Wasser.",
+    "Der Bauch bleibt fest, der Nacken ist lang.",
+    "Atme ruhig weiter und arbeite ohne Schwung."
    ],
-   "last": [
-    21.71,
-    1.76,
-    "Und jetzt die letzte Übung:"
+   "side": "Setz das Knie ab und leg die Manschette um das andere Bein. Dann komm zurück in den Vierfüßlerstand.",
+   "a": [
+    0,
+    1,
+    2
    ],
-   "rest1": [
-    23.87,
-    3.69,
-    "Lass kurz locker und atme einmal tief durch."
+   "b": [
+    3,
+    4,
+    5
+   ]
+  },
+  "pisidekick": {
+   "pos": "side",
+   "name": "Beinschwung in Seitlage",
+   "setup": "Der Kopf ruht auf dem unteren Arm, die obere Hand stützt vor dem Bauch. Heb das obere Bein auf Hüfthöhe.",
+   "h": [
+    "Schwing das Bein nach vorn, feder zweimal nach und zieh es lang nach hinten.",
+    "Dein Becken bleibt still. Nur das Bein bewegt sich.",
+    "Nach hinten gehst du nur so weit, bis dein Gesäß arbeitet.",
+    "Wird es wackelig, mach den Weg kleiner.",
+    "Beim Schwung nach vorn einatmen, auf dem Weg zurück ausatmen.",
+    "Die Schultern bleiben ruhig übereinander."
    ],
-   "rest2": [
-    27.96,
-    3.46,
-    "Sehr schön. Nimm dir einen Atemzug Pause."
+   "side": "Leg das Bein ab und roll dich in Ruhe auf die andere Seite.",
+   "a": [
+    0,
+    1,
+    2
    ],
-   "rest3": [
-    31.82,
-    2.27,
-    "Gut gemacht. Kurz lösen."
+   "b": [
+    3,
+    4,
+    5
+   ]
+  },
+  "piballside": {
+   "pos": "side",
+   "name": "Seitliches Beinheben mit Ball",
+   "setup": "Leg dich ganz lang hin und klemm den Ball zwischen die Unterschenkel. Die obere Hand stützt vor dem Bauch.",
+   "h": [
+    "Ausatmen, den Ball drücken und beide Beine zusammen anheben.",
+    "Kurz halten und langsam senken, ohne die Spannung zu verlieren.",
+    "Schultern, Hüfte und Füße bleiben in einer Linie.",
+    "Lieber etwas niedriger heben, aber ohne Schwung.",
+    "Dein Becken kippt nicht nach hinten.",
+    "Mach dich lang, vom Kopf bis in die Füße."
    ],
-   "ten": [
-    34.49,
-    1.34,
-    "Noch zehn Sekunden."
+   "side": "Leg die Beine ab und roll dich auf die andere Seite. Der Ball kommt wieder zwischen die Unterschenkel.",
+   "a": [
+    0,
+    1,
+    2
    ],
-   "end": [
-    36.23,
-    6.46,
-    "Das war die letzte Übung. Bleib noch einen Moment ganz ruhig und spür nach."
+   "b": [
+    3,
+    4,
+    5
+   ]
+  },
+  "pibandclam": {
+   "pos": "side",
+   "name": "Die Muschel",
+   "setup": "Das Band liegt knapp über den Knien um beide Oberschenkel. Beug Hüfte und Knie, die Fersen liegen aufeinander.",
+   "h": [
+    "Öffne das obere Knie wie eine Muschel, halt kurz und schließ es langsam.",
+    "Dein Becken rollt nicht nach hinten. Die Bewegung kommt nur aus der Hüfte.",
+    "Die Fersen bleiben die ganze Zeit zusammen.",
+    "Ein kleiner, sauberer Weg reicht völlig.",
+    "Beim Öffnen ausatmen, beim Schließen einatmen.",
+    "Der Kopf liegt schwer, die Schultern sind locker."
    ],
-   "end2": [
-    43.09,
-    6.97,
-    "Atme noch einmal tief ein und lang wieder aus. Schön, dass du dir die Zeit genommen hast."
+   "side": "Schließ die Knie und roll dich in Ruhe auf die andere Seite.",
+   "a": [
+    0,
+    1,
+    2
    ],
-   "off_piball": [
-    50.46,
-    1.52,
-    "Leg den Ball zur Seite."
+   "b": [
+    3,
+    4,
+    5
+   ]
+  },
+  "picuffside": {
+   "pos": "side",
+   "name": "Seitliches Beinheben",
+   "setup": "Die Manschette sitzt am oberen Bein, über dem Fußgelenk. Mach dich lang, die obere Hand stützt vor dem Bauch.",
+   "h": [
+    "Ausatmen und das lange Bein heben. Die Fußspitze zeigt nach vorn.",
+    "Senk es in drei Sekunden wieder, ohne es abzulegen.",
+    "Dein Becken bleibt senkrecht und kippt nicht nach hinten.",
+    "Zieh das Bein lang aus der Hüfte heraus.",
+    "Arbeite ohne Schwung und atme ruhig weiter.",
+    "Das Bein geht nur so hoch, wie dein Becken still bleibt."
    ],
-   "off_piband": [
-    52.38,
-    1.56,
-    "Leg das Band zur Seite."
+   "side": "Setz dich kurz auf und leg die Manschette um das andere Bein. Dann leg dich auf die andere Seite.",
+   "a": [
+    0,
+    1,
+    2
    ],
-   "off_piring": [
-    54.34,
-    1.56,
-    "Leg den Ring zur Seite."
+   "b": [
+    3,
+    4,
+    5
+   ]
+  },
+  "pihug": {
+   "pos": "kneel",
+   "name": "Den Baum umarmen",
+   "setup": "Nimm die Hanteln und öffne die Arme auf Schulterhöhe, weit und leicht rund.",
+   "h": [
+    "Ausatmen und die Arme vor der Brust schließen, als würdest du einen dicken Baum umarmen.",
+    "Einatmen und langsam wieder öffnen.",
+    "Die Rundung deiner Arme bleibt immer gleich.",
+    "Die Schultern bleiben tief, der Nacken bleibt lang.",
+    "Dein Oberkörper bleibt aufrecht und ruhig."
+   ]
+  },
+  "piserve": {
+   "pos": "kneel",
+   "name": "Das Tablett reichen",
+   "setup": "Nimm die Hanteln. Die Ellbogen liegen an den Rippen, die Handflächen zeigen nach oben.",
+   "h": [
+    "Streck die Arme nach vorn, als würdest du ein Tablett reichen und öffne sie dann zur Seite.",
+    "Auf demselben Weg kommst du langsam zurück.",
+    "Dein Oberkörper bleibt still und lehnt sich nicht zurück.",
+    "Lieber leicht und langsam als mit Schwung.",
+    "Beim Strecken ausatmen, beim Zurückkommen einatmen."
+   ]
+  },
+  "piringchest": {
+   "pos": "kneel",
+   "name": "Ring drücken im Kniestand",
+   "setup": "Halt den Ring mit beiden Handflächen vor der Brust. Die Finger sind lang.",
+   "h": [
+    "Ausatmen und den Ring gleichmäßig zusammendrücken.",
+    "Zwei Sekunden halten und langsam wieder lösen.",
+    "Die Schultern bleiben tief, die Ellbogen sind leicht gebeugt.",
+    "Rippen und Becken bleiben übereinander. Geh nicht ins Hohlkreuz.",
+    "Atme beim Lösen ruhig ein."
+   ]
+  },
+  "pirffoot": {
+   "pos": "rl",
+   "name": "Fußarbeit",
+   "setup": "Stell die Fußballen hüftbreit auf die Fußstange. Die Arme liegen neben dir, der Nacken ist lang.",
+   "h": [
+    "Ausatmen und die Beine strecken, bis der Schlitten hinausfährt. Einatmen und langsam zurück.",
+    "Knie und zweiter Zeh bleiben in einer Linie.",
+    "Brems den Schlitten auf dem Rückweg. Er soll leise ankommen.",
+    "Dein Becken bleibt schwer liegen, auch wenn sich die Knie beugen.",
+    "Streck die Beine lang, ohne die Knie durchzudrücken."
    ],
-   "off_pihantel": [
-    56.3,
-    1.72,
-    "Leg die Hanteln zur Seite."
+   "sp": 3
+  },
+  "pirfrun": {
+   "pos": "rl",
+   "name": "Laufen auf der Stelle",
+   "setup": "Schieb den Schlitten hinaus, bis beide Beine lang sind. Die Fußballen bleiben auf der Stange.",
+   "h": [
+    "Senk eine Ferse unter die Stange und beug das andere Knie. Dann wechsle fließend.",
+    "Der Schlitten bleibt dabei fast stehen.",
+    "Dein Becken bleibt ruhig und schaukelt nicht mit.",
+    "Spür die Dehnung in der Wade und atme gleichmäßig weiter.",
+    "Die Schultern bleiben breit und locker."
    ],
-   "off_picuff": [
-    58.42,
-    1.68,
-    "Leg die Manschette wieder ab."
+   "sp": 3
+  },
+  "pirfbridge": {
+   "pos": "rl",
+   "name": "Brücke auf dem Reformer",
+   "setup": "Stell die Füße hüftbreit auf die Fußstange. Drück die Arme neben dir in den Schlitten.",
+   "h": [
+    "Ausatmen und das Becken Wirbel für Wirbel hochrollen.",
+    "Streck die Beine, ohne dass das Becken sinkt. Dann hol den Schlitten langsam zurück.",
+    "Das Gewicht liegt auf den Schulterblättern, nicht auf dem Nacken.",
+    "Ist das zu schwer, lass den Schlitten stehen und roll nur hoch und ab.",
+    "Die Rippen bleiben geschlossen. Geh nicht ins Hohlkreuz."
    ],
-   "move_sup": [
-    60.5,
-    1.38,
-    "Leg dich auf den Rücken."
+   "sp": 3
+  },
+  "pirfhundred": {
+   "pos": "rl",
+   "name": "Die Hundert mit Schlaufen",
+   "setup": "Nimm die Schlaufen in die Hände und streck die Arme neben den Körper. Roll Kopf und Schultern auf, die Beine zeigen schräg nach oben.",
+   "h": [
+    "Pump die Arme klein und kräftig. Fünf Schläge einatmen, fünf Schläge ausatmen.",
+    "Dein unterer Rücken bleibt liegen. Hebt er ab, beug die Knie.",
+    "Halt die Seile die ganze Zeit auf Spannung.",
+    "Wird der Nacken müde, leg den Kopf ab und pump weiter.",
+    "Der Schlitten bleibt so ruhig wie möglich."
    ],
-   "move_sit_sup": [
-    62.28,
-    3.82,
-    "Roll dich langsam auf den Rücken ab, Wirbel für Wirbel."
+   "sp": 2
+  },
+  "pirffrog": {
+   "pos": "rl",
+   "name": "Der Frosch",
+   "setup": "Leg die Füße in die Schlaufen und halt die Seile fest, bis sie sicher sitzen. Zieh die Knie an, sie zeigen nach außen, die Fersen berühren sich.",
+   "h": [
+    "Ausatmen und die Beine schräg nach vorn strecken. Einatmen und langsam zurückbeugen.",
+    "Dein Kreuzbein bleibt schwer auf dem Schlitten.",
+    "Die Fersen bleiben die ganze Zeit zusammen.",
+    "Drück die Innenschenkel aneinander, wenn die Beine lang werden.",
+    "Lass dich vom Seil nicht zurückziehen. Du führst die Bewegung."
    ],
-   "move_sit": [
-    66.5,
-    1.68,
-    "Komm in den aufrechten Sitz."
+   "sp": 2
+  },
+  "pirfcircle": {
+   "pos": "rl",
+   "name": "Beinkreise in den Schlaufen",
+   "setup": "Die Füße sind in den Schlaufen. Streck beide Beine lang nach oben, die Arme liegen neben dir.",
+   "h": [
+    "Öffne die Beine, kreis sie nach unten und führ sie geschlossen wieder nach oben.",
+    "Und jetzt kreist du in die andere Richtung.",
+    "Mach den Kreis nur so groß, wie dein Becken ruhig liegt.",
+    "Die Beine bleiben lang, der Zug im Seil bleibt gleichmäßig.",
+    "Atme aus, wenn die Beine nach unten gehen."
    ],
-   "move_sup_sit": [
-    68.58,
-    3.88,
-    "Roll dich über die Seite auf und komm in den Sitz."
+   "rev": 1,
+   "sp": 2
+  },
+  "pirfknee": {
+   "pos": "rh",
+   "name": "Schieben im Knien",
+   "setup": "Stell die Füße an die Schulterstützen. Das Becken schwebt knapp über den Fersen, der Rücken ist rund.",
+   "h": [
+    "Ausatmen und den Schlitten mit den Beinen nach hinten schieben. Einatmen und zurück.",
+    "Oberkörper und Arme bleiben ganz still. Nur die Hüfte öffnet sich.",
+    "Zieh den Schlitten aus dem Bauch zurück, nicht aus den Armen.",
+    "Der Bauch bleibt eingezogen, der Rücken bleibt rund.",
+    "Die Schultern bleiben weit weg von den Ohren."
    ],
-   "move_prone": [
-    72.86,
-    1.84,
-    "Leg dich in Ruhe auf den Bauch."
+   "sp": 2
+  },
+  "pirfelephant": {
+   "pos": "rh",
+   "name": "Der Elefant",
+   "setup": "Stell dich auf den Schlitten, die Fersen an den Schulterstützen, die Hände an der Fußstange. Schieb das Becken hoch und mach den Rücken rund.",
+   "h": [
+    "Ausatmen und den Schlitten mit den Fersen nach hinten schieben. Einatmen und mit dem Bauch heranziehen.",
+    "Deine Schultern bleiben an ihrem Platz, die Arme sind lang.",
+    "Zieht es hinten in den Beinen, beug die Knie ein wenig.",
+    "Das Gewicht liegt auf den Fersen, die Zehen sind leicht.",
+    "Der Kopf hängt locker zwischen den Armen."
    ],
-   "move_sup_prone": [
-    75.1,
-    2.44,
-    "Dreh dich über die Seite auf den Bauch."
+   "sp": 2
+  },
+  "pirflong": {
+   "pos": "rh",
+   "name": "Der lange Stütz",
+   "setup": "Stell die Fußballen an die Schulterstützen und streck dich in den Stütz. Kopf, Becken und Fersen bilden eine Linie.",
+   "h": [
+    "Einatmen und den Schlitten mit langen Armen nach hinten schieben. Ausatmen und wieder über die Hände kommen.",
+    "Dein Becken sinkt nicht ab und schiebt sich nicht hoch.",
+    "Wird es zu schwer, setz die Knie auf dem Schlitten ab.",
+    "Schieb die Stange kräftig von dir weg, der Nacken bleibt lang.",
+    "Kleine Wege reichen, solange dein Körper eine Linie bleibt."
    ],
-   "move_quad": [
-    77.94,
-    1.86,
-    "Komm in den Vierfüßlerstand."
+   "sp": 2
+  },
+  "pirfhug": {
+   "pos": "rk",
+   "name": "Den Baum umarmen mit Seilen",
+   "setup": "Stell die Füße an die Schulterstützen. Öffne die Arme auf Schulterhöhe, weit und leicht rund.",
+   "h": [
+    "Ausatmen und die Arme vor der Brust schließen. Einatmen und langsam öffnen.",
+    "Die Seile ziehen dich nach hinten. Bleib aufrecht.",
+    "Die Rundung der Arme bleibt gleich, die Schultern bleiben tief.",
+    "Rippen und Becken bleiben übereinander.",
+    "Wackelt es, setz dich auf die Fersen."
    ],
-   "move_prone_quad": [
-    80.2,
-    3.92,
-    "Drück dich aus der Bauchlage hoch in den Vierfüßlerstand."
+   "sp": 1
+  },
+  "pirfchest": {
+   "pos": "rp",
+   "name": "Die Brust öffnen",
+   "setup": "Nimm die Schlaufen in die Hände und streck die Arme lang nach vorn. Das Becken ist aufgerichtet.",
+   "h": [
+    "Einatmen und die gestreckten Arme neben das Becken ziehen. Ausatmen und langsam nach vorn.",
+    "Die Brust wird weit, die Schulterblätter gleiten nach unten.",
+    "Dein Oberkörper bleibt senkrecht und lehnt sich nicht zurück.",
+    "Halt hinten kurz, bevor du nachgibst.",
+    "Die Handgelenke bleiben gerade."
    ],
-   "move_side": [
-    84.52,
-    1.92,
-    "Leg dich lang auf die linke Seite."
+   "sp": 1
+  },
+  "pirfpull": {
+   "pos": "rb",
+   "name": "Seile ziehen in Bauchlage",
+   "setup": "Das Brustbein schließt mit der Kante der Box ab. Fass die Seile über den Schlaufen und streck die Arme nach vorn unten.",
+   "h": [
+    "Einatmen, die Arme eng am Körper nach hinten ziehen und die Brust heben. Ausatmen und langsam zurück.",
+    "Der Bauch bleibt fest, damit der untere Rücken lang bleibt.",
+    "Zieh die Schulterblätter nach unten, weg von den Ohren.",
+    "Dein Blick geht schräg nach unten, der Nacken bleibt lang.",
+    "Die Beine bleiben lang und nah beieinander."
    ],
-   "move_sup_side": [
-    86.84,
-    2.04,
-    "Roll dich weich auf die linke Seite."
+   "sp": 1
+  },
+  "pirfscooter": {
+   "pos": "rf",
+   "name": "Der Roller",
+   "setup": "Ein Fuß steht am Boden, der andere an der Schulterstütze. Fass die Fußstange und beug das Standbein leicht. Der Rücken ist lang.",
+   "h": [
+    "Ausatmen und den Schlitten mit dem Bein nach hinten schieben. Einatmen und langsam zurück.",
+    "Das Standbein bleibt gebeugt und ganz ruhig.",
+    "Schieb aus dem Gesäß, nicht aus dem Rücken.",
+    "Dein Oberkörper bewegt sich nicht mit.",
+    "Beide Hüften zeigen gerade nach vorn.",
+    "Das Gewicht bleibt auf dem Standbein."
    ],
-   "stay": [
-    89.28,
-    1.66,
-    "Bleib gleich auf dieser Seite."
+   "side": "Hol den Schlitten heran und nimm den Fuß herunter. Geh auf die andere Seite des Reformers.",
+   "a": [
+    0,
+    1,
+    2
    ],
-   "move_kneel": [
-    91.34,
-    2.4,
-    "Komm hoch in den aufrechten Kniestand."
+   "b": [
+    3,
+    4,
+    5
    ],
-   "move_quad_kneel": [
-    94.14,
-    4.07,
-    "Richte dich auf und komm in den aufrechten Kniestand."
+   "sp": 1
+  },
+  "pirflunge": {
+   "pos": "rf",
+   "name": "Hüftbeuger dehnen",
+   "setup": "Ein Fuß steht am Boden neben der Fußstange. Das andere Knie liegt auf dem Schlitten, der Fuß an der Schulterstütze.",
+   "h": [
+    "Lass den Schlitten langsam nach hinten fahren. Das Becken sinkt nach vorn und unten.",
+    "Atme ruhig in die Dehnung, vorn an der Hüfte.",
+    "Geh nur so weit, wie es angenehm zieht.",
+    "Das vordere Knie bleibt über dem Fuß.",
+    "Stütz dich auf die Stange und halt den Rücken lang.",
+    "Hol den Schlitten mit Kraft wieder heran, ohne Schwung."
    ],
-   "rf_hello": [
-    98.61,
-    7.84,
-    "Schön, dass du da bist. Schau zuerst, ob die Federn eingehängt sind und die Fußstange fest sitzt."
+   "side": "Hol den Schlitten langsam heran. Wechsle auf die andere Seite des Reformers.",
+   "a": [
+    0,
+    1,
+    2
    ],
-   "rf_safe": [
-    106.85,
-    5.68,
-    "Trag rutschfeste Socken und halt Haare und Kleidung von den Federn fern."
+   "b": [
+    3,
+    4,
+    5
    ],
-   "rf_end": [
-    112.93,
-    7.63,
-    "Hol den Schlitten ganz heran und steig langsam ab. Schön, dass du dir die Zeit genommen hast."
+   "sp": 1
+  },
+  "pirfsplits": {
+   "pos": "rx",
+   "name": "Beine öffnen im Stand",
+   "setup": "Ein Fuß steht auf der festen Plattform, der andere vorn auf dem Schlitten. Richte dich auf und leg die Hände an die Hüften.",
+   "h": [
+    "Einatmen und die Beine langsam öffnen. Ausatmen und mit den Innenschenkeln zurückziehen.",
+    "Öffne nur so weit, dass der Schlitten unter Kontrolle bleibt.",
+    "Beide Füße tragen gleich viel Gewicht.",
+    "Dein Becken bleibt aufrecht in der Mitte.",
+    "Zieh den Bauch sanft nach innen und werde lang.",
+    "Der Blick geht ruhig nach vorn."
    ],
-   "rf_sp3": [
-    120.96,
-    3.88,
-    "Stell die Federn auf schwer, drei bis vier Stück."
+   "side": "Hol den Schlitten ganz heran. Steig zuerst vom Schlitten, dann von der Plattform und dreh dich um.",
+   "a": [
+    0,
+    1,
+    2
    ],
-   "rf_sp2": [
-    125.24,
-    3.16,
-    "Stell die Federn auf mittel, etwa zwei Stück."
+   "b": [
+    3,
+    4,
+    5
    ],
-   "rf_sp1": [
-    128.8,
-    3.08,
-    "Stell die Federn auf leicht, eine Feder reicht."
+   "sp": 1
+  },
+  "pirfmermaid": {
+   "pos": "rs",
+   "name": "Die Meerjungfrau",
+   "setup": "Eine Hand liegt auf der Fußstange. Der andere Arm ist lang zur Seite gestreckt.",
+   "h": [
+    "Schieb den Schlitten hinaus und führ den freien Arm über den Kopf. Mach die Seite lang.",
+    "Atme in die gedehnten Rippen und komm beim Ausatmen zurück.",
+    "Dein Becken bleibt schwer auf dem Schlitten.",
+    "Die Schulter an der Stange bleibt tief.",
+    "Die Brust zeigt nach vorn, dreh dich nicht ein.",
+    "Lass den Nacken lang und weich."
    ],
-   "rf_box": [
-    132.28,
-    2.08,
-    "Stell die Box wieder zur Seite."
+   "side": "Komm langsam zurück. Setz dich andersherum hin, die andere Hand liegt jetzt auf der Stange.",
+   "a": [
+    0,
+    1,
+    2
    ],
-   "rf_bar": [
-    134.76,
-    1.84,
-    "Stell die Fußstange wieder auf."
+   "b": [
+    3,
+    4,
+    5
    ],
-   "move_rl": [
-    137.0,
-    4.75,
-    "Leg dich auf den Schlitten, die Schultern an den Schulterstützen."
+   "sp": 2
+  },
+  "hip9090": {
+   "pos": "sit",
+   "name": "Hüftdrehen im Sitzen",
+   "setup": "Stell die Füße etwas weiter als hüftbreit auf und stütz die Hände hinter dir ab.",
+   "h": [
+    "Lass beide Knie langsam zur selben Seite sinken und richte dich kurz auf.",
+    "Dreh die Knie über die Mitte und leg sie zur anderen Seite ab.",
+    "Die Bewegung kommt aus der Hüfte. Die Füße bleiben etwa am selben Platz.",
+    "Beide Sitzknochen bleiben möglichst am Boden.",
+    "Zieht es im Knie, stell die Füße weiter auseinander."
+   ]
+  },
+  "swimmer": {
+   "pos": "prone",
+   "name": "Der Schwimmer",
+   "setup": "Die Stirn schwebt knapp über der Matte. Streck die Arme lang über den Kopf und heb die Hände leicht an.",
+   "h": [
+    "Führ die gestreckten Arme in einem weiten Bogen zur Seite und weiter bis zur Hüfte.",
+    "Leg die Hände kurz auf den unteren Rücken und komm auf demselben Weg zurück.",
+    "Beweg dich langsam. Die Hände berühren den Boden möglichst nie.",
+    "Dein Nacken bleibt lang, der Bauch bleibt fest.",
+    "Wird es zu schwer, mach den Bogen kleiner."
+   ]
+  },
+  "catcow": {
+   "pos": "quad",
+   "name": "Katze und Kuh",
+   "setup": "Die Hände stehen unter den Schultern, die Knie unter der Hüfte. Der Rücken ist lang.",
+   "h": [
+    "Einatmen, den Bauch sinken lassen und die Brust nach vorn schieben.",
+    "Ausatmen und den Rücken Wirbel für Wirbel rund machen. Das Kinn kommt zur Brust.",
+    "Wechsle langsam, im Rhythmus deines Atems.",
+    "Drück beim Rundmachen den Boden kräftig von dir weg.",
+    "Die ganze Wirbelsäule bewegt sich, nicht nur der Nacken."
+   ]
+  },
+  "threadneedle": {
+   "pos": "quad",
+   "name": "Die Nadel einfädeln",
+   "setup": "Eine Hand bleibt fest unter der Schulter, die andere ist frei. Die Hüfte steht über den Knien.",
+   "h": [
+    "Dreh den freien Arm zur Decke auf. Der Blick folgt der Hand.",
+    "Ausatmen und den Arm unter dem Körper durchfädeln, bis die Schulter zur Matte sinkt.",
+    "Deine Hüfte bleibt über den Knien und dreht sich nicht mit.",
+    "Die Drehung kommt aus dem oberen Rücken.",
+    "Oben wird die Brust weit, unten atmest du aus.",
+    "Beweg dich langsam und ohne Schwung."
    ],
-   "move_rh": [
-    142.15,
-    3.88,
-    "Knie dich auf den Schlitten und fass die Fußstange."
+   "side": "Komm zurück in die Mitte. Jetzt ist der andere Arm frei.",
+   "a": [
+    0,
+    1,
+    2
    ],
-   "move_rk": [
-    146.43,
-    7.49,
-    "Knie dich aufrecht auf den Schlitten, mit Blick zur Fußstange. Nimm die Schlaufen in die Hände."
+   "b": [
+    3,
+    4,
+    5
+   ]
+  },
+  "hipflexor": {
+   "pos": "half",
+   "name": "Hüftbeuger dehnen im Halbknien",
+   "setup": "Das hintere Knie steht unter der Hüfte, der vordere Fuß steht flach. Dein Oberkörper ist aufrecht.",
+   "h": [
+    "Spann das Gesäß an und schieb die Hüfte langsam nach vorn, bis es vorn in der Leiste zieht.",
+    "Streck den Arm auf der Seite des hinteren Beins nach oben.",
+    "Geh nicht ins Hohlkreuz. Spann lieber das Gesäß fester an.",
+    "Neig dich leicht zur anderen Seite und atme ruhig in die Dehnung.",
+    "Lass die Hüfte mit jedem Ausatmen etwas tiefer sinken.",
+    "Die Rippen bleiben unten, der Nacken bleibt lang."
    ],
-   "move_rp": [
-    154.32,
-    3.81,
-    "Knie dich auf den Schlitten, mit Blick zu den Seilen."
+   "side": "Komm zurück in die Mitte und wechsle die Beine.",
+   "a": [
+    0,
+    1,
+    2
    ],
-   "move_rb": [
-    158.53,
-    7.9,
-    "Stell die Box längs auf den Schlitten und leg dich mit dem Bauch darauf, den Kopf zu den Seilen."
+   "b": [
+    3,
+    4,
+    5
+   ]
+  },
+  "ankle": {
+   "pos": "half",
+   "name": "Sprunggelenk mobilisieren",
+   "setup": "Das vordere Schienbein steht senkrecht. Leg beide Hände auf das vordere Knie.",
+   "h": [
+    "Schieb das Knie langsam über die Zehen nach vorn. Die Ferse bleibt am Boden.",
+    "Kurz halten und wieder zurück.",
+    "Das Knie zeigt über den zweiten Zeh und kippt nicht nach innen.",
+    "Hebt sich die Ferse, geh nicht ganz so weit.",
+    "Spür die Dehnung unten in der Wade.",
+    "Dein Oberkörper bleibt aufrecht."
    ],
-   "move_rf": [
-    166.83,
-    4.09,
-    "Stell dich neben den Reformer, auf Höhe der Fußstange."
+   "side": "Wechsle die Beine. Der andere Fuß steht jetzt vorn.",
+   "a": [
+    0,
+    1,
+    2
    ],
-   "move_rx": [
-    171.32,
-    7.5,
-    "Klapp die Fußstange herunter. Steig zuerst auf die feste Plattform, dann auf den Schlitten."
+   "b": [
+    3,
+    4,
+    5
+   ]
+  },
+  "wgs": {
+   "pos": "half",
+   "name": "Die große Dehnung",
+   "setup": "Mach einen großen Schritt nach vorn und setz beide Hände innen neben dem vorderen Fuß auf. Das hintere Bein ist lang.",
+   "h": [
+    "Lass den Ellbogen innen zum Fuß sinken und atme zweimal ruhig.",
+    "Dreh denselben Arm zur Decke auf. Der Blick folgt der Hand.",
+    "Das hintere Bein bleibt fest, das Gesäß bleibt angespannt.",
+    "Setz die Hand wieder ab und beginn von vorn.",
+    "Kommst du nicht so tief, leg das hintere Knie ab.",
+    "Beweg dich langsam von einer Position in die nächste."
    ],
-   "move_rs": [
-    179.22,
-    4.8,
-    "Setz dich seitlich auf den Schlitten, die Beine angewinkelt neben dir."
+   "side": "Komm zurück und stell den anderen Fuß nach vorn. Beide Hände kommen wieder auf den Boden.",
+   "a": [
+    0,
+    1,
+    2
+   ],
+   "b": [
+    3,
+    4,
+    5
+   ]
+  },
+  "pry": {
+   "pos": "stand",
+   "name": "Tiefe Hocke mit Glocke",
+   "setup": "Halt die Glocke mit beiden Händen vor der Brust. Stell die Füße schulterbreit auf und geh tief in die Hocke.",
+   "h": [
+    "Bleib unten. Die Ellbogen drücken die Knie von innen sanft nach außen.",
+    "Schieb die Hüfte langsam von einer Seite zur anderen.",
+    "Die Fersen bleiben am Boden, die Brust bleibt oben.",
+    "Lieber etwas höher bleiben, aber mit langem Rücken.",
+    "Atme ruhig weiter. Die Glocke hilft dir, das Gleichgewicht zu halten."
+   ]
+  },
+  "passthrough": {
+   "pos": "stand",
+   "name": "Schultern öffnen mit Band",
+   "setup": "Nimm das Band und greif es viel breiter als schulterbreit. Die Arme sind lang, die Hände vor der Hüfte.",
+   "h": [
+    "Führ die gestreckten Arme in einem großen Bogen über den Kopf und weiter nach hinten.",
+    "Sind die Hände hinter dem Gesäß, kommst du im gleichen Bogen zurück.",
+    "Kommst du nicht ohne Zwang nach hinten, greif breiter.",
+    "Bleib aufrecht und geh nicht ins Hohlkreuz.",
+    "Die Ellbogen bleiben lang, die Schultern bleiben tief."
+   ]
+  },
+  "hipairplane": {
+   "pos": "stand",
+   "name": "Standwaage mit Drehung",
+   "setup": "Stell dich auf ein Bein, das Knie ist leicht gebeugt. Brauchst du Halt, nimm eine Wand oder eine Stuhllehne.",
+   "h": [
+    "Neig dich mit langem Rücken nach vorn und streck das freie Bein nach hinten.",
+    "Dreh das Becken langsam zur Seite des freien Beins auf.",
+    "Dann dreh über die Mitte zurück und zum Standbein hin ein.",
+    "Die Drehung kommt aus der Hüfte, das Knie bleibt über dem Fuß.",
+    "Es geht um Kontrolle, nicht um Weite.",
+    "Such dir einen festen Punkt am Boden und atme weiter."
+   ],
+   "side": "Richte dich auf und wechsle das Standbein.",
+   "a": [
+    0,
+    1,
+    2
+   ],
+   "b": [
+    3,
+    4,
+    5
    ]
   }
  },
- "pihundred": {
-  "v": "b086d7ba",
-  "pos": "sup",
-  "name": "Die Hundert",
-  "at": [
-   0.4,
-   11.43,
-   "Die Hundert. Streck die Beine schräg nach oben und roll Kopf und Schultern auf. Der Blick geht zum Bauch, die Arme schweben lang neben dir."
-  ],
-  "h": [
-   [
-    12.23,
-    7.01,
-    "Pump die Arme klein und kräftig auf und ab. Fünf Schläge einatmen, fünf Schläge ausatmen."
+ "stimmen": {
+  "rw": {
+   "allgemein": [
+    "3cd7d8c1",
+    [
+     0.4,
+     6.89
+    ],
+    [
+     7.69,
+     8.24
+    ],
+    [
+     16.33,
+     0.84
+    ],
+    [
+     17.57,
+     1.06
+    ],
+    [
+     19.03,
+     1.08
+    ],
+    [
+     20.51,
+     0.82
+    ],
+    [
+     21.73,
+     1.76
+    ],
+    [
+     23.89,
+     3.72
+    ],
+    [
+     28.01,
+     3.43
+    ],
+    [
+     31.84,
+     2.27
+    ],
+    [
+     34.51,
+     1.34
+    ],
+    [
+     36.25,
+     6.4
+    ],
+    [
+     43.05,
+     6.95
+    ],
+    [
+     50.4,
+     1.5
+    ],
+    [
+     52.3,
+     1.56
+    ],
+    [
+     54.26,
+     1.56
+    ],
+    [
+     56.22,
+     1.72
+    ],
+    [
+     58.34,
+     1.68
+    ],
+    [
+     60.42,
+     1.38
+    ],
+    [
+     62.2,
+     4.16
+    ],
+    [
+     66.76,
+     1.68
+    ],
+    [
+     68.84,
+     3.88
+    ],
+    [
+     73.12,
+     1.84
+    ],
+    [
+     75.36,
+     2.44
+    ],
+    [
+     78.2,
+     1.86
+    ],
+    [
+     80.46,
+     3.92
+    ],
+    [
+     84.78,
+     1.92
+    ],
+    [
+     87.1,
+     2.12
+    ],
+    [
+     89.62,
+     1.66
+    ],
+    [
+     91.68,
+     2.4
+    ],
+    [
+     94.48,
+     4.07
+    ],
+    [
+     98.95,
+     1.76
+    ],
+    [
+     101.11,
+     3.35
+    ],
+    [
+     104.86,
+     4.93
+    ],
+    [
+     110.19,
+     1.56
+    ],
+    [
+     112.15,
+     4.49
+    ],
+    [
+     117.04,
+     7.84
+    ],
+    [
+     125.28,
+     5.58
+    ],
+    [
+     131.26,
+     7.63
+    ],
+    [
+     139.29,
+     3.88
+    ],
+    [
+     143.57,
+     3.16
+    ],
+    [
+     147.13,
+     3.08
+    ],
+    [
+     150.61,
+     2.08
+    ],
+    [
+     153.09,
+     1.84
+    ],
+    [
+     155.33,
+     4.85
+    ],
+    [
+     160.58,
+     3.88
+    ],
+    [
+     164.86,
+     7.49
+    ],
+    [
+     172.75,
+     3.81
+    ],
+    [
+     176.96,
+     7.9
+    ],
+    [
+     185.26,
+     4.09
+    ],
+    [
+     189.75,
+     7.61
+    ],
+    [
+     197.76,
+     4.8
+    ]
    ],
-   [
-    19.64,
-    5.66,
-    "Dein unterer Rücken bleibt auf der Matte. Hebt er ab, streck die Beine höher."
+   "probe": [
+    "4b0d54f0",
+    [
+     0.4,
+     8.64
+    ]
    ],
-   [
-    25.7,
-    6.2,
-    "Zieh den Bauchnabel sanft nach innen. Die Schultern bleiben weit weg von den Ohren."
+   "pihundred": [
+    "0d2a5467",
+    [
+     0.4,
+     11.48
+    ],
+    [
+     12.28,
+     7.05
+    ],
+    [
+     19.73,
+     5.77
+    ],
+    [
+     25.9,
+     6.2
+    ],
+    [
+     32.5,
+     4.93
+    ],
+    [
+     37.83,
+     6.62
+    ]
    ],
-   [
-    32.3,
-    4.93,
-    "Wird der Nacken müde, leg den Kopf ab und pump einfach weiter."
+   "pirollup": [
+    "c02eb2c4",
+    [
+     0.4,
+     7.28
+    ],
+    [
+     8.08,
+     6.05
+    ],
+    [
+     14.53,
+     6.12
+    ],
+    [
+     21.05,
+     4.03
+    ],
+    [
+     25.48,
+     2.98
+    ],
+    [
+     28.86,
+     5.06
+    ]
    ],
-   [
-    37.63,
-    6.65,
-    "Atme ruhig weiter. Der Oberkörper bleibt ganz still, nur die Arme bewegen sich."
+   "picircle": [
+    "e1884789",
+    [
+     0.4,
+     9.23
+    ],
+    [
+     10.03,
+     6.35
+    ],
+    [
+     16.78,
+     4.67
+    ],
+    [
+     21.85,
+     2.66
+    ],
+    [
+     24.91,
+     3.12
+    ],
+    [
+     28.43,
+     3.45
+    ],
+    [
+     32.28,
+     6.97
+    ]
+   ],
+   "piarcs": [
+    "3123cc9b",
+    [
+     0.4,
+     8.59
+    ],
+    [
+     9.39,
+     7.81
+    ],
+    [
+     17.6,
+     3.24
+    ],
+    [
+     21.24,
+     3.36
+    ],
+    [
+     25.0,
+     2.74
+    ],
+    [
+     28.14,
+     3.67
+    ]
+   ],
+   "pisls": [
+    "7fc8163d",
+    [
+     0.4,
+     10.45
+    ],
+    [
+     11.25,
+     4.9
+    ],
+    [
+     16.55,
+     3.78
+    ],
+    [
+     20.73,
+     4.86
+    ],
+    [
+     25.99,
+     2.86
+    ],
+    [
+     29.25,
+     4.64
+    ]
+   ],
+   "pidls": [
+    "879ee75e",
+    [
+     0.4,
+     10.43
+    ],
+    [
+     11.23,
+     4.22
+    ],
+    [
+     15.85,
+     4.76
+    ],
+    [
+     21.01,
+     5.53
+    ],
+    [
+     26.94,
+     3.51
+    ],
+    [
+     30.85,
+     4.61
+    ]
+   ],
+   "picriss": [
+    "74f2a57d",
+    [
+     0.4,
+     11.27
+    ],
+    [
+     12.07,
+     5.97
+    ],
+    [
+     18.44,
+     4.96
+    ],
+    [
+     23.8,
+     4.41
+    ],
+    [
+     28.61,
+     4.67
+    ],
+    [
+     33.68,
+     3.3
+    ]
+   ],
+   "pibandpress": [
+    "37014320",
+    [
+     0.4,
+     13.54
+    ],
+    [
+     14.34,
+     4.5
+    ],
+    [
+     19.24,
+     4.15
+    ],
+    [
+     23.79,
+     3.04
+    ],
+    [
+     27.23,
+     4.63
+    ],
+    [
+     32.26,
+     2.8
+    ]
+   ],
+   "piballtap": [
+    "ff032ca7",
+    [
+     0.4,
+     10.47
+    ],
+    [
+     11.27,
+     7.23
+    ],
+    [
+     18.9,
+     2.72
+    ],
+    [
+     22.02,
+     4.71
+    ],
+    [
+     27.13,
+     2.3
+    ],
+    [
+     29.83,
+     3.94
+    ]
+   ],
+   "piringlower": [
+    "1a4cce79",
+    [
+     0.4,
+     13.51
+    ],
+    [
+     14.31,
+     7.97
+    ],
+    [
+     22.68,
+     3.9
+    ],
+    [
+     26.98,
+     2.62
+    ],
+    [
+     30.0,
+     3.98
+    ],
+    [
+     34.38,
+     2.9
+    ]
+   ],
+   "piringinner": [
+    "4d441a38",
+    [
+     0.4,
+     9.12
+    ],
+    [
+     9.92,
+     6.36
+    ],
+    [
+     16.68,
+     2.68
+    ],
+    [
+     19.76,
+     3.86
+    ],
+    [
+     24.02,
+     1.7
+    ],
+    [
+     26.12,
+     4.31
+    ]
+   ],
+   "piballbridge": [
+    "2fa72816",
+    [
+     0.4,
+     9.24
+    ],
+    [
+     10.04,
+     6.66
+    ],
+    [
+     17.1,
+     5.49
+    ],
+    [
+     22.99,
+     2.72
+    ],
+    [
+     26.11,
+     2.22
+    ],
+    [
+     28.73,
+     4.68
+    ]
+   ],
+   "pibridge": [
+    "4a2ca365",
+    [
+     0.4,
+     7.91
+    ],
+    [
+     8.71,
+     7.03
+    ],
+    [
+     16.14,
+     5.18
+    ],
+    [
+     21.72,
+     3.87
+    ],
+    [
+     25.99,
+     3.4
+    ],
+    [
+     29.79,
+     5.49
+    ],
+    [
+     35.68,
+     3.18
+    ],
+    [
+     39.26,
+     6.74
+    ]
+   ],
+   "piteaser": [
+    "dbf15acd",
+    [
+     0.4,
+     6.8
+    ],
+    [
+     7.6,
+     6.6
+    ],
+    [
+     14.6,
+     4.71
+    ],
+    [
+     19.71,
+     4.84
+    ],
+    [
+     24.95,
+     5.23
+    ],
+    [
+     30.58,
+     4.26
+    ]
+   ],
+   "pirolling": [
+    "0d509bf8",
+    [
+     0.4,
+     11.46
+    ],
+    [
+     12.26,
+     6.8
+    ],
+    [
+     19.46,
+     4.29
+    ],
+    [
+     24.15,
+     5.82
+    ],
+    [
+     30.37,
+     3.34
+    ],
+    [
+     34.11,
+     4.45
+    ]
+   ],
+   "pispine": [
+    "3bacb93f",
+    [
+     0.4,
+     9.08
+    ],
+    [
+     9.88,
+     4.84
+    ],
+    [
+     15.12,
+     3.64
+    ],
+    [
+     19.16,
+     4.11
+    ],
+    [
+     23.67,
+     4.35
+    ],
+    [
+     28.42,
+     3.48
+    ]
+   ],
+   "pisaw": [
+    "21219ce7",
+    [
+     0.4,
+     6.76
+    ],
+    [
+     7.56,
+     5.92
+    ],
+    [
+     13.88,
+     7.08
+    ],
+    [
+     21.36,
+     2.62
+    ],
+    [
+     24.38,
+     5.0
+    ],
+    [
+     29.78,
+     3.02
+    ]
+   ],
+   "pibandroll": [
+    "ab7a8785",
+    [
+     0.4,
+     8.24
+    ],
+    [
+     9.04,
+     5.7
+    ],
+    [
+     15.14,
+     5.82
+    ],
+    [
+     21.36,
+     4.06
+    ],
+    [
+     25.82,
+     2.0
+    ],
+    [
+     28.22,
+     3.28
+    ]
+   ],
+   "pibandrow": [
+    "2341ea14",
+    [
+     0.4,
+     9.03
+    ],
+    [
+     9.83,
+     4.59
+    ],
+    [
+     14.82,
+     6.12
+    ],
+    [
+     21.34,
+     4.75
+    ],
+    [
+     26.49,
+     5.43
+    ],
+    [
+     32.32,
+     3.48
+    ]
+   ],
+   "piballcurl": [
+    "36c37ab4",
+    [
+     0.4,
+     9.47
+    ],
+    [
+     10.27,
+     4.3
+    ],
+    [
+     14.97,
+     5.88
+    ],
+    [
+     21.25,
+     4.36
+    ],
+    [
+     26.01,
+     2.68
+    ],
+    [
+     29.09,
+     4.04
+    ]
+   ],
+   "piswan": [
+    "629a2d61",
+    [
+     0.4,
+     8.66
+    ],
+    [
+     9.46,
+     5.58
+    ],
+    [
+     15.44,
+     5.12
+    ],
+    [
+     20.96,
+     4.04
+    ],
+    [
+     25.4,
+     4.22
+    ],
+    [
+     30.02,
+     4.67
+    ]
+   ],
+   "piswim": [
+    "46e182de",
+    [
+     0.4,
+     9.44
+    ],
+    [
+     10.24,
+     5.55
+    ],
+    [
+     16.19,
+     3.48
+    ],
+    [
+     20.07,
+     3.14
+    ],
+    [
+     23.61,
+     4.2
+    ],
+    [
+     28.21,
+     4.6
+    ]
+   ],
+   "pilegpull": [
+    "894d909d",
+    [
+     0.4,
+     9.97
+    ],
+    [
+     10.77,
+     5.81
+    ],
+    [
+     16.98,
+     4.01
+    ],
+    [
+     21.39,
+     3.78
+    ],
+    [
+     25.57,
+     4.16
+    ],
+    [
+     30.13,
+     2.86
+    ]
+   ],
+   "picuffkick": [
+    "1d29f7de",
+    [
+     0.4,
+     11.1
+    ],
+    [
+     11.9,
+     4.63
+    ],
+    [
+     16.93,
+     3.66
+    ],
+    [
+     20.99,
+     5.1
+    ],
+    [
+     26.49,
+     3.92
+    ],
+    [
+     30.81,
+     2.7
+    ],
+    [
+     33.91,
+     3.0
+    ],
+    [
+     37.31,
+     8.55
+    ]
+   ],
+   "pisidekick": [
+    "f27ca0c9",
+    [
+     0.4,
+     10.4
+    ],
+    [
+     11.2,
+     5.97
+    ],
+    [
+     17.57,
+     4.04
+    ],
+    [
+     22.01,
+     4.2
+    ],
+    [
+     26.61,
+     2.28
+    ],
+    [
+     29.29,
+     4.58
+    ],
+    [
+     34.27,
+     2.6
+    ],
+    [
+     37.27,
+     4.58
+    ]
+   ],
+   "piballside": [
+    "8aaf0c41",
+    [
+     0.4,
+     11.2
+    ],
+    [
+     12.0,
+     4.98
+    ],
+    [
+     17.38,
+     5.57
+    ],
+    [
+     23.35,
+     3.48
+    ],
+    [
+     27.23,
+     3.12
+    ],
+    [
+     30.75,
+     1.98
+    ],
+    [
+     33.13,
+     2.56
+    ],
+    [
+     36.09,
+     8.09
+    ]
+   ],
+   "pibandclam": [
+    "862481c9",
+    [
+     0.4,
+     10.21
+    ],
+    [
+     11.01,
+     5.32
+    ],
+    [
+     16.73,
+     5.28
+    ],
+    [
+     22.41,
+     2.76
+    ],
+    [
+     25.57,
+     2.5
+    ],
+    [
+     28.47,
+     3.18
+    ],
+    [
+     32.05,
+     3.08
+    ],
+    [
+     35.53,
+     4.5
+    ]
+   ],
+   "picuffside": [
+    "7fb52bbb",
+    [
+     0.4,
+     11.36
+    ],
+    [
+     12.16,
+     5.35
+    ],
+    [
+     17.91,
+     3.42
+    ],
+    [
+     21.73,
+     3.76
+    ],
+    [
+     25.89,
+     2.46
+    ],
+    [
+     28.75,
+     2.94
+    ],
+    [
+     32.09,
+     4.08
+    ],
+    [
+     36.57,
+     8.14
+    ]
+   ],
+   "pihug": [
+    "ba429558",
+    [
+     0.4,
+     7.53
+    ],
+    [
+     8.33,
+     7.3
+    ],
+    [
+     16.03,
+     2.58
+    ],
+    [
+     19.01,
+     2.68
+    ],
+    [
+     22.09,
+     3.28
+    ],
+    [
+     25.77,
+     2.74
+    ]
+   ],
+   "piserve": [
+    "574a7fb6",
+    [
+     0.4,
+     8.61
+    ],
+    [
+     9.41,
+     7.46
+    ],
+    [
+     17.27,
+     2.72
+    ],
+    [
+     20.39,
+     4.54
+    ],
+    [
+     25.33,
+     2.88
+    ],
+    [
+     28.61,
+     3.94
+    ]
+   ],
+   "piringchest": [
+    "0937a602",
+    [
+     0.4,
+     7.87
+    ],
+    [
+     8.67,
+     3.48
+    ],
+    [
+     12.55,
+     3.28
+    ],
+    [
+     16.23,
+     4.35
+    ],
+    [
+     20.98,
+     5.21
+    ],
+    [
+     26.59,
+     1.72
+    ]
+   ],
+   "pirffoot": [
+    "f23b7bd5",
+    [
+     0.4,
+     8.63
+    ],
+    [
+     9.43,
+     7.82
+    ],
+    [
+     17.65,
+     2.8
+    ],
+    [
+     20.85,
+     4.8
+    ],
+    [
+     26.05,
+     4.64
+    ],
+    [
+     31.09,
+     3.4
+    ]
+   ],
+   "pirfrun": [
+    "b414d980",
+    [
+     0.4,
+     9.54
+    ],
+    [
+     10.34,
+     6.3
+    ],
+    [
+     17.04,
+     2.24
+    ],
+    [
+     19.68,
+     3.56
+    ],
+    [
+     23.64,
+     4.16
+    ],
+    [
+     28.2,
+     2.34
+    ]
+   ],
+   "pirfbridge": [
+    "b99bb936",
+    [
+     0.4,
+     8.98
+    ],
+    [
+     9.78,
+     4.16
+    ],
+    [
+     14.34,
+     6.99
+    ],
+    [
+     21.73,
+     4.82
+    ],
+    [
+     26.95,
+     5.91
+    ],
+    [
+     33.26,
+     4.43
+    ]
+   ],
+   "pirfhundred": [
+    "f9e3284b",
+    [
+     0.4,
+     13.65
+    ],
+    [
+     14.45,
+     6.4
+    ],
+    [
+     21.25,
+     4.58
+    ],
+    [
+     26.23,
+     2.78
+    ],
+    [
+     29.41,
+     4.48
+    ],
+    [
+     34.29,
+     2.4
+    ]
+   ],
+   "pirffrog": [
+    "fc1f007f",
+    [
+     0.4,
+     12.55
+    ],
+    [
+     13.35,
+     7.96
+    ],
+    [
+     21.71,
+     2.98
+    ],
+    [
+     25.09,
+     2.76
+    ],
+    [
+     28.25,
+     4.58
+    ],
+    [
+     33.23,
+     5.41
+    ]
+   ],
+   "pirfcircle": [
+    "e7243211",
+    [
+     0.4,
+     9.92
+    ],
+    [
+     10.72,
+     6.52
+    ],
+    [
+     17.64,
+     2.66
+    ],
+    [
+     20.7,
+     3.54
+    ],
+    [
+     24.64,
+     4.5
+    ],
+    [
+     29.54,
+     2.74
+    ]
+   ],
+   "pirfknee": [
+    "7c831497",
+    [
+     0.4,
+     9.45
+    ],
+    [
+     10.25,
+     7.22
+    ],
+    [
+     17.87,
+     5.49
+    ],
+    [
+     23.76,
+     4.53
+    ],
+    [
+     28.69,
+     3.38
+    ],
+    [
+     32.47,
+     2.68
+    ]
+   ],
+   "pirfelephant": [
+    "bd8487c3",
+    [
+     0.4,
+     13.0
+    ],
+    [
+     13.8,
+     8.48
+    ],
+    [
+     22.68,
+     4.43
+    ],
+    [
+     27.51,
+     3.48
+    ],
+    [
+     31.39,
+     4.01
+    ],
+    [
+     35.8,
+     2.32
+    ]
+   ],
+   "pirflong": [
+    "49d7c2cf",
+    [
+     0.4,
+     11.86
+    ],
+    [
+     12.66,
+     9.39
+    ],
+    [
+     22.45,
+     3.98
+    ],
+    [
+     26.83,
+     4.21
+    ],
+    [
+     31.44,
+     4.32
+    ],
+    [
+     36.16,
+     3.92
+    ]
+   ],
+   "pirfhug": [
+    "b12ad683",
+    [
+     0.4,
+     10.34
+    ],
+    [
+     11.14,
+     7.18
+    ],
+    [
+     18.72,
+     3.8
+    ],
+    [
+     22.92,
+     4.61
+    ],
+    [
+     27.93,
+     2.5
+    ],
+    [
+     30.83,
+     2.64
+    ]
+   ],
+   "pirfchest": [
+    "a92a75c9",
+    [
+     0.4,
+     9.78
+    ],
+    [
+     10.58,
+     7.92
+    ],
+    [
+     18.9,
+     4.33
+    ],
+    [
+     23.63,
+     4.75
+    ],
+    [
+     28.78,
+     2.38
+    ],
+    [
+     31.56,
+     1.78
+    ]
+   ],
+   "pirfpull": [
+    "4fc632f1",
+    [
+     0.4,
+     11.91
+    ],
+    [
+     12.71,
+     9.09
+    ],
+    [
+     22.2,
+     4.19
+    ],
+    [
+     26.79,
+     3.64
+    ],
+    [
+     30.83,
+     3.96
+    ],
+    [
+     35.19,
+     2.54
+    ]
+   ],
+   "pirfscooter": [
+    "c10d2582",
+    [
+     0.4,
+     12.36
+    ],
+    [
+     13.16,
+     7.62
+    ],
+    [
+     21.18,
+     2.92
+    ],
+    [
+     24.5,
+     2.82
+    ],
+    [
+     27.72,
+     2.32
+    ],
+    [
+     30.44,
+     2.3
+    ],
+    [
+     33.14,
+     2.24
+    ],
+    [
+     35.78,
+     7.45
+    ]
+   ],
+   "pirflunge": [
+    "6a7a5692",
+    [
+     0.4,
+     11.34
+    ],
+    [
+     12.14,
+     6.49
+    ],
+    [
+     19.03,
+     2.8
+    ],
+    [
+     22.23,
+     2.5
+    ],
+    [
+     25.13,
+     2.28
+    ],
+    [
+     27.81,
+     3.91
+    ],
+    [
+     32.12,
+     3.58
+    ],
+    [
+     36.1,
+     5.99
+    ]
+   ],
+   "pirfsplits": [
+    "2ebd02d8",
+    [
+     0.4,
+     12.43
+    ],
+    [
+     13.23,
+     7.68
+    ],
+    [
+     21.31,
+     4.59
+    ],
+    [
+     26.3,
+     2.42
+    ],
+    [
+     29.12,
+     2.42
+    ],
+    [
+     31.94,
+     2.94
+    ],
+    [
+     35.28,
+     1.74
+    ],
+    [
+     37.42,
+     8.66
+    ]
+   ],
+   "pirfmermaid": [
+    "70ced054",
+    [
+     0.4,
+     7.85
+    ],
+    [
+     8.65,
+     7.1
+    ],
+    [
+     16.15,
+     4.7
+    ],
+    [
+     21.25,
+     2.62
+    ],
+    [
+     24.27,
+     2.26
+    ],
+    [
+     26.93,
+     2.96
+    ],
+    [
+     30.29,
+     1.88
+    ],
+    [
+     32.57,
+     7.29
+    ]
+   ],
+   "hip9090": [
+    "66cfaa10",
+    [
+     0.4,
+     8.79
+    ],
+    [
+     9.59,
+     6.05
+    ],
+    [
+     16.04,
+     4.68
+    ],
+    [
+     21.12,
+     5.64
+    ],
+    [
+     27.16,
+     2.94
+    ],
+    [
+     30.5,
+     3.62
+    ]
+   ],
+   "swimmer": [
+    "01168497",
+    [
+     0.4,
+     9.35
+    ],
+    [
+     10.15,
+     6.36
+    ],
+    [
+     16.91,
+     5.83
+    ],
+    [
+     23.14,
+     4.73
+    ],
+    [
+     28.27,
+     3.02
+    ],
+    [
+     31.69,
+     2.64
+    ]
+   ],
+   "catcow": [
+    "c04558e3",
+    [
+     0.4,
+     8.37
+    ],
+    [
+     9.17,
+     5.75
+    ],
+    [
+     15.32,
+     6.75
+    ],
+    [
+     22.47,
+     2.9
+    ],
+    [
+     25.77,
+     3.28
+    ],
+    [
+     29.45,
+     3.8
+    ]
+   ],
+   "threadneedle": [
+    "9e84c761",
+    [
+     0.4,
+     9.1
+    ],
+    [
+     9.9,
+     4.51
+    ],
+    [
+     14.81,
+     6.92
+    ],
+    [
+     22.13,
+     4.34
+    ],
+    [
+     26.87,
+     2.36
+    ],
+    [
+     29.63,
+     3.12
+    ],
+    [
+     33.15,
+     2.32
+    ],
+    [
+     35.87,
+     4.79
+    ]
+   ],
+   "hipflexor": [
+    "65045ab6",
+    [
+     0.4,
+     10.49
+    ],
+    [
+     11.29,
+     7.46
+    ],
+    [
+     19.15,
+     3.96
+    ],
+    [
+     23.51,
+     4.75
+    ],
+    [
+     28.66,
+     5.01
+    ],
+    [
+     34.07,
+     3.58
+    ],
+    [
+     38.05,
+     3.18
+    ],
+    [
+     41.63,
+     3.61
+    ]
+   ],
+   "ankle": [
+    "13726c02",
+    [
+     0.4,
+     8.14
+    ],
+    [
+     8.94,
+     5.89
+    ],
+    [
+     15.23,
+     2.14
+    ],
+    [
+     17.77,
+     4.76
+    ],
+    [
+     22.93,
+     2.82
+    ],
+    [
+     26.15,
+     2.06
+    ],
+    [
+     28.61,
+     2.1
+    ],
+    [
+     31.11,
+     4.0
+    ]
+   ],
+   "wgs": [
+    "4a2fe518",
+    [
+     0.4,
+     10.94
+    ],
+    [
+     11.74,
+     5.17
+    ],
+    [
+     17.31,
+     4.67
+    ],
+    [
+     22.38,
+     3.8
+    ],
+    [
+     26.58,
+     3.04
+    ],
+    [
+     30.02,
+     3.44
+    ],
+    [
+     33.86,
+     3.4
+    ],
+    [
+     37.66,
+     7.35
+    ]
+   ],
+   "pry": [
+    "037071b6",
+    [
+     0.4,
+     10.6
+    ],
+    [
+     11.4,
+     5.27
+    ],
+    [
+     17.07,
+     3.46
+    ],
+    [
+     20.93,
+     3.62
+    ],
+    [
+     24.95,
+     3.48
+    ],
+    [
+     28.83,
+     5.47
+    ]
+   ],
+   "passthrough": [
+    "23e9126e",
+    [
+     0.4,
+     11.11
+    ],
+    [
+     11.91,
+     6.37
+    ],
+    [
+     18.68,
+     5.16
+    ],
+    [
+     24.24,
+     3.4
+    ],
+    [
+     28.04,
+     2.76
+    ],
+    [
+     31.2,
+     3.54
+    ]
+   ],
+   "hipairplane": [
+    "2a0a2d73",
+    [
+     0.4,
+     11.17
+    ],
+    [
+     11.97,
+     5.71
+    ],
+    [
+     18.08,
+     3.86
+    ],
+    [
+     22.34,
+     4.44
+    ],
+    [
+     27.18,
+     4.53
+    ],
+    [
+     32.11,
+     2.5
+    ],
+    [
+     35.01,
+     3.82
+    ],
+    [
+     39.23,
+     2.98
+    ]
    ]
-  ]
- },
- "pirollup": {
-  "v": "ac289f31",
-  "pos": "sup",
-  "name": "Aufrollen",
-  "at": [
-   0.4,
-   7.13,
-   "Aufrollen. Leg dich ganz lang hin, die Arme über dem Kopf. Die Rippen sinken in die Matte."
-  ],
-  "h": [
-   [
-    7.93,
-    4.96,
-    "Ausatmen, die Arme zur Decke führen und Wirbel für Wirbel aufrollen."
+  },
+  "rm": {
+   "allgemein": [
+    "9abaefe3",
+    [
+     0.4,
+     6.81
+    ],
+    [
+     7.61,
+     7.87
+    ],
+    [
+     15.88,
+     0.86
+    ],
+    [
+     17.14,
+     1.16
+    ],
+    [
+     18.7,
+     0.98
+    ],
+    [
+     20.08,
+     0.86
+    ],
+    [
+     21.34,
+     1.76
+    ],
+    [
+     23.5,
+     3.34
+    ],
+    [
+     27.24,
+     3.33
+    ],
+    [
+     30.97,
+     1.78
+    ],
+    [
+     33.15,
+     1.3
+    ],
+    [
+     34.85,
+     6.36
+    ],
+    [
+     41.61,
+     7.13
+    ],
+    [
+     49.14,
+     1.6
+    ],
+    [
+     51.14,
+     1.42
+    ],
+    [
+     52.96,
+     1.58
+    ],
+    [
+     54.94,
+     1.7
+    ],
+    [
+     57.04,
+     1.68
+    ],
+    [
+     59.12,
+     1.26
+    ],
+    [
+     60.78,
+     4.28
+    ],
+    [
+     65.46,
+     1.6
+    ],
+    [
+     67.46,
+     3.48
+    ],
+    [
+     71.34,
+     1.84
+    ],
+    [
+     73.58,
+     2.26
+    ],
+    [
+     76.24,
+     1.74
+    ],
+    [
+     78.38,
+     3.82
+    ],
+    [
+     82.6,
+     1.98
+    ],
+    [
+     84.98,
+     2.14
+    ],
+    [
+     87.52,
+     1.66
+    ],
+    [
+     89.58,
+     2.34
+    ],
+    [
+     92.32,
+     3.72
+    ],
+    [
+     96.44,
+     1.72
+    ],
+    [
+     98.56,
+     3.1
+    ],
+    [
+     102.06,
+     5.06
+    ],
+    [
+     107.52,
+     1.5
+    ],
+    [
+     109.42,
+     4.16
+    ],
+    [
+     113.98,
+     7.92
+    ],
+    [
+     122.3,
+     5.18
+    ],
+    [
+     127.88,
+     7.64
+    ],
+    [
+     135.92,
+     3.93
+    ],
+    [
+     140.25,
+     3.56
+    ],
+    [
+     144.21,
+     3.2
+    ],
+    [
+     147.81,
+     1.98
+    ],
+    [
+     150.19,
+     1.82
+    ],
+    [
+     152.41,
+     4.5
+    ],
+    [
+     157.31,
+     3.5
+    ],
+    [
+     161.21,
+     7.28
+    ],
+    [
+     168.89,
+     3.38
+    ],
+    [
+     172.67,
+     7.82
+    ],
+    [
+     180.89,
+     4.09
+    ],
+    [
+     185.38,
+     7.18
+    ],
+    [
+     192.96,
+     5.25
+    ]
    ],
-   [
-    13.29,
-    6.12,
-    "Streck dich mit rundem Rücken über die Beine und roll genauso langsam wieder ab."
+   "probe": [
+    "cc61131f",
+    [
+     0.4,
+     8.29
+    ]
    ],
-   [
-    19.81,
-    4.03,
-    "Arbeite ohne Schwung. Die Fersen bleiben am Boden."
+   "pihundred": [
+    "9b8b6642",
+    [
+     0.4,
+     10.71
+    ],
+    [
+     11.51,
+     7.15
+    ],
+    [
+     19.06,
+     5.84
+    ],
+    [
+     25.3,
+     6.27
+    ],
+    [
+     31.97,
+     5.38
+    ],
+    [
+     37.75,
+     6.49
+    ]
    ],
-   [
-    24.24,
-    2.98,
-    "Kommst du nicht ganz hoch, beug die Knie ein wenig."
+   "pirollup": [
+    "f78fe5a6",
+    [
+     0.4,
+     7.38
+    ],
+    [
+     8.18,
+     5.86
+    ],
+    [
+     14.44,
+     6.13
+    ],
+    [
+     20.97,
+     4.1
+    ],
+    [
+     25.47,
+     3.02
+    ],
+    [
+     28.89,
+     5.25
+    ]
    ],
-   [
-    27.62,
-    5.2,
-    "Leg beim Abrollen jeden Wirbel einzeln ab, vom Becken bis zum Kopf."
+   "picircle": [
+    "13c5679a",
+    [
+     0.4,
+     8.9
+    ],
+    [
+     9.7,
+     5.8
+    ],
+    [
+     15.9,
+     4.78
+    ],
+    [
+     21.08,
+     2.52
+    ],
+    [
+     24.0,
+     3.14
+    ],
+    [
+     27.54,
+     3.55
+    ],
+    [
+     31.49,
+     6.71
+    ]
+   ],
+   "piarcs": [
+    "7b8a4bab",
+    [
+     0.4,
+     8.04
+    ],
+    [
+     8.84,
+     7.83
+    ],
+    [
+     17.07,
+     3.22
+    ],
+    [
+     20.69,
+     3.95
+    ],
+    [
+     25.04,
+     2.78
+    ],
+    [
+     28.22,
+     3.26
+    ]
+   ],
+   "pisls": [
+    "49aebfa1",
+    [
+     0.4,
+     10.06
+    ],
+    [
+     10.86,
+     4.94
+    ],
+    [
+     16.2,
+     3.8
+    ],
+    [
+     20.4,
+     5.0
+    ],
+    [
+     25.8,
+     2.94
+    ],
+    [
+     29.14,
+     4.56
+    ]
+   ],
+   "pidls": [
+    "e024aaea",
+    [
+     0.4,
+     10.13
+    ],
+    [
+     10.93,
+     4.36
+    ],
+    [
+     15.69,
+     4.68
+    ],
+    [
+     20.77,
+     5.63
+    ],
+    [
+     26.8,
+     3.41
+    ],
+    [
+     30.61,
+     4.17
+    ]
+   ],
+   "picriss": [
+    "7726e527",
+    [
+     0.4,
+     10.93
+    ],
+    [
+     11.73,
+     6.13
+    ],
+    [
+     18.26,
+     4.95
+    ],
+    [
+     23.61,
+     3.88
+    ],
+    [
+     27.89,
+     4.59
+    ],
+    [
+     32.88,
+     3.2
+    ]
+   ],
+   "pibandpress": [
+    "e69d194d",
+    [
+     0.4,
+     12.79
+    ],
+    [
+     13.59,
+     4.68
+    ],
+    [
+     18.67,
+     4.26
+    ],
+    [
+     23.33,
+     3.0
+    ],
+    [
+     26.73,
+     4.26
+    ],
+    [
+     31.39,
+     3.3
+    ]
+   ],
+   "piballtap": [
+    "8a9ee387",
+    [
+     0.4,
+     10.12
+    ],
+    [
+     10.92,
+     7.13
+    ],
+    [
+     18.45,
+     2.76
+    ],
+    [
+     21.61,
+     4.28
+    ],
+    [
+     26.29,
+     2.36
+    ],
+    [
+     29.05,
+     3.56
+    ]
+   ],
+   "piringlower": [
+    "988ac622",
+    [
+     0.4,
+     13.21
+    ],
+    [
+     14.01,
+     7.66
+    ],
+    [
+     22.07,
+     3.58
+    ],
+    [
+     26.05,
+     2.74
+    ],
+    [
+     29.19,
+     4.16
+    ],
+    [
+     33.75,
+     3.02
+    ]
+   ],
+   "piringinner": [
+    "2fdb76c5",
+    [
+     0.4,
+     8.86
+    ],
+    [
+     9.66,
+     6.16
+    ],
+    [
+     16.22,
+     2.86
+    ],
+    [
+     19.48,
+     3.68
+    ],
+    [
+     23.56,
+     1.52
+    ],
+    [
+     25.48,
+     4.0
+    ]
+   ],
+   "piballbridge": [
+    "9511be5d",
+    [
+     0.4,
+     9.29
+    ],
+    [
+     10.09,
+     6.64
+    ],
+    [
+     17.13,
+     5.39
+    ],
+    [
+     22.92,
+     2.86
+    ],
+    [
+     26.18,
+     2.18
+    ],
+    [
+     28.76,
+     4.42
+    ]
+   ],
+   "pibridge": [
+    "894b904d",
+    [
+     0.4,
+     7.86
+    ],
+    [
+     8.66,
+     6.52
+    ],
+    [
+     15.58,
+     4.88
+    ],
+    [
+     20.86,
+     3.42
+    ],
+    [
+     24.68,
+     3.56
+    ],
+    [
+     28.64,
+     5.11
+    ],
+    [
+     34.15,
+     3.4
+    ],
+    [
+     37.95,
+     6.53
+    ]
+   ],
+   "piteaser": [
+    "417509c1",
+    [
+     0.4,
+     6.23
+    ],
+    [
+     7.03,
+     6.27
+    ],
+    [
+     13.7,
+     5.21
+    ],
+    [
+     19.31,
+     4.69
+    ],
+    [
+     24.4,
+     5.12
+    ],
+    [
+     29.92,
+     4.28
+    ]
+   ],
+   "pirolling": [
+    "60b72b27",
+    [
+     0.4,
+     10.5
+    ],
+    [
+     11.3,
+     6.46
+    ],
+    [
+     18.16,
+     4.18
+    ],
+    [
+     22.74,
+     5.89
+    ],
+    [
+     29.03,
+     3.36
+    ],
+    [
+     32.79,
+     4.0
+    ]
+   ],
+   "pispine": [
+    "29636583",
+    [
+     0.4,
+     8.8
+    ],
+    [
+     9.6,
+     4.97
+    ],
+    [
+     14.97,
+     3.2
+    ],
+    [
+     18.57,
+     4.08
+    ],
+    [
+     23.05,
+     4.36
+    ],
+    [
+     27.81,
+     3.56
+    ]
+   ],
+   "pisaw": [
+    "7799a660",
+    [
+     0.4,
+     7.0
+    ],
+    [
+     7.8,
+     5.93
+    ],
+    [
+     14.13,
+     7.4
+    ],
+    [
+     21.93,
+     2.78
+    ],
+    [
+     25.11,
+     5.04
+    ],
+    [
+     30.55,
+     3.08
+    ]
+   ],
+   "pibandroll": [
+    "4f6777db",
+    [
+     0.4,
+     8.27
+    ],
+    [
+     9.07,
+     5.8
+    ],
+    [
+     15.27,
+     5.91
+    ],
+    [
+     21.58,
+     3.99
+    ],
+    [
+     25.97,
+     1.92
+    ],
+    [
+     28.29,
+     3.34
+    ]
+   ],
+   "pibandrow": [
+    "a170dd96",
+    [
+     0.4,
+     9.08
+    ],
+    [
+     9.88,
+     4.52
+    ],
+    [
+     14.8,
+     6.32
+    ],
+    [
+     21.52,
+     4.28
+    ],
+    [
+     26.2,
+     5.58
+    ],
+    [
+     32.18,
+     3.56
+    ]
+   ],
+   "piballcurl": [
+    "c28f1996",
+    [
+     0.4,
+     9.68
+    ],
+    [
+     10.48,
+     4.3
+    ],
+    [
+     15.18,
+     5.16
+    ],
+    [
+     20.74,
+     4.17
+    ],
+    [
+     25.31,
+     2.72
+    ],
+    [
+     28.43,
+     3.76
+    ]
+   ],
+   "piswan": [
+    "ac9df836",
+    [
+     0.4,
+     8.15
+    ],
+    [
+     8.95,
+     5.24
+    ],
+    [
+     14.59,
+     4.7
+    ],
+    [
+     19.69,
+     4.14
+    ],
+    [
+     24.23,
+     4.34
+    ],
+    [
+     28.97,
+     4.49
+    ]
+   ],
+   "piswim": [
+    "dcd42dcd",
+    [
+     0.4,
+     9.3
+    ],
+    [
+     10.1,
+     5.44
+    ],
+    [
+     15.94,
+     3.32
+    ],
+    [
+     19.66,
+     3.18
+    ],
+    [
+     23.24,
+     4.27
+    ],
+    [
+     27.91,
+     5.26
+    ]
+   ],
+   "pilegpull": [
+    "18e1ec1e",
+    [
+     0.4,
+     9.89
+    ],
+    [
+     10.69,
+     5.85
+    ],
+    [
+     16.94,
+     3.7
+    ],
+    [
+     21.04,
+     3.72
+    ],
+    [
+     25.16,
+     4.08
+    ],
+    [
+     29.64,
+     3.1
+    ]
+   ],
+   "picuffkick": [
+    "850fa962",
+    [
+     0.4,
+     10.55
+    ],
+    [
+     11.35,
+     4.68
+    ],
+    [
+     16.43,
+     3.72
+    ],
+    [
+     20.55,
+     4.93
+    ],
+    [
+     25.88,
+     3.9
+    ],
+    [
+     30.18,
+     2.64
+    ],
+    [
+     33.22,
+     3.06
+    ],
+    [
+     36.68,
+     8.27
+    ]
+   ],
+   "pisidekick": [
+    "68553531",
+    [
+     0.4,
+     10.36
+    ],
+    [
+     11.16,
+     5.38
+    ],
+    [
+     16.94,
+     3.91
+    ],
+    [
+     21.25,
+     4.41
+    ],
+    [
+     26.06,
+     2.4
+    ],
+    [
+     28.86,
+     4.26
+    ],
+    [
+     33.52,
+     2.58
+    ],
+    [
+     36.5,
+     4.62
+    ]
+   ],
+   "piballside": [
+    "b5d85818",
+    [
+     0.4,
+     11.07
+    ],
+    [
+     11.87,
+     4.52
+    ],
+    [
+     16.79,
+     4.82
+    ],
+    [
+     22.01,
+     3.46
+    ],
+    [
+     25.87,
+     3.16
+    ],
+    [
+     29.43,
+     1.92
+    ],
+    [
+     31.75,
+     2.78
+    ],
+    [
+     34.93,
+     8.15
+    ]
+   ],
+   "pibandclam": [
+    "1381e241",
+    [
+     0.4,
+     10.2
+    ],
+    [
+     11.0,
+     5.06
+    ],
+    [
+     16.46,
+     5.28
+    ],
+    [
+     22.14,
+     2.86
+    ],
+    [
+     25.4,
+     2.58
+    ],
+    [
+     28.38,
+     2.94
+    ],
+    [
+     31.72,
+     3.12
+    ],
+    [
+     35.24,
+     4.37
+    ]
+   ],
+   "picuffside": [
+    "7a906b45",
+    [
+     0.4,
+     10.9
+    ],
+    [
+     11.7,
+     5.3
+    ],
+    [
+     17.4,
+     3.52
+    ],
+    [
+     21.32,
+     3.74
+    ],
+    [
+     25.46,
+     2.5
+    ],
+    [
+     28.36,
+     2.96
+    ],
+    [
+     31.72,
+     3.94
+    ],
+    [
+     36.06,
+     8.04
+    ]
+   ],
+   "pihug": [
+    "2d4985ba",
+    [
+     0.4,
+     7.95
+    ],
+    [
+     8.75,
+     7.2
+    ],
+    [
+     16.35,
+     2.36
+    ],
+    [
+     19.11,
+     2.6
+    ],
+    [
+     22.11,
+     3.34
+    ],
+    [
+     25.85,
+     2.64
+    ]
+   ],
+   "piserve": [
+    "165aa8f9",
+    [
+     0.4,
+     8.48
+    ],
+    [
+     9.28,
+     7.34
+    ],
+    [
+     17.02,
+     2.78
+    ],
+    [
+     20.2,
+     4.57
+    ],
+    [
+     25.17,
+     2.88
+    ],
+    [
+     28.45,
+     3.5
+    ]
+   ],
+   "piringchest": [
+    "0d9299aa",
+    [
+     0.4,
+     7.79
+    ],
+    [
+     8.59,
+     3.58
+    ],
+    [
+     12.57,
+     3.4
+    ],
+    [
+     16.37,
+     4.62
+    ],
+    [
+     21.39,
+     5.16
+    ],
+    [
+     26.95,
+     1.82
+    ]
+   ],
+   "pirffoot": [
+    "07836d4d",
+    [
+     0.4,
+     8.48
+    ],
+    [
+     9.28,
+     7.8
+    ],
+    [
+     17.48,
+     2.9
+    ],
+    [
+     20.78,
+     4.72
+    ],
+    [
+     25.9,
+     4.52
+    ],
+    [
+     30.82,
+     3.48
+    ]
+   ],
+   "pirfrun": [
+    "3dfab6ca",
+    [
+     0.4,
+     9.06
+    ],
+    [
+     9.86,
+     6.16
+    ],
+    [
+     16.42,
+     2.32
+    ],
+    [
+     19.14,
+     3.26
+    ],
+    [
+     22.8,
+     4.46
+    ],
+    [
+     27.66,
+     2.34
+    ]
+   ],
+   "pirfbridge": [
+    "81ec26d6",
+    [
+     0.4,
+     8.69
+    ],
+    [
+     9.49,
+     4.26
+    ],
+    [
+     14.15,
+     6.88
+    ],
+    [
+     21.43,
+     4.74
+    ],
+    [
+     26.57,
+     5.48
+    ],
+    [
+     32.45,
+     4.46
+    ]
+   ],
+   "pirfhundred": [
+    "2a703a31",
+    [
+     0.4,
+     13.24
+    ],
+    [
+     14.04,
+     6.29
+    ],
+    [
+     20.73,
+     4.5
+    ],
+    [
+     25.63,
+     2.88
+    ],
+    [
+     28.91,
+     4.37
+    ],
+    [
+     33.68,
+     2.68
+    ]
+   ],
+   "pirffrog": [
+    "e263266d",
+    [
+     0.4,
+     12.69
+    ],
+    [
+     13.49,
+     7.48
+    ],
+    [
+     21.37,
+     2.8
+    ],
+    [
+     24.57,
+     2.86
+    ],
+    [
+     27.83,
+     4.69
+    ],
+    [
+     32.92,
+     4.81
+    ]
+   ],
+   "pirfcircle": [
+    "b074c64f",
+    [
+     0.4,
+     9.46
+    ],
+    [
+     10.26,
+     6.44
+    ],
+    [
+     17.1,
+     2.52
+    ],
+    [
+     20.02,
+     3.68
+    ],
+    [
+     24.1,
+     4.06
+    ],
+    [
+     28.56,
+     2.56
+    ]
+   ],
+   "pirfknee": [
+    "3db7d3fc",
+    [
+     0.4,
+     9.81
+    ],
+    [
+     10.61,
+     7.5
+    ],
+    [
+     18.51,
+     5.54
+    ],
+    [
+     24.45,
+     4.16
+    ],
+    [
+     29.01,
+     3.34
+    ],
+    [
+     32.75,
+     2.72
+    ]
+   ],
+   "pirfelephant": [
+    "1209b6ce",
+    [
+     0.4,
+     12.61
+    ],
+    [
+     13.41,
+     8.77
+    ],
+    [
+     22.58,
+     4.46
+    ],
+    [
+     27.44,
+     3.4
+    ],
+    [
+     31.24,
+     3.72
+    ],
+    [
+     35.36,
+     2.52
+    ]
+   ],
+   "pirflong": [
+    "baa0bfc2",
+    [
+     0.4,
+     11.48
+    ],
+    [
+     12.28,
+     9.16
+    ],
+    [
+     21.84,
+     3.91
+    ],
+    [
+     26.15,
+     3.78
+    ],
+    [
+     30.33,
+     4.47
+    ],
+    [
+     35.2,
+     4.14
+    ]
+   ],
+   "pirfhug": [
+    "fc58bc08",
+    [
+     0.4,
+     10.06
+    ],
+    [
+     10.86,
+     6.22
+    ],
+    [
+     17.48,
+     3.76
+    ],
+    [
+     21.64,
+     4.1
+    ],
+    [
+     26.14,
+     2.38
+    ],
+    [
+     28.92,
+     2.32
+    ]
+   ],
+   "pirfchest": [
+    "012a168a",
+    [
+     0.4,
+     9.92
+    ],
+    [
+     10.72,
+     7.94
+    ],
+    [
+     19.06,
+     4.42
+    ],
+    [
+     23.88,
+     4.28
+    ],
+    [
+     28.56,
+     2.36
+    ],
+    [
+     31.32,
+     1.8
+    ]
+   ],
+   "pirfpull": [
+    "3e47ffd1",
+    [
+     0.4,
+     12.28
+    ],
+    [
+     13.08,
+     8.72
+    ],
+    [
+     22.2,
+     4.17
+    ],
+    [
+     26.77,
+     3.76
+    ],
+    [
+     30.93,
+     3.9
+    ],
+    [
+     35.23,
+     2.8
+    ]
+   ],
+   "pirfscooter": [
+    "ad569bb4",
+    [
+     0.4,
+     11.97
+    ],
+    [
+     12.77,
+     7.66
+    ],
+    [
+     20.83,
+     2.98
+    ],
+    [
+     24.21,
+     3.04
+    ],
+    [
+     27.65,
+     2.26
+    ],
+    [
+     30.31,
+     2.32
+    ],
+    [
+     33.03,
+     2.2
+    ],
+    [
+     35.63,
+     7.35
+    ]
+   ],
+   "pirflunge": [
+    "e76a45a3",
+    [
+     0.4,
+     10.55
+    ],
+    [
+     11.35,
+     6.29
+    ],
+    [
+     18.04,
+     2.72
+    ],
+    [
+     21.16,
+     2.46
+    ],
+    [
+     24.02,
+     2.32
+    ],
+    [
+     26.74,
+     3.56
+    ],
+    [
+     30.7,
+     3.58
+    ],
+    [
+     34.68,
+     5.87
+    ]
+   ],
+   "pirfsplits": [
+    "971e5f6c",
+    [
+     0.4,
+     11.77
+    ],
+    [
+     12.57,
+     7.69
+    ],
+    [
+     20.66,
+     4.55
+    ],
+    [
+     25.61,
+     2.58
+    ],
+    [
+     28.59,
+     2.26
+    ],
+    [
+     31.25,
+     3.02
+    ],
+    [
+     34.67,
+     1.8
+    ],
+    [
+     36.87,
+     8.1
+    ]
+   ],
+   "pirfmermaid": [
+    "22eaded2",
+    [
+     0.4,
+     7.89
+    ],
+    [
+     8.69,
+     7.3
+    ],
+    [
+     16.39,
+     4.46
+    ],
+    [
+     21.25,
+     2.72
+    ],
+    [
+     24.37,
+     2.42
+    ],
+    [
+     27.19,
+     3.0
+    ],
+    [
+     30.59,
+     1.86
+    ],
+    [
+     32.85,
+     6.98
+    ]
+   ],
+   "hip9090": [
+    "688f1fbb",
+    [
+     0.4,
+     8.6
+    ],
+    [
+     9.4,
+     5.34
+    ],
+    [
+     15.14,
+     4.36
+    ],
+    [
+     19.9,
+     5.62
+    ],
+    [
+     25.92,
+     2.9
+    ],
+    [
+     29.22,
+     3.6
+    ]
+   ],
+   "swimmer": [
+    "4010ad75",
+    [
+     0.4,
+     9.33
+    ],
+    [
+     10.13,
+     6.5
+    ],
+    [
+     17.03,
+     6.06
+    ],
+    [
+     23.49,
+     4.7
+    ],
+    [
+     28.59,
+     3.1
+    ],
+    [
+     32.09,
+     2.56
+    ]
+   ],
+   "catcow": [
+    "435946ae",
+    [
+     0.4,
+     7.81
+    ],
+    [
+     8.61,
+     5.49
+    ],
+    [
+     14.5,
+     7.1
+    ],
+    [
+     22.0,
+     2.76
+    ],
+    [
+     25.16,
+     3.28
+    ],
+    [
+     28.84,
+     4.22
+    ]
+   ],
+   "threadneedle": [
+    "384cb88c",
+    [
+     0.4,
+     8.98
+    ],
+    [
+     9.78,
+     4.68
+    ],
+    [
+     14.86,
+     6.5
+    ],
+    [
+     21.76,
+     4.3
+    ],
+    [
+     26.46,
+     2.34
+    ],
+    [
+     29.2,
+     3.14
+    ],
+    [
+     32.74,
+     2.46
+    ],
+    [
+     35.6,
+     4.72
+    ]
+   ],
+   "hipflexor": [
+    "414f5d69",
+    [
+     0.4,
+     9.95
+    ],
+    [
+     10.75,
+     7.09
+    ],
+    [
+     18.24,
+     4.0
+    ],
+    [
+     22.64,
+     4.74
+    ],
+    [
+     27.78,
+     4.96
+    ],
+    [
+     33.14,
+     3.64
+    ],
+    [
+     37.18,
+     3.26
+    ],
+    [
+     40.84,
+     3.69
+    ]
+   ],
+   "ankle": [
+    "7a1d0c3f",
+    [
+     0.4,
+     8.22
+    ],
+    [
+     9.02,
+     6.02
+    ],
+    [
+     15.44,
+     2.2
+    ],
+    [
+     18.04,
+     4.36
+    ],
+    [
+     22.8,
+     2.76
+    ],
+    [
+     25.96,
+     2.2
+    ],
+    [
+     28.56,
+     2.06
+    ],
+    [
+     31.02,
+     4.0
+    ]
+   ],
+   "wgs": [
+    "e19d62ca",
+    [
+     0.4,
+     10.88
+    ],
+    [
+     11.68,
+     4.98
+    ],
+    [
+     17.06,
+     4.75
+    ],
+    [
+     22.21,
+     3.88
+    ],
+    [
+     26.49,
+     3.5
+    ],
+    [
+     30.39,
+     3.14
+    ],
+    [
+     33.93,
+     3.44
+    ],
+    [
+     37.77,
+     7.21
+    ]
+   ],
+   "pry": [
+    "8e5f9e4e",
+    [
+     0.4,
+     10.49
+    ],
+    [
+     11.29,
+     5.08
+    ],
+    [
+     16.77,
+     3.56
+    ],
+    [
+     20.73,
+     3.44
+    ],
+    [
+     24.57,
+     3.98
+    ],
+    [
+     28.95,
+     5.41
+    ]
+   ],
+   "passthrough": [
+    "2574a084",
+    [
+     0.4,
+     11.52
+    ],
+    [
+     12.32,
+     6.14
+    ],
+    [
+     18.86,
+     4.94
+    ],
+    [
+     24.2,
+     3.28
+    ],
+    [
+     27.88,
+     2.78
+    ],
+    [
+     31.06,
+     3.97
+    ]
+   ],
+   "hipairplane": [
+    "17ec4fc8",
+    [
+     0.4,
+     10.73
+    ],
+    [
+     11.53,
+     5.74
+    ],
+    [
+     17.67,
+     3.82
+    ],
+    [
+     21.89,
+     4.27
+    ],
+    [
+     26.56,
+     4.55
+    ],
+    [
+     31.51,
+     2.52
+    ],
+    [
+     34.43,
+     4.33
+    ],
+    [
+     39.16,
+     2.96
+    ]
    ]
-  ]
- },
- "picircle": {
-  "v": "4abac21a",
-  "pos": "sup",
-  "name": "Beinkreise",
-  "at": [
-   0.4,
-   9.23,
-   "Beinkreise. Ein Bein liegt lang auf der Matte, das andere streckst du zur Decke. Die Arme liegen ruhig neben dir."
-  ],
-  "h": [
-   [
-    10.03,
-    6.35,
-    "Kreis das Bein über die Mitte, nach unten und außen herum wieder nach oben."
+  },
+  "ew": {
+   "allgemein": [
+    "26cb6f10",
+    [
+     0.4,
+     5.33
+    ],
+    [
+     6.13,
+     5.67
+    ],
+    [
+     12.2,
+     0.74
+    ],
+    [
+     13.34,
+     1.12
+    ],
+    [
+     14.86,
+     1.08
+    ],
+    [
+     16.34,
+     0.72
+    ],
+    [
+     17.46,
+     4.1
+    ],
+    [
+     21.96,
+     2.26
+    ],
+    [
+     24.62,
+     2.32
+    ],
+    [
+     27.34,
+     1.44
+    ],
+    [
+     29.18,
+     1.96
+    ],
+    [
+     31.54,
+     3.56
+    ],
+    [
+     35.5,
+     5.08
+    ],
+    [
+     40.98,
+     1.44
+    ],
+    [
+     42.82,
+     1.5
+    ],
+    [
+     44.72,
+     1.28
+    ],
+    [
+     46.4,
+     1.32
+    ],
+    [
+     48.12,
+     1.4
+    ],
+    [
+     49.92,
+     1.12
+    ],
+    [
+     51.44,
+     3.16
+    ],
+    [
+     55.0,
+     1.62
+    ],
+    [
+     57.02,
+     3.34
+    ],
+    [
+     60.76,
+     1.56
+    ],
+    [
+     62.72,
+     1.62
+    ],
+    [
+     64.74,
+     1.5
+    ],
+    [
+     66.64,
+     3.12
+    ],
+    [
+     70.16,
+     1.78
+    ],
+    [
+     72.34,
+     1.64
+    ],
+    [
+     74.38,
+     1.6
+    ],
+    [
+     76.38,
+     1.88
+    ],
+    [
+     78.66,
+     3.08
+    ],
+    [
+     82.14,
+     1.4
+    ],
+    [
+     83.94,
+     2.22
+    ],
+    [
+     86.56,
+     3.73
+    ],
+    [
+     90.69,
+     1.28
+    ],
+    [
+     92.37,
+     3.33
+    ],
+    [
+     96.1,
+     7.23
+    ],
+    [
+     103.73,
+     4.33
+    ],
+    [
+     108.46,
+     5.65
+    ],
+    [
+     114.51,
+     2.74
+    ],
+    [
+     117.65,
+     2.54
+    ],
+    [
+     120.59,
+     2.2
+    ],
+    [
+     123.19,
+     1.54
+    ],
+    [
+     125.13,
+     1.5
+    ],
+    [
+     127.03,
+     3.5
+    ],
+    [
+     130.93,
+     2.86
+    ],
+    [
+     134.19,
+     5.8
+    ],
+    [
+     140.39,
+     2.66
+    ],
+    [
+     143.45,
+     6.07
+    ],
+    [
+     149.92,
+     2.84
+    ],
+    [
+     153.16,
+     5.76
+    ],
+    [
+     159.32,
+     3.78
+    ]
    ],
-   [
-    16.78,
-    4.69,
-    "Mach den Kreis nur so groß, dass dein Becken ganz still liegt."
+   "probe": [
+    "e1014ac8",
+    [
+     0.4,
+     7.37
+    ]
    ],
-   [
-    21.87,
-    2.66,
-    "Und jetzt kreist du in die andere Richtung."
+   "pihundred": [
+    "ad8c68a7",
+    [
+     0.4,
+     8.61
+    ],
+    [
+     9.41,
+     5.56
+    ],
+    [
+     15.37,
+     4.47
+    ],
+    [
+     20.24,
+     4.91
+    ],
+    [
+     25.55,
+     3.74
+    ],
+    [
+     29.69,
+     4.9
+    ]
    ],
-   [
-    24.93,
-    3.12,
-    "Zieht es hinten im Bein, beug das Knie ein wenig."
+   "pirollup": [
+    "2c2482f1",
+    [
+     0.4,
+     5.51
+    ],
+    [
+     6.31,
+     4.28
+    ],
+    [
+     10.99,
+     4.82
+    ],
+    [
+     16.21,
+     3.15
+    ],
+    [
+     19.76,
+     2.44
+    ],
+    [
+     22.6,
+     4.02
+    ]
    ],
-   [
-    28.45,
-    3.49,
-    "Atme gleichmäßig. Ein Kreis, ein Atemzug."
+   "picircle": [
+    "1d9ffcb4",
+    [
+     0.4,
+     6.85
+    ],
+    [
+     7.65,
+     4.5
+    ],
+    [
+     12.55,
+     3.38
+    ],
+    [
+     16.33,
+     1.96
+    ],
+    [
+     18.69,
+     2.32
+    ],
+    [
+     21.41,
+     2.5
+    ],
+    [
+     24.31,
+     5.34
+    ]
+   ],
+   "piarcs": [
+    "645796e8",
+    [
+     0.4,
+     6.44
+    ],
+    [
+     7.24,
+     6.03
+    ],
+    [
+     13.67,
+     2.46
+    ],
+    [
+     16.53,
+     2.68
+    ],
+    [
+     19.61,
+     1.94
+    ],
+    [
+     21.95,
+     2.52
+    ]
+   ],
+   "pisls": [
+    "4da07c76",
+    [
+     0.4,
+     7.98
+    ],
+    [
+     8.78,
+     3.67
+    ],
+    [
+     12.85,
+     3.0
+    ],
+    [
+     16.25,
+     3.71
+    ],
+    [
+     20.36,
+     2.14
+    ],
+    [
+     22.9,
+     3.57
+    ]
+   ],
+   "pidls": [
+    "64ad4e8a",
+    [
+     0.4,
+     7.98
+    ],
+    [
+     8.78,
+     3.48
+    ],
+    [
+     12.66,
+     3.8
+    ],
+    [
+     16.86,
+     4.48
+    ],
+    [
+     21.74,
+     2.42
+    ],
+    [
+     24.56,
+     3.31
+    ]
+   ],
+   "picriss": [
+    "2bf4e936",
+    [
+     0.4,
+     8.45
+    ],
+    [
+     9.25,
+     4.58
+    ],
+    [
+     14.23,
+     3.77
+    ],
+    [
+     18.4,
+     3.12
+    ],
+    [
+     21.92,
+     3.58
+    ],
+    [
+     25.9,
+     2.56
+    ]
+   ],
+   "pibandpress": [
+    "6f796dec",
+    [
+     0.4,
+     9.91
+    ],
+    [
+     10.71,
+     3.54
+    ],
+    [
+     14.65,
+     3.01
+    ],
+    [
+     18.06,
+     2.5
+    ],
+    [
+     20.96,
+     3.59
+    ],
+    [
+     24.95,
+     2.08
+    ]
+   ],
+   "piballtap": [
+    "0e1e82d6",
+    [
+     0.4,
+     8.0
+    ],
+    [
+     8.8,
+     5.73
+    ],
+    [
+     14.93,
+     2.06
+    ],
+    [
+     17.39,
+     3.32
+    ],
+    [
+     21.11,
+     1.84
+    ],
+    [
+     23.35,
+     2.74
+    ]
+   ],
+   "piringlower": [
+    "f70d74ce",
+    [
+     0.4,
+     10.26
+    ],
+    [
+     11.06,
+     5.78
+    ],
+    [
+     17.24,
+     2.84
+    ],
+    [
+     20.48,
+     2.24
+    ],
+    [
+     23.12,
+     3.08
+    ],
+    [
+     26.6,
+     2.48
+    ]
+   ],
+   "piringinner": [
+    "69de706f",
+    [
+     0.4,
+     7.04
+    ],
+    [
+     7.84,
+     4.76
+    ],
+    [
+     13.0,
+     2.18
+    ],
+    [
+     15.58,
+     3.06
+    ],
+    [
+     19.04,
+     1.4
+    ],
+    [
+     20.84,
+     3.38
+    ]
+   ],
+   "piballbridge": [
+    "0dd4967c",
+    [
+     0.4,
+     6.96
+    ],
+    [
+     7.76,
+     4.96
+    ],
+    [
+     13.12,
+     4.03
+    ],
+    [
+     17.55,
+     2.1
+    ],
+    [
+     20.05,
+     1.62
+    ],
+    [
+     22.07,
+     3.76
+    ]
+   ],
+   "pibridge": [
+    "2d70acc5",
+    [
+     0.4,
+     6.01
+    ],
+    [
+     6.81,
+     5.2
+    ],
+    [
+     12.41,
+     3.58
+    ],
+    [
+     16.39,
+     2.72
+    ],
+    [
+     19.51,
+     2.7
+    ],
+    [
+     22.61,
+     3.9
+    ],
+    [
+     26.91,
+     2.6
+    ],
+    [
+     29.91,
+     4.81
+    ]
+   ],
+   "piteaser": [
+    "5a775e3b",
+    [
+     0.4,
+     4.92
+    ],
+    [
+     5.72,
+     4.93
+    ],
+    [
+     11.05,
+     3.57
+    ],
+    [
+     15.02,
+     3.55
+    ],
+    [
+     18.97,
+     3.77
+    ],
+    [
+     23.14,
+     3.31
+    ]
+   ],
+   "pirolling": [
+    "966289de",
+    [
+     0.4,
+     8.43
+    ],
+    [
+     9.23,
+     4.88
+    ],
+    [
+     14.51,
+     3.08
+    ],
+    [
+     17.99,
+     4.34
+    ],
+    [
+     22.73,
+     2.58
+    ],
+    [
+     25.71,
+     3.18
+    ]
+   ],
+   "pispine": [
+    "8676212c",
+    [
+     0.4,
+     6.73
+    ],
+    [
+     7.53,
+     3.62
+    ],
+    [
+     11.55,
+     2.56
+    ],
+    [
+     14.51,
+     3.12
+    ],
+    [
+     18.03,
+     3.34
+    ],
+    [
+     21.77,
+     2.7
+    ]
+   ],
+   "pisaw": [
+    "7eed1d36",
+    [
+     0.4,
+     5.14
+    ],
+    [
+     5.94,
+     4.52
+    ],
+    [
+     10.86,
+     5.46
+    ],
+    [
+     16.72,
+     2.2
+    ],
+    [
+     19.32,
+     3.82
+    ],
+    [
+     23.54,
+     2.36
+    ]
+   ],
+   "pibandroll": [
+    "dd0ee736",
+    [
+     0.4,
+     6.39
+    ],
+    [
+     7.19,
+     4.36
+    ],
+    [
+     11.95,
+     4.3
+    ],
+    [
+     16.65,
+     2.93
+    ],
+    [
+     19.98,
+     1.4
+    ],
+    [
+     21.78,
+     2.56
+    ]
+   ],
+   "pibandrow": [
+    "4d0bbe91",
+    [
+     0.4,
+     6.62
+    ],
+    [
+     7.42,
+     3.52
+    ],
+    [
+     11.34,
+     4.83
+    ],
+    [
+     16.57,
+     3.68
+    ],
+    [
+     20.65,
+     4.19
+    ],
+    [
+     25.24,
+     2.7
+    ]
+   ],
+   "piballcurl": [
+    "84f133e8",
+    [
+     0.4,
+     7.31
+    ],
+    [
+     8.11,
+     3.32
+    ],
+    [
+     11.83,
+     4.24
+    ],
+    [
+     16.47,
+     3.12
+    ],
+    [
+     19.99,
+     2.26
+    ],
+    [
+     22.65,
+     2.74
+    ]
+   ],
+   "piswan": [
+    "9f3cc97f",
+    [
+     0.4,
+     6.18
+    ],
+    [
+     6.98,
+     4.02
+    ],
+    [
+     11.4,
+     3.86
+    ],
+    [
+     15.66,
+     2.92
+    ],
+    [
+     18.98,
+     3.08
+    ],
+    [
+     22.46,
+     3.3
+    ]
+   ],
+   "piswim": [
+    "5d818795",
+    [
+     0.4,
+     7.03
+    ],
+    [
+     7.83,
+     4.26
+    ],
+    [
+     12.49,
+     2.54
+    ],
+    [
+     15.43,
+     2.64
+    ],
+    [
+     18.47,
+     2.96
+    ],
+    [
+     21.83,
+     3.61
+    ]
+   ],
+   "pilegpull": [
+    "c6c2f406",
+    [
+     0.4,
+     7.41
+    ],
+    [
+     8.21,
+     4.38
+    ],
+    [
+     12.99,
+     2.72
+    ],
+    [
+     16.11,
+     2.92
+    ],
+    [
+     19.43,
+     3.18
+    ],
+    [
+     23.01,
+     2.28
+    ]
+   ],
+   "picuffkick": [
+    "c07a28f0",
+    [
+     0.4,
+     8.31
+    ],
+    [
+     9.11,
+     3.44
+    ],
+    [
+     12.95,
+     2.92
+    ],
+    [
+     16.27,
+     3.77
+    ],
+    [
+     20.44,
+     3.1
+    ],
+    [
+     23.94,
+     2.06
+    ],
+    [
+     26.4,
+     2.32
+    ],
+    [
+     29.12,
+     6.5
+    ]
+   ],
+   "pisidekick": [
+    "6d6c44c0",
+    [
+     0.4,
+     7.5
+    ],
+    [
+     8.3,
+     4.3
+    ],
+    [
+     13.0,
+     2.91
+    ],
+    [
+     16.31,
+     3.14
+    ],
+    [
+     19.85,
+     1.82
+    ],
+    [
+     22.07,
+     3.4
+    ],
+    [
+     25.87,
+     1.9
+    ],
+    [
+     28.17,
+     3.38
+    ]
+   ],
+   "piballside": [
+    "48397ea9",
+    [
+     0.4,
+     8.41
+    ],
+    [
+     9.21,
+     3.52
+    ],
+    [
+     13.13,
+     3.84
+    ],
+    [
+     17.37,
+     2.48
+    ],
+    [
+     20.25,
+     2.42
+    ],
+    [
+     23.07,
+     1.7
+    ],
+    [
+     25.17,
+     1.96
+    ],
+    [
+     27.53,
+     6.31
+    ]
+   ],
+   "pibandclam": [
+    "471c0bf4",
+    [
+     0.4,
+     7.91
+    ],
+    [
+     8.71,
+     4.15
+    ],
+    [
+     13.26,
+     4.2
+    ],
+    [
+     17.86,
+     2.12
+    ],
+    [
+     20.38,
+     2.12
+    ],
+    [
+     22.9,
+     2.46
+    ],
+    [
+     25.76,
+     2.5
+    ],
+    [
+     28.66,
+     3.32
+    ]
+   ],
+   "picuffside": [
+    "5ae50d01",
+    [
+     0.4,
+     8.4
+    ],
+    [
+     9.2,
+     4.06
+    ],
+    [
+     13.66,
+     2.72
+    ],
+    [
+     16.78,
+     3.15
+    ],
+    [
+     20.33,
+     1.88
+    ],
+    [
+     22.61,
+     2.34
+    ],
+    [
+     25.35,
+     2.78
+    ],
+    [
+     28.53,
+     6.26
+    ]
+   ],
+   "pihug": [
+    "64428cd4",
+    [
+     0.4,
+     6.33
+    ],
+    [
+     7.13,
+     5.78
+    ],
+    [
+     13.31,
+     1.82
+    ],
+    [
+     15.53,
+     2.02
+    ],
+    [
+     17.95,
+     2.56
+    ],
+    [
+     20.91,
+     2.18
+    ]
+   ],
+   "piserve": [
+    "a27761b4",
+    [
+     0.4,
+     6.5
+    ],
+    [
+     7.3,
+     5.57
+    ],
+    [
+     13.27,
+     2.18
+    ],
+    [
+     15.85,
+     3.22
+    ],
+    [
+     19.47,
+     2.24
+    ],
+    [
+     22.11,
+     2.7
+    ]
+   ],
+   "piringchest": [
+    "1f7bda19",
+    [
+     0.4,
+     6.0
+    ],
+    [
+     6.8,
+     2.76
+    ],
+    [
+     9.96,
+     2.42
+    ],
+    [
+     12.78,
+     3.34
+    ],
+    [
+     16.52,
+     3.82
+    ],
+    [
+     20.74,
+     1.56
+    ]
+   ],
+   "pirffoot": [
+    "0b7fd220",
+    [
+     0.4,
+     6.46
+    ],
+    [
+     7.26,
+     6.12
+    ],
+    [
+     13.78,
+     2.34
+    ],
+    [
+     16.52,
+     3.66
+    ],
+    [
+     20.58,
+     3.4
+    ],
+    [
+     24.38,
+     2.86
+    ]
+   ],
+   "pirfrun": [
+    "57aca21f",
+    [
+     0.4,
+     6.82
+    ],
+    [
+     7.62,
+     5.0
+    ],
+    [
+     13.02,
+     1.76
+    ],
+    [
+     15.18,
+     2.74
+    ],
+    [
+     18.32,
+     3.48
+    ],
+    [
+     22.2,
+     1.66
+    ]
+   ],
+   "pirfbridge": [
+    "d233b178",
+    [
+     0.4,
+     6.64
+    ],
+    [
+     7.44,
+     3.43
+    ],
+    [
+     11.27,
+     5.15
+    ],
+    [
+     16.82,
+     3.5
+    ],
+    [
+     20.72,
+     4.24
+    ],
+    [
+     25.36,
+     3.2
+    ]
+   ],
+   "pirfhundred": [
+    "884784cc",
+    [
+     0.4,
+     10.32
+    ],
+    [
+     11.12,
+     5.02
+    ],
+    [
+     16.54,
+     3.32
+    ],
+    [
+     20.26,
+     2.12
+    ],
+    [
+     22.78,
+     3.35
+    ],
+    [
+     26.53,
+     2.02
+    ]
+   ],
+   "pirffrog": [
+    "2849cfe6",
+    [
+     0.4,
+     10.11
+    ],
+    [
+     10.91,
+     5.92
+    ],
+    [
+     17.23,
+     2.34
+    ],
+    [
+     19.97,
+     2.12
+    ],
+    [
+     22.49,
+     3.34
+    ],
+    [
+     26.23,
+     3.75
+    ]
+   ],
+   "pirfcircle": [
+    "738faca9",
+    [
+     0.4,
+     7.64
+    ],
+    [
+     8.44,
+     4.72
+    ],
+    [
+     13.56,
+     1.96
+    ],
+    [
+     15.92,
+     2.96
+    ],
+    [
+     19.28,
+     3.26
+    ],
+    [
+     22.94,
+     1.96
+    ]
+   ],
+   "pirfknee": [
+    "733a08ae",
+    [
+     0.4,
+     7.72
+    ],
+    [
+     8.52,
+     5.37
+    ],
+    [
+     14.29,
+     4.24
+    ],
+    [
+     18.93,
+     3.28
+    ],
+    [
+     22.61,
+     2.54
+    ],
+    [
+     25.55,
+     2.26
+    ]
+   ],
+   "pirfelephant": [
+    "f5dcf8e2",
+    [
+     0.4,
+     9.71
+    ],
+    [
+     10.51,
+     6.45
+    ],
+    [
+     17.36,
+     3.36
+    ],
+    [
+     21.12,
+     2.78
+    ],
+    [
+     24.3,
+     2.98
+    ],
+    [
+     27.68,
+     1.76
+    ]
+   ],
+   "pirflong": [
+    "30e84e6e",
+    [
+     0.4,
+     8.64
+    ],
+    [
+     9.44,
+     6.96
+    ],
+    [
+     16.8,
+     2.8
+    ],
+    [
+     20.0,
+     3.02
+    ],
+    [
+     23.42,
+     3.3
+    ],
+    [
+     27.12,
+     3.26
+    ]
+   ],
+   "pirfhug": [
+    "1a34e927",
+    [
+     0.4,
+     7.84
+    ],
+    [
+     8.64,
+     4.93
+    ],
+    [
+     13.97,
+     2.73
+    ],
+    [
+     17.1,
+     3.28
+    ],
+    [
+     20.78,
+     1.94
+    ],
+    [
+     23.12,
+     1.74
+    ]
+   ],
+   "pirfchest": [
+    "54556f77",
+    [
+     0.4,
+     7.14
+    ],
+    [
+     7.94,
+     6.12
+    ],
+    [
+     14.46,
+     3.35
+    ],
+    [
+     18.21,
+     3.68
+    ],
+    [
+     22.29,
+     1.82
+    ],
+    [
+     24.51,
+     1.42
+    ]
+   ],
+   "pirfpull": [
+    "1937d6a0",
+    [
+     0.4,
+     9.44
+    ],
+    [
+     10.24,
+     6.64
+    ],
+    [
+     17.28,
+     3.18
+    ],
+    [
+     20.86,
+     2.96
+    ],
+    [
+     24.22,
+     3.12
+    ],
+    [
+     27.74,
+     2.0
+    ]
+   ],
+   "pirfscooter": [
+    "f4ab534f",
+    [
+     0.4,
+     8.94
+    ],
+    [
+     9.74,
+     5.89
+    ],
+    [
+     16.03,
+     2.36
+    ],
+    [
+     18.79,
+     2.1
+    ],
+    [
+     21.29,
+     1.86
+    ],
+    [
+     23.55,
+     1.76
+    ],
+    [
+     25.71,
+     1.94
+    ],
+    [
+     28.05,
+     5.58
+    ]
+   ],
+   "pirflunge": [
+    "624e27bc",
+    [
+     0.4,
+     8.49
+    ],
+    [
+     9.29,
+     5.01
+    ],
+    [
+     14.7,
+     2.08
+    ],
+    [
+     17.18,
+     1.84
+    ],
+    [
+     19.42,
+     1.94
+    ],
+    [
+     21.76,
+     2.78
+    ],
+    [
+     24.94,
+     2.7
+    ],
+    [
+     28.04,
+     4.62
+    ]
+   ],
+   "pirfsplits": [
+    "daef6312",
+    [
+     0.4,
+     9.35
+    ],
+    [
+     10.15,
+     5.78
+    ],
+    [
+     16.33,
+     3.36
+    ],
+    [
+     20.09,
+     1.8
+    ],
+    [
+     22.29,
+     1.86
+    ],
+    [
+     24.55,
+     2.36
+    ],
+    [
+     27.31,
+     1.5
+    ],
+    [
+     29.21,
+     6.33
+    ]
+   ],
+   "pirfmermaid": [
+    "8b35caf2",
+    [
+     0.4,
+     6.24
+    ],
+    [
+     7.04,
+     5.3
+    ],
+    [
+     12.74,
+     3.4
+    ],
+    [
+     16.54,
+     1.92
+    ],
+    [
+     18.86,
+     1.78
+    ],
+    [
+     21.04,
+     2.34
+    ],
+    [
+     23.78,
+     1.5
+    ],
+    [
+     25.68,
+     5.36
+    ]
+   ],
+   "hip9090": [
+    "74be2dda",
+    [
+     0.4,
+     6.54
+    ],
+    [
+     7.34,
+     4.6
+    ],
+    [
+     12.34,
+     3.59
+    ],
+    [
+     16.33,
+     4.39
+    ],
+    [
+     21.12,
+     2.32
+    ],
+    [
+     23.84,
+     2.82
+    ]
+   ],
+   "swimmer": [
+    "0d4d601b",
+    [
+     0.4,
+     7.18
+    ],
+    [
+     7.98,
+     5.1
+    ],
+    [
+     13.48,
+     4.68
+    ],
+    [
+     18.56,
+     3.54
+    ],
+    [
+     22.5,
+     2.22
+    ],
+    [
+     25.12,
+     1.98
+    ]
+   ],
+   "catcow": [
+    "8f4083f5",
+    [
+     0.4,
+     6.03
+    ],
+    [
+     6.83,
+     4.16
+    ],
+    [
+     11.39,
+     5.14
+    ],
+    [
+     16.93,
+     2.24
+    ],
+    [
+     19.57,
+     2.54
+    ],
+    [
+     22.51,
+     2.98
+    ]
+   ],
+   "threadneedle": [
+    "11f8ea21",
+    [
+     0.4,
+     6.79
+    ],
+    [
+     7.59,
+     3.48
+    ],
+    [
+     11.47,
+     5.02
+    ],
+    [
+     16.89,
+     3.24
+    ],
+    [
+     20.53,
+     1.74
+    ],
+    [
+     22.67,
+     2.42
+    ],
+    [
+     25.49,
+     1.64
+    ],
+    [
+     27.53,
+     3.56
+    ]
+   ],
+   "hipflexor": [
+    "d0652308",
+    [
+     0.4,
+     7.93
+    ],
+    [
+     8.73,
+     5.81
+    ],
+    [
+     14.94,
+     3.16
+    ],
+    [
+     18.5,
+     3.6
+    ],
+    [
+     22.5,
+     3.64
+    ],
+    [
+     26.54,
+     2.9
+    ],
+    [
+     29.84,
+     2.4
+    ],
+    [
+     32.64,
+     2.84
+    ]
+   ],
+   "ankle": [
+    "3bb18dee",
+    [
+     0.4,
+     6.17
+    ],
+    [
+     6.97,
+     4.54
+    ],
+    [
+     11.91,
+     1.66
+    ],
+    [
+     13.97,
+     3.58
+    ],
+    [
+     17.95,
+     2.3
+    ],
+    [
+     20.65,
+     1.82
+    ],
+    [
+     22.87,
+     1.6
+    ],
+    [
+     24.87,
+     2.87
+    ]
+   ],
+   "wgs": [
+    "e834b505",
+    [
+     0.4,
+     8.0
+    ],
+    [
+     8.8,
+     3.82
+    ],
+    [
+     13.02,
+     3.4
+    ],
+    [
+     16.82,
+     3.18
+    ],
+    [
+     20.4,
+     2.34
+    ],
+    [
+     23.14,
+     2.36
+    ],
+    [
+     25.9,
+     2.58
+    ],
+    [
+     28.88,
+     5.48
+    ]
+   ],
+   "pry": [
+    "529d6575",
+    [
+     0.4,
+     8.23
+    ],
+    [
+     9.03,
+     4.0
+    ],
+    [
+     13.43,
+     2.72
+    ],
+    [
+     16.55,
+     2.68
+    ],
+    [
+     19.63,
+     2.6
+    ],
+    [
+     22.63,
+     4.1
+    ]
+   ],
+   "passthrough": [
+    "a9a9ec1a",
+    [
+     0.4,
+     8.28
+    ],
+    [
+     9.08,
+     4.99
+    ],
+    [
+     14.47,
+     4.11
+    ],
+    [
+     18.98,
+     2.8
+    ],
+    [
+     22.18,
+     2.14
+    ],
+    [
+     24.72,
+     2.88
+    ]
+   ],
+   "hipairplane": [
+    "538044e1",
+    [
+     0.4,
+     8.01
+    ],
+    [
+     8.81,
+     4.26
+    ],
+    [
+     13.47,
+     2.94
+    ],
+    [
+     16.81,
+     3.34
+    ],
+    [
+     20.55,
+     3.46
+    ],
+    [
+     24.41,
+     1.9
+    ],
+    [
+     26.71,
+     3.18
+    ],
+    [
+     30.29,
+     2.3
+    ]
    ]
-  ],
-  "side": [
-   32.34,
-   7.05,
-   "Zieh das Bein sanft heran und leg es ab. Jetzt streckst du das andere Bein zur Decke."
-  ],
-  "a": [
-   0,
-   2,
-   1
-  ],
-  "b": [
-   3,
-   2,
-   4
-  ],
-  "rev": 2
- },
- "piarcs": {
-  "v": "f3886809",
-  "pos": "sup",
-  "name": "Armbögen",
-  "at": [
-   0.4,
-   8.4,
-   "Armbögen. Heb die Knie im rechten Winkel über die Hüfte. Die Hanteln hältst du senkrecht über den Schultern."
-  ],
-  "h": [
-   [
-    9.2,
-    8.21,
-    "Einatmen und die Arme langsam hinter den Kopf senken. Ausatmen und zurück zur Decke führen."
+  },
+  "em": {
+   "allgemein": [
+    "b72390a2",
+    [
+     0.4,
+     6.13
+    ],
+    [
+     6.93,
+     6.16
+    ],
+    [
+     13.49,
+     0.82
+    ],
+    [
+     14.71,
+     1.0
+    ],
+    [
+     16.11,
+     1.22
+    ],
+    [
+     17.73,
+     0.74
+    ],
+    [
+     18.87,
+     4.18
+    ],
+    [
+     23.45,
+     2.44
+    ],
+    [
+     26.29,
+     2.4
+    ],
+    [
+     29.09,
+     1.4
+    ],
+    [
+     30.89,
+     1.9
+    ],
+    [
+     33.19,
+     3.95
+    ],
+    [
+     37.54,
+     5.54
+    ],
+    [
+     43.48,
+     1.32
+    ],
+    [
+     45.2,
+     1.4
+    ],
+    [
+     47.0,
+     1.36
+    ],
+    [
+     48.76,
+     1.46
+    ],
+    [
+     50.62,
+     1.42
+    ],
+    [
+     52.44,
+     1.2
+    ],
+    [
+     54.04,
+     3.4
+    ],
+    [
+     57.84,
+     1.4
+    ],
+    [
+     59.64,
+     3.06
+    ],
+    [
+     63.1,
+     1.48
+    ],
+    [
+     64.98,
+     2.02
+    ],
+    [
+     67.4,
+     1.42
+    ],
+    [
+     69.22,
+     3.26
+    ],
+    [
+     72.88,
+     1.72
+    ],
+    [
+     75.0,
+     1.82
+    ],
+    [
+     77.22,
+     1.58
+    ],
+    [
+     79.2,
+     2.16
+    ],
+    [
+     81.76,
+     3.26
+    ],
+    [
+     85.42,
+     1.52
+    ],
+    [
+     87.34,
+     2.58
+    ],
+    [
+     90.32,
+     4.07
+    ],
+    [
+     94.79,
+     1.38
+    ],
+    [
+     96.57,
+     3.52
+    ],
+    [
+     100.49,
+     8.09
+    ],
+    [
+     108.98,
+     4.72
+    ],
+    [
+     114.1,
+     6.08
+    ],
+    [
+     120.58,
+     2.96
+    ],
+    [
+     123.94,
+     2.7
+    ],
+    [
+     127.04,
+     2.64
+    ],
+    [
+     130.08,
+     1.76
+    ],
+    [
+     132.24,
+     1.64
+    ],
+    [
+     134.28,
+     3.94
+    ],
+    [
+     138.62,
+     3.14
+    ],
+    [
+     142.16,
+     5.92
+    ],
+    [
+     148.48,
+     2.92
+    ],
+    [
+     151.8,
+     6.51
+    ],
+    [
+     158.71,
+     3.1
+    ],
+    [
+     162.21,
+     5.97
+    ],
+    [
+     168.58,
+     4.36
+    ]
    ],
-   [
-    17.81,
-    3.22,
-    "Die Rippen bleiben unten, der Rücken bleibt liegen."
+   "probe": [
+    "30fe0f18",
+    [
+     0.4,
+     7.44
+    ]
    ],
-   [
-    21.43,
-    3.36,
-    "Geh nur so weit, wie du die Mitte fest halten kannst."
+   "pihundred": [
+    "9e3eea0e",
+    [
+     0.4,
+     9.21
+    ],
+    [
+     10.01,
+     6.06
+    ],
+    [
+     16.47,
+     4.76
+    ],
+    [
+     21.63,
+     5.22
+    ],
+    [
+     27.25,
+     4.19
+    ],
+    [
+     31.84,
+     5.36
+    ]
    ],
-   [
-    25.19,
-    2.74,
-    "Werden die Beine müde, stell die Füße auf."
+   "pirollup": [
+    "38cbbc0c",
+    [
+     0.4,
+     5.88
+    ],
+    [
+     6.68,
+     4.76
+    ],
+    [
+     11.84,
+     5.06
+    ],
+    [
+     17.3,
+     3.18
+    ],
+    [
+     20.88,
+     2.58
+    ],
+    [
+     23.86,
+     4.3
+    ]
    ],
-   [
-    28.33,
-    3.67,
-    "Die Arme bleiben lang, die Schultern bleiben tief."
+   "picircle": [
+    "4c1d0529",
+    [
+     0.4,
+     7.57
+    ],
+    [
+     8.37,
+     5.07
+    ],
+    [
+     13.84,
+     3.88
+    ],
+    [
+     18.12,
+     2.12
+    ],
+    [
+     20.64,
+     2.64
+    ],
+    [
+     23.68,
+     2.82
+    ],
+    [
+     26.9,
+     5.7
+    ]
+   ],
+   "piarcs": [
+    "9503232b",
+    [
+     0.4,
+     6.94
+    ],
+    [
+     7.74,
+     6.53
+    ],
+    [
+     14.67,
+     2.7
+    ],
+    [
+     17.77,
+     2.86
+    ],
+    [
+     21.03,
+     2.4
+    ],
+    [
+     23.83,
+     2.76
+    ]
+   ],
+   "pisls": [
+    "824a13c5",
+    [
+     0.4,
+     8.58
+    ],
+    [
+     9.38,
+     3.92
+    ],
+    [
+     13.7,
+     3.3
+    ],
+    [
+     17.4,
+     4.14
+    ],
+    [
+     21.94,
+     2.36
+    ],
+    [
+     24.7,
+     4.14
+    ]
+   ],
+   "pidls": [
+    "57959b67",
+    [
+     0.4,
+     8.6
+    ],
+    [
+     9.4,
+     3.7
+    ],
+    [
+     13.5,
+     4.23
+    ],
+    [
+     18.13,
+     4.57
+    ],
+    [
+     23.1,
+     2.64
+    ],
+    [
+     26.14,
+     3.48
+    ]
+   ],
+   "picriss": [
+    "751fb8db",
+    [
+     0.4,
+     8.95
+    ],
+    [
+     9.75,
+     4.98
+    ],
+    [
+     15.13,
+     4.0
+    ],
+    [
+     19.53,
+     3.46
+    ],
+    [
+     23.39,
+     3.74
+    ],
+    [
+     27.53,
+     2.74
+    ]
+   ],
+   "pibandpress": [
+    "bb29a8d0",
+    [
+     0.4,
+     10.59
+    ],
+    [
+     11.39,
+     3.86
+    ],
+    [
+     15.65,
+     3.22
+    ],
+    [
+     19.27,
+     2.52
+    ],
+    [
+     22.19,
+     3.84
+    ],
+    [
+     26.43,
+     2.32
+    ]
+   ],
+   "piballtap": [
+    "5067fd71",
+    [
+     0.4,
+     8.33
+    ],
+    [
+     9.13,
+     6.28
+    ],
+    [
+     15.81,
+     2.28
+    ],
+    [
+     18.49,
+     3.84
+    ],
+    [
+     22.73,
+     2.14
+    ],
+    [
+     25.27,
+     3.08
+    ]
+   ],
+   "piringlower": [
+    "08ac1801",
+    [
+     0.4,
+     11.1
+    ],
+    [
+     11.9,
+     6.33
+    ],
+    [
+     18.63,
+     3.0
+    ],
+    [
+     22.03,
+     2.32
+    ],
+    [
+     24.75,
+     3.36
+    ],
+    [
+     28.51,
+     2.48
+    ]
+   ],
+   "piringinner": [
+    "23922df9",
+    [
+     0.4,
+     7.48
+    ],
+    [
+     8.28,
+     5.09
+    ],
+    [
+     13.77,
+     2.44
+    ],
+    [
+     16.61,
+     3.22
+    ],
+    [
+     20.23,
+     1.48
+    ],
+    [
+     22.11,
+     3.65
+    ]
+   ],
+   "piballbridge": [
+    "4a6d5e03",
+    [
+     0.4,
+     7.58
+    ],
+    [
+     8.38,
+     5.55
+    ],
+    [
+     14.33,
+     4.58
+    ],
+    [
+     19.31,
+     2.38
+    ],
+    [
+     22.09,
+     1.76
+    ],
+    [
+     24.25,
+     3.76
+    ]
+   ],
+   "pibridge": [
+    "e06defcc",
+    [
+     0.4,
+     6.44
+    ],
+    [
+     7.24,
+     5.56
+    ],
+    [
+     13.2,
+     3.96
+    ],
+    [
+     17.56,
+     2.9
+    ],
+    [
+     20.86,
+     2.94
+    ],
+    [
+     24.2,
+     4.46
+    ],
+    [
+     29.06,
+     2.76
+    ],
+    [
+     32.22,
+     5.34
+    ]
+   ],
+   "piteaser": [
+    "d8d37c7b",
+    [
+     0.4,
+     5.24
+    ],
+    [
+     6.04,
+     5.16
+    ],
+    [
+     11.6,
+     3.82
+    ],
+    [
+     15.82,
+     3.94
+    ],
+    [
+     20.16,
+     4.18
+    ],
+    [
+     24.74,
+     3.66
+    ]
+   ],
+   "pirolling": [
+    "a224dfd2",
+    [
+     0.4,
+     9.09
+    ],
+    [
+     9.89,
+     5.2
+    ],
+    [
+     15.49,
+     3.5
+    ],
+    [
+     19.39,
+     4.72
+    ],
+    [
+     24.51,
+     2.74
+    ],
+    [
+     27.65,
+     3.5
+    ]
+   ],
+   "pispine": [
+    "a2490435",
+    [
+     0.4,
+     7.31
+    ],
+    [
+     8.11,
+     4.17
+    ],
+    [
+     12.68,
+     2.8
+    ],
+    [
+     15.88,
+     3.27
+    ],
+    [
+     19.55,
+     3.52
+    ],
+    [
+     23.47,
+     2.86
+    ]
+   ],
+   "pisaw": [
+    "20436f27",
+    [
+     0.4,
+     5.6
+    ],
+    [
+     6.4,
+     4.86
+    ],
+    [
+     11.66,
+     6.13
+    ],
+    [
+     18.19,
+     2.3
+    ],
+    [
+     20.89,
+     4.08
+    ],
+    [
+     25.37,
+     2.6
+    ]
+   ],
+   "pibandroll": [
+    "24619188",
+    [
+     0.4,
+     7.04
+    ],
+    [
+     7.84,
+     4.84
+    ],
+    [
+     13.08,
+     4.61
+    ],
+    [
+     18.09,
+     3.32
+    ],
+    [
+     21.81,
+     1.68
+    ],
+    [
+     23.89,
+     2.8
+    ]
+   ],
+   "pibandrow": [
+    "65d8ef98",
+    [
+     0.4,
+     7.08
+    ],
+    [
+     7.88,
+     3.73
+    ],
+    [
+     12.01,
+     5.19
+    ],
+    [
+     17.6,
+     3.87
+    ],
+    [
+     21.87,
+     4.52
+    ],
+    [
+     26.79,
+     2.86
+    ]
+   ],
+   "piballcurl": [
+    "451b76a3",
+    [
+     0.4,
+     7.84
+    ],
+    [
+     8.64,
+     3.76
+    ],
+    [
+     12.8,
+     4.52
+    ],
+    [
+     17.72,
+     3.43
+    ],
+    [
+     21.55,
+     2.22
+    ],
+    [
+     24.17,
+     3.2
+    ]
+   ],
+   "piswan": [
+    "66a6c1a4",
+    [
+     0.4,
+     6.87
+    ],
+    [
+     7.67,
+     4.77
+    ],
+    [
+     12.84,
+     4.1
+    ],
+    [
+     17.34,
+     3.33
+    ],
+    [
+     21.07,
+     3.38
+    ],
+    [
+     24.85,
+     3.85
+    ]
+   ],
+   "piswim": [
+    "fdfb57cd",
+    [
+     0.4,
+     7.68
+    ],
+    [
+     8.48,
+     4.7
+    ],
+    [
+     13.58,
+     2.71
+    ],
+    [
+     16.69,
+     2.74
+    ],
+    [
+     19.83,
+     3.16
+    ],
+    [
+     23.39,
+     4.05
+    ]
+   ],
+   "pilegpull": [
+    "140d700e",
+    [
+     0.4,
+     8.03
+    ],
+    [
+     8.83,
+     4.72
+    ],
+    [
+     13.95,
+     3.17
+    ],
+    [
+     17.52,
+     2.88
+    ],
+    [
+     20.8,
+     3.56
+    ],
+    [
+     24.76,
+     2.44
+    ]
+   ],
+   "picuffkick": [
+    "27dc919a",
+    [
+     0.4,
+     9.11
+    ],
+    [
+     9.91,
+     3.92
+    ],
+    [
+     14.23,
+     3.3
+    ],
+    [
+     17.93,
+     4.06
+    ],
+    [
+     22.39,
+     3.46
+    ],
+    [
+     26.25,
+     2.3
+    ],
+    [
+     28.95,
+     2.62
+    ],
+    [
+     31.97,
+     7.04
+    ]
+   ],
+   "pisidekick": [
+    "5c23b6b6",
+    [
+     0.4,
+     8.22
+    ],
+    [
+     9.02,
+     4.82
+    ],
+    [
+     14.24,
+     3.18
+    ],
+    [
+     17.82,
+     3.4
+    ],
+    [
+     21.62,
+     1.92
+    ],
+    [
+     23.94,
+     3.74
+    ],
+    [
+     28.08,
+     2.2
+    ],
+    [
+     30.68,
+     3.64
+    ]
+   ],
+   "piballside": [
+    "01d4b33b",
+    [
+     0.4,
+     9.02
+    ],
+    [
+     9.82,
+     3.86
+    ],
+    [
+     14.08,
+     4.08
+    ],
+    [
+     18.56,
+     2.86
+    ],
+    [
+     21.82,
+     2.74
+    ],
+    [
+     24.96,
+     1.6
+    ],
+    [
+     26.96,
+     2.16
+    ],
+    [
+     29.52,
+     6.78
+    ]
+   ],
+   "pibandclam": [
+    "75061e6c",
+    [
+     0.4,
+     8.26
+    ],
+    [
+     9.06,
+     4.64
+    ],
+    [
+     14.1,
+     4.36
+    ],
+    [
+     18.86,
+     2.28
+    ],
+    [
+     21.54,
+     2.26
+    ],
+    [
+     24.2,
+     2.58
+    ],
+    [
+     27.18,
+     2.82
+    ],
+    [
+     30.4,
+     3.56
+    ]
+   ],
+   "picuffside": [
+    "64849227",
+    [
+     0.4,
+     9.19
+    ],
+    [
+     9.99,
+     4.43
+    ],
+    [
+     14.82,
+     2.98
+    ],
+    [
+     18.2,
+     3.22
+    ],
+    [
+     21.82,
+     2.1
+    ],
+    [
+     24.32,
+     2.54
+    ],
+    [
+     27.26,
+     3.08
+    ],
+    [
+     30.74,
+     6.72
+    ]
+   ],
+   "pihug": [
+    "4cccea41",
+    [
+     0.4,
+     6.4
+    ],
+    [
+     7.2,
+     6.01
+    ],
+    [
+     13.61,
+     2.1
+    ],
+    [
+     16.11,
+     2.32
+    ],
+    [
+     18.83,
+     2.8
+    ],
+    [
+     22.03,
+     2.38
+    ]
+   ],
+   "piserve": [
+    "64f3b398",
+    [
+     0.4,
+     7.17
+    ],
+    [
+     7.97,
+     6.15
+    ],
+    [
+     14.52,
+     2.26
+    ],
+    [
+     17.18,
+     3.57
+    ],
+    [
+     21.15,
+     2.44
+    ],
+    [
+     23.99,
+     2.98
+    ]
+   ],
+   "piringchest": [
+    "77fedd0f",
+    [
+     0.4,
+     6.55
+    ],
+    [
+     7.35,
+     3.02
+    ],
+    [
+     10.77,
+     2.78
+    ],
+    [
+     13.95,
+     3.63
+    ],
+    [
+     17.98,
+     4.24
+    ],
+    [
+     22.62,
+     1.58
+    ]
+   ],
+   "pirffoot": [
+    "e8a8c775",
+    [
+     0.4,
+     7.0
+    ],
+    [
+     7.8,
+     6.74
+    ],
+    [
+     14.94,
+     2.48
+    ],
+    [
+     17.82,
+     3.96
+    ],
+    [
+     22.18,
+     3.66
+    ],
+    [
+     26.24,
+     3.0
+    ]
+   ],
+   "pirfrun": [
+    "ec8e2175",
+    [
+     0.4,
+     7.91
+    ],
+    [
+     8.71,
+     5.49
+    ],
+    [
+     14.6,
+     1.84
+    ],
+    [
+     16.84,
+     2.74
+    ],
+    [
+     19.98,
+     3.56
+    ],
+    [
+     23.94,
+     1.92
+    ]
+   ],
+   "pirfbridge": [
+    "631af720",
+    [
+     0.4,
+     7.17
+    ],
+    [
+     7.97,
+     3.46
+    ],
+    [
+     11.83,
+     5.61
+    ],
+    [
+     17.84,
+     3.93
+    ],
+    [
+     22.17,
+     4.72
+    ],
+    [
+     27.29,
+     3.56
+    ]
+   ],
+   "pirfhundred": [
+    "db7524b8",
+    [
+     0.4,
+     11.25
+    ],
+    [
+     12.05,
+     5.52
+    ],
+    [
+     17.97,
+     3.66
+    ],
+    [
+     22.03,
+     2.36
+    ],
+    [
+     24.79,
+     3.53
+    ],
+    [
+     28.72,
+     2.06
+    ]
+   ],
+   "pirffrog": [
+    "e088702a",
+    [
+     0.4,
+     10.39
+    ],
+    [
+     11.19,
+     6.05
+    ],
+    [
+     17.64,
+     2.5
+    ],
+    [
+     20.54,
+     2.28
+    ],
+    [
+     23.22,
+     3.56
+    ],
+    [
+     27.18,
+     3.97
+    ]
+   ],
+   "pirfcircle": [
+    "e74e0325",
+    [
+     0.4,
+     7.84
+    ],
+    [
+     8.64,
+     5.18
+    ],
+    [
+     14.22,
+     2.12
+    ],
+    [
+     16.74,
+     3.2
+    ],
+    [
+     20.34,
+     3.44
+    ],
+    [
+     24.18,
+     2.18
+    ]
+   ],
+   "pirfknee": [
+    "9991c569",
+    [
+     0.4,
+     8.36
+    ],
+    [
+     9.16,
+     5.97
+    ],
+    [
+     15.53,
+     4.4
+    ],
+    [
+     20.33,
+     3.7
+    ],
+    [
+     24.43,
+     2.86
+    ],
+    [
+     27.69,
+     2.22
+    ]
+   ],
+   "pirfelephant": [
+    "62e33efc",
+    [
+     0.4,
+     10.26
+    ],
+    [
+     11.06,
+     7.15
+    ],
+    [
+     18.61,
+     3.52
+    ],
+    [
+     22.53,
+     3.02
+    ],
+    [
+     25.95,
+     3.12
+    ],
+    [
+     29.47,
+     2.0
+    ]
+   ],
+   "pirflong": [
+    "6317c6c6",
+    [
+     0.4,
+     9.3
+    ],
+    [
+     10.1,
+     7.31
+    ],
+    [
+     17.81,
+     3.29
+    ],
+    [
+     21.5,
+     3.36
+    ],
+    [
+     25.26,
+     3.68
+    ],
+    [
+     29.34,
+     3.85
+    ]
+   ],
+   "pirfhug": [
+    "98ca1e6a",
+    [
+     0.4,
+     8.51
+    ],
+    [
+     9.31,
+     5.28
+    ],
+    [
+     14.99,
+     3.09
+    ],
+    [
+     18.48,
+     3.81
+    ],
+    [
+     22.69,
+     2.08
+    ],
+    [
+     25.17,
+     1.94
+    ]
+   ],
+   "pirfchest": [
+    "f0827cb6",
+    [
+     0.4,
+     7.66
+    ],
+    [
+     8.46,
+     6.6
+    ],
+    [
+     15.46,
+     3.76
+    ],
+    [
+     19.62,
+     3.87
+    ],
+    [
+     23.89,
+     1.96
+    ],
+    [
+     26.25,
+     1.56
+    ]
+   ],
+   "pirfpull": [
+    "928479e9",
+    [
+     0.4,
+     10.09
+    ],
+    [
+     10.89,
+     7.18
+    ],
+    [
+     18.47,
+     3.4
+    ],
+    [
+     22.27,
+     3.14
+    ],
+    [
+     25.81,
+     3.44
+    ],
+    [
+     29.65,
+     2.28
+    ]
+   ],
+   "pirfscooter": [
+    "2caf76dc",
+    [
+     0.4,
+     9.66
+    ],
+    [
+     10.46,
+     6.48
+    ],
+    [
+     17.34,
+     2.5
+    ],
+    [
+     20.24,
+     2.44
+    ],
+    [
+     23.08,
+     1.96
+    ],
+    [
+     25.44,
+     1.9
+    ],
+    [
+     27.74,
+     1.94
+    ],
+    [
+     30.08,
+     5.9
+    ]
+   ],
+   "pirflunge": [
+    "302fbce0",
+    [
+     0.4,
+     8.81
+    ],
+    [
+     9.61,
+     5.4
+    ],
+    [
+     15.41,
+     2.38
+    ],
+    [
+     18.19,
+     2.02
+    ],
+    [
+     20.61,
+     1.98
+    ],
+    [
+     22.99,
+     2.94
+    ],
+    [
+     26.33,
+     3.06
+    ],
+    [
+     29.79,
+     4.86
+    ]
+   ],
+   "pirfsplits": [
+    "244dbd08",
+    [
+     0.4,
+     9.91
+    ],
+    [
+     10.71,
+     6.36
+    ],
+    [
+     17.47,
+     3.68
+    ],
+    [
+     21.55,
+     2.14
+    ],
+    [
+     24.09,
+     2.0
+    ],
+    [
+     26.49,
+     2.56
+    ],
+    [
+     29.45,
+     1.54
+    ],
+    [
+     31.39,
+     6.8
+    ]
+   ],
+   "pirfmermaid": [
+    "952b9903",
+    [
+     0.4,
+     6.5
+    ],
+    [
+     7.3,
+     6.07
+    ],
+    [
+     13.77,
+     4.16
+    ],
+    [
+     18.33,
+     2.16
+    ],
+    [
+     20.89,
+     1.92
+    ],
+    [
+     23.21,
+     2.48
+    ],
+    [
+     26.09,
+     1.58
+    ],
+    [
+     28.07,
+     5.99
+    ]
+   ],
+   "hip9090": [
+    "07cb1ef1",
+    [
+     0.4,
+     7.1
+    ],
+    [
+     7.9,
+     4.8
+    ],
+    [
+     13.1,
+     3.99
+    ],
+    [
+     17.49,
+     4.68
+    ],
+    [
+     22.57,
+     2.5
+    ],
+    [
+     25.47,
+     3.18
+    ]
+   ],
+   "swimmer": [
+    "94eb647d",
+    [
+     0.4,
+     7.88
+    ],
+    [
+     8.68,
+     5.48
+    ],
+    [
+     14.56,
+     4.86
+    ],
+    [
+     19.82,
+     3.84
+    ],
+    [
+     24.06,
+     2.54
+    ],
+    [
+     27.0,
+     2.32
+    ]
+   ],
+   "catcow": [
+    "7e205336",
+    [
+     0.4,
+     6.42
+    ],
+    [
+     7.22,
+     4.36
+    ],
+    [
+     11.98,
+     5.48
+    ],
+    [
+     17.86,
+     2.5
+    ],
+    [
+     20.76,
+     2.9
+    ],
+    [
+     24.06,
+     3.32
+    ]
+   ],
+   "threadneedle": [
+    "dedd71df",
+    [
+     0.4,
+     7.4
+    ],
+    [
+     8.2,
+     3.88
+    ],
+    [
+     12.48,
+     5.64
+    ],
+    [
+     18.52,
+     3.52
+    ],
+    [
+     22.44,
+     1.98
+    ],
+    [
+     24.82,
+     2.68
+    ],
+    [
+     27.9,
+     2.04
+    ],
+    [
+     30.34,
+     3.82
+    ]
+   ],
+   "hipflexor": [
+    "1dc716c1",
+    [
+     0.4,
+     8.23
+    ],
+    [
+     9.03,
+     6.0
+    ],
+    [
+     15.43,
+     3.44
+    ],
+    [
+     19.27,
+     3.93
+    ],
+    [
+     23.6,
+     4.08
+    ],
+    [
+     28.08,
+     3.12
+    ],
+    [
+     31.6,
+     2.6
+    ],
+    [
+     34.6,
+     2.74
+    ]
+   ],
+   "ankle": [
+    "50155d26",
+    [
+     0.4,
+     6.84
+    ],
+    [
+     7.64,
+     5.02
+    ],
+    [
+     13.06,
+     1.78
+    ],
+    [
+     15.24,
+     3.72
+    ],
+    [
+     19.36,
+     2.34
+    ],
+    [
+     22.1,
+     1.68
+    ],
+    [
+     24.18,
+     1.8
+    ],
+    [
+     26.38,
+     3.12
+    ]
+   ],
+   "wgs": [
+    "c341e8ba",
+    [
+     0.4,
+     8.68
+    ],
+    [
+     9.48,
+     4.26
+    ],
+    [
+     14.14,
+     3.74
+    ],
+    [
+     18.28,
+     3.28
+    ],
+    [
+     21.96,
+     2.8
+    ],
+    [
+     25.16,
+     2.62
+    ],
+    [
+     28.18,
+     2.92
+    ],
+    [
+     31.5,
+     5.87
+    ]
+   ],
+   "pry": [
+    "a2774bdc",
+    [
+     0.4,
+     8.64
+    ],
+    [
+     9.44,
+     4.28
+    ],
+    [
+     14.12,
+     2.98
+    ],
+    [
+     17.5,
+     3.0
+    ],
+    [
+     20.9,
+     3.04
+    ],
+    [
+     24.34,
+     4.4
+    ]
+   ],
+   "passthrough": [
+    "0a465975",
+    [
+     0.4,
+     8.9
+    ],
+    [
+     9.7,
+     5.47
+    ],
+    [
+     15.57,
+     4.33
+    ],
+    [
+     20.3,
+     2.88
+    ],
+    [
+     23.58,
+     2.4
+    ],
+    [
+     26.38,
+     3.02
+    ]
+   ],
+   "hipairplane": [
+    "2f7eb0cb",
+    [
+     0.4,
+     8.71
+    ],
+    [
+     9.51,
+     4.78
+    ],
+    [
+     14.69,
+     3.24
+    ],
+    [
+     18.33,
+     3.53
+    ],
+    [
+     22.26,
+     3.64
+    ],
+    [
+     26.3,
+     2.1
+    ],
+    [
+     28.8,
+     3.42
+    ],
+    [
+     32.62,
+     2.52
+    ]
    ]
-  ]
- },
- "pisls": {
-  "v": "3604117e",
-  "pos": "sup",
-  "name": "Beinstrecken im Wechsel",
-  "at": [
-   0.4,
-   10.67,
-   "Beinstrecken im Wechsel. Roll Kopf und Schultern auf. Zieh ein Knie zur Brust und streck das andere Bein schräg nach vorn."
-  ],
-  "h": [
-   [
-    11.47,
-    4.87,
-    "Wechsle fließend die Beine. Bei jedem Strecken atmest du aus."
-   ],
-   [
-    16.74,
-    3.78,
-    "Dein Oberkörper bleibt ruhig oben und schaukelt nicht."
-   ],
-   [
-    20.92,
-    4.86,
-    "Streck das Bein nur so tief, dass der untere Rücken liegen bleibt."
-   ],
-   [
-    26.18,
-    2.86,
-    "Die Ellbogen sind weit, der Nacken ist lang."
-   ],
-   [
-    29.44,
-    4.64,
-    "Wird es zu viel, leg den Kopf ab und mach mit den Beinen weiter."
-   ]
-  ]
- },
- "pidls": {
-  "v": "e1f3b01c",
-  "pos": "sup",
-  "name": "Arme und Beine strecken",
-  "at": [
-   0.4,
-   10.43,
-   "Arme und Beine strecken. Zieh beide Knie zur Brust und roll Kopf und Schultern auf. Die Hände liegen an den Schienbeinen."
-  ],
-  "h": [
-   [
-    11.23,
-    4.28,
-    "Einatmen und Arme und Beine lang voneinander wegstrecken."
-   ],
-   [
-    15.91,
-    4.58,
-    "Ausatmen, die Arme außen herum kreisen und wieder klein werden."
-   ],
-   [
-    20.89,
-    5.53,
-    "Dein Kopf bleibt immer auf derselben Höhe, auch wenn die Arme nach hinten gehen."
-   ],
-   [
-    26.82,
-    3.51,
-    "Kommst du ins Hohlkreuz, streck die Beine höher."
-   ],
-   [
-    30.73,
-    4.61,
-    "Spür, wie deine Mitte dich hält, wenn du ganz lang wirst."
-   ]
-  ]
- },
- "picriss": {
-  "v": "a565a9b7",
-  "pos": "sup",
-  "name": "Drehen im Wechsel",
-  "at": [
-   0.4,
-   11.01,
-   "Drehen im Wechsel. Leg die Fingerspitzen neben den Kopf, die Ellbogen sind weit. Roll Kopf und Schultern auf und heb beide Knie an."
-  ],
-  "h": [
-   [
-    11.81,
-    5.99,
-    "Dreh eine Schulter zum gegenüberliegenden Knie und streck das andere Bein lang."
-   ],
-   [
-    18.2,
-    4.96,
-    "Halt kurz und wechsle langsam über die Mitte zur anderen Seite."
-   ],
-   [
-    23.56,
-    4.41,
-    "Es dreht sich der ganze Brustkorb, nicht nur der Ellbogen."
-   ],
-   [
-    28.37,
-    4.49,
-    "Zieh nicht am Kopf. Er liegt ganz leicht in deinen Händen."
-   ],
-   [
-    33.26,
-    3.1,
-    "Atme bei jeder Drehung aus und lass dir Zeit."
-   ]
-  ]
- },
- "pibandpress": {
-  "v": "30890c94",
-  "pos": "sup",
-  "name": "Beine strecken gegen das Band",
-  "at": [
-   0.4,
-   13.54,
-   "Beine strecken gegen das Band. Zieh die Knie über den Bauch und leg das Band um beide Fußsohlen. Wickel es einmal um jeden Fuß, damit es nicht abrutscht."
-  ],
-  "h": [
-   [
-    14.34,
-    4.57,
-    "Ausatmen und die Beine schräg nach oben ins Band strecken."
-   ],
-   [
-    19.31,
-    4.15,
-    "Komm langsam zurück und brems den Zug mit den Beinen."
-   ],
-   [
-    23.86,
-    3.04,
-    "Dein unterer Rücken bleibt die ganze Zeit liegen."
-   ],
-   [
-    27.3,
-    4.63,
-    "Die Ellbogen liegen auf der Matte, die Schultern bleiben schwer."
-   ],
-   [
-    32.33,
-    2.8,
-    "Zieht es im Rücken, streck die Beine höher."
-   ]
-  ]
- },
- "piballtap": {
-  "v": "5964e48a",
-  "pos": "sup",
-  "name": "Zehen tippen mit Ball",
-  "at": [
-   0.4,
-   10.37,
-   "Zehen tippen mit Ball. Leg den Ball unter dein Kreuzbein und heb beide Knie über die Hüfte. Die Arme liegen seitlich neben dir."
-  ],
-  "h": [
-   [
-    11.17,
-    7.14,
-    "Ausatmen und einen Fuß langsam Richtung Matte senken. Einatmen, wieder hoch und wechseln."
-   ],
-   [
-    18.71,
-    2.6,
-    "Dein Becken bleibt ganz ruhig auf dem Ball."
-   ],
-   [
-    21.71,
-    4.71,
-    "Senk den Fuß nur so weit, dass du nicht ins Hohlkreuz kommst."
-   ],
-   [
-    26.82,
-    2.3,
-    "Der Winkel im Knie bleibt immer gleich."
-   ],
-   [
-    29.52,
-    3.94,
-    "Die Arme geben dir Halt, die Schultern bleiben locker."
-   ]
-  ]
- },
- "piringlower": {
-  "v": "8249c11e",
-  "pos": "sup",
-  "name": "Beine senken mit Ring",
-  "at": [
-   0.4,
-   13.33,
-   "Beine senken mit Ring. Streck die Beine zur Decke und klemm den Ring zwischen die Knöchel. Dann roll Kopf und Schultern auf, die Fingerspitzen liegen neben dem Kopf."
-  ],
-  "h": [
-   [
-    14.13,
-    7.52,
-    "Einatmen, den Ring drücken und die Beine langsam senken. Ausatmen und wieder nach oben."
-   ],
-   [
-    22.05,
-    3.9,
-    "Geh nur so tief, wie dein unterer Rücken liegen bleibt."
-   ],
-   [
-    26.35,
-    2.62,
-    "Der Druck auf den Ring bleibt die ganze Zeit."
-   ],
-   [
-    29.37,
-    4.56,
-    "Leichter wird es mit gebeugten Knien und abgelegtem Kopf."
-   ],
-   [
-    34.33,
-    2.9,
-    "Halt den Nacken lang und zieh nicht am Kopf."
-   ]
-  ]
- },
- "piringinner": {
-  "v": "18461d21",
-  "pos": "sup",
-  "name": "Ring drücken mit den Knien",
-  "at": [
-   0.4,
-   9.12,
-   "Ring drücken mit den Knien. Stell die Füße auf und klemm den Ring zwischen die Knie. Die Arme liegen neben dir."
-  ],
-  "h": [
-   [
-    9.92,
-    5.82,
-    "Ausatmen und mit beiden Beinen gleichmäßig drücken. Drei Sekunden halten."
-   ],
-   [
-    16.14,
-    2.68,
-    "Löse langsam, ohne den Ring zu verlieren."
-   ],
-   [
-    19.22,
-    3.86,
-    "Dein Becken bleibt ruhig liegen, das Gesäß bleibt locker."
-   ],
-   [
-    23.48,
-    1.66,
-    "Atme beim Halten weiter."
-   ],
-   [
-    25.54,
-    4.31,
-    "Spür, wie die Innenseiten deiner Oberschenkel arbeiten."
-   ]
-  ]
- },
- "piballbridge": {
-  "v": "a6884f8a",
-  "pos": "sup",
-  "name": "Brücke mit Ball",
-  "at": [
-   0.4,
-   9.1,
-   "Brücke mit Ball. Stell die Füße hüftbreit auf und klemm den Ball zwischen die Knie. Die Arme liegen neben dir."
-  ],
-  "h": [
-   [
-    9.9,
-    6.43,
-    "Ausatmen, den Ball leicht drücken und das Becken Wirbel für Wirbel hochrollen."
-   ],
-   [
-    16.73,
-    5.49,
-    "Drück oben zwei Sekunden etwas kräftiger und roll dann langsam ab."
-   ],
-   [
-    22.62,
-    2.76,
-    "Der Druck auf den Ball bleibt die ganze Zeit."
-   ],
-   [
-    25.78,
-    2.22,
-    "Schultern und Nacken bleiben locker."
-   ],
-   [
-    28.4,
-    4.78,
-    "Heb das Becken nur so hoch, dass du nicht ins Hohlkreuz kommst."
-   ]
-  ]
- },
- "pibridge": {
-  "v": "96129fd5",
-  "pos": "sup",
-  "name": "Die Schulterbrücke",
-  "at": [
-   0.4,
-   7.91,
-   "Die Schulterbrücke. Stell die Füße hüftbreit auf. Die Arme liegen neben dir, der Nacken ist lang."
-  ],
-  "h": [
-   [
-    8.71,
-    6.6,
-    "Roll das Becken Wirbel für Wirbel hoch, bis Schultern, Hüfte und Knie eine Linie bilden."
-   ],
-   [
-    15.71,
-    5.18,
-    "Streck ein Bein, kick es zur Decke und senk es langsam wieder."
-   ],
-   [
-    21.29,
-    3.87,
-    "Dein Becken bleibt oben und kippt nicht zur Seite."
-   ],
-   [
-    25.56,
-    3.4,
-    "Drück dich fest in den Fuß, der auf dem Boden steht."
-   ],
-   [
-    29.36,
-    5.49,
-    "Ist das zu schwer, bleib in der Brücke, mit beiden Füßen am Boden."
-   ],
-   [
-    35.25,
-    3.1,
-    "Roll von oben nach unten ab, Wirbel für Wirbel."
-   ]
-  ],
-  "side": [
-   38.75,
-   6.74,
-   "Roll langsam ab und lass kurz locker. Gleich kickst du mit dem anderen Bein."
-  ],
-  "a": [
-   0,
-   1,
-   2
-  ],
-  "b": [
-   3,
-   4,
-   5
-  ]
- },
- "piteaser": {
-  "v": "8f90aca1",
-  "pos": "sup",
-  "name": "Der Teaser",
-  "at": [
-   0.4,
-   6.62,
-   "Der Teaser. Streck die Beine schräg nach oben, die Arme liegen lang über dem Kopf."
-  ],
-  "h": [
-   [
-    7.42,
-    6.0,
-    "Ausatmen und mit den Armen voran aufrollen, bis du auf dem Gesäß balancierst."
-   ],
-   [
-    13.82,
-    4.71,
-    "Halt kurz, mach den Rücken lang und roll langsam wieder ab."
-   ],
-   [
-    18.93,
-    4.84,
-    "Die Beine bleiben ruhig in der Luft. Arbeite ganz ohne Schwung."
-   ],
-   [
-    24.17,
-    5.23,
-    "Das ist eine schwere Übung. Mit gebeugten Knien wird sie leichter."
-   ],
-   [
-    29.8,
-    4.26,
-    "Lass dir Zeit. Wenige, saubere Wiederholungen reichen."
-   ]
-  ]
- },
- "pirolling": {
-  "v": "09b7aab1",
-  "pos": "sit",
-  "name": "Rollen wie ein Ball",
-  "at": [
-   0.4,
-   11.38,
-   "Rollen wie ein Ball. Setz dich vorn auf die Matte und mach dich klein und rund. Die Hände liegen an den Schienbeinen, die Füße schweben."
-  ],
-  "h": [
-   [
-    12.18,
-    6.39,
-    "Einatmen und zurückrollen. Ausatmen und wieder hoch ins Gleichgewicht."
-   ],
-   [
-    18.97,
-    4.29,
-    "Roll nur bis auf die Schulterblätter, nie auf den Nacken."
-   ],
-   [
-    23.66,
-    5.82,
-    "Deine runde Form bleibt die ganze Zeit gleich. Der Schwung kommt aus dem Bauch."
-   ],
-   [
-    29.88,
-    3.34,
-    "Halt oben kurz inne, ohne die Füße abzusetzen."
-   ],
-   [
-    33.62,
-    4.45,
-    "Das Kinn bleibt nah an der Brust, die Schultern sind locker."
-   ]
-  ]
- },
- "pispine": {
-  "v": "944d5063",
-  "pos": "sit",
-  "name": "Die Wirbelsäule dehnen",
-  "at": [
-   0.4,
-   9.08,
-   "Die Wirbelsäule dehnen. Sitz ganz aufrecht, die Beine etwas weiter als hüftbreit. Streck die Arme nach vorn."
-  ],
-  "h": [
-   [
-    9.88,
-    4.67,
-    "Ausatmen und vom Kopf her Wirbel für Wirbel nach vorn rollen."
-   ],
-   [
-    14.95,
-    3.08,
-    "Einatmen und vom Becken her wieder aufrichten."
-   ],
-   [
-    18.43,
-    4.0,
-    "Stell dir vor, du beugst dich über einen großen Ball."
-   ],
-   [
-    22.83,
-    4.35,
-    "Das Becken bleibt senkrecht. Du klappst nicht aus der Hüfte."
-   ],
-   [
-    27.58,
-    3.48,
-    "Fällt dir das Sitzen schwer, beug die Knie ein wenig."
-   ]
-  ]
- },
- "pisaw": {
-  "v": "0cc7c8ce",
-  "pos": "sit",
-  "name": "Die Säge",
-  "at": [
-   0.4,
-   6.76,
-   "Die Säge. Öffne die Beine weiter als schulterbreit und streck die Arme zur Seite."
-  ],
-  "h": [
-   [
-    7.56,
-    5.91,
-    "Dreh dich aus der Taille zur Seite und führ die Hand am kleinen Zeh vorbei."
-   ],
-   [
-    13.87,
-    7.65,
-    "Dreimal weich nachfedern und dabei ausatmen. Dann aufrichten und zur anderen Seite."
-   ],
-   [
-    21.92,
-    2.62,
-    "Beide Sitzknochen bleiben schwer am Boden."
-   ],
-   [
-    24.94,
-    5.0,
-    "Erst drehen, dann beugen. Wie weit du kommst, ist nicht wichtig."
-   ],
-   [
-    30.34,
-    3.02,
-    "Richte dich nach jeder Seite wieder ganz lang auf."
-   ]
-  ]
- },
- "pibandroll": {
-  "v": "b8e96d75",
-  "pos": "sit",
-  "name": "Abrollen mit Band",
-  "at": [
-   0.4,
-   8.24,
-   "Abrollen mit Band. Streck die Beine aus, leg das Band um die Fußsohlen und halt beide Enden fest."
-  ],
-  "h": [
-   [
-    9.04,
-    5.54,
-    "Ausatmen, das Becken kippen und Wirbel für Wirbel nach hinten abrollen."
-   ],
-   [
-    14.98,
-    5.82,
-    "Roll so weit, wie dein Rücken rund bleibt. Dann komm genauso wieder hoch."
-   ],
-   [
-    21.2,
-    4.06,
-    "Das Band hilft dir nur. Die Arbeit macht dein Bauch."
-   ],
-   [
-    25.66,
-    2.0,
-    "Zieh dich nicht mit den Armen hoch."
-   ],
-   [
-    28.06,
-    3.28,
-    "Die Schultern bleiben tief, der Nacken bleibt lang."
-   ]
-  ]
- },
- "pibandrow": {
-  "v": "3badfe05",
-  "pos": "sit",
-  "name": "Rudern mit Band",
-  "at": [
-   0.4,
-   9.03,
-   "Rudern mit Band. Sitz aufrecht mit langen Beinen und leg das Band um die Fußsohlen. Die Arme sind lang."
-  ],
-  "h": [
-   [
-    9.83,
-    4.64,
-    "Ausatmen und die Ellbogen eng am Körper nach hinten ziehen."
-   ],
-   [
-    14.87,
-    6.12,
-    "Zieh die Schulterblätter sanft zusammen und streck die Arme langsam wieder aus."
-   ],
-   [
-    21.39,
-    4.75,
-    "Dein Oberkörper bleibt senkrecht und lehnt sich nicht zurück."
-   ],
-   [
-    26.54,
-    5.43,
-    "Werde mit jedem Zug ein Stück länger, als zöge dich ein Faden nach oben."
-   ],
-   [
-    32.37,
-    3.48,
-    "Fällt dir das Sitzen schwer, beug die Knie ein wenig."
-   ]
-  ]
- },
- "piballcurl": {
-  "v": "9d345c0f",
-  "pos": "sit",
-  "name": "Zurücklehnen mit Ball",
-  "at": [
-   0.4,
-   9.62,
-   "Zurücklehnen mit Ball. Stell die Füße auf und leg den Ball hinter deinen unteren Rücken. Die Arme zeigen nach vorn."
-  ],
-  "h": [
-   [
-    10.42,
-    4.2,
-    "Ausatmen, den Bauch einziehen und rund in den Ball lehnen."
-   ],
-   [
-    15.02,
-    5.62,
-    "Geh nur so weit zurück, wie dein Bauch fest bleibt. Dann roll wieder auf."
-   ],
-   [
-    21.04,
-    4.17,
-    "Der Ball stützt dich nur. Halten musst du dich selbst."
-   ],
-   [
-    25.61,
-    2.68,
-    "Die Schultern bleiben weit weg von den Ohren."
-   ],
-   [
-    28.69,
-    4.04,
-    "Je langsamer du wirst, desto mehr arbeitet dein Bauch."
-   ]
-  ]
- },
- "piswan": {
-  "v": "0f6a26d0",
-  "pos": "prone",
-  "name": "Der Schwan",
-  "at": [
-   0.4,
-   8.66,
-   "Der Schwan. Leg die Hände neben die Schultern. Die Beine sind lang, das Schambein bleibt auf der Matte."
-  ],
-  "h": [
-   [
-    9.46,
-    5.44,
-    "Einatmen, den Scheitel nach vorn und oben ziehen und die Brust heben."
-   ],
-   [
-    15.3,
-    5.08,
-    "Ausatmen und langsam wieder ablegen, vom Bauch bis zur Stirn."
-   ],
-   [
-    20.78,
-    4.04,
-    "Komm nur so hoch, wie es im unteren Rücken angenehm ist."
-   ],
-   [
-    25.22,
-    4.25,
-    "Die Hände helfen nur wenig. Die Arbeit macht dein Rücken."
-   ],
-   [
-    29.87,
-    4.67,
-    "Die Schultern sinken weg von den Ohren, der Nacken bleibt lang."
-   ]
-  ]
- },
- "piswim": {
-  "v": "ed2f0363",
-  "pos": "prone",
-  "name": "Schwimmen",
-  "at": [
-   0.4,
-   9.46,
-   "Schwimmen. Streck Arme und Beine lang aus und heb sie ein kleines Stück vom Boden. Der Blick geht zur Matte."
-  ],
-  "h": [
-   [
-    10.26,
-    5.55,
-    "Wechsle klein und schnell. Rechter Arm und linkes Bein, dann umgekehrt."
-   ],
-   [
-    16.21,
-    3.48,
-    "Werde lang, nicht hoch. Der Bauch bleibt fest."
-   ],
-   [
-    20.09,
-    2.94,
-    "Fünf Wechsel einatmen, fünf Wechsel ausatmen."
-   ],
-   [
-    23.43,
-    4.2,
-    "Dein Nacken bleibt lang, das Gesicht schaut zum Boden."
-   ],
-   [
-    28.03,
-    4.95,
-    "Brauchst du eine Pause, leg kurz ab und steig dann wieder ein."
-   ]
-  ]
- },
- "pilegpull": {
-  "v": "87548b43",
-  "pos": "quad",
-  "name": "Beinheben im Stütz",
-  "at": [
-   0.4,
-   10.07,
-   "Beinheben im Stütz. Die Hände stehen unter den Schultern. Streck beide Beine nach hinten, bis dein Körper eine Linie bildet."
-  ],
-  "h": [
-   [
-    10.87,
-    5.44,
-    "Heb ein gestrecktes Bein eine Fußlänge an, setz es leise ab und wechsle."
-   ],
-   [
-    16.71,
-    4.01,
-    "Dein Becken bleibt auf einer Höhe und dreht sich nicht."
-   ],
-   [
-    21.12,
-    3.78,
-    "Sinkst du ins Hohlkreuz, setz die Knie kurz ab."
-   ],
-   [
-    25.3,
-    4.16,
-    "Schieb den Boden kräftig von dir weg, der Nacken bleibt lang."
-   ],
-   [
-    29.86,
-    2.84,
-    "Beim Heben ausatmen, beim Absetzen einatmen."
-   ]
-  ]
- },
- "picuffkick": {
-  "v": "2ecbf29a",
-  "pos": "quad",
-  "name": "Beinstrecken im Vierfüßlerstand",
-  "at": [
-   0.4,
-   10.52,
-   "Beinstrecken im Vierfüßlerstand. Die Manschette sitzt über dem Knöchel. Die Hände stehen unter den Schultern, die Knie unter der Hüfte."
-  ],
-  "h": [
-   [
-    11.32,
-    4.36,
-    "Ausatmen und das Bein nach hinten strecken, bis auf Hüfthöhe."
-   ],
-   [
-    16.08,
-    3.66,
-    "Kurz halten und das Knie langsam wieder heranziehen."
-   ],
-   [
-    20.14,
-    4.87,
-    "Heb das Bein nicht höher als die Hüfte, sonst knickt der Rücken ein."
-   ],
-   [
-    25.41,
-    3.92,
-    "Stell dir vor, auf deinem Becken steht ein Glas Wasser."
-   ],
-   [
-    29.73,
-    2.7,
-    "Der Bauch bleibt fest, der Nacken ist lang."
-   ],
-   [
-    32.83,
-    3.12,
-    "Atme ruhig weiter und arbeite ohne Schwung."
-   ]
-  ],
-  "side": [
-   36.35,
-   8.82,
-   "Setz das Knie ab und leg die Manschette um das andere Bein. Dann komm zurück in den Vierfüßlerstand."
-  ],
-  "a": [
-   0,
-   1,
-   2
-  ],
-  "b": [
-   3,
-   4,
-   5
-  ]
- },
- "pisidekick": {
-  "v": "94202f13",
-  "pos": "side",
-  "name": "Beinschwung in Seitlage",
-  "at": [
-   0.4,
-   9.72,
-   "Beinschwung in Seitlage. Der Kopf ruht auf dem unteren Arm, die obere Hand stützt vor dem Bauch. Heb das obere Bein auf Hüfthöhe."
-  ],
-  "h": [
-   [
-    10.52,
-    5.97,
-    "Schwing das Bein nach vorn, feder zweimal nach und zieh es lang nach hinten."
-   ],
-   [
-    16.89,
-    4.04,
-    "Dein Becken bleibt still. Nur das Bein bewegt sich."
-   ],
-   [
-    21.33,
-    4.2,
-    "Nach hinten gehst du nur so weit, bis dein Gesäß arbeitet."
-   ],
-   [
-    25.93,
-    2.28,
-    "Wird es wackelig, mach den Weg kleiner."
-   ],
-   [
-    28.61,
-    4.76,
-    "Beim Schwung nach vorn einatmen, auf dem Weg zurück ausatmen."
-   ],
-   [
-    33.77,
-    2.6,
-    "Die Schultern bleiben ruhig übereinander."
-   ]
-  ],
-  "side": [
-   36.77,
-   4.58,
-   "Leg das Bein ab und roll dich in Ruhe auf die andere Seite."
-  ],
-  "a": [
-   0,
-   1,
-   2
-  ],
-  "b": [
-   3,
-   4,
-   5
-  ]
- },
- "piballside": {
-  "v": "43753980",
-  "pos": "side",
-  "name": "Seitliches Beinheben mit Ball",
-  "at": [
-   0.4,
-   10.67,
-   "Seitliches Beinheben mit Ball. Leg dich ganz lang hin und klemm den Ball zwischen die Unterschenkel. Die obere Hand stützt vor dem Bauch."
-  ],
-  "h": [
-   [
-    11.47,
-    4.84,
-    "Ausatmen, den Ball drücken und beide Beine zusammen anheben."
-   ],
-   [
-    16.71,
-    5.57,
-    "Kurz halten und langsam senken, ohne die Spannung zu verlieren."
-   ],
-   [
-    22.68,
-    3.48,
-    "Schultern, Hüfte und Füße bleiben in einer Linie."
-   ],
-   [
-    26.56,
-    3.12,
-    "Lieber etwas niedriger heben, aber ohne Schwung."
-   ],
-   [
-    30.08,
-    1.98,
-    "Dein Becken kippt nicht nach hinten."
-   ],
-   [
-    32.46,
-    2.56,
-    "Mach dich lang, vom Kopf bis in die Füße."
-   ]
-  ],
-  "side": [
-   35.42,
-   8.24,
-   "Leg die Beine ab und roll dich auf die andere Seite. Der Ball kommt wieder zwischen die Unterschenkel."
-  ],
-  "a": [
-   0,
-   1,
-   2
-  ],
-  "b": [
-   3,
-   4,
-   5
-  ]
- },
- "pibandclam": {
-  "v": "0228f1d3",
-  "pos": "side",
-  "name": "Die Muschel",
-  "at": [
-   0.4,
-   9.76,
-   "Die Muschel. Das Band liegt knapp über den Knien um beide Oberschenkel. Beug Hüfte und Knie, die Fersen liegen aufeinander."
-  ],
-  "h": [
-   [
-    10.56,
-    5.58,
-    "Öffne das obere Knie wie eine Muschel, halt kurz und schließ es langsam."
-   ],
-   [
-    16.54,
-    5.28,
-    "Dein Becken rollt nicht nach hinten. Die Bewegung kommt nur aus der Hüfte."
-   ],
-   [
-    22.22,
-    2.76,
-    "Die Fersen bleiben die ganze Zeit zusammen."
-   ],
-   [
-    25.38,
-    2.5,
-    "Ein kleiner, sauberer Weg reicht völlig."
-   ],
-   [
-    28.28,
-    3.0,
-    "Beim Öffnen ausatmen, beim Schließen einatmen."
-   ],
-   [
-    31.68,
-    3.08,
-    "Der Kopf liegt schwer, die Schultern sind locker."
-   ]
-  ],
-  "side": [
-   35.16,
-   4.5,
-   "Schließ die Knie und roll dich in Ruhe auf die andere Seite."
-  ],
-  "a": [
-   0,
-   1,
-   2
-  ],
-  "b": [
-   3,
-   4,
-   5
-  ]
- },
- "picuffside": {
-  "v": "85c6d862",
-  "pos": "side",
-  "name": "Seitliches Beinheben",
-  "at": [
-   0.4,
-   10.79,
-   "Seitliches Beinheben. Die Manschette sitzt über dem Knöchel am oberen Bein. Mach dich lang, die obere Hand stützt vor dem Bauch."
-  ],
-  "h": [
-   [
-    11.59,
-    5.65,
-    "Ausatmen und das lange Bein heben. Die Fußspitze zeigt nach vorn."
-   ],
-   [
-    17.64,
-    3.42,
-    "Senk es in drei Sekunden wieder, ohne es abzulegen."
-   ],
-   [
-    21.46,
-    3.76,
-    "Dein Becken bleibt senkrecht und kippt nicht nach hinten."
-   ],
-   [
-    25.62,
-    2.46,
-    "Zieh das Bein lang aus der Hüfte heraus."
-   ],
-   [
-    28.48,
-    2.8,
-    "Arbeite ohne Schwung und atme ruhig weiter."
-   ],
-   [
-    31.68,
-    4.08,
-    "Das Bein geht nur so hoch, wie dein Becken still bleibt."
-   ]
-  ],
-  "side": [
-   36.16,
-   8.14,
-   "Setz dich kurz auf und leg die Manschette um das andere Bein. Dann leg dich auf die andere Seite."
-  ],
-  "a": [
-   0,
-   1,
-   2
-  ],
-  "b": [
-   3,
-   4,
-   5
-  ]
- },
- "pihug": {
-  "v": "3893e478",
-  "pos": "kneel",
-  "name": "Den Baum umarmen",
-  "at": [
-   0.4,
-   7.95,
-   "Den Baum umarmen. Nimm die Hanteln und öffne die Arme auf Schulterhöhe, weit und leicht rund."
-  ],
-  "h": [
-   [
-    8.75,
-    6.95,
-    "Ausatmen und die Arme vor der Brust schließen, als würdest du einen dicken Baum umarmen."
-   ],
-   [
-    16.1,
-    2.32,
-    "Einatmen und langsam wieder öffnen."
-   ],
-   [
-    18.82,
-    2.64,
-    "Die Rundung deiner Arme bleibt immer gleich."
-   ],
-   [
-    21.86,
-    3.28,
-    "Die Schultern bleiben tief, der Nacken bleibt lang."
-   ],
-   [
-    25.54,
-    2.74,
-    "Dein Oberkörper bleibt aufrecht und ruhig."
-   ]
-  ]
- },
- "piserve": {
-  "v": "e81e08a2",
-  "pos": "kneel",
-  "name": "Das Tablett reichen",
-  "at": [
-   0.4,
-   8.61,
-   "Das Tablett reichen. Nimm die Hanteln. Die Ellbogen liegen an den Rippen, die Handflächen zeigen nach oben."
-  ],
-  "h": [
-   [
-    9.41,
-    7.46,
-    "Streck die Arme nach vorn, als würdest du ein Tablett reichen und öffne sie dann zur Seite."
-   ],
-   [
-    17.27,
-    2.72,
-    "Auf demselben Weg kommst du langsam zurück."
-   ],
-   [
-    20.39,
-    4.54,
-    "Dein Oberkörper bleibt still und lehnt sich nicht zurück."
-   ],
-   [
-    25.33,
-    2.88,
-    "Lieber leicht und langsam als mit Schwung."
-   ],
-   [
-    28.61,
-    3.36,
-    "Beim Strecken ausatmen, beim Zurückkommen einatmen."
-   ]
-  ]
- },
- "piringchest": {
-  "v": "a5d0bd8d",
-  "pos": "kneel",
-  "name": "Ring drücken im Kniestand",
-  "at": [
-   0.4,
-   7.87,
-   "Ring drücken im Kniestand. Halt den Ring mit beiden Handflächen vor der Brust. Die Finger sind lang."
-  ],
-  "h": [
-   [
-    8.67,
-    3.42,
-    "Ausatmen und den Ring gleichmäßig zusammendrücken."
-   ],
-   [
-    12.49,
-    3.28,
-    "Zwei Sekunden halten und langsam wieder lösen."
-   ],
-   [
-    16.17,
-    4.35,
-    "Die Schultern bleiben tief, die Ellbogen sind leicht gebeugt."
-   ],
-   [
-    20.92,
-    5.21,
-    "Rippen und Becken bleiben übereinander. Geh nicht ins Hohlkreuz."
-   ],
-   [
-    26.53,
-    1.6,
-    "Atme beim Lösen ruhig ein."
-   ]
-  ]
- },
- "pirffoot": {
-  "v": "f2fe2b34",
-  "pos": "rl",
-  "name": "Fußarbeit",
-  "at": [
-   0.4,
-   8.63,
-   "Fußarbeit. Stell die Fußballen hüftbreit auf die Fußstange. Die Arme liegen neben dir, der Nacken ist lang."
-  ],
-  "h": [
-   [
-    9.43,
-    8.13,
-    "Ausatmen und die Beine strecken, bis der Schlitten hinausfährt. Einatmen und langsam zurück."
-   ],
-   [
-    17.96,
-    2.8,
-    "Knie und zweiter Zeh bleiben in einer Linie."
-   ],
-   [
-    21.16,
-    4.8,
-    "Brems den Schlitten auf dem Rückweg. Er soll leise ankommen."
-   ],
-   [
-    26.36,
-    4.64,
-    "Dein Becken bleibt schwer liegen, auch wenn sich die Knie beugen."
-   ],
-   [
-    31.4,
-    3.4,
-    "Streck die Beine lang, ohne die Knie durchzudrücken."
-   ]
-  ],
-  "sp": 3
- },
- "pirfrun": {
-  "v": "5c8c1d90",
-  "pos": "rl",
-  "name": "Laufen auf der Stelle",
-  "at": [
-   0.4,
-   9.54,
-   "Laufen auf der Stelle. Schieb den Schlitten hinaus, bis beide Beine lang sind. Die Fußballen bleiben auf der Stange."
-  ],
-  "h": [
-   [
-    10.34,
-    6.3,
-    "Senk eine Ferse unter die Stange und beug das andere Knie. Dann wechsle fließend."
-   ],
-   [
-    17.04,
-    2.24,
-    "Der Schlitten bleibt dabei fast stehen."
-   ],
-   [
-    19.68,
-    3.56,
-    "Dein Becken bleibt ruhig und schaukelt nicht mit."
-   ],
-   [
-    23.64,
-    4.44,
-    "Spür die Dehnung in der Wade und atme gleichmäßig weiter."
-   ],
-   [
-    28.48,
-    2.34,
-    "Die Schultern bleiben breit und locker."
-   ]
-  ],
-  "sp": 3
- },
- "pirfbridge": {
-  "v": "037c1a44",
-  "pos": "rl",
-  "name": "Brücke auf dem Reformer",
-  "at": [
-   0.4,
-   9.15,
-   "Brücke auf dem Reformer. Stell die Füße hüftbreit auf die Fußstange. Drück die Arme neben dir in den Schlitten."
-  ],
-  "h": [
-   [
-    9.95,
-    3.7,
-    "Ausatmen und das Becken Wirbel für Wirbel hochrollen."
-   ],
-   [
-    14.05,
-    6.99,
-    "Streck die Beine, ohne dass das Becken sinkt. Dann hol den Schlitten langsam zurück."
-   ],
-   [
-    21.44,
-    4.82,
-    "Das Gewicht liegt auf den Schulterblättern, nicht auf dem Nacken."
-   ],
-   [
-    26.66,
-    5.91,
-    "Ist das zu schwer, lass den Schlitten stehen und roll nur hoch und ab."
-   ],
-   [
-    32.97,
-    4.43,
-    "Die Rippen bleiben geschlossen. Geh nicht ins Hohlkreuz."
-   ]
-  ],
-  "sp": 3
- },
- "pirfhundred": {
-  "v": "8f4c3acd",
-  "pos": "rl",
-  "name": "Die Hundert mit Schlaufen",
-  "at": [
-   0.4,
-   13.48,
-   "Die Hundert mit Schlaufen. Nimm die Schlaufen in die Hände und streck die Arme neben den Körper. Roll Kopf und Schultern auf, die Beine zeigen schräg nach oben."
-  ],
-  "h": [
-   [
-    14.28,
-    6.25,
-    "Pump die Arme klein und kräftig. Fünf Schläge einatmen, fünf Schläge ausatmen."
-   ],
-   [
-    20.93,
-    4.48,
-    "Dein unterer Rücken bleibt liegen. Hebt er ab, beug die Knie."
-   ],
-   [
-    25.81,
-    2.78,
-    "Halt die Seile die ganze Zeit auf Spannung."
-   ],
-   [
-    28.99,
-    4.36,
-    "Wird der Nacken müde, leg den Kopf ab und pump weiter."
-   ],
-   [
-    33.75,
-    2.4,
-    "Der Schlitten bleibt so ruhig wie möglich."
-   ]
-  ],
-  "sp": 2
- },
- "pirffrog": {
-  "v": "8ca6ab92",
-  "pos": "rl",
-  "name": "Der Frosch",
-  "at": [
-   0.4,
-   12.55,
-   "Der Frosch. Leg die Füße in die Schlaufen und halt die Seile fest, bis sie sicher sitzen. Zieh die Knie an, sie zeigen nach außen, die Fersen berühren sich."
-  ],
-  "h": [
-   [
-    13.35,
-    7.54,
-    "Ausatmen und die Beine schräg nach vorn strecken. Einatmen und langsam zurückbeugen."
-   ],
-   [
-    21.29,
-    2.98,
-    "Dein Kreuzbein bleibt schwer auf dem Schlitten."
-   ],
-   [
-    24.67,
-    2.76,
-    "Die Fersen bleiben die ganze Zeit zusammen."
-   ],
-   [
-    27.83,
-    4.58,
-    "Drück die Innenschenkel aneinander, wenn die Beine lang werden."
-   ],
-   [
-    32.81,
-    5.41,
-    "Lass dich vom Seil nicht zurückziehen. Du führst die Bewegung."
-   ]
-  ],
-  "sp": 2
- },
- "pirfcircle": {
-  "v": "c52d5437",
-  "pos": "rl",
-  "name": "Beinkreise in den Schlaufen",
-  "at": [
-   0.4,
-   9.92,
-   "Beinkreise in den Schlaufen. Die Füße sind in den Schlaufen. Streck beide Beine lang nach oben, die Arme liegen neben dir."
-  ],
-  "h": [
-   [
-    10.72,
-    6.52,
-    "Öffne die Beine, kreis sie nach unten und führ sie geschlossen wieder nach oben."
-   ],
-   [
-    17.64,
-    2.66,
-    "Und jetzt kreist du in die andere Richtung."
-   ],
-   [
-    20.7,
-    3.54,
-    "Mach den Kreis nur so groß, wie dein Becken ruhig liegt."
-   ],
-   [
-    24.64,
-    4.1,
-    "Die Beine bleiben lang, der Zug im Seil bleibt gleichmäßig."
-   ],
-   [
-    29.14,
-    2.64,
-    "Atme aus, wenn die Beine nach unten gehen."
-   ]
-  ],
-  "rev": 1,
-  "sp": 2
- },
- "pirfknee": {
-  "v": "4e805238",
-  "pos": "rh",
-  "name": "Schieben im Knien",
-  "at": [
-   0.4,
-   9.45,
-   "Schieben im Knien. Stell die Füße an die Schulterstützen. Das Becken schwebt knapp über den Fersen, der Rücken ist rund."
-  ],
-  "h": [
-   [
-    10.25,
-    7.47,
-    "Ausatmen und den Schlitten mit den Beinen nach hinten schieben. Einatmen und zurück."
-   ],
-   [
-    18.12,
-    5.49,
-    "Oberkörper und Arme bleiben ganz still. Nur die Hüfte öffnet sich."
-   ],
-   [
-    24.01,
-    4.53,
-    "Zieh den Schlitten aus dem Bauch zurück, nicht aus den Armen."
-   ],
-   [
-    28.94,
-    3.38,
-    "Der Bauch bleibt eingezogen, der Rücken bleibt rund."
-   ],
-   [
-    32.72,
-    2.68,
-    "Die Schultern bleiben weit weg von den Ohren."
-   ]
-  ],
-  "sp": 2
- },
- "pirfelephant": {
-  "v": "5c53752b",
-  "pos": "rh",
-  "name": "Der Elefant",
-  "at": [
-   0.4,
-   13.0,
-   "Der Elefant. Stell dich auf den Schlitten, die Fersen an den Schulterstützen, die Hände an der Fußstange. Schieb das Becken hoch und mach den Rücken rund."
-  ],
-  "h": [
-   [
-    13.8,
-    8.88,
-    "Ausatmen und den Schlitten mit den Fersen nach hinten schieben. Einatmen und mit dem Bauch heranziehen."
-   ],
-   [
-    23.08,
-    4.43,
-    "Deine Schultern bleiben an ihrem Platz, die Arme sind lang."
-   ],
-   [
-    27.91,
-    3.48,
-    "Zieht es hinten in den Beinen, beug die Knie ein wenig."
-   ],
-   [
-    31.79,
-    4.01,
-    "Das Gewicht liegt auf den Fersen, die Zehen sind leicht."
-   ],
-   [
-    36.2,
-    2.32,
-    "Der Kopf hängt locker zwischen den Armen."
-   ]
-  ],
-  "sp": 2
- },
- "pirflong": {
-  "v": "f24f021e",
-  "pos": "rh",
-  "name": "Der lange Stütz",
-  "at": [
-   0.4,
-   11.86,
-   "Der lange Stütz. Stell die Fußballen an die Schulterstützen und streck dich in den Stütz. Kopf, Becken und Fersen bilden eine Linie."
-  ],
-  "h": [
-   [
-    12.66,
-    8.83,
-    "Einatmen und den Schlitten mit langen Armen nach hinten schieben. Ausatmen und wieder über die Hände kommen."
-   ],
-   [
-    21.89,
-    4.14,
-    "Dein Becken sinkt nicht ab und schiebt sich nicht hoch."
-   ],
-   [
-    26.43,
-    4.21,
-    "Wird es zu schwer, setz die Knie auf dem Schlitten ab."
-   ],
-   [
-    31.04,
-    4.32,
-    "Schieb die Stange kräftig von dir weg, der Nacken bleibt lang."
-   ],
-   [
-    35.76,
-    3.92,
-    "Kleine Wege reichen, solange dein Körper eine Linie bleibt."
-   ]
-  ],
-  "sp": 2
- },
- "pirfhug": {
-  "v": "43e9fde3",
-  "pos": "rk",
-  "name": "Den Baum umarmen mit Seilen",
-  "at": [
-   0.4,
-   10.34,
-   "Den Baum umarmen mit Seilen. Stell die Füße an die Schulterstützen. Öffne die Arme auf Schulterhöhe, weit und leicht rund."
-  ],
-  "h": [
-   [
-    11.14,
-    6.71,
-    "Ausatmen und die Arme vor der Brust schließen. Einatmen und langsam öffnen."
-   ],
-   [
-    18.25,
-    3.83,
-    "Die Seile ziehen dich nach hinten. Bleib aufrecht."
-   ],
-   [
-    22.48,
-    4.61,
-    "Die Rundung der Arme bleibt gleich, die Schultern bleiben tief."
-   ],
-   [
-    27.49,
-    2.5,
-    "Rippen und Becken bleiben übereinander."
-   ],
-   [
-    30.39,
-    2.64,
-    "Wackelt es, setz dich auf die Fersen."
-   ]
-  ],
-  "sp": 1
- },
- "pirfchest": {
-  "v": "41ab8a0f",
-  "pos": "rp",
-  "name": "Die Brust öffnen",
-  "at": [
-   0.4,
-   9.78,
-   "Die Brust öffnen. Nimm die Schlaufen in die Hände und streck die Arme lang nach vorn. Das Becken ist aufgerichtet."
-  ],
-  "h": [
-   [
-    10.58,
-    7.84,
-    "Einatmen und die gestreckten Arme neben das Becken ziehen. Ausatmen und langsam nach vorn."
-   ],
-   [
-    18.82,
-    4.33,
-    "Die Brust wird weit, die Schulterblätter gleiten nach unten."
-   ],
-   [
-    23.55,
-    4.75,
-    "Dein Oberkörper bleibt senkrecht und lehnt sich nicht zurück."
-   ],
-   [
-    28.7,
-    2.38,
-    "Halt hinten kurz, bevor du nachgibst."
-   ],
-   [
-    31.48,
-    1.78,
-    "Die Handgelenke bleiben gerade."
-   ]
-  ],
-  "sp": 1
- },
- "pirfpull": {
-  "v": "6e25b8db",
-  "pos": "rb",
-  "name": "Seile ziehen in Bauchlage",
-  "at": [
-   0.4,
-   11.91,
-   "Seile ziehen in Bauchlage. Das Brustbein schließt mit der Kante der Box ab. Fass die Seile über den Schlaufen und streck die Arme nach vorn unten."
-  ],
-  "h": [
-   [
-    12.71,
-    9.0,
-    "Einatmen, die Arme eng am Körper nach hinten ziehen und die Brust heben. Ausatmen und langsam zurück."
-   ],
-   [
-    22.11,
-    4.19,
-    "Der Bauch bleibt fest, damit der untere Rücken lang bleibt."
-   ],
-   [
-    26.7,
-    3.64,
-    "Zieh die Schulterblätter nach unten, weg von den Ohren."
-   ],
-   [
-    30.74,
-    3.84,
-    "Dein Blick geht schräg nach unten, der Nacken bleibt lang."
-   ],
-   [
-    34.98,
-    2.54,
-    "Die Beine bleiben lang und nah beieinander."
-   ]
-  ],
-  "sp": 1
- },
- "pirfscooter": {
-  "v": "78273657",
-  "pos": "rf",
-  "name": "Der Roller",
-  "at": [
-   0.4,
-   12.27,
-   "Der Roller. Ein Fuß steht am Boden, der andere an der Schulterstütze. Fass die Fußstange und beug das Standbein leicht. Der Rücken ist lang."
-  ],
-  "h": [
-   [
-    13.07,
-    7.95,
-    "Ausatmen und den Schlitten mit dem Bein nach hinten schieben. Einatmen und langsam zurück."
-   ],
-   [
-    21.42,
-    2.92,
-    "Das Standbein bleibt gebeugt und ganz ruhig."
-   ],
-   [
-    24.74,
-    2.82,
-    "Schieb aus dem Gesäß, nicht aus dem Rücken."
-   ],
-   [
-    27.96,
-    2.32,
-    "Dein Oberkörper bewegt sich nicht mit."
-   ],
-   [
-    30.68,
-    2.3,
-    "Beide Hüften zeigen gerade nach vorn."
-   ],
-   [
-    33.38,
-    2.24,
-    "Das Gewicht bleibt auf dem Standbein."
-   ]
-  ],
-  "side": [
-   36.02,
-   7.45,
-   "Hol den Schlitten heran und nimm den Fuß herunter. Geh auf die andere Seite des Reformers."
-  ],
-  "a": [
-   0,
-   1,
-   2
-  ],
-  "b": [
-   3,
-   4,
-   5
-  ],
-  "sp": 1
- },
- "pirflunge": {
-  "v": "29115ea6",
-  "pos": "rf",
-  "name": "Hüftbeuger dehnen",
-  "at": [
-   0.4,
-   11.34,
-   "Hüftbeuger dehnen. Ein Fuß steht am Boden neben der Fußstange. Das andere Knie liegt auf dem Schlitten, der Fuß an der Schulterstütze."
-  ],
-  "h": [
-   [
-    12.14,
-    6.49,
-    "Lass den Schlitten langsam nach hinten fahren. Das Becken sinkt nach vorn und unten."
-   ],
-   [
-    19.03,
-    2.74,
-    "Atme ruhig in die Dehnung, vorn an der Hüfte."
-   ],
-   [
-    22.17,
-    2.5,
-    "Geh nur so weit, wie es angenehm zieht."
-   ],
-   [
-    25.07,
-    2.28,
-    "Das vordere Knie bleibt über dem Fuß."
-   ],
-   [
-    27.75,
-    3.91,
-    "Stütz dich auf die Stange und halt den Rücken lang."
-   ],
-   [
-    32.06,
-    3.58,
-    "Hol den Schlitten mit Kraft wieder heran, ohne Schwung."
-   ]
-  ],
-  "side": [
-   36.04,
-   5.93,
-   "Hol den Schlitten langsam heran. Wechsle auf die andere Seite des Reformers."
-  ],
-  "a": [
-   0,
-   1,
-   2
-  ],
-  "b": [
-   3,
-   4,
-   5
-  ],
-  "sp": 1
- },
- "pirfsplits": {
-  "v": "d5e3b2eb",
-  "pos": "rx",
-  "name": "Beine öffnen im Stand",
-  "at": [
-   0.4,
-   12.43,
-   "Beine öffnen im Stand. Ein Fuß steht auf der festen Plattform, der andere vorn auf dem Schlitten. Richte dich auf und leg die Hände an die Hüften."
-  ],
-  "h": [
-   [
-    13.23,
-    8.01,
-    "Einatmen und die Beine langsam öffnen. Ausatmen und mit den Innenschenkeln zurückziehen."
-   ],
-   [
-    21.64,
-    4.59,
-    "Öffne nur so weit, dass der Schlitten unter Kontrolle bleibt."
-   ],
-   [
-    26.63,
-    2.42,
-    "Beide Füße tragen gleich viel Gewicht."
-   ],
-   [
-    29.45,
-    2.42,
-    "Dein Becken bleibt aufrecht in der Mitte."
-   ],
-   [
-    32.27,
-    2.94,
-    "Zieh den Bauch sanft nach innen und werde lang."
-   ],
-   [
-    35.61,
-    1.76,
-    "Der Blick geht ruhig nach vorn."
-   ]
-  ],
-  "side": [
-   37.77,
-   8.66,
-   "Hol den Schlitten ganz heran. Steig zuerst vom Schlitten, dann von der Plattform und dreh dich um."
-  ],
-  "a": [
-   0,
-   1,
-   2
-  ],
-  "b": [
-   3,
-   4,
-   5
-  ],
-  "sp": 1
- },
- "pirfmermaid": {
-  "v": "0d4fcbac",
-  "pos": "rs",
-  "name": "Die Meerjungfrau",
-  "at": [
-   0.4,
-   8.0,
-   "Die Meerjungfrau. Eine Hand liegt auf der Fußstange. Der andere Arm ist lang zur Seite gestreckt."
-  ],
-  "h": [
-   [
-    8.8,
-    7.1,
-    "Schieb den Schlitten hinaus und führ den freien Arm über den Kopf. Mach die Seite lang."
-   ],
-   [
-    16.3,
-    4.59,
-    "Atme in die gedehnten Rippen und komm beim Ausatmen zurück."
-   ],
-   [
-    21.29,
-    2.62,
-    "Dein Becken bleibt schwer auf dem Schlitten."
-   ],
-   [
-    24.31,
-    2.28,
-    "Die Schulter an der Stange bleibt tief."
-   ],
-   [
-    26.99,
-    2.96,
-    "Die Brust zeigt nach vorn, dreh dich nicht ein."
-   ],
-   [
-    30.35,
-    1.88,
-    "Lass den Nacken lang und weich."
-   ]
-  ],
-  "side": [
-   32.63,
-   7.31,
-   "Komm langsam zurück. Setz dich andersherum hin, die andere Hand liegt jetzt auf der Stange."
-  ],
-  "a": [
-   0,
-   1,
-   2
-  ],
-  "b": [
-   3,
-   4,
-   5
-  ],
-  "sp": 2
+  }
  }
 }

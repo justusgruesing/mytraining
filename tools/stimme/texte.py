@@ -1,4 +1,4 @@
-"""Alles, was die Trainerin im geführten Pilates-Workout sagt.
+"""Alles, was die Stimmen im geführten Workout sagen, für Pilates und Mobility.
 
 Schreibweise:
   |          kurze Sprechpause. In der Bildunterschrift fällt das Zeichen weg.
@@ -8,6 +8,7 @@ Je Übung:
   pos        Ausgangslage: sup Rückenlage, sit Sitz, prone Bauchlage, side Seitlage, quad Vierfüßlerstand oder Stütz, kneel Kniestand.
              Auf dem Reformer: rl liegend, rh Hände an der Fußstange, rk kniend zur Stange, rp kniend zu den Seilen, rb auf der Box,
              rf neben dem Gerät, rx stehend auf Plattform und Schlitten, rs seitlich sitzend
+             Dazu für Mobility: half Halbkniestand, stand Stand
   name       so sagt die Trainerin den Namen
   setup      Ansage im Übergang: Was ist zu tun, bevor es losgeht?
   hints      Hinweise während der Übung, das Wichtigste zuerst. Bei kurzer Übungszeit fallen die letzten weg.
@@ -84,7 +85,7 @@ U = {
          'Der Winkel im Knie bleibt immer gleich.',
          'Die Arme geben dir Halt, die Schultern bleiben locker.']),
  'piringlower': dict(pos='sup', name='Beine senken mit Ring',
-  setup='Streck die Beine zur Decke| und klemm den Ring zwischen die Knöchel. Dann roll Kopf und Schultern auf, die Fingerspitzen liegen neben dem Kopf.',
+  setup='Streck die Beine zur Decke| und klemm den Ring zwischen die Fußgelenke. Dann roll Kopf und Schultern auf, die Fingerspitzen liegen neben dem Kopf.',
   hints=['Einatmen, den Ring drücken| und die Beine langsam senken. Ausatmen| und wieder nach oben.',
          'Geh nur so tief, wie dein unterer Rücken liegen bleibt.',
          'Der Druck auf den Ring bleibt die ganze Zeit.',
@@ -139,7 +140,7 @@ U = {
  'pisaw': dict(pos='sit', name='Die Säge',
   setup='Öffne die Beine weiter als schulterbreit| und streck die Arme zur Seite.',
   hints=['Dreh dich aus der {Taille~Tallje} zur Seite| und führ die Hand am kleinen Zeh vorbei.',
-         'Dreimal weich nachfedern| und dabei ausatmen. Dann aufrichten| und zur anderen Seite.',
+         'Dreimal sanft nachfedern| und dabei ausatmen. Dann aufrichten| und zur anderen Seite.',
          'Beide Sitzknochen bleiben schwer am Boden.',
          'Erst drehen, dann beugen. Wie weit du kommst, ist nicht wichtig.',
          'Richte dich nach jeder Seite wieder ganz lang auf.']),
@@ -188,7 +189,7 @@ U = {
          'Schieb den Boden kräftig von dir weg, der Nacken bleibt lang.',
          'Beim Heben ausatmen, beim Absetzen einatmen.']),
  'picuffkick': dict(pos='quad', name='Beinstrecken im Vierfüßlerstand',
-  setup='Die Manschette sitzt über dem Knöchel. Die Hände stehen unter den Schultern, die Knie unter der Hüfte.',
+  setup='Die Manschette sitzt über dem Fußgelenk. Die Hände stehen unter den Schultern, die Knie unter der Hüfte.',
   hints=['Ausatmen| und das Bein nach hinten strecken, bis auf Hüfthöhe.',
          'Kurz halten| und das Knie langsam wieder heranziehen.',
          'Heb das Bein nicht höher als die Hüfte, sonst knickt der Rücken ein.',
@@ -229,7 +230,7 @@ U = {
   a=[0, 1, 2], b=[3, 4, 5],
   side='Schließ die Knie| und roll dich in Ruhe auf die andere Seite.'),
  'picuffside': dict(pos='side', name='Seitliches Beinheben',
-  setup='Die Manschette sitzt über dem Knöchel am oberen Bein. Mach dich lang, die obere Hand stützt vor dem Bauch.',
+  setup='Die Manschette sitzt am oberen Bein, über dem Fußgelenk. Mach dich lang, die obere Hand stützt vor dem Bauch.',
   hints=['Ausatmen| und das lange Bein heben. Die Fußspitze zeigt nach vorn.',
          'Senk es in drei Sekunden wieder, ohne es abzulegen.',
          'Dein Becken bleibt senkrecht| und kippt nicht nach hinten.',
@@ -385,6 +386,93 @@ U = {
          'Lass den Nacken lang und weich.'],
   a=[0, 1, 2], b=[3, 4, 5],
   side='Komm langsam zurück. Setz dich andersherum hin, die andere Hand liegt jetzt auf der Stange.'),
+
+ # ================================================================ Mobility
+ 'hip9090': dict(pos='sit', name='Hüftdrehen im Sitzen',
+  setup='Stell die Füße etwas weiter als hüftbreit auf| und stütz die Hände hinter dir ab.',
+  hints=['Lass beide Knie langsam zur selben Seite sinken| und richte dich kurz auf.',
+         'Dreh die Knie über die Mitte| und leg sie zur anderen Seite ab.',
+         'Die Bewegung kommt aus der Hüfte. Die Füße bleiben etwa am selben Platz.',
+         'Beide Sitzknochen bleiben möglichst am Boden.',
+         'Zieht es im Knie, stell die Füße weiter auseinander.']),
+ 'swimmer': dict(pos='prone', name='Der Schwimmer',
+  setup='Die Stirn schwebt knapp über der Matte. Streck die Arme lang über den Kopf| und heb die Hände leicht an.',
+  hints=['Führ die gestreckten Arme in einem weiten Bogen zur Seite| und weiter bis zur Hüfte.',
+         'Leg die Hände kurz auf den unteren Rücken| und komm auf demselben Weg zurück.',
+         'Beweg dich langsam. Die Hände berühren den Boden möglichst nie.',
+         'Dein Nacken bleibt lang, der Bauch bleibt fest.',
+         'Wird es zu schwer, mach den Bogen kleiner.']),
+ 'catcow': dict(pos='quad', name='Katze und Kuh',
+  setup='Die Hände stehen unter den Schultern, die Knie unter der Hüfte. Der Rücken ist lang.',
+  hints=['Einatmen, den Bauch sinken lassen| und die Brust nach vorn schieben.',
+         'Ausatmen| und den Rücken Wirbel für Wirbel rund machen. Das Kinn kommt zur Brust.',
+         'Wechsle langsam, im Rhythmus deines Atems.',
+         'Drück beim Rundmachen den Boden kräftig von dir weg.',
+         'Die ganze Wirbelsäule bewegt sich, nicht nur der Nacken.']),
+ 'threadneedle': dict(pos='quad', name='Die Nadel einfädeln',
+  setup='Eine Hand bleibt fest unter der Schulter, die andere ist frei. Die Hüfte steht über den Knien.',
+  hints=['Dreh den freien Arm zur Decke auf. Der Blick folgt der Hand.',
+         'Ausatmen| und den Arm unter dem Körper durchfädeln, bis die Schulter zur Matte sinkt.',
+         'Deine Hüfte bleibt über den Knien| und dreht sich nicht mit.',
+         'Die Drehung kommt aus dem oberen Rücken.',
+         'Oben wird die Brust weit, unten atmest du aus.',
+         'Beweg dich langsam| und ohne Schwung.'],
+  a=[0, 1, 2], b=[3, 4, 5],
+  side='Komm zurück in die Mitte. Jetzt ist der andere Arm frei.'),
+ 'hipflexor': dict(pos='half', name='Hüftbeuger dehnen im Halbknien',
+  setup='Das hintere Knie steht unter der Hüfte, der vordere Fuß steht flach. Dein Oberkörper ist aufrecht.',
+  hints=['Spann das Gesäß an| und schieb die Hüfte langsam nach vorn, bis es vorn in der Leiste zieht.',
+         'Streck den Arm auf der Seite des hinteren Beins nach oben.',
+         'Geh nicht ins Hohlkreuz. Spann lieber das Gesäß fester an.',
+         'Neig dich leicht zur anderen Seite| und atme ruhig in die Dehnung.',
+         'Lass die Hüfte mit jedem Ausatmen etwas tiefer sinken.',
+         'Die Rippen bleiben unten, der Nacken bleibt lang.'],
+  a=[0, 1, 2], b=[3, 4, 5],
+  side='Komm zurück in die Mitte| und wechsle die Beine.'),
+ 'ankle': dict(pos='half', name='Sprunggelenk mobilisieren',
+  setup='Das vordere Schienbein steht senkrecht. Leg beide Hände auf das vordere Knie.',
+  hints=['Schieb das Knie langsam über die Zehen nach vorn. Die Ferse bleibt am Boden.',
+         'Kurz halten| und wieder zurück.',
+         'Das Knie zeigt über den zweiten Zeh| und kippt nicht nach innen.',
+         'Hebt sich die Ferse, geh nicht ganz so weit.',
+         'Spür die Dehnung unten in der Wade.',
+         'Dein Oberkörper bleibt aufrecht.'],
+  a=[0, 1, 2], b=[3, 4, 5],
+  side='Wechsle die Beine. Der andere Fuß steht jetzt vorn.'),
+ 'wgs': dict(pos='half', name='Die große Dehnung',
+  setup='Mach einen großen Schritt nach vorn| und setz beide Hände innen neben dem vorderen Fuß auf. Das hintere Bein ist lang.',
+  hints=['Lass den Ellbogen innen zum Fuß sinken| und atme zweimal ruhig.',
+         'Dreh denselben Arm zur Decke auf. Der Blick folgt der Hand.',
+         'Das hintere Bein bleibt fest, das Gesäß bleibt angespannt.',
+         'Setz die Hand wieder ab| und beginn von vorn.',
+         'Kommst du nicht so tief, leg das hintere Knie ab.',
+         'Beweg dich langsam von einer Position in die nächste.'],
+  a=[0, 1, 2], b=[3, 4, 5],
+  side='Komm zurück| und stell den anderen Fuß nach vorn. Beide Hände kommen wieder auf den Boden.'),
+ 'pry': dict(pos='stand', name='Tiefe Hocke mit Glocke',
+  setup='Halt die Glocke mit beiden Händen vor der Brust. Stell die Füße schulterbreit auf| und geh tief in die Hocke.',
+  hints=['Bleib unten. Die Ellbogen drücken die Knie von innen sanft nach außen.',
+         'Schieb die Hüfte langsam von einer Seite zur anderen.',
+         'Die Fersen bleiben am Boden, die Brust bleibt oben.',
+         'Lieber etwas höher bleiben, aber mit langem Rücken.',
+         'Atme ruhig weiter. Die Glocke hilft dir, das Gleichgewicht zu halten.']),
+ 'passthrough': dict(pos='stand', name='Schultern öffnen mit Band',
+  setup='Nimm das Band| und greif es viel breiter als schulterbreit. Die Arme sind lang, die Hände vor der Hüfte.',
+  hints=['Führ die gestreckten Arme in einem großen Bogen über den Kopf| und weiter nach hinten.',
+         'Sind die Hände hinter dem Gesäß, kommst du im gleichen Bogen zurück.',
+         'Kommst du nicht ohne Zwang nach hinten, greif breiter.',
+         'Bleib aufrecht| und geh nicht ins Hohlkreuz.',
+         'Die Ellbogen bleiben lang, die Schultern bleiben tief.']),
+ 'hipairplane': dict(pos='stand', name='Standwaage mit Drehung',
+  setup='Stell dich auf ein Bein, das Knie ist leicht gebeugt. Brauchst du Halt, nimm eine Wand oder eine Stuhllehne.',
+  hints=['Neig dich mit langem Rücken nach vorn| und streck das freie Bein nach hinten.',
+         'Dreh das Becken langsam zur Seite des freien Beins auf.',
+         'Dann dreh über die Mitte zurück| und zum Standbein hin ein.',
+         'Die Drehung kommt aus der Hüfte, das Knie bleibt über dem Fuß.',
+         'Es geht um Kontrolle, nicht um Weite.',
+         'Such dir einen festen Punkt am Boden| und atme weiter.'],
+  a=[0, 1, 2], b=[3, 4, 5],
+  side='Richte dich auf| und wechsle das Standbein.'),
 }
 
 # Was immer wieder vorkommt. move_X_Y: von Lage X nach Lage Y; move_Y gilt, wenn es für den Weg keinen eigenen Satz gibt.
@@ -409,10 +497,15 @@ G = {
  'move_quad': 'Komm in den Vierfüßlerstand.',
  'move_prone_quad': 'Drück dich aus der Bauchlage hoch in den Vierfüßlerstand.',
  'move_side': 'Leg dich lang auf die linke Seite.',
- 'move_sup_side': 'Roll dich weich auf die linke Seite.',
+ 'move_sup_side': 'Roll dich sanft auf die linke Seite.',
  'stay': 'Bleib gleich auf dieser Seite.',
  'move_kneel': 'Komm hoch in den aufrechten Kniestand.',
  'move_quad_kneel': 'Richte dich auf| und komm in den aufrechten Kniestand.',
+ 'off_bell': 'Stell die Glocke zur Seite.',
+ 'move_half': 'Knie dich hin| und stell einen Fuß vor dir auf.',
+ 'move_quad_half': 'Stell einen Fuß nach vorn zwischen die Hände| und richte dich auf.',
+ 'move_stand': 'Komm in Ruhe in den Stand.',
+ 'move_half_stand': 'Drück dich aus dem vorderen Fuß hoch| und komm in den Stand.',
  # nur für den Reformer
  'rf_hello': 'Schön, dass du da bist. Schau zuerst, ob die Federn eingehängt sind| und die Fußstange fest sitzt.',
  'rf_safe': 'Trag rutschfeste Socken| und halt Haare und Kleidung von den Federn fern.',
@@ -431,3 +524,34 @@ G = {
  'move_rx': 'Klapp die Fußstange herunter. Steig zuerst auf die feste Plattform, dann auf den Schlitten.',
  'move_rs': 'Setz dich seitlich auf den Schlitten, die Beine angewinkelt neben dir.',
 }
+
+# Die energischen Stimmen sagen einiges anders. Was hier fehlt, sagen sie wie oben.
+GE = {
+ 'hello': 'Hallo, schön, dass du da bist! Hol dir die Matte| und alles, was du gleich brauchst.',
+ 'breathe': 'Einmal tief einatmen| und kräftig wieder ausatmen. Schultern locker, gleich geht es los!',
+ 'first': 'Los geht es!',
+ 'next1': 'Weiter geht es mit:', 'next2': 'Als Nächstes kommt:', 'next3': 'Und jetzt:',
+ 'last': 'Noch einmal alles geben! Jetzt kommt die letzte Übung:',
+ 'rest1': 'Stark! Kurz die Muskeln lockern.', 'rest2': 'Super gemacht! Einmal tief durchatmen.', 'rest3': 'Sehr gut! Bleib dabei.',
+ 'ten': 'Noch zehn Sekunden, gleich geschafft!',
+ 'end': 'Geschafft, das war die letzte Übung! Richtig stark.',
+ 'end2': 'Atme noch einmal tief durch. Du kannst stolz auf dich sein. Bis zum nächsten Mal!',
+ 'rf_hello': 'Hallo, schön, dass du da bist! Schau zuerst, ob die Federn eingehängt sind| und die Fußstange fest sitzt.',
+ 'rf_end': 'Hol den Schlitten ganz heran| und steig langsam ab. Klasse gemacht, bis zum nächsten Mal!',
+}
+
+# Hörprobe in den Einstellungen
+PROBE = {
+ 'rw': 'Hallo, ich bin deine ruhige Trainerin. Atme tief ein, lass die Schultern sinken| und nimm dir Zeit.',
+ 'rm': 'Hallo, ich bin dein ruhiger Trainer. Atme tief ein, lass die Schultern sinken| und nimm dir Zeit.',
+ 'ew': 'Hallo, ich bin deine energische Trainerin. Schultern locker, Bauch fest, und los! Du schaffst das!',
+ 'em': 'Hallo, ich bin dein energischer Trainer. Schultern locker, Bauch fest, und los! Du schaffst das!',
+}
+
+# Wörter, die das Sprachmodell immer wieder falsch ausspricht, so geschrieben, dass sie richtig klingen (meist war der Selbstlaut zu kurz).
+# Das gilt nur beim Sprechen, die Bildunterschrift bleibt unverändert. LAUT gilt für alle Stimmen, LAUT_JE nur für eine und geht vor.
+LAUT = {
+ 'schräg': 'schrääg', 'heb': 'heeb', 'hebt': 'heebt', 'atme': 'aatme', 'atmest': 'aatmest', 'ausatmen': 'ausahtmen', 'einatmen': 'einahtmen',
+ 'wirbel': 'wirrbel', 'her': 'hehr', 'ball': 'balll', 'hüftdrehen': 'hüft-drehen',
+}
+LAUT_JE = {'rw': {'wirbel': 'wihrbel'}, 'rm': {'wirbel': 'wihrbel'}}

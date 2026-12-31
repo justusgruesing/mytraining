@@ -72,6 +72,9 @@ const REST = {
   P:{theta:28, frames:breath({...PRN, ...curl(90, 90), h:92, aR:swH(25), aL:swH(-25)}, {...curl(89.5, 88), h:91})},
   Q:{theta:28, frames:breath({...QP, h:92}, {bend:3, h:95})},
   K:{theta:35, frames:breath({...KNL, ...armsAt(178, 8, 170, 6)}, {bend:-3, h:-2})},
+  // for the mobility exercises: on one knee with the right foot in front, and standing
+  H:{theta:25, frames:breath({hip:[104, 134, 0], t:0, h:0, lR:{ik:[146, GM, 12], k:[1, 0, .1], ft:FT}, lL:{a:[185.3, 278], b:[0, 0], ft:228, fs:.6}, ...armsAt(178, 8, 170, 6)}, {bend:-3, h:-2})},
+  U:{theta:35, frames:breath({hip:[120, 94.6, 0], t:0, h:0, ...stand(121, 12, 8), ...armsAt(180, 8, 174, 5)}, {bend:-3, h:-2})},
   // on the reformer: lying, hands on the foot bar, kneeling to the bar and to the pulleys, on the box, beside it, standing on it, sitting sideways
   RL:{...RF, props:reformer(), frames:breath({...lie(72), ...feetOn(20), ...along}, {bend:-3})},
   RH:{...RF, props:reformer(), frames:breath({...kst(71, -30, 50, 72, 92)}, {h:96})},
@@ -82,8 +85,14 @@ const REST = {
   RX:{...RF, theta:15, props:reformer({bar:false, on:['anR', 'toR', 'heR']}), frames:breath(splitS(72), {bend:-2})},
   RS:{...RF, theta:12, props:reformer(), frames:breath(merm(72, 1, 0, 78, {D1:V.norm([-.35, 1, .1]), D2:V.norm([.1, 1, .5])}), {bend:3})}
 };
-const REST_TOP = {S:110, T:80, L:95, P:115, Q:100, K:34, RL:60, RH:55, RK:-2, RP:-2, RB:50, RF:15, RX:-40, RS:15}, FAM = {sup:'S', sit:'T', side:'L', prone:'P', quad:'Q', kneel:'K', rl:'RL', rh:'RH', rk:'RK', rp:'RP', rb:'RB', rf:'RF', rx:'RX', rs:'RS'}, onRf = f => f[0] === 'R', NEXT = {T:['S'], S:['T', 'L'], L:['Q', 'P', 'S'], P:['Q', 'L'], Q:['K', 'P', 'L'], K:['Q']}, HEADL = 'TS';
+const REST_TOP = {S:110, T:80, L:95, P:115, Q:100, K:34, H:34, U:-2, RL:60, RH:55, RK:-2, RP:-2, RB:50, RF:15, RX:-40, RS:15}, FAM = {sup:'S', sit:'T', side:'L', prone:'P', quad:'Q', kneel:'K', half:'H', stand:'U', rl:'RL', rh:'RH', rk:'RK', rp:'RP', rb:'RB', rf:'RF', rx:'RX', rs:'RS'}, onRf = f => f[0] === 'R', NEXT = {T:['S'], S:['T', 'L'], L:['Q', 'P', 'S'], P:['Q', 'L'], Q:['K', 'H', 'P', 'L'], K:['Q', 'H'], H:['K', 'Q', 'U'], U:['H']}, HEADL = 'TS';
+const restJ = n => { const J = joints3(prepare(REST[n]).frames[0], null); return n === 'U' ? onMat(J) : J; };
 const wayTo = (a, b) => { const q = [[a]]; while (q.length){ const w = q.shift(), n = w[w.length - 1]; if (n === b) return w; for (const m of NEXT[n]) if (!w.includes(m)) q.push([...w, m]); } return [a, b]; };
+
+// the standing poses belong to the floor, here the feet are on the mat, which is a little higher
+const onMat = J => mapJ(J, p => [p[0], p[1] - (G - GM), p[2]], v => v), onFeet = def => def === REST.U || def === A3.pry || def === A3.passthrough || def === A3.hipairplane;
+// how far up an exercise reaches, for those that do not say it themselves
+const topOf = def => Math.floor(Math.min(...prepare(def).frames.map(P => { const J = joints3(P, null); return Math.min(J.head[1] - 12, J.haR[1] - 5, J.haL[1] - 5); })) - 4);
 
 class Stage3 {
   // host: the box for the pictures. Every exercise draws in a picture of its own, only one of them is shown
@@ -92,13 +101,13 @@ class Stage3 {
     if (this.figs[id]) return this.figs[id];
     const def = REST[id] || A3[id], rf = !!def.wide, svg = el('svg', {class:'fig f3 gfig off', 'aria-hidden':'true'}, this.host);
     const f = new Fig3(svg, {mat:rf ? null : {x0:8, x1:232, w:44}, band:def.band, props:def.props, pitch:14, wide:def.wide}); if (f.mat) f.mat.classList.add('gmat');
-    const top = def.top ?? REST_TOP[id], zm = Math.max(1, (200 - top)/170);
-    f.w0 = []; return this.figs[id] = {zm, id, svg, f, def, move:new Move3(def), theta:def.theta ?? 30, pitch:Math.max(12, def.pitch || 0), y0:(top + (rf ? 200 : 196))/2 - 85*zm};
+    const top = def.top ?? REST_TOP[id] ?? topOf(def), zm = Math.max(1, (200 - top)/170);
+    f.w0 = []; return this.figs[id] = {zm, id, svg, f, def, up:onFeet(def), move:new Move3(def), theta:def.theta ?? 30, pitch:Math.max(12, def.pitch || 0), y0:(top + (rf ? 200 : 196))/2 - 85*zm};
   }
   // drop pictures that are no longer needed
   keep(ids){ for (const k in this.figs) if (!ids.includes(k) && this.figs[k] !== this.cur){ this.figs[k].svg.remove(); delete this.figs[k]; } }
-  poseJ(g, t, flip, state){ const J = joints3(g.move.poseAt(t).P, state); return flip ? mirrorJ(J) : J; }
-  draw(g, J){ g.f.pitch = this.pitch; SA(g.svg, 'viewBox', `${(120 - 120*this.zm).toFixed(1)} ${this.y0.toFixed(1)} ${(240*this.zm).toFixed(1)} ${(170*this.zm).toFixed(1)}`); g.f.draw({J, bells:[]}, this.theta); this.J = J; }
+  poseJ(g, t, flip, state){ const P = g.move.poseAt(t).P, J0 = joints3(P, state), J = g.up ? onMat(J0) : J0; g.bells = P.bells || []; return flip ? mirrorJ(J) : J; }
+  draw(g, J){ g.f.pitch = this.pitch; SA(g.svg, 'viewBox', `${(120 - 120*this.zm).toFixed(1)} ${this.y0.toFixed(1)} ${(240*this.zm).toFixed(1)} ${(170*this.zm).toFixed(1)}`); g.f.draw({J, bells:g.bells || []}, this.theta); this.J = J; if (g.f.bells.length && !g.bell){ g.bell = true; g.f.bells.forEach(b => b.grp.classList.add('pr')); } }
   reveal(g, bare){ if (this.shown !== g){ if (this.shown) this.shown.svg.classList.add('off'); g.svg.classList.remove('off'); this.shown = g; } g.svg.classList.toggle('bare', bare); }
   // id: an exercise or a resting pose (S, T, L, P, Q, K); pos: its starting position; flip: the other side works
   go(id, pos, flip, kg, {jump = false, wait = 0} = {}){
@@ -114,7 +123,7 @@ class Stage3 {
     let a = rigOf(J), prev = from, turns = 0;
     way.forEach((n, i) => {
       if (HEADL.includes(prev) !== HEADL.includes(n)){ a = rigOf(turnJ(mixRig(a, a, 1))); turns++; }
-      const b = rigOf(i === way.length - 1 ? end.flip ? renameJ(goal) : goal : joints3(prepare(REST[n]).frames[0], null));
+      const b = rigOf(i === way.length - 1 ? end.flip ? renameJ(goal) : goal : restJ(n));
       const turn = Math.max(...['qp', 'qt'].map(k => 2*Math.acos(Math.min(1, Math.abs(a[k].reduce((s, v, m) => s + v*b[k][m], 0))))));
       const reach = Math.max(...SIDES.flatMap(s => [['a' + s, 'u'], ['l' + s, 'u'], ['l' + s, 'f']]).map(([k, m]) => Math.acos(clamp(V.dot(a[k][m], b[k][m]), -1, 1))));
       legs.push({a, b, to:n, th:180*turns, dur:clamp(.6 + .6*Math.max(turn, reach*.85), .8, 2)}); a = b; prev = n;

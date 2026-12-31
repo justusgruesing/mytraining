@@ -24,7 +24,7 @@ Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Sechs Reiter:
 Außerdem:
 
 - **Avatar:** Jedes Profil kann sich eine eigene Figur gestalten: Geschlecht, Hautfarbe, 28 Frisuren mit 13 Haarfarben, Kopfbedeckung, Bart, Brille, Extras und ein Outfit mit eigenen Farben: 9 Oberteile, 10 Motive, 8 Hosen und 4 Arten Schuhe. Das Porträt steht dann statt des Anfangsbuchstabens bei den Profilen und bei deinen Freunden
-- **Geführtes Workout:** unter Übungen im Bereich Pilates, für die Matte oder den Reformer, oder im Plan über „Geführt trainieren“. Du wählst die Übungen und die Zeit pro Übung. Danach zeigt die App jede Übung im Vollbild, mit einem Timer für die Übung und einem für das ganze Workout. Eine ruhige Stimme erklärt, worauf du achten musst, und führt dich von einer Position in die nächste; eine Glocke zeigt Anfang und Ende jeder Übung an. Am Schluss trägst du das Workout mit einem Tipp in den Kalender ein
+- **Geführtes Workout:** unter Übungen in den Bereichen Pilates und Mobility oder im Plan über „Geführt trainieren“. Du wählst Übungen für die Matte, für Mobility oder für den Reformer aus, oder du nimmst eins der Workouts aus deinem Plan, in denen solche Übungen stehen. Dazu kommt die Zeit pro Übung. Danach zeigt die App jede Übung im Vollbild, mit einem Timer für die Übung und einem für das ganze Workout. Eine Stimme erklärt, worauf du achten musst, und führt dich von einer Position in die nächste. In den Einstellungen stehen vier Stimmen mit Hörprobe zur Wahl: ruhig oder energisch, jeweils Frau oder Mann; eine Glocke zeigt Anfang und Ende jeder Übung an. Am Schluss trägst du das Workout mit einem Tipp in den Kalender ein
 - **Gewicht an der Figur:** Die Figur zeigt das Gewicht, das du bei der Übung wählst: Kettlebells wechseln Farbe, Größe und Zahl, auf Langhantel, Landmine und Beinpresse liegen die passenden Scheiben, Kurzhanteln werden größer und tragen die Zahl, und am Gewichtsstapel von Maschinen und Kabelturm steht sie auch. Bei Langhantel und Landmine steht darunter, welche Scheiben du brauchst
 
 ## Installieren
@@ -59,7 +59,7 @@ Die App braucht weder Server noch Build-Schritt: GitHub Pages liefert die Dateie
 mytraining/
 ├── index.html            die komplette App in einer Datei, bis auf das Körpermodell
 ├── muskelmodell.bin      der 3D-Körper der Statistik, gepackt; wird erst beim Öffnen der Statistik geladen
-├── stimme/               die gesprochenen Texte des geführten Workouts als MP3, eine Datei je Übung; geladen wird nur, was du auswählst
+├── stimme/               die gesprochenen Texte des geführten Workouts als MP3: ein Ordner je Stimme, darin eine Datei je Übung und eine Hörprobe; geladen wird nur, was du auswählst
 ├── sw.js                 Service Worker: Offline-Speicher und Updates
 ├── manifest.webmanifest  Name, Farben und Symbole für „Zum Home-Bildschirm“
 ├── icons/                App-Symbol als SVG (Vorlage) und als PNG in den Größen, die iOS und Android brauchen
@@ -209,13 +209,14 @@ Nicht im Repository, sondern im Browser-Speicher (`localStorage`) deines Geräts
 | `mytraining-erfolge-v1` | was sich nicht aus dem Kalender berechnen lässt: welche Erfolge schon gefeiert sind, volle Wochen mit dem Ziel von damals, Tag des ersten geführten Workouts |
 | `mytraining-tab` | der zuletzt geöffnete Reiter |
 | `mytraining-aids-v1` | welche Pilates-Hilfsmittel du abgewählt hast (`off`) |
-| `mytraining-guide-v1` | die letzte Auswahl im geführten Workout: Übungen, Zeit pro Übung, Stimme und Klänge; gilt nur auf diesem Gerät |
+| `mytraining-guide-v1` | die letzte Auswahl im geführten Workout: woraus du gewählt hast (`src`, beim eigenen Plan auch welches Workout), Übungen, Zeit pro Übung, Trainerstimme (`who`) und Klänge; gilt nur auf diesem Gerät |
 | `mytraining-mobility-v1`, `mytraining-plyo-v1`, `mytraining-pilates-v1` | Merker, dass die Workouts D, E und F einmalig in einen eigenen Plan übernommen wurden |
 
 ### Geführtes Workout
 
-- **Ablauf:** `Guide.course(ids, len)` rechnet aus der Auswahl einen festen Zeitplan: Ankommen, dann je Übung eine Überleitung und die Übung selbst, bei einseitigen Übungen mit Seitenwechsel, am Ende der Ausklang. Die Reihenfolge steht in `ORDER` und wechselt möglichst selten die Position und das Hilfsmittel, auf dem Reformer auch die Federn. Matte und Reformer sind getrennte Workouts.
-- **Stimme:** Die Texte stehen in `tools/stimme/texte.py`, die Aufnahmen in `stimme/`, ihre Zeiten in der Zeile `const VOICE = …`. Die Stimme ist computererzeugt (Supertonic 3 von Supertone, Stimme F5, Modell unter der Lizenz OpenRAIL-M); das steht auch in der App, und die Lizenz verlangt diesen Hinweis. Fehlt eine Datei, spricht das Gerät den Text selbst.
+- **Ablauf:** `Guide.course(ids, len)` rechnet aus der Auswahl einen festen Zeitplan: Ankommen, dann je Übung eine Überleitung und die Übung selbst, bei einseitigen Übungen mit Seitenwechsel, am Ende der Ausklang. Die Reihenfolge steht in `ORDER` und wechselt möglichst selten die Position und das Hilfsmittel, auf dem Reformer auch die Federn. Pilates auf der Matte und Mobility lassen sich mischen, zum Beispiel wenn beides in einem Workout deines Plans steht. Der Reformer ist immer ein eigenes Workout; stehen in einem Workout des Plans beide, zählt der größere Teil.
+- **Aus dem Plan:** `fromPlan()` sucht zu jedem Workout die Übungen heraus, durch die die App führen kann. Kraft- und Sprungübungen gehören nicht dazu.
+- **Stimmen:** Die Texte stehen in `tools/stimme/texte.py`, die Aufnahmen in `stimme/rw`, `rm`, `ew` und `em` (ruhig oder energisch, Frau oder Mann), Texte und Zeiten in der Zeile `const SPEECH = …`. `viewOf` macht daraus die Tabelle der gewählten Stimme. Die Übungen erklären alle vier mit denselben Worten, die energischen sprechen schneller und sagen Begrüßung, Pausen und Schluss anders. Alle Stimmen sind computererzeugt (Supertonic 3 von Supertone, Stimmen F5, M5, F2 und M1, Modell unter der Lizenz OpenRAIL-M); das steht auch in der App, und die Lizenz verlangt diesen Hinweis. Fehlt eine Datei, spricht das Gerät den Text selbst.
 - **Offline:** `sw.js` legt jede Datei beim ersten Gebrauch in einen eigenen Speicher (`mytraining-stimme`), der bei Updates erhalten bleibt.
 - **Figur:** `P3D.Stage` zeigt die große Figur und bewegt sie von der letzten Position einer Übung in die erste der nächsten, wenn nötig über Zwischenpositionen. Auf dem Reformer blendet das Bild über, wenn die Figur dafür durch das Gerät müsste.
 

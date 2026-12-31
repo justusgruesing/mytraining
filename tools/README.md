@@ -14,13 +14,14 @@ Für die App selbst ist dieser Ordner nicht nötig: Sie läuft allein aus `index
 | `3d/single3d.js` | Übungen auf einem Bein: Step-up, Step-down, einbeinige Kniebeuge, seitlicher Ausfallschritt, Hüftbrücke, Wadenheben, Copenhagen Plank und einbeinige Beinpresse |
 | `3d/pilates3d.js` | die 31 Pilates-Übungen samt Redondo-Ball (`ball`), Ring (`ring`), Band und Manschette. `curl(unten, oben)` beschreibt den runden Rücken, `top` lässt den leeren Raum über liegenden Figuren weg |
 | `3d/reformer3d.js` | der Reformer (`reformer`: Rahmen, Schlitten, Federn, Fußstange, Schulterstützen, Seile, Box) und die 16 Übungen dazu. `car` in einer Position ist der Ort des Schlittens; bei Übungen mit Schlaufen rechnet `tied` ihn so aus, dass die Seile gleich lang bleiben |
-| `3d/guide3d.js` | die große Figur im geführten Workout: zerlegt jede Haltung in Richtungen und bewegt sie von einer Übung zur nächsten, über Liegen, Sitzen, Seitlage, Bauchlage, Vierfüßler- und Kniestand (`REST`) |
+| `3d/guide3d.js` | die große Figur im geführten Workout: zerlegt jede Haltung in Richtungen und bewegt sie von einer Übung zur nächsten, über Liegen, Sitzen, Seitlage, Bauchlage, Vierfüßler-, Knie-, Halbknie- und aufrechten Stand (`REST`) |
 | `3d/machines3d.js` | die Trainingsgeräte: Positionen der Figur und die Teile der Geräte (Sitz, Lehne, Hebel, Gewichtsblock) |
 | `3d/player3d.js` | Abspielen in den Übungskarten: Positionsknöpfe, Blickwinkel, Ziehen zum Drehen |
 | `3d/style3d.css` | Aussehen der Blickwinkel-Knöpfe und der 3D-Figur |
 | `build3d.py` | setzt die Dateien aus `3d/` und die Tabelle der Sprachaufnahmen in `index.html` ein |
-| `stimme/texte.py` | alles, was die Trainerin im geführten Workout sagt |
-| `stimme/sprechen.py` | vertont die Texte, prüft jeden Satz mit einer Spracherkennung und schreibt `stimme/*.mp3` und `stimme/tabelle.json`; welche Modelle du dafür brauchst, steht am Anfang der Datei |
+| `stimme/texte.py` | alles, was die vier Stimmen im geführten Workout sagen, dazu `LAUT`: Wörter, die das Sprachmodell sonst falsch ausspricht |
+| `stimme/gehoer.py` | hört jede Aufnahme ab und schreibt Buchstabe für Buchstabe mit, wie sie klingt; daran erkennt `sprechen.py` falsch ausgesprochene Wörter |
+| `stimme/sprechen.py` | vertont die Texte mit vier Stimmen, behält von mehreren Fassungen die mit der saubersten Aussprache und schreibt `stimme/<Stimme>/*.mp3` und `stimme/tabelle.json`; welche Modelle du dafür brauchst, steht am Anfang der Datei |
 | `poses.js` | zeigt ohne Browser Gelenkpositionen und -winkel jeder Position einer Übung |
 | `check_joints.py` | Gelenkcheck aller 3D-Übungen, Bild für Bild |
 | `check_clearance.py` | misst bei Langhantel, Landmine, Kabelturm, Kurzhantel, Butterfly und den kleinen Hanteln für Pilates den Abstand von Stangen, Kabeln, Scheiben und Hanteln zum Körper (Exit-Code 1, wenn etwas darin steckt) |
@@ -34,7 +35,7 @@ Für die App selbst ist dieser Ordner nicht nötig: Sie läuft allein aus `index
 | `test_cardio.py` | prüft das Kardiotraining: Eingabe auf dem iPhone, freiwillige Werte, Symbole im Kalender, Verschieben, Sicherung, Statistik, Farbe und Schlag des Herzens, Serie und Erfolge, vier Bildschirmgrößen (Exit-Code 1 bei Fehlern) |
 | `test_machines.py` | prüft den Bereich Studio: die fünf Abschnitte und den Filter, Gewichtseingabe in kg, Plan, Kalender, Statistik, Sicherung und die Breite der sechs Reiter (Exit-Code 1 bei Fehlern) |
 | `test_pilates.py` | prüft den Bereich Pilates: Abschnitte und Filter, Hilfsmittel ab- und anwählen, Workout F in einem eigenen Plan, Gewichte in halben Kilogramm, Sicherung, Profile, Statistik |
-| `test_guide.py` | prüft das geführte Workout: Sprachdateien und Zeitplan aller Übungen, die Wege der Figur zwischen den Positionen, Pause, Vor, Zurück, Abbrechen, Kalendereintrag, offline und neun Bildschirmgrößen (Exit-Code 1 bei Fehlern) |
+| `test_guide.py` | prüft das geführte Workout: Sprachdateien und Zeitplan aller Übungen für jede der vier Stimmen, die Wege der Figur zwischen den Positionen, Auswahl nach Bereich und aus dem Plan, Stimmwahl mit Hörprobe, Pause, Vor, Zurück, Abbrechen, Kalendereintrag, offline und neun Bildschirmgrößen, dazu vier davon für Reformer und Mobility (Exit-Code 1 bei Fehlern) |
 | `test_figure_weight.py` | prüft, ob die Figuren das gewählte Gewicht zeigen: Glocken, Scheiben, Gewichtsstapel, andere Haltung mit Gewicht, Trainingsplan und Neuladen (Exit-Code 1 bei Fehlern) |
 | `test_stats_log.py` | prüft Sätze × Wiederholungen, Trainingsdetails im Kalender, die Statistik und Sicherung mit Details (Exit-Code 1 bei Fehlern) |
 | `check_perf.py` | misst in einem iPad-großen Fenster, wie oft und wie lange beim Scrollen Figuren gezeichnet werden |
@@ -82,11 +83,13 @@ Eine andere Adresse gibst du über `MYTRAINING_URL` an, einen anderen Browser ü
 5. Mit `python3 tools/sheet3d.py <id>` die Figur ansehen und mit `python3 tools/check_smooth.py <id>` auf Ruckler prüfen.
 6. Vor dem Hochladen `python3 tools/build3d.py --release` ausführen. Das zählt den Cache-Namen in `sw.js` hoch, damit installierte Apps „Neu laden“ anzeigen.
 
-## So änderst du, was die Trainerin sagt
+## So änderst du, was die Stimmen sagen
 
 1. Den Text in `tools/stimme/texte.py` ändern.
-2. `python3 tools/stimme/sprechen.py ORDNER_MIT_DEN_MODELLEN` ausführen. Neu gesprochen wird nur, was sich geändert hat, solange die Zwischenablage noch da ist. Am Ende zeigt das Programm Sätze, die die Spracherkennung anders verstanden hat.
-3. `python3 tools/build3d.py` und danach `python3 tools/test_guide.py` ausführen.
+2. `python3 tools/stimme/sprechen.py ORDNER_MIT_DEN_MODELLEN ZWISCHENABLAGE sprechen rw` ausführen, danach dasselbe mit `rm`, `ew` und `em`. Neu gesprochen wird nur, was sich geändert hat, solange die Zwischenablage noch da ist.
+3. Mit `liste` statt `sprechen` ansehen, welche Wörter nicht sauber klingen. Kommt eins immer wieder vor, hilft meist ein Eintrag in `LAUT` mit einem doppelten Selbstlaut, zum Beispiel „schrääg“ für „schräg“.
+4. Mit `packen` die MP3-Dateien und die Tabelle schreiben.
+5. `python3 tools/build3d.py` und danach `python3 tools/test_guide.py` ausführen.
 
 `python3 tools/build3d.py --check` meldet, ob `index.html` noch zu den Dateien in `3d/` passt.
 

@@ -1,36 +1,49 @@
-"""Vertont tools/stimme/texte.py und schreibt stimme/*.mp3 sowie tools/stimme/tabelle.json.
+"""Vertont tools/stimme/texte.py mit vier Stimmen und schreibt stimme/<Stimme>/*.mp3 sowie tools/stimme/tabelle.json.
 
-Die Stimme ist computererzeugt: Supertonic 3, Stimme F5 (Nummer 4), gerechnet mit sherpa-onnx, ohne Netz.
-Jeder Satz wird mehrmals gesprochen. Eine Spracherkennung schreibt mit, was sie versteht, und die verständlichste Fassung bleibt.
+Die Stimmen sind computererzeugt: Supertonic 3, gerechnet mit sherpa-onnx, ohne Netz.
+Jeder Satz wird bis zu dreimal gesprochen. gehoer.py schreibt Buchstabe für Buchstabe mit, was zu hören ist, und die sauberste Fassung bleibt.
+Wörter, die das Modell immer falsch ausspricht, stehen mit einer lautgetreuen Schreibweise in LAUT und LAUT_JE (texte.py).
 
 Einmalig nötig:
-  pip install sherpa-onnx soundfile numpy
+  pip install sherpa-onnx onnxruntime soundfile numpy scipy
   aus den Releases von github.com/k2-fsa/sherpa-onnx laden und entpacken:
     tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2
-    asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2
+    asr-models/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12.tar.bz2
   ffmpeg mit libmp3lame
 
 Aufruf (im Ordner des Repositorys):
-  python3 tools/stimme/sprechen.py ORDNER_MIT_DEN_MODELLEN [ZWISCHENABLAGE]
-  python3 tools/build3d.py          trägt die Tabelle in index.html ein
+  python3 tools/stimme/sprechen.py ORDNER_MIT_DEN_MODELLEN ZWISCHENABLAGE sprechen rw    spricht alle Sätze einer Stimme (rw, rm, ew, em)
+  python3 tools/stimme/sprechen.py ORDNER_MIT_DEN_MODELLEN ZWISCHENABLAGE liste [rw]     zeigt, welche Wörter nicht sauber klingen
+  python3 tools/stimme/sprechen.py ORDNER_MIT_DEN_MODELLEN ZWISCHENABLAGE packen         schreibt die MP3-Dateien und die Tabelle
+  python3 tools/build3d.py                                                               trägt die Tabelle in index.html ein
 Fertige Sätze liegen in der Zwischenablage. Nach einer Textänderung wird nur der geänderte Satz neu gesprochen.
+Mit VERSUCHE=1 davor wird jeder Satz nur einmal gesprochen, um erst einmal zu sehen, welche Wörter Mühe machen.
+Zwei Stimmen lassen sich gleichzeitig sprechen, jede braucht einen Prozessorkern.
 """
-import hashlib, json, pathlib, re, subprocess, sys, tempfile
+import collections, hashlib, json, os, pathlib, re, subprocess, sys, tempfile
 
 import numpy as np
-import sherpa_onnx as so
 import soundfile as sf
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
+import gehoer  # noqa: E402
 import texte  # noqa: E402
 
 MODELS = pathlib.Path(sys.argv[1])
-TMP = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else tempfile.gettempdir()) / 'stimme-clips'
+TMP = pathlib.Path(sys.argv[2]) / 'stimme-clips'
 OUT = ROOT / 'stimme'
-SID, SPEED, STEPS, TRIES = 4, 0.82, 14, 5
-BREATH = 0.7                    # so lang ist die Pause zwischen zwei Sätzen einer Ansage mindestens, in s
+# sid Nummer der Stimme in Supertonic (F1 bis F5 sind 0 bis 4, M1 bis M5 sind 5 bis 9), speed Sprechtempo, steps Rechenschritte,
+# breath so lang ist die Pause zwischen zwei Sätzen einer Ansage mindestens, in s
+VOICES = {
+ 'rw': dict(sid=4, speed=.82, steps=14, breath=.7),
+ 'rm': dict(sid=9, speed=.86, steps=10, breath=.7),
+ 'ew': dict(sid=1, speed=.95, steps=8, breath=.45),
+ 'em': dict(sid=5, speed=.95, steps=8, breath=.45),
+}
+TRIES = int(os.environ.get('VERSUCHE', 3))   # so oft wird ein Satz höchstens gesprochen
+GOOD = .7                       # so weit darf ein Wort höchstens abweichen
 RATE, GAP = 32000, 0.4          # Ausgabe in Hz, Stille zwischen zwei Sätzen in s
 LEVEL, PEAK = 0.085, 0.84       # Lautheit (Effektivwert der gesprochenen Stellen) und höchste Spitze
 
@@ -39,38 +52,27 @@ def caption(t):
     return re.sub(r'\{([^~]*)~[^}]*\}', r'\1', t).replace('|', '')
 
 
-def spoken(t):
-    return re.sub(r'\{[^~]*~([^}]*)\}', r'\1', t).replace('|', ',')
+def spoken(t, voice):
+    """so bekommt es das Sprachmodell: Pausen als Komma, schwierige Wörter lautgetreu geschrieben"""
+    t, own = re.sub(r'\{[^~]*~([^}]*)\}', r'\1', t).replace('|', ','), texte.LAUT_JE.get(voice, {})
+
+    def swap(m):
+        w = m[0]
+        n = own.get(w.lower()) or texte.LAUT.get(w.lower())
+        return w if not n else n[0].upper() + n[1:] if w[0].isupper() else n
+    return re.sub(r'[A-Za-zÄÖÜäöüß]+', swap, t)
 
 
-NUM = {'100': 'hundert', '1': 'ein', '2': 'zwei', '3': 'drei', '5': 'fünf', '10': 'zehn', '6': 'sechs'}
+def general(voice):
+    return {**texte.G, **(texte.GE if voice[0] == 'e' else {})}
 
 
-def plain(t):
-    t = re.sub(r'\d+', lambda m: NUM.get(m.group(0), m.group(0)), t.lower())
-    return re.sub(r'[^a-zäöüß]', '', t).replace('ß', 'ss')
-
-
-def distance(a, b):
-    prev = list(range(len(b) + 1))
-    for i, x in enumerate(a, 1):
-        cur = [i]
-        for j, y in enumerate(b, 1):
-            cur.append(min(prev[j] + 1, cur[-1] + 1, prev[j - 1] + (x != y)))
-        prev = cur
-    return prev[-1]
-
-
-def load():
-    d = str(MODELS / 'sherpa-onnx-supertonic-3-tts-int8-2026-05-11') + '/'
-    tts = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=so.OfflineTtsSupertonicModelConfig(
-        duration_predictor=d + 'duration_predictor.int8.onnx', text_encoder=d + 'text_encoder.int8.onnx',
-        vector_estimator=d + 'vector_estimator.int8.onnx', vocoder=d + 'vocoder.int8.onnx', tts_json=d + 'tts.json',
-        unicode_indexer=d + 'unicode_indexer.bin', voice_style=d + 'voice.bin'), num_threads=2)))
-    d = str(MODELS / 'sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8') + '/'
-    asr = so.OfflineRecognizer.from_transducer(encoder=d + 'encoder.int8.onnx', decoder=d + 'decoder.int8.onnx', joiner=d + 'joiner.int8.onnx',
-                                               tokens=d + 'tokens.txt', num_threads=2, model_type='nemo_transducer')
-    return tts, asr
+def clips(voice):
+    """alle Dateien einer Stimme: {Name: [(Schlüssel, Text)]}"""
+    out = {'allgemein': list(general(voice).items()), 'probe': [('probe', texte.PROBE[voice])]}
+    for id, u in texte.U.items():
+        out[id] = [('in', f"{u['name']}. {u['setup']}")] + [(f'h{i}', h) for i, h in enumerate(u['hints'])] + ([('side', u['side'])] if 'side' in u else [])
+    return out
 
 
 def trim(x, sr):
@@ -98,7 +100,7 @@ def level(x, sr):
     return y
 
 
-def calm(x, sr):
+def calm(x, sr, breath):
     """Verlängert die Pausen zwischen den Sätzen einer Ansage, das klingt ruhiger als nur langsam zu sprechen."""
     n = int(sr * .01)
     quiet = [np.sqrt((x[i:i + n] ** 2).mean()) < .008 for i in range(0, len(x) - n, n)]
@@ -107,96 +109,141 @@ def calm(x, sr):
         j = i
         while j < len(quiet) and quiet[j]:
             j += 1
-        if .28 <= (j - i) * .01 < BREATH and i > 20 and j < len(quiet) - 20:
+        if .28 <= (j - i) * .01 < breath and i > 20 and j < len(quiet) - 20:
             mid = (i + j) // 2 * n
-            out += [x[last:mid], np.zeros(int(sr * BREATH) - (j - i) * n)]
+            out += [x[last:mid], np.zeros(int(sr * breath) - (j - i) * n)]
             last = mid
         i = max(j, i + 1)
     return np.concatenate(out + [x[last:]])
 
 
-def speak(models, text):
-    key = hashlib.sha1(f'{text}|{SID}|{SPEED}|{STEPS}'.encode()).hexdigest()[:16]
-    wav, log = TMP / f'{key}.wav', TMP / f'{key}.json'
-    if wav.exists() and log.exists():
-        return sf.read(wav)[0], json.loads(log.read_text())
-    if not models:
-        models.extend(load())
-    tts, asr = models
-    best = None
-    for _ in range(TRIES):
-        g = so.GenerationConfig()
-        g.sid, g.speed, g.num_steps, g.extra = SID, SPEED, STEPS, {'lang': 'de'}
-        r = tts.generate(text, g)
-        x, sr = np.array(r.samples), r.sample_rate
-        s = asr.create_stream()
-        s.accept_waveform(sr, x.astype(np.float32))
-        asr.decode_stream(s)
-        heard = s.result.text
-        err = distance(plain(text), plain(heard)) / len(plain(text))
-        rate = len(x) / sr / len(text)
-        if best is None or err < best[0] - 1e-9:
-            best = (err, x, sr, heard, rate)
-        if err == 0:
-            break
-    err, x, sr, heard, _ = best
-    x = level(trim(x, sr), sr)
-    sf.write(wav, x, sr)
-    info = dict(text=text, heard=heard, err=round(err, 3), sr=sr)
-    log.write_text(json.dumps(info, ensure_ascii=False))
-    return x, info
+def where(voice, text):
+    v = VOICES[voice]
+    key = hashlib.sha1(f"{text}|{v['sid']}|{v['speed']}|{v['steps']}".encode()).hexdigest()[:16]
+    return TMP / f'{key}.wav', TMP / f'{key}.json'
 
 
-def main():
-    TMP.mkdir(parents=True, exist_ok=True)
-    OUT.mkdir(exist_ok=True)
-    models, table, bad = [], {}, []
+class Sprecher:
+    def __init__(self):
+        import sherpa_onnx as so
+        self.so = so
+        d = str(MODELS / 'sherpa-onnx-supertonic-3-tts-int8-2026-05-11') + '/'
+        self.tts = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=so.OfflineTtsSupertonicModelConfig(
+            duration_predictor=d + 'duration_predictor.int8.onnx', text_encoder=d + 'text_encoder.int8.onnx',
+            vector_estimator=d + 'vector_estimator.int8.onnx', vocoder=d + 'vocoder.int8.onnx', tts_json=d + 'tts.json',
+            unicode_indexer=d + 'unicode_indexer.bin', voice_style=d + 'voice.bin'), num_threads=1)))
+        self.ear = gehoer.Ohr(MODELS)
 
-    def pack(name, clips):
-        """clips: [(Schlüssel, Text)] -> eine MP3-Datei, dazu Anfang und Dauer jedes Satzes"""
-        parts, pos, at = [], 0, {}
-        for key, t in clips:
-            x, info = speak(models, spoken(t))
-            if info['err'] > .03:
-                bad.append((name, key, info))
-            sr = info['sr']
-            x = calm(x, sr)
-            lead = np.zeros(int(sr * GAP))
-            parts += [lead, x]
-            pos += len(lead)
-            at[key] = [round(pos / sr, 2), round(len(x) / sr, 2), caption(t)]
-            pos += len(x)
-        parts.append(np.zeros(int(sr * GAP)))
-        with tempfile.NamedTemporaryFile(suffix='.wav') as f:
-            sf.write(f.name, np.concatenate(parts), sr)
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f.name, '-ac', '1', '-ar', str(RATE), '-c:a', 'libmp3lame', '-b:a', '56k',
-                            '-map_metadata', '-1', '-fflags', '+bitexact', str(OUT / f'{name}.mp3')], check=True)
-        print(name, round(pos / sr, 1), 's', (OUT / f'{name}.mp3').stat().st_size // 1024, 'kB', flush=True)
-        return at, hashlib.sha1((OUT / f'{name}.mp3').read_bytes()).hexdigest()[:8]
+    def judge(self, x, sr, ref):
+        heard = self.ear(x, sr)
+        w = gehoer.words(ref, heard)
+        return heard, round(sum(c for *_, c in w), 2), max(c for *_, c in w)
 
-    at, v = pack('allgemein', list(texte.G.items()))
-    table['allgemein'] = dict(v=v, c=at)
+    def speak(self, voice, raw):
+        """spricht einen Satz, wenn es ihn noch nicht sauber gibt"""
+        text, ref, v = spoken(raw, voice), caption(raw), VOICES[voice]
+        wav, log = where(voice, text)
+        best = None
+        if wav.exists() and log.exists():
+            info = json.loads(log.read_text())
+            if 'tries' not in info:                    # Aufnahme von früher: erst einmal anhören
+                x, sr = sf.read(wav)
+                heard, sum_, worst = self.judge(x, sr, ref)
+                info = dict(text=text, ref=ref, heard=heard, sum=sum_, worst=worst, sr=sr, tries=1)
+                log.write_text(json.dumps(info, ensure_ascii=False))
+            cost = [c for *_, c in gehoer.words(ref, info['heard'])]      # der Maßstab kann sich seitdem geändert haben
+            best = info = {**info, 'sum': round(sum(cost), 2), 'worst': max(cost)}
+            if info['worst'] <= GOOD or info['tries'] >= TRIES:
+                return info
+        n = best['tries'] if best else 0
+        while n < TRIES:
+            g = self.so.GenerationConfig()
+            g.sid, g.speed, g.num_steps, g.extra = v['sid'], v['speed'], v['steps'], {'lang': 'de'}
+            r = self.tts.generate(text, g)
+            x, sr, n = np.array(r.samples), r.sample_rate, n + 1
+            heard, sum_, worst = self.judge(x, sr, ref)
+            info = dict(text=text, ref=ref, heard=heard, sum=sum_, worst=worst, sr=sr, tries=n)
+            if best is None or (worst > GOOD, sum_) < (best['worst'] > GOOD, best['sum']):
+                sf.write(wav, level(trim(x, sr), sr), sr)
+                best = info
+            best['tries'] = n
+            log.write_text(json.dumps(best, ensure_ascii=False))
+            if best['worst'] <= GOOD:
+                break
+        return best
+
+
+def record(voice):
+    s, all_, bad = Sprecher(), [(f, k, t) for f, c in clips(voice).items() for k, t in c], 0
+    for i, (f, k, t) in enumerate(all_):
+        info = s.speak(voice, t)
+        bad += info['worst'] > GOOD
+        print(f"{voice} {i + 1}/{len(all_)} {f}/{k} {info['sum']} Versuche {info['tries']}, unsauber bisher {bad}", flush=True)
+
+
+def report(voices):
+    for voice in voices:
+        words, seen, n = collections.defaultdict(list), 0, 0
+        for f, c in clips(voice).items():
+            for k, t in c:
+                n += 1
+                log = where(voice, spoken(t, voice))[1]
+                info = json.loads(log.read_text()) if log.exists() else {}
+                if 'heard' in info and 'tries' in info:
+                    seen += 1
+                    for w, g, cost in gehoer.words(caption(t), info['heard']):
+                        words[w].append((cost, g, f'{f}/{k}'))
+        print(f'== {voice}: {seen} von {n} Sätzen')
+        rows = [(sum(c for c, *_ in l) / len(l), w, l) for w, l in words.items() if max(c for c, *_ in l) > GOOD]
+        for mean, w, l in sorted(rows, key=lambda r: -r[0] * len(r[2])):
+            hits = [x for x in l if x[0] > GOOD]
+            print(f"{w:20} {len(hits)} von {len(l)}  " + '  '.join(f'{g or "-"} ({at})' for _, g, at in hits[:5]))
+
+
+def pack():
+    """aus den Sätzen je Übung eine MP3-Datei machen; die Tabelle sagt, wo jeder Satz anfängt und wie lang er ist"""
+    texts = {'allgemein': {k: caption(t) for k, t in texte.G.items()}, 'energisch': {k: caption(t) for k, t in texte.GE.items()}}
     for id, u in texte.U.items():
-        clips = [('in', f"{u['name']}. {u['setup']}")] + [(f'h{i}', h) for i, h in enumerate(u['hints'])]
+        row = dict(pos=u['pos'], name=caption(u['name']), setup=caption(u['setup']), h=[caption(h) for h in u['hints']])
         if 'side' in u:
-            clips.append(('side', u['side']))
-        at, v = pack(id, clips)
-        row = dict(v=v, pos=u['pos'], name=caption(u['name']), at=at['in'], h=[at[f'h{i}'] for i in range(len(u['hints']))])
-        if 'side' in u:
-            row.update(side=at['side'], a=u['a'], b=u['b'])
-        if 'rev' in u:
-            row['rev'] = u['rev']
-        if 'sp' in u:
-            row['sp'] = u['sp']
-        table[id] = row
-    (HERE / 'tabelle.json').write_text(json.dumps(table, ensure_ascii=False, indent=1), encoding='utf-8')
-    for f in OUT.glob('*.mp3'):
-        if f.stem not in table:
+            row.update(side=caption(u['side']), a=u['a'], b=u['b'])
+        row.update({k: u[k] for k in ('rev', 'sp') if k in u})
+        texts[id] = row
+    times = {}
+    for voice, v in VOICES.items():
+        (OUT / voice).mkdir(parents=True, exist_ok=True)
+        times[voice], total = {}, 0
+        for name, c in clips(voice).items():
+            parts, pos, at = [], 0, []
+            for _, t in c:
+                x, sr = sf.read(where(voice, spoken(t, voice))[0])
+                x, lead = calm(x, sr, v['breath']), np.zeros(int(sr * GAP))
+                parts += [lead, x]
+                pos += len(lead)
+                at.append([round(pos / sr, 2), round(len(x) / sr, 2)])
+                pos += len(x)
+            parts.append(np.zeros(int(sr * GAP)))
+            file = OUT / voice / f'{name}.mp3'
+            with tempfile.NamedTemporaryFile(suffix='.wav') as f:
+                sf.write(f.name, np.concatenate(parts), sr)
+                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f.name, '-ac', '1', '-ar', str(RATE), '-c:a', 'libmp3lame', '-b:a', '56k',
+                                '-map_metadata', '-1', '-fflags', '+bitexact', str(file)], check=True)
+            times[voice][name] = [hashlib.sha1(file.read_bytes()).hexdigest()[:8], *at]
+            total += pos / sr
+        print(voice, round(total / 60, 1), 'min', sum(f.stat().st_size for f in (OUT / voice).glob('*.mp3')) // 1024, 'kB', flush=True)
+    keep = {OUT / v / f'{n}.mp3' for v in times for n in times[v]}
+    for f in OUT.rglob('*.mp3'):
+        if f not in keep:
             f.unlink()
-    print(sum(f.stat().st_size for f in OUT.glob('*.mp3')) // 1024, 'kB gesamt')
-    for name, key, i in bad:
-        print(f"prüfen: {name}/{key} {i['err']}\n   soll: {i['text']}\n   ist:  {i['heard']}")
+    (HERE / 'tabelle.json').write_text(json.dumps(dict(texte=texts, stimmen=times), ensure_ascii=False, indent=1), encoding='utf-8')
 
 
 if __name__ == '__main__':
-    main()
+    TMP.mkdir(parents=True, exist_ok=True)
+    todo, rest = sys.argv[3], sys.argv[4:]
+    if todo == 'sprechen':
+        record(rest[0])
+    elif todo == 'liste':
+        report(rest or list(VOICES))
+    elif todo == 'packen':
+        pack()
