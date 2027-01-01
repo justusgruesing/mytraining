@@ -12,7 +12,7 @@ import json
 import sys
 import pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from common import CALM, go_js, URL, launch_args, out
+from common import CALM, go_js, URL, launch_args, out, achoose
 from playwright.async_api import async_playwright
 
 fails = []
@@ -87,8 +87,7 @@ async def main():
         # 4) a workout with machines in the plan
         await pg.click('.tabbar a[data-tab=plan]'); await pg.click('[data-act=edit]'); await pg.click('[data-act=addw]'); await pg.wait_for_timeout(150)
         wi = await pg.evaluate("Math.max(...[...document.querySelectorAll('[data-act=add]')].map(s => +s.dataset.wi).filter(n => !isNaN(n)))")
-        for x in ['latpull', 'legpress']:
-            await pg.select_option(f'[data-act=add][data-wi="{wi}"]', x); await pg.wait_for_timeout(80)
+        await pg.click(f'[data-act=add][data-wi="{wi}"]'); await achoose(pg, 'latpull', 'legpress')
         row = f'li[data-wi="{wi}"][data-i="0"]'
         check('Gewichtsfeld im Plan-Editor', await pg.input_value(row + ' .kg-in') == '52,5')
         await pg.fill(row + ' .kg-in', '55'); await pg.click('[data-act=edit]'); await pg.wait_for_timeout(150)

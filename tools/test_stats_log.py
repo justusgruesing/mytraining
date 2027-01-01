@@ -12,7 +12,7 @@ import json
 import sys
 import pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from common import CALM, go_js, URL, launch_args, out
+from common import CALM, go_js, URL, launch_args, out, achoose, month_js
 from playwright.async_api import async_playwright
 
 fails = []
@@ -66,9 +66,9 @@ async def main():
         await pg.click('#daySheet button[data-act=lg-open][data-i="0"]')
         await pg.click('#daySheet button[data-act=lg-step][data-i="0"][data-f=r][data-d="1"]')
         await pg.click('#daySheet button[data-act=lg-kg][data-i="0"][data-kg="16"]')
-        await pg.select_option('#daySheet select[data-act=lg-swap][data-i="0"]', 'deadlift')
+        await pg.click('#daySheet [data-act=lg-swap][data-i="0"]'); await achoose(pg, 'deadlift')
         await pg.click('#daySheet button[data-act=lg-add][data-k=A]')
-        await pg.select_option('#daySheet select[data-act=lg-addsel]', 'curl')
+        await achoose(pg, 'curl')
         await pg.click('#daySheet [data-act=day-close]')
         A = await pg.evaluate(f"JSON.parse(localStorage.getItem('mytraining-sessions-v1'))['{t}'].A")
         it0, itg, last = A['items'][0], A['items'][gi], A['items'][-1]
@@ -90,7 +90,7 @@ async def main():
         y = (today - datetime.timedelta(days=2)).isoformat()
         await pg.evaluate(f"(() => {{ const l = JSON.parse(localStorage.getItem('mytraining-log-v1')); l['{y}'] = 'B'; localStorage.setItem('mytraining-log-v1', JSON.stringify(l)); }})()")
         await pg.reload(); await pg.wait_for_timeout(300)
-        await pg.click('.tabbar a[data-tab=kalender]'); await pg.click(f'.cd[data-date="{y}"]'); await pg.wait_for_timeout(150)
+        await pg.click('.tabbar a[data-tab=kalender]'); await pg.evaluate(month_js(y)); await pg.click(f'.cd[data-date="{y}"]'); await pg.wait_for_timeout(150)
         check('Alter Eintrag zeigt Hinweis', 'bevor es Details gab' in await pg.inner_text('#daySheet'))
         check('Ansehen legt keine Details an', await pg.evaluate(f"!(JSON.parse(localStorage.getItem('mytraining-sessions-v1'))['{y}'])"))
         await pg.click('#daySheet button[data-act=lg-done][data-i="0"]')

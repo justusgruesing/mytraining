@@ -5,7 +5,7 @@ existing plan, weights in half kilograms, backup, profiles and statistics.
   python3 tools/test_pilates.py
 """
 import datetime, json, sys
-from common import CALM, go_js, URL, launch_args, out
+from common import CALM, go_js, URL, launch_args, out, choose
 from playwright.sync_api import sync_playwright
 
 errors = []; done = []
@@ -31,17 +31,17 @@ with sync_playwright() as p:
     # 2) equipment
     q.click('#pilhint [data-act=aid-go]'); ok('the hint leads to the choice', q.is_visible('#aidSet') and q.locator('#aidSet [aria-pressed=true]').count() == 6); q.click('#aidSet [data-id=piball]'); q.click('#aidSet [data-id=picuff]'); q.screenshot(path=out('pilates_aids.png')); tab(q, 'pilates')
     ok('switched off: sections, filter and hint follow', len(shown(q)) == 41 and not q.locator('#pilchips [data-g=piball]').count() and '6 Übungen sind ausgeblendet' in q.inner_text('#pilhint') and 'Redondo-Ball und Gewichtsmanschetten' in q.inner_text('#pilhint'), q.inner_text('#pilhint')); ok('stored', ls(q, 'mytraining-aids-v1')['off'] == ['piball', 'picuff'], ls(q, 'mytraining-aids-v1'))
-    q.reload(); q.wait_for_function('window.__FR'); tab(q, 'pilates'); ok('still off after a restart', len(shown(q)) == 41); tab(q, 'plan'); q.click('[data-act=edit]'); opts = q.locator('#planTables select[data-act=add] >> nth=0').locator('option').evaluate_all('l => l.map(o => o.value)'); ok('left out of the lists', 'piballtap' not in opts and 'picuffside' not in opts and 'piringchest' in opts and 'pihundred' in opts)
-    q.select_option('#planTables select[data-act=add][data-wi="0"]', 'piringchest'); q.click('[data-act=edit]'); tab(q, 'infos'); q.click('#aidSet [data-id=piring]'); tab(q, 'plan'); ok('stays in the plan when it is switched off later', any(i['id'] == 'piringchest' for i in ls(q, 'kb-homegym-plan-v1')['workouts'][0]['items']) and 'Ringdrücken im Kniestand' in q.inner_text('#planTables')); q.click('[data-act=edit]'); ok('and keeps its place in the selection', q.evaluate("[...document.querySelectorAll('#planTables select[data-act=ex]')].some(s => s.value === 'piringchest')")); q.click('[data-act=edit]')
+    q.reload(); q.wait_for_function('window.__FR'); tab(q, 'pilates'); ok('still off after a restart', len(shown(q)) == 41); tab(q, 'plan'); q.click('[data-act=edit]'); q.click('.card[data-k=A] .wk-t'); q.click('#planTables [data-act=add][data-wi="0"]'); opts = q.locator('#exPick li').evaluate_all('l => l.map(o => o.dataset.ex)'); ok('left out of the lists', 'piballtap' not in opts and 'picuffside' not in opts and 'piringchest' in opts and 'pihundred' in opts)
+    choose(q, 'piringchest'); q.click('[data-act=edit]'); tab(q, 'infos'); q.click('#aidSet [data-id=piring]'); tab(q, 'plan'); ok('stays in the plan when it is switched off later', any(i['id'] == 'piringchest' for i in ls(q, 'kb-homegym-plan-v1')['workouts'][0]['items']) and 'Ringdrücken im Kniestand' in q.inner_text('#planTables')); q.click('[data-act=edit]'); ok('and keeps its place in the selection', 'Ringdrücken im Kniestand' in q.inner_text('#planTables .card[data-k=A]')); q.click('[data-act=edit]')
 
     # 3) small weights
     tab(q, 'pilates'); f = '#ex-pihug .kg-in'; ok('starts with 1 kg', q.input_value(f) == '1'); q.click('#ex-pihug [data-act=mkg][data-d="-1"]'); ok('half kilograms', q.input_value(f) == '0,5' and ls(q, 'kb-homegym-plan-v1')['weights']['pihug'] == [.5], q.input_value(f)); q.wait_for_timeout(200); ok('the figure shows it', '0,5' in q.evaluate("__P3D.players().find(p => p.ex.id === 'pihug').root.querySelector('svg.fig').textContent") or q.evaluate("__P3D.players().find(p => p.ex.id === 'pihug').fig3.kg[0]") == .5)
     q.locator('#ex-pihundred').scroll_into_view_if_needed(); ok('no weight where there is none, but sets and repetitions', q.locator('#ex-pihundred .kg-in, #ex-pihundred .wbtn, #ex-piringchest .kg-in').count() == 0 and q.locator('#ex-pihundred [data-act=pd-step]').count() >= 2)
 
     # 4) workout F
-    q = page(); tab(q, 'plan'); ok('standard plan has the Pilates workout', 'Workout F: Pilates' in q.inner_text('#planTables') and ls(q, 'kb-homegym-plan-v1') is None)
+    q = page(); tab(q, 'plan'); ok('standard plan has the Pilates workout', 'Workout F: Pilates' in q.text_content('#planTables') and ls(q, 'kb-homegym-plan-v1') is None)
     own = {'v':2, 'week':['A', '', '', '', '', '', ''], 'warm':[], 'workouts':[{'key':'A', 'title':'Meins', 'time':'', 'items':[{'id':'goblet', 'dose':'3 × 10', 'pause':'', 'ss':False}]}], 'weights':{}, 'doses':{}}
-    q = page(data={'kb-homegym-plan-v1':own, 'mytraining-mobility-v1':'1', 'mytraining-plyo-v1':'1', 'mytraining-hiit-v1':'1'}); w = ls(q, 'kb-homegym-plan-v1')['workouts']; ok('an own plan gets it once', [x['title'] for x in w] == ['Meins', 'Pilates'] and w[1]['key'] == 'B' and len(w[1]['items']) == 14, w); tab(q, 'plan'); q.click('[data-act=edit]'); q.once('dialog', lambda d: d.accept()); q.click('[data-act=delw][data-wi="1"]'); q.reload(); q.wait_for_function('window.__FR'); ok('deleted, it does not come back', len(ls(q, 'kb-homegym-plan-v1')['workouts']) == 1)
+    q = page(data={'kb-homegym-plan-v1':own, 'mytraining-mobility-v1':'1', 'mytraining-plyo-v1':'1', 'mytraining-hiit-v1':'1'}); w = ls(q, 'kb-homegym-plan-v1')['workouts']; ok('an own plan gets it once', [x['title'] for x in w] == ['Meins', 'Pilates'] and w[1]['key'] == 'B' and len(w[1]['items']) == 14, w); tab(q, 'plan'); q.click('[data-act=edit]'); q.once('dialog', lambda d: d.accept()); q.click('.card[data-k=B] .wk-t'); q.click('[data-act=delw][data-wi="1"]'); q.reload(); q.wait_for_function('window.__FR'); ok('deleted, it does not come back', len(ls(q, 'kb-homegym-plan-v1')['workouts']) == 1)
 
     # 5) calendar and statistics: Pilates counts as training for the muscles
     q = page(data={'mytraining-log-v1':{day(1):'F'}}); tab(q, 'statistik'); q.wait_for_timeout(300); n = q.evaluate("document.querySelector('.mrow[data-m=abs] .mnum.m b').textContent"); ok('counts for the abdominals', int(n) >= 8, n); tab(q, 'kalender')

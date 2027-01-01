@@ -5,7 +5,7 @@
   python3 tools/test_sync.py
 """
 import base64, datetime, json, sys
-from common import CALM, go_js, URL, launch_args, out
+from common import CALM, go_js, URL, launch_args, out, OPEN_ALL
 from playwright.sync_api import sync_playwright
 
 SERVER = 'http://localhost:8787'; errors = []; done = []
@@ -80,7 +80,7 @@ with sync_playwright() as p:
     a.mark(D[2], 'B'); a.p.wait_for_function("!__SYNC.state.S.dirty && !__SYNC.state.busy", timeout=9000); t.sync(); ok('new day travels by itself', t.log().get(D[2]) == 'B')
     t.tab('kalender'); t.p.click(f'.cd[data-date="{D[2]}"]'); t.p.click('#daySheet .sh-opt.on'); t.p.click('#daySheet [data-act=day-close]'); t.p.wait_for_timeout(300); ok('day deleted on the tablet', D[2] not in t.log(), t.log()); t.sync(); a.sync(); ok('deleting travels too', D[2] not in a.log(), a.log()); t.sync(); ok('and the day does not come back', D[2] not in t.log())
     a.tab('uebungen'); a.p.click('#ex-goblet .wbtn[data-kg="24"]'); a.p.wait_for_timeout(300); a.sync(); t.sync(); t.tab('uebungen'); ok('weights travel and are shown', (t.plan() or {}).get('weights', {}).get('goblet') and t.p.get_attribute('#ex-goblet .wbtn[data-kg="24"]', 'aria-pressed') == 'true', t.plan() and t.plan().get('weights'))
-    t.tab('plan'); t.p.click('[data-act=edit]'); t.p.fill('[data-act=title][data-wi="0"]', 'Vom iPad'); t.p.click('[data-act=edit]'); t.p.wait_for_timeout(300); t.sync(); a.sync(); ok('plan travels', a.plan()['workouts'][0]['title'] == 'Vom iPad')
+    t.tab('plan'); t.p.evaluate(OPEN_ALL); t.p.click('[data-act=edit]'); t.p.fill('[data-act=title][data-wi="0"]', 'Vom iPad'); t.p.click('[data-act=edit]'); t.p.wait_for_timeout(300); t.sync(); a.sync(); ok('plan travels', a.plan()['workouts'][0]['title'] == 'Vom iPad')
     t.tab('infos'); t.p.click('#bellSet [data-kg="12"]'); t.p.wait_for_timeout(300); t.sync(); a.sync(); ok('bells travel, plan stays', 12 in a.ls('mytraining-bells-v1') and a.plan()['workouts'][0]['title'] == 'Vom iPad', a.ls('mytraining-bells-v1'))
 
     # small equipment, and the Pilates workout which must neither get lost nor come twice

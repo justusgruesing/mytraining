@@ -10,7 +10,7 @@ import asyncio
 import sys
 import pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from common import go_js, URL, launch_args
+from common import go_js, URL, launch_args, OPEN_ALL
 from playwright.async_api import async_playwright
 
 fails = []
@@ -129,7 +129,7 @@ async def main():
         a = await fig('#ex-calfraise'); await tap('calfraise', a['bells'][0][0]); z = await fig('#ex-calfraise'); check('Wadenheben einbeinig: Glocke lässt sich abwählen', a['bells'] and not z['bells'], [a['bells'], z['bells']])
 
         # 5) the same exercise in the plan panel: starts with the chosen weight and follows it, both ways
-        await tab('uebungen'); await only('goblet', 16); await tab('plan')
+        await tab('uebungen'); await only('goblet', 16); await tab('plan'); await pg.evaluate(OPEN_ALL)
         row = pg.locator('details.pi', has=pg.locator('summary', has_text='Goblet Squat')).first
         await row.locator('summary').click(); await pg.wait_for_timeout(300)
         shown = lambda: pg.evaluate("__P3D.players().filter(p => p.ex.id === 'goblet').map(q => q.fig3.bells[0].w)")

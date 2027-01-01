@@ -4,7 +4,7 @@
   python3 tools/test_profiles.py
 """
 import datetime, json, sys
-from common import CALM, go_js, URL, launch_args, out
+from common import CALM, go_js, URL, launch_args, out, OPEN_ALL
 from playwright.sync_api import sync_playwright
 
 errors = []; done = []
@@ -40,7 +40,7 @@ with sync_playwright() as p:
     loaded(); tab('kalender'); ok('back: own calendar is there', pg.locator('.cd.done').count() == len([d for d in LOG if d[:7] == str(today)[:7]]) and 'Justus' in pg.inner_text('#who')); tab('statistik'); ok('statistics belong to the profile', pg.locator('.st-tile .val').first.inner_text() == '2')
 
     # 4) copy the plan of a profile, without the weights
-    tab('plan'); pg.click('[data-act=edit]'); pg.fill('[data-act=title][data-wi="0"]', 'Mein Workout'); pg.click('[data-act=edit]'); tab('uebungen'); pg.click('#ex-goblet .wbtn[data-kg="12"]'); tab('einstellungen'); pg.click('[data-act=prof-add]'); ok('own name is known now', pg.locator('#pfMine').count() == 0); pg.fill('#pfName', 'Kim'); pg.click('[name=pfPlan][value=copy]')
+    tab('plan'); pg.evaluate(OPEN_ALL); pg.click('[data-act=edit]'); pg.fill('[data-act=title][data-wi="0"]', 'Mein Workout'); pg.click('[data-act=edit]'); tab('uebungen'); pg.click('#ex-goblet .wbtn[data-kg="12"]'); tab('einstellungen'); pg.click('[data-act=prof-add]'); ok('own name is known now', pg.locator('#pfMine').count() == 0); pg.fill('#pfName', 'Kim'); pg.click('[name=pfPlan][value=copy]')
     with pg.expect_navigation(): pg.click('[data-act=prof-create]')
     loaded(); k = ls('mytraining-profiles-v1')['cur']; pl = ls('mytraining-plan-v1@' + k) or ls('kb-homegym-plan-v1@' + k); ok('plan copied, weights not', pl['workouts'][0]['title'] == 'Mein Workout' and not pl['weights'] and 'goblet' in ls('kb-homegym-plan-v1')['weights'])
 

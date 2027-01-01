@@ -6,7 +6,7 @@ what is shared, several devices of one person, an older version of the app in be
   python3 tools/test_friends.py
 """
 import base64, datetime, json, subprocess, sys
-from common import CALM, go_js, URL, launch_args, out
+from common import CALM, go_js, URL, launch_args, out, OPEN_ALL
 from playwright.sync_api import sync_playwright
 
 SERVER = 'http://localhost:8787'; OLD = '1fe732d'; errors = []; done = []
@@ -93,14 +93,14 @@ with sync_playwright() as p:
     a.p.click('.mrow[aria-pressed=true]'); a.p.click('[data-act=st-range][data-r="4w"]'); a.p.click('[data-act=st-mrange][data-r="28"]'); a.p.click('[data-act=st-prange][data-r="3m"]'); a.who(0); ok('back to the own numbers, own data unchanged', a.tiles()[:2] == mine[:2] and a.me() == before[0])
     f.mark(day(1), 'E'); f.p.wait_for_function('!__FR.state.timer && !__FR.state.busy', timeout=9000); a.visit(); ok('a new training of the friend arrives by itself', 'E' in a.doc()['st']['log'].get(day(1), ''))
 
-    V, same = tour(a, '#tourParts [data-p=freunde]', 'tour_fr2'); ok('tour about friends, with a friend', [(v['tab'], v['t']) for v in V] == PATH and all(v['ok'] for v in V) and same and 'Hier wechselst du' in V[2]['x'], V); a.who(1); V, same = tour(a, '#tourCard .tourgo'); ok('whole tour with friends', len(V) == 35 and all(t in [v['t'] for v in V] for _, t in PATH) and same and [v['t'] for v in V if not v['ok']] in ([], ['Willkommen bei mytraining']), [(v['t'], v['ok']) for v in V])
+    V, same = tour(a, '#tourParts [data-p=freunde]', 'tour_fr2'); ok('tour about friends, with a friend', [(v['tab'], v['t']) for v in V] == PATH and all(v['ok'] for v in V) and same and 'Hier wechselst du' in V[2]['x'], V); a.who(1); V, same = tour(a, '#tourCard .tourgo'); ok('whole tour with friends', len(V) == 36 and all(t in [v['t'] for v in V] for _, t in PATH) and same and [v['t'] for v in V if not v['ok']] in ([], ['Willkommen bei mytraining']), [(v['t'], v['ok']) for v in V])
 
     # 3) what is shared
     f.tab('freunde'); f.p.click('[data-act=fr-edit]'); f.p.check('[name=frSh][value="1"]'); f.p.click('[data-act=fr-save]'); f.visit(); a.visit(); d = a.doc(); ok('without weights: they are not even sent', all(not x['kg'] for s in d['st']['sess'].values() for w in s.values() for x in w['items']) and not d['st']['plan']['weights'] and len(d['st']['log']) > 10); a.who(1); ok('and it says so', 'teilt keine Gewichte' in a.p.inner_text('#stProg') and ' kg' not in a.p.inner_text('#stProg'), a.p.inner_text('#stProg'))
     f.p.click('[data-act=fr-edit]'); f.p.check('[name=frSh][value="0"]'); f.p.click('[data-act=fr-save]'); f.visit(); a.visit(); ok('nothing: no training data left', a.doc()['st'] is None and 'teilt gerade keine Statistik' in a.p.inner_text('#statistik-body')); f.p.click('[data-act=fr-edit]'); f.p.check('[name=frSh][value="2"]'); f.p.click('[data-act=fr-save]'); f.visit(); a.visit(); a.who(0)
 
     # 4) plans
-    f.tab('plan'); f.p.click('[data-act=edit]'); f.p.fill('[data-act=title][data-wi="0"]', 'Alex <b>Spezial</b>'); f.p.click('[data-act=edit]'); f.tab('uebungen'); f.p.click('#ex-goblet .wbtn[data-kg="8"]'); a.tab('uebungen'); a.p.click('#ex-goblet .wbtn[data-kg="24"]'); a.p.wait_for_timeout(100); w = a.ls('kb-homegym-plan-v1')['weights']; own = a.ls('kb-homegym-plan-v1'); lg = a.ls('mytraining-log-v1')
+    f.tab('plan'); f.p.evaluate(OPEN_ALL); f.p.click('[data-act=edit]'); f.p.fill('[data-act=title][data-wi="0"]', 'Alex <b>Spezial</b>'); f.p.click('[data-act=edit]'); f.tab('uebungen'); f.p.click('#ex-goblet .wbtn[data-kg="8"]'); a.tab('uebungen'); a.p.click('#ex-goblet .wbtn[data-kg="24"]'); a.p.wait_for_timeout(100); w = a.ls('kb-homegym-plan-v1')['weights']; own = a.ls('kb-homegym-plan-v1'); lg = a.ls('mytraining-log-v1')
     f.tab('plan'); f.p.click('#planTools [data-act=share]'); f.p.click('#profSheet [data-act=fr-give]'); f.close(); f.visit(); a.visit(); ok('plan arrives, without weights', 'Trainingsplan geschickt' in a.p.inner_text('#frNote') and not a.doc()['out'][0]['plan']['weights'], a.p.inner_text('#frNote')); a.p.click('[data-act=fr-later]'); ok('can wait', not a.p.is_visible('#frNote')); a.tab('freunde'); ok('and stays in the list', 'Plan ansehen' in a.p.inner_text('#frCard'))
     a.p.click('#frCard [data-act=fr-plan]'); a.p.click('.fr-plan summary >> nth=0'); ok('preview, text from outside is only text', 'Alex <b>Spezial</b>' in a.p.inner_text('.fr-plan') and a.p.locator('.fr-plan b').count() == 0); a.p.click('[data-act=fr-ok]'); n = a.ls('kb-homegym-plan-v1'); ok('taken over: plan new, weights and calendar stay', n['workouts'][0]['title'] == 'Alex <b>Spezial</b>' and n['weights'] == w and a.ls('mytraining-log-v1') == lg, n['weights'])
     a.visit(); f.visit(); f.tab('freunde'); ok('sender sees the answer', 'hat deinen Plan übernommen' in f.p.inner_text('#frCard') and not next(iter(f.fr().values()))['out'], f.p.inner_text('#frCard')); a.tab('plan'); a.p.once('dialog', lambda x: x.accept()); a.p.click('[data-act=fr-undo]'); ok('the old plan comes back', a.ls('kb-homegym-plan-v1') == own and a.p.locator('[data-act=fr-undo]').count() == 0)

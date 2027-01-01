@@ -40,5 +40,34 @@ def go_js(where):
     return f"(() => {{ if ('{where}' !== 'einstellungen' || document.querySelector('#app').dataset.tab !== 'einstellungen') (document.querySelector('{sel}') || document.querySelector('.tabbar a[data-tab=infos]')).click(); {area} }})()"
 
 
+# unfolds all workouts of the plan
+OPEN_ALL = "(b => b && b.textContent === 'Alle aufklappen' && b.click())(document.querySelector('[data-act=wk-all]'))"
+
+
+def choose(q, *ids):
+    """Picks exercises in the open sheet „Übungen hinzufügen“ or „Übung tauschen“ and closes it (for playwright's sync API)."""
+    if q.locator('#exPick [data-pk=clear]').count():
+        q.click('#exPick [data-pk=clear]')
+    for i in ids:
+        q.click(f'#exPick li[data-ex="{i}"] [data-pk=set]')
+    if q.locator('#exPick[open]').count():
+        q.click('#exPick .sh-foot [data-pk=done]')
+
+
+async def achoose(pg, *ids):
+    """The same for the async API."""
+    if await pg.locator('#exPick [data-pk=clear]').count():
+        await pg.click('#exPick [data-pk=clear]')
+    for i in ids:
+        await pg.click(f'#exPick li[data-ex="{i}"] [data-pk=set]')
+    if await pg.locator('#exPick[open]').count():
+        await pg.click('#exPick .sh-foot [data-pk=done]')
+
+
+def month_js(day):
+    """JavaScript that leafs back in the calendar until this day is on the screen; two days ago can be last month."""
+    return f"(() => {{ for (let i = 0; i < 400 && !document.querySelector('.cd[data-date=\"{day}\"]'); i++) document.querySelector('[data-act=cal-prev]').click(); }})()"
+
+
 # the congratulation after an entry would lie over the next step; tests about something else switch it off
 CALM = "HTMLDialogElement.prototype.showModal = (o => function(){ if (this.id !== 'cheer') return o.call(this); })(HTMLDialogElement.prototype.showModal);"
