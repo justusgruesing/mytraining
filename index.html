@@ -1089,6 +1089,14 @@ fieldset.pf{border:0;padding:0;min-width:0}
   .hc-fig .h-rays,.ch-fig .h-rays{transform-origin:120px 140px;animation:turn 60s linear infinite}
   .hc-fig .h-stars path,.ch-fig .h-stars path{animation:twinkle 1.6s ease-in-out infinite alternate} .h-stars path:nth-child(2n){animation-delay:.8s!important}
 }
+@media (prefers-reduced-motion:no-preference){
+  .gd-co .h-up,.g-pic .h-up{animation:breathe 2.9s ease-in-out infinite alternate}
+  .gd-co.live .h-up{animation-duration:.55s}
+  .gd-co .h-tail,.gd-bub .h-tail{transform-origin:146px 56px;animation:wave 1s ease-in-out infinite alternate}
+  .gd-co .h-eyes,.gd-bub .h-eyes,.g-pic .h-eyes{transform-origin:120px 77px;animation:blink 4.6s linear infinite}
+}
+@media (prefers-reduced-motion:reduce){ .gd-co,.gd-bub,.gd-fig[data-host] .gfig{transition:none} }
+@keyframes blink{ 0%,95%,100%{transform:none} 97.5%{transform:scaleY(.08)} }
 @keyframes breathe{ to{transform:translateY(-1.8px)} }
 @keyframes wave{ from{transform:rotate(-4deg)} to{transform:rotate(7deg) scaleX(.95)} }
 @keyframes flame{ to{transform:scaleY(1.09) skewX(2.5deg)} }
@@ -1210,7 +1218,6 @@ main.tour-run{padding-bottom:75vh}
 .g-tiles .g-vo:has(input:focus-visible){outline:3px solid var(--muscle);outline-offset:2px}
 .g-tiles .g-vo .tbtn{position:relative;width:44px;justify-content:center;padding:0;border-color:transparent;background:none;color:inherit}
 .g-tiles .g-vo .tbtn span{display:none}
-@media (max-width: 345px){ .g-tiles{grid-template-columns:1fr} }
 .g-tiles .g-vomsg{grid-column:1/-1;margin:0}
 .circ-n{margin:10px 0 2px;font-size:14.5px;line-height:1.4;color:var(--iron-2)}
 .gd.circ[data-k=work] .gd-t1 b{color:var(--muscle)}
@@ -1242,6 +1249,23 @@ main.tour-run{padding-bottom:75vh}
 .pf .g-vo label.opt input{accent-color:var(--iron)}
 .g-vo .tbtn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px}
 .g-vo .tbtn svg{width:20px;height:20px;flex:none}
+/* the coaches */
+.g-pic{display:block;height:112px;background:var(--tint);overflow:hidden;pointer-events:none}
+.g-pic .hero{height:136px;margin-top:-2px}
+.pf .g-tiles .g-vo{display:block;padding:0;overflow:hidden}
+.pf .g-tiles .g-vo label.opt{display:block;padding:0;min-height:0}
+.pf .g-tiles .g-vo label.opt>span{display:flex;align-items:center;min-height:50px;padding:6px 10px}
+.g-tiles .g-vo .tbtn{position:absolute;right:0;top:66px;width:46px;min-height:46px;color:var(--iron)}
+.g-tiles .g-vo .tbtn svg{box-sizing:content-box;padding:5px;margin:-5px;border-radius:50%;background:var(--paper)}
+@media (max-width: 345px){ .pf .g-tiles .g-vo label.opt{font-size:13.5px} }
+.gd.gd[data-k="in"]{background:var(--tint,#DDE6E1)}
+.gd-co,.gd-bub{position:absolute;opacity:0;pointer-events:none;transition:opacity .4s,transform .5s cubic-bezier(.3,.9,.4,1)}
+.gd-co{inset:0;transform:scale(.55) translate(-30%,-20%);transform-origin:50% 60%}
+.gd-bub{left:8px;top:6px;height:max(50px,min(32%,24vw,140px));aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--tint) 55%,#fff);border:3px solid var(--paper);overflow:hidden;transform:scale(.5);transform-origin:20% 20%}
+.gd-fig.rf .gd-bub{height:max(46px,min(23%,19vw,104px));left:2px;top:0}
+.gd-fig[data-host] .gfig{transition:opacity .4s}
+.gd-fig[data-host=big] .gd-co,.gd-fig[data-host=small] .gd-bub{opacity:1;transform:none}
+.gd-fig[data-host=big] .gfig{opacity:0}
 .g-vomsg:empty{display:none}
 .pcard .g-vos{margin:8px 0 0}
 .g-snd{margin-top:20px}
@@ -8149,7 +8173,14 @@ const ARM = {
   thumb:(s, sw) => [[X + s * (sw + 14), 157], [X + s * (sw + 22), 124]],
   flex:(s, sw) => [[X + s * (sw + 33), 126], [X + s * (sw + 25), 88]],
   up:(s, sw) => [[X + s * (sw + 17), 90], [X + s * (sw + 12), 50]],
-  cheer:(s, sw) => [[X + s * (sw + 25), 92], [X + s * (sw + 37), 52]]};
+  cheer:(s, sw) => [[X + s * (sw + 25), 92], [X + s * (sw + 37), 52]],
+  // gestures of the coaches
+  wave:(s, sw) => [[X + s * (sw + 21), 143], [X + s * (sw + 29), 101]],
+  open:(s, sw) => [[X + s * (sw + 14), 157], [X + s * (sw + 33), 138]],
+  clasp:(s, sw) => [[X + s * (sw + 12), 157], [X + s * 6, 177]],
+  pray:(s, sw) => [[X + s * (sw + 11), 160], [X + s * 5, 146]],
+  heart:(s, sw) => [[X + s * (sw + 11), 159], [X - s * 3, 143]],
+  pump:(s, sw) => [[X + s * (sw + 20), 149], [X + s * (sw + 15), 110]]};
 const POSES = {rest:['down', 'down'], thumb:['hip', 'thumb'], hips:['hip', 'hip'], flex:['hip', 'flex'], bell:['hip', 'down'], double:['flex', 'flex'], press:['hip', 'up'], bar:['up', 'up'], cheer:['cheer', 'cheer']};
 const STAR = 'M120 144l5.5 10.5 11.8 1.7-8.6 8.3 2 11.7-10.7-5.5-10.5 5.5 2-11.7-8.6-8.3 11.8-1.700z';
 // stripes are a pattern over the whole shirt and drawn with it
@@ -8225,12 +8256,15 @@ const SHOE = [
   (c, T) => foot(T) + path('M-3 303C-3 294 2 289.5 8 289.500C13 291 16.5 293.5 17.5 303Z', c) + line('M1 296C5 292.5 10 293 14.5 297', lum(c) > .8 ? '#8B939B' : sole, 1.8) + line('M-8 304H20', dark(c, .8), 4.2),
   (c, T) => foot(T)];
 let uid = 0;
+// the mouth of a coach: o from 0 (closed, smiling) to 1 (wide open)
+const mouth = (o, face, fem, beard) => { const lip = beard ? '#DE9E7C' : fem ? '#A33A3A' : INK; if (o < .09) return face === 'grin' ? `<path d="M108 87.500Q120 91 132 87.500Q129 97 120 97T108 87.500Z" fill="#fff" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>` : line('M110.5 89Q120 97.5 129.5 89', lip, 2.6);
+  const w = 10 - 2.6 * o, d = 4 + 9.5 * o, y = 88 - o; return `<path d="M${f(X - w)} ${f(y)}Q120 ${f(y + 1.8 - o)} ${f(X + w)} ${f(y)}Q${f(X + w - .5)} ${f(y + d)} 120 ${f(y + d)}T${f(X - w)} ${f(y)}Z" fill="#7A2420" stroke="${beard ? lip : fem ? '#8E2F2F' : INK}" stroke-width="2.1" stroke-linejoin="round"/>` + (o > .3 ? `<path d="M${f(X - w + 2.4)} ${f(y + 1.3)}Q120 ${f(y + 2.800)} ${f(X + w - 2.4)} ${f(y + 1.3)}L${f(X + w - 3.4)} ${f(y + 3.6)}Q120 ${f(y + 5)} ${f(X - w + 3.4)} ${f(y + 3.6)}Z" fill="#fff"/>` : ''); };
 // O: what is worn and done (see `worn` and LOOKS), A: the avatar
 function figure(A, O, streak, pose, view){
   const T = TONES[A.t], hc = HAIRC[A.hc][0], hs = lum(hc) < .16 ? '#4A3F38' : dark(hc, .76), fem = A.g === 1, mid = A.g === 2, m = O.m, u = 'h' + ++uid, L = O, scarf = A.h === 13;
   const hat = L.band ? 0 : A.hw, mode = L.band || hat === 4 ? 1 : hat ? 2 : 0, under = q => q && mode === 2 && !scarf ? `<g clip-path="url(#${u}k)">${q}</g>` : q;      // a cap covers the hair above its rim
   const sw = fem ? 26.5 + 7.5 * m : mid ? 29 + 10 * m : 31 + 13 * m, w = fem ? 18.5 + 2 * m : mid ? 22 + 2.5 * m : 24 + 3 * m, hw = fem ? 28 + m : mid ? 26.5 + 2 * m : 26 + 3 * m, thin = fem ? .84 : mid ? .93 : 1;
-  const p = pose || L.p, arms = POSES[p], c = L.c, C = tones(c), P = tones(L.pc), out = [], [hBack, hHead, hFront] = HAIR[A.h](hc, hs, mode), long = LONG.includes(L.top), trim = L.c2 === c ? (lum(c) > .6 ? INK : '#FFFFFF') : L.c2;      // trim: jersey and jacket in the colour of the stripes, or they would not show
+  const p = pose || L.p, arms = L.arms || POSES[p], c = L.c, C = tones(c), P = tones(L.pc), out = [], [hBack, hHead, hFront] = HAIR[A.h](hc, hs, mode), long = LONG.includes(L.top), trim = L.c2 === c ? (lum(c) > .6 ? INK : '#FFFFFF') : L.c2;      // trim: jersey and jacket in the colour of the stripes, or they would not show
   const legR = (12.5 + 3.5 * m) * (fem ? .98 : thin), wide = p === 'hips' || p === 'double' || p === 'bar' || p === 'cheer' ? 5 : 0;
   // behind the body
   if (L.rays) out.push(`<radialGradient id="${u}r" gradientUnits="userSpaceOnUse" cx="120" cy="140" r="158"><stop offset=".25" stop-color="${GOLD}" stop-opacity=".5"/><stop offset="1" stop-color="${GOLD}" stop-opacity="0"/></radialGradient><g class="h-rays" fill="url(#${u}r)">${Array.from({length:14}, (_, i) => `<path d="M120 140L${f(120 + 158 * Math.cos((i - .24) * Math.PI / 7))} ${f(140 + 158 * Math.sin((i - .24) * Math.PI / 7))}L${f(120 + 158 * Math.cos((i + .24) * Math.PI / 7))} ${f(140 + 158 * Math.sin((i + .24) * Math.PI / 7))}Z"/>`).join('')}</g>`);
@@ -8288,11 +8322,13 @@ function figure(A, O, streak, pose, view){
   if (long) top.push(path(`M${X - 60} 189H${X + 60}V196H${X - 60}Z`, C[1]));
   top.push('</g>');
   if (L.medal) top.push(line(`M${X - 14} 109L${X} 146L${X + 14} 109`, L.c === '#D9622B' ? '#FAFAF8' : '#D5392B', 5, ' stroke-linecap="butt"') + `<circle cx="${X}" cy="154" r="12" fill="${GOLD2}"/><circle cx="${X - .8}" cy="153.2" r="10.2" fill="${GOLD}"/>` + line(`M${X - 3} 149.500l3.5-2.500v13`, '#7A5608', 2.6));
+  if (L.beads) top.push(dots('#7B4A2F', Array.from({length:13}, (_, i) => { const t = (i - 6) / 6; return [f(X + t * 17), f(136 - t * t * 25), i === 6 ? 3.6 : 2.5]; })));
+  if (L.whistle) top.push(line(`M${X - 15} 108C${X - 13} 126 ${X - 4} 140 ${X} 146C${X + 4} 140 ${X + 13} 126 ${X + 15} 108`, L.whistle, 2.4) + `<g transform="translate(${X} 151)"><path d="M-9 -5H8V1.500A8.500 8.500 0 1 1 -2.500 -1L-9 0Z" fill="#E9B22E"/><circle cx="2" cy="4" r="3.200" fill="#8A5E0B"/><path d="M0 -5V-8" stroke="#8B939B" stroke-width="2.400"/></g>`);
   // arms; what is held lies behind the hand
   const hold = [], armG = [];
   if (p === 'bar'){ const y = ARM.up(1, sw)[1][1] - 1; hold.push(`<path d="M12 ${y}H228" stroke="#8B939B" stroke-width="6" stroke-linecap="round"/>${[-1, 1].map(s => `<rect x="${f(X + s * 92 - 5)}" y="${y - 29}" width="10" height="58" rx="4" fill="${L.rays ? GOLD : '#D5392B'}"/><rect x="${f(X + s * 104 - 4.5)}" y="${y - 21}" width="9" height="42" rx="4" fill="${L.rays ? GOLD2 : '#3A3F47'}"/>`).join('')}`); }
   arms.forEach((a, i) => {
-    const s = i ? 1 : -1, S = [X + s * (sw - 3), SY - 1], [E, H] = ARM[a](s, sw), r = (8.5 + 5 * m) * thin, up = a === 'flex' || a === 'up' || a === 'cheer', g = [], sk = long ? C : T, add = L.top === 4 ? 2.2 : long ? .8 : 0;
+    const s = i ? 1 : -1, S = [X + s * (sw - 3), SY - 1], [E, H] = L.at ? L.at[i] : ARM[a](s, sw), r = (8.5 + 5 * m) * thin, up = a === 'flex' || a === 'up' || a === 'cheer', g = [], sk = long ? C : T, add = L.top === 4 ? 2.2 : long ? .8 : 0;
     if (L.bell && i === 1) hold.push(a === 'down' ? bell(H[0], H[1] + 5, ...L.bell) : `<g transform="translate(${f(H[0])} ${f(H[1])}) rotate(180)">${bell(0, 4, ...L.bell).replace('text-anchor', 'transform="rotate(180 0 27.5)" text-anchor')}</g>`);
     g.push(limb(S, r + add, E, (7 + 1.5 * m) * thin + add, sk));
     if (a === 'flex' && m > .25) g.push(`<ellipse cx="${f((S[0] + E[0]) / 2 + s * 2)}" cy="${f((S[1] + E[1]) / 2 - (5 + 3 * m) * thin)}" rx="${f((9 + 3 * m) * thin)}" ry="${f((6 + 4.5 * m) * thin)}" fill="${sk[0]}"/>`);
@@ -8301,11 +8337,16 @@ function figure(A, O, streak, pose, view){
     if (L.top === 6) g.push(line(`M${f(S[0] + s * (r - 1.5))} ${f(S[1] + 2)}L${f(E[0] + s * 6 * thin)} ${f(E[1])}`, trim, 3));
     if ([0, 5, 8].includes(L.top) && !(up && O.lv)) g.push(path(hull(S[0], S[1], r + 2.6, S[0] + (E[0] - S[0]) * .42, S[1] + (E[1] - S[1]) * .42, r + 2), C[1]) + path(hull(S[0] - 1.5, S[1] - 1, r + .8, S[0] + (E[0] - S[0]) * .42 - 1.5, S[1] + (E[1] - S[1]) * .42 - .6, r + .4), c));
     if ((L.wrist || A.x & 8) && !long){ const Q = at(E, H, .74), R = at(E, H, .9); g.push(`<path d="M${f(Q[0])} ${f(Q[1])}L${f(R[0])} ${f(R[1])}" stroke="${L.band || L.c2}" stroke-width="${f((14 + 3 * m) * thin)}"/>`); }
-    const hr = (8.2 + m) * (fem ? .9 : 1); g.push(`<circle cx="${f(H[0])}" cy="${f(H[1])}" r="${f(hr)}" fill="${T[1]}"/><circle cx="${f(H[0] - 1)}" cy="${f(H[1] - .8)}" r="${f(hr - 1.2)}" fill="${T[0]}"/>`);
+    const hr = (8.2 + m) * (fem ? .9 : 1);
+    if (a === 'pray' || a === 'heart') g.push(`<g transform="translate(${f(H[0])} ${f(H[1])}) rotate(${a === 'pray' ? s * -7 : s * -62})"><ellipse cy="-4" rx="${f(hr * .68)}" ry="${f(hr * 1.45)}" fill="${T[1]}"/><ellipse cx="-.9" cy="-4.600" rx="${f(hr * .55)}" ry="${f(hr * 1.3)}" fill="${T[0]}"/></g>`);
+    else {
+    if (a === 'wave' || a === 'open' || a === 'cheer' && L.live){ const q = Math.atan2(H[1] - E[1], H[0] - E[0]), w = (fem ? 4.1 : 4.8), F = [-.62, -.22, .18, .56].map((d, n) => line(`M${f(H[0])} ${f(H[1])}L${f(H[0] + Math.cos(q + d) * hr * [1.75, 2, 1.95, 1.65][n])} ${f(H[1] + Math.sin(q + d) * hr * [1.75, 2, 1.95, 1.65][n])}`, T[n % 2 ? 0 : 1], w)).join(''); g.push(F, line(`M${f(H[0])} ${f(H[1])}L${f(H[0] + Math.cos(q - s * 1.35) * hr * 1.5)} ${f(H[1] + Math.sin(q - s * 1.35) * hr * 1.5)}`, T[1], w)); }
+    g.push(`<circle cx="${f(H[0])}" cy="${f(H[1])}" r="${f(hr)}" fill="${T[1]}"/><circle cx="${f(H[0] - 1)}" cy="${f(H[1] - .8)}" r="${f(hr - 1.2)}" fill="${T[0]}"/>`); }
     if (a === 'thumb') g.push(line(`M${f(H[0] - s * 3)} ${f(H[1] - 5)}V${f(H[1] - 15)}`, T[0], 6.5));
-    if (up || (L.bell && i)) g.push(line(`M${f(H[0] - 4)} ${f(H[1] - 2)}h8M${f(H[0] - 4)} ${f(H[1] + 2)}h8`, T[1], 1.5));
+    if (up && !L.live || a === 'pump' || (L.bell && i)) g.push(line(`M${f(H[0] - 4)} ${f(H[1] - 2)}h8M${f(H[0] - 4)} ${f(H[1] + 2)}h8`, T[1], 1.5));
     armG.push(g.join(''));
   });
+  if (L.live === 'arms') return armG.join('');
   // head
   const hd = [], tail = L.band ? `<g class="h-tail">${path('M146 52C160 48 170 56 182 50C178 58 184 62 180 68C168 66 158 66 147 60Z', dark(L.band, .8))}${path('M146 54C156 60 160 72 172 78C164 80 164 88 158 88C152 76 148 68 144 62Z', L.band)}</g>` : '';
   hd.push(under(hHead), tail); if (!scarf) hd.push(`<circle cx="${X - 29}" cy="72" r="6" fill="${T[1]}"/><circle cx="${X + 29}" cy="72" r="6" fill="${T[1]}"/>`);
@@ -8333,17 +8374,21 @@ function figure(A, O, streak, pose, view){
   const gl = L.shades ? 3 : A.gl, brow = A.h === 13 ? '#3B2416' : lum(hc) > .75 ? dark(hc, .72) : lum(hc) < .16 ? '#2B2320' : hc;
   if (gl === 3) hd.push(line('M91 71.500H149', INK, 3.5, ' stroke-linecap="butt"') + `<path d="M96 70.500h20c1.5 0 2 1 1.8 2.5-.8 6.5-4 10.5-10.3 10.500S96.5 80 95 73.500c-.3-1.8-.2-3 1-3zM124 70.500h20c1.2 0 1.3 1.2 1 3-1.5 6.5-6.2 10-12.5 10s-9.5-4-10.3-10.500c-.2-1.5.3-2.5 1.8-2.500z" fill="${INK}"/>` + line('M101 73.500l5 6M129 73.500l5 6', '#fff', 2.2, ' opacity=".5"'));
   else {
-    hd.push(`<ellipse cx="109" cy="77" rx="3.2" ry="4.4" fill="${INK}"/><ellipse cx="131" cy="77" rx="3.2" ry="4.4" fill="${INK}"/><circle cx="110.2" cy="75.4" r="1.1" fill="#fff"/><circle cx="132.2" cy="75.4" r="1.1" fill="#fff"/>` + line('M103.5 69.500Q109 66.5 114 69M126 69Q131 66.5 136.5 69.5', brow, fem ? 2 : 2.6));
+    if (L.live) hd.push('<g class="h-eyes">');
+    hd.push(`<ellipse cx="109" cy="77" rx="3.2" ry="4.4" fill="${INK}"/><ellipse cx="131" cy="77" rx="3.2" ry="4.4" fill="${INK}"/><circle cx="110.2" cy="75.4" r="1.1" fill="#fff"/><circle cx="132.2" cy="75.4" r="1.1" fill="#fff"/>`);
+    if (L.live) hd.push('</g>');
+    hd.push(line('M103.5 69.500Q109 66.5 114 69M126 69Q131 66.5 136.5 69.5', brow, fem ? 2 : 2.6));
     if (fem) hd.push(line('M105.8 74.500L102.8 72.800M106 77L102.5 76.500M134.2 74.500L137.2 72.800M134 77L137.5 76.5', INK, 1.5));
     if (gl === 1) hd.push(`<g fill="#fff" fill-opacity=".22" stroke="${INK}" stroke-width="2.2"><circle cx="108.5" cy="77" r="9"/><circle cx="131.5" cy="77" r="9"/></g>` + line('M117.5 76Q120 74.5 122.5 76M99.5 75.500L92 73.500M140.5 75.500L148 73.5', INK, 2.2));
     if (gl === 2) hd.push(`<g fill="#fff" fill-opacity=".22" stroke="${INK}" stroke-width="2.4"><rect x="98.5" y="70" width="19" height="14" rx="3.5"/><rect x="122.5" y="70" width="19" height="14" rx="3.5"/></g>` + line('M117.5 75.500H122.500M98.5 75L92 73.500M141.5 75L148 73.5', INK, 2.4));
   }
   hd.push(line('M120 80Q122.5 84 119 85', T[1], 2));
   const face = pose === 'cheer' ? 'open' : L.face, y = !fem && A.b === 2 ? 1.5 : 0;
-  hd.push(`<g${y ? ` transform="translate(0 ${y})"` : ''}>` + (face === 'calm' ? line('M113 91.500H126', INK, 2.6) : face === 'smile' ? line('M110.5 89Q120 97.5 129.5 89', fem ? '#A33A3A' : INK, 2.6) : `<path d="M108 87.500Q120 91 132 87.500Q${face === 'open' ? '130 100 120 100T108 87.5' : '129 97 120 97T108 87.5'}Z" fill="${face === 'open' ? '#7A2420' : '#fff'}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>`) + '</g>');
+  hd.push(`<g${y ? ` transform="translate(0 ${y})"` : ''}>` + (L.live ? `<g class="h-mouth">${mouth(0, L.face, fem, A.b === 4)}</g>` : face === 'calm' ? line('M113 91.500H126', INK, 2.6) : face === 'smile' ? line('M110.5 89Q120 97.5 129.5 89', fem ? '#A33A3A' : INK, 2.6) : `<path d="M108 87.500Q120 91 132 87.500Q${face === 'open' ? '130 100 120 100T108 87.5' : '129 97 120 97T108 87.5'}Z" fill="${face === 'open' ? '#7A2420' : '#fff'}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>`) + '</g>');
   if (A.x & 4) hd.push(line('M88 72C82 14 158 14 152 72', INK, 5, L.band ? ' opacity=".96"' : '') + `<rect x="81" y="63" width="12" height="21" rx="6" fill="${INK}"/><rect x="147" y="63" width="12" height="21" rx="6" fill="${INK}"/><rect x="83" y="67" width="4" height="13" rx="2" fill="${L.c2}"/><rect x="153" y="67" width="4" height="13" rx="2" fill="${L.c2}"/>`);
-  const upArms = arms.some(a => a === 'up' || a === 'cheer');      // raised arms pass beside the head
-  return out.join('') + `<g class="h-up">${top.join('')}${upArms ? hold.join('') + armG.join('') + hd.join('') : hd.join('') + hold.join('') + armG.join('')}</g>`;
+  if (L.mic) hd.push(line('M90.5 73C90 86 96 94.5 105.5 96', INK, 2.4) + `<rect x="86" y="66" width="9" height="14" rx="4.5" fill="${INK}"/><ellipse cx="107" cy="96" rx="4.2" ry="3.2" fill="${INK}"/>`);
+  const upArms = !L.live && arms.some(a => a === 'up' || a === 'cheer');      // raised arms pass beside the head
+  return out.join('') + `<g class="h-up">${top.join('')}${upArms ? hold.join('') + armG.join('') + hd.join('') : hd.join('') + hold.join('') + (L.live ? `<g class="h-arms">${armG.join('')}</g>` : armG.join(''))}</g>`;
 }
 // the clothes of a look of the streak; how much they cover follows the avatar: long sleeves and long trousers stay long
 const dressed = (l, A) => { const L = LOOKS[l]; return {...L, lv:1, top:LONG.includes(A.tp) ? 3 : L.top, bt:A.bt, pc:'#3A3F47', mc:L.c2}; };
@@ -8352,7 +8397,11 @@ function draw(level, streak, look, pose){ const A = clean(look), L = LOOKS[level
 // the avatar in its own clothes; part: a section of it as a picture for the choices
 const VIEW = {all:'0 0 240 316', feet:'64 216 112 98', face:'63 8 114 114', head:'58 -10 124 124', top:'58 96 124 104', legs:'66 180 108 132'};
 const own = (look, part = 'all', pose) => { const A = clean(look); return `<svg class="hero" viewBox="${VIEW[part]}" aria-hidden="true">${figure(A, {...worn(A), ...(part === 'face' || part === 'head' ? {p:'rest'} : {})}, 0, pose, part === 'face' || part === 'head' || part === 'top' ? 'face' : part === 'legs' || part === 'feet' ? 'legs' : '')}</svg>`; };
-return {draw, own, clean, LOOKS, OPT, PLAIN, levelOf, next:n => LOOKS.find(l => l.w > n) || null};
+// a coach: O is what it wears and how strong it is; view as above, or 'bust' down to the belt. arms: [right, left], at: where elbows and hands are on the way
+const VIEWC = {all:'0 -6 240 322', bust:'28 -18 184 192', face:'56 -5 128 128'};
+const coach = (A, O, view, arms, at) => `<svg class="hero" viewBox="${VIEWC[view]}" aria-hidden="true">${figure(clean(A), {...O, live:1, arms, at}, 0, 'rest', view === 'all' ? '' : 'face')}</svg>`;
+const coachArms = (A, O, arms, at) => figure(clean(A), {...O, live:'arms', arms, at}, 0, 'rest', 'face'), armAt = (A, O, arms) => { const g = clean(A).g, sw = g === 1 ? 26.5 + 7.5 * O.m : g === 2 ? 29 + 10 * O.m : 31 + 13 * O.m; return arms.map((a, i) => ARM[a](i ? 1 : -1, sw)); };
+return {draw, own, clean, coach, coachArms, armAt, mouth, LOOKS, OPT, PLAIN, levelOf, next:n => LOOKS.find(l => l.w > n) || null};
 })();
 /* ---------- avatars: one for every profile ---------- */
 // Without an avatar a profile shows its initial as before. The first version of the streak only knew skin tone and hair (AW.look);
@@ -8421,6 +8470,33 @@ return {KEY, get, look:id => get(id) || Hero.PLAIN, face, act, open, start, clea
   get data(){ const o = keyStore(pKey(KEY)).get(), r = read(o); return r && Object.fromEntries(Object.entries(r).filter(([k]) => k in o)); },
   take(v){ const o = read(v); if (o) keyStore(pKey(KEY)).set(o); else keyStore(pKey(KEY)).del(); memo.delete(CUR); }, get draft(){ return draft; }};
 })();
+/* ---------- the coaches: a figure for every trainer voice ---------- */
+// A: the same choices as for an avatar, O: clothes in their own colours and what only coaches have (beads, whistle, headset), m: how strong.
+// rest, hi, say, go: gestures [right arm, left arm] while waiting, greeting, talking and at the start
+const CREW = {
+  rw:{tint:'#CFE3DA', A:{g:1, t:2, hc:1, h:9, x:2, sh:3}, O:{m:.2, face:'smile', top:1, c:'#3F8F83', bt:2, pc:'#2C3B42', c2:'#9CCBBF'}, rest:['clasp', 'clasp'], hi:['heart', 'wave'], say:[['open', 'heart'], ['open', 'open'], ['clasp', 'open']], go:['pray', 'pray'], pace:3.4, wave:[.85, .16]},
+  rm:{tint:'#E1DED5', A:{g:0, t:3, hc:0, h:17, b:4, sh:3}, O:{m:.5, face:'smile', top:3, c:'#E4DCCB', bt:7, pc:'#5B6B5A', c2:'#8C7B5E', beads:1}, rest:['clasp', 'clasp'], hi:['down', 'wave'], say:[['open', 'down'], ['open', 'open'], ['heart', 'open']], go:['pray', 'pray'], pace:3.8, wave:[.7, .15]},
+  ew:{tint:'#F9D3DC', A:{g:1, t:1, hc:6, h:8, hw:4, kc:5, x:9, sh:0}, O:{m:.42, face:'grin', top:2, c:'#E23D7B', bt:2, pc:'#4B2FA0', c2:'#F0B400', mic:1, wrist:1}, rest:['hip', 'hip'], hi:['hip', 'wave'], say:[['open', 'open'], ['hip', 'open'], ['pump', 'open']], go:['cheer', 'cheer'], pace:2.1, wave:[1.9, .3]},
+  em:{tint:'#FBDDA8', A:{g:0, t:5, hc:0, h:26, b:1, x:8, sh:1}, O:{m:.85, face:'grin', top:7, c:'#22262C', bt:0, pc:'#D5392B', c2:'#F0B400', whistle:'#D5392B', wrist:1}, rest:['hip', 'hip'], hi:['hip', 'wave'], say:[['pump', 'open'], ['open', 'open'], ['hip', 'pump']], go:['pump', 'pump'], pace:2.2, wave:[1.7, .26]}};
+// a coach in a box of the page. pose() names a gesture, tick() moves the arms there and the mouth with the voice (level 0 to 1)
+class Coached {
+  constructor(box, who, view = 'all'){
+    const c = this.c = CREW[who]; this.who = who; box.innerHTML = Hero.coach(c.A, c.O, view, c.rest); this.arms = box.querySelector('.h-arms'); this.lips = box.querySelector('.h-mouth');
+    this.name = [...c.rest]; this.goal = c.rest; this.at = Hero.armAt(c.A, c.O, c.rest); this.from = this.to = this.at; this.k = 1; this.t = 0; this.o = this.drawn = 0; this.sig = '';
+  }
+  pose(arms){ if (arms.join() === this.goal.join()) return; this.from = this.at; this.goal = arms; this.to = Hero.armAt(this.c.A, this.c.O, arms); this.k = 0; if (reduce) this.tick(1, 0); }
+  tick(dt, level = 0){
+    const c = this.c, [hz, wide] = c.wave; this.t += dt; this.k = reduce ? 1 : Math.min(1, this.k + dt / (c.pace > 3 ? .75 : .42)); const e = this.k * this.k * (3 - 2 * this.k), life = reduce ? 0 : e;
+    if (this.k > .45) this.name = [...this.goal];
+    this.at = this.to.map(([E, H], i) => { const [e0, h0] = this.from[i], mix = (a, b) => a + (b - a) * e; return [[mix(e0[0], E[0]), mix(e0[1], E[1])], [mix(h0[0], H[0]), mix(h0[1], H[1])]]; });
+    // what moves while a gesture is held: the hand waves around the elbow, fists pump, open hands go along with the words
+    const now = this.at.map(([E, H], i) => { const a = this.goal[i], s = i ? 1 : -1, w = Math.sin(this.t * Math.PI * 2 * hz + i * 1.3); let q = 0, y = 0;
+      if (a === 'wave' || a === 'cheer') q = s * w * wide * (a === 'cheer' ? .6 : 1); else if (a === 'pump') y = Math.abs(w) * 7; else if (a === 'open') y = Math.sin(this.t * 2.2 + i * 2) * 2.2;
+      q *= life; y *= life; const dx = H[0] - E[0], dy = H[1] - E[1]; return [[E[0], E[1] - y * .5], [E[0] + dx * Math.cos(q) - dy * Math.sin(q), E[1] + dx * Math.sin(q) + dy * Math.cos(q) - y]]; });
+    const sig = this.name.join() + now.flat(2).map(v => Math.round(v * 3)).join(); if (this.arms && sig !== this.sig){ this.sig = sig; this.arms.innerHTML = Hero.coachArms(c.A, c.O, this.name, now); }
+    this.o += ((reduce ? 0 : level) - this.o) * Math.min(1, dt * 22); if (this.lips && (Math.abs(this.o - this.drawn) > .045 || this.o < .05 && this.drawn >= .09)){ this.drawn = this.o; this.lips.innerHTML = Hero.mouth(this.o, c.O.face, c.A.g === 1, c.A.b === 4); }
+  }
+}
 /* ---------- weekly streak and awards ---------- */
 // Both are worked out from the calendar whenever they are needed, so older trainings count and a corrected entry corrects them as well.
 // AW only keeps what the calendar cannot tell: seen = awards you were already congratulated on, goal = weeks in which you did as many trainings
@@ -8779,7 +8855,7 @@ const ALL = [
   {p:'uebungen', a:'heim', el:() => card1('#exlist', ['.ex-add']), t:'Übung in den Plan', x:'Mit diesem Knopf nimmst du eine Übung in ein Workout auf oder beginnst ein neues. Steht sie schon in deinem Plan, zeigt er dir, wo.'},
   {p:'uebungen', a:'geraete', el:() => card1('#machlist', ['.wsel']), t:'Gewicht im Studio', x:'Bei Maschinen, Kabelturm und Hanteln trägst du dein Gewicht in Kilogramm ein, mit Plus und Minus oder direkt als Zahl.'},
   {p:'uebungen', a:'sprung', el:'#sprung .know', t:'Regeln für den Bereich', x:'Hier klappst du auf, worauf es ankommt, zum Beispiel wie oft und wie viel du springst. Die Übungen stehen direkt darunter.'},
-  {p:'uebungen', a:'pilates', el:'#guideCard', t:'Geführtes Workout', x:'Such dir Übungen aus Pilates, Mobility oder deinem Plan aus, oder stell dir einen Kettlebell-Zirkel zusammen. Die App zeigt jede Übung groß, zählt die Zeit herunter, und einer von vier Sprechern führt dich hindurch.'},
+  {p:'uebungen', a:'pilates', el:'#guideCard', t:'Geführtes Workout', x:'Such dir Übungen aus Pilates, Mobility oder deinem Plan aus, oder stell dir einen Kettlebell-Zirkel zusammen. Die App zeigt jede Übung groß, zählt die Zeit herunter, und eine Trainerin oder ein Trainer deiner Wahl führt dich hindurch.'},
   {p:'infos', el:'#bellSet', t:'Meine Glocken', x:'Tipp an, welche Kettlebells du hast. Die App schlägt dann nur Gewichte vor, die bei dir stehen.'},
   {p:'infos', el:'#aidSet', t:'Hilfsmittel für Pilates', x:'Wähl ab, was du nicht hast. Übungen damit blendet die App dann aus.'},
   {p:'infos', el:() => [q('#steigern h2'), q('#steigern .plyo-rules > div')], t:'Trainingslehre in Kürze', x:'Kurze Antworten: wie oft, wie viel und wie schwer du trainierst, wie du dich langsam steigerst und wie viel Kardio dem Herzen guttut.'},
@@ -10364,14 +10440,14 @@ const FAM = P3D.test.FAM;
 
 /* ---------- sound ---------- */
 const Snd = (() => {
-  let ctx = null, out = null, src = null, talk = null; const raw = {}, buf = {}, wait = {}, gone = new Set();
+  let ctx = null, out = null, src = null, talk = null, meter = null, wave = null; const raw = {}, buf = {}, wait = {}, gone = new Set();
   const file = (w, f) => `stimme/${w}/${f}.mp3?v=${SPEECH.stimmen[w][f][0]}`, url = f => file(set.who, f);
   // another voice was chosen: forget the sounds of the old one
   const flush = () => { for (const o of [raw, buf, wait]) for (const k in o) delete o[k]; gone.clear(); };
   // must run inside the tap that starts the workout, otherwise the browser keeps silent
   function unlock(){
     try { if (navigator.audioSession) navigator.audioSession.type = set.music ? 'ambient' : 'playback'; } catch(e){}
-    if (!ctx){ const A = window.AudioContext || window.webkitAudioContext; if (!A) return; try { ctx = new A(); } catch(e){ return; } out = ctx.createGain(); out.connect(ctx.destination); const s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, 22050); s.connect(out); s.start(0); }
+    if (!ctx){ const A = window.AudioContext || window.webkitAudioContext; if (!A) return; try { ctx = new A(); } catch(e){ return; } out = ctx.createGain(); out.connect(ctx.destination); meter = ctx.createAnalyser(); meter.fftSize = 512; wave = new Uint8Array(512); meter.connect(out); const s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, 22050); s.connect(out); s.start(0); }
     if (ctx.state !== 'running') ctx.resume().catch(() => {});
   }
   const fetch1 = f => raw[f] || gone.has(f) ? Promise.resolve() : wait[f] = wait[f] || (w => fetch(url(f)).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => { if (w === set.who) raw[f] = b; }).catch(() => { if (w === set.who) gone.add(f); }).finally(() => { if (w === set.who) delete wait[f]; }))(set.who);
@@ -10380,7 +10456,7 @@ const Snd = (() => {
   function hush(){ if (src){ try { src.stop(); } catch(e){} src = null; } if (talk){ talk = null; try { speechSynthesis.cancel(); } catch(e){} } }
   function say(c){
     hush(); if (!set.voice || mute) return 'aus';
-    if (ctx && buf[c.f]){ src = ctx.createBufferSource(); src.buffer = buf[c.f]; src.connect(out); src.start(0, Math.max(0, c.at - .05), c.d + .25); return 'datei'; }
+    if (ctx && buf[c.f]){ src = ctx.createBufferSource(); src.buffer = buf[c.f]; src.connect(meter); src.start(0, Math.max(0, c.at - .05), c.d + .25); return 'datei'; }
     // without the recording (offline before the first use) the voice of the device steps in
     if ('speechSynthesis' in window){ talk = new SpeechSynthesisUtterance(c.t); talk.lang = 'de-DE'; talk.rate = set.who[0] === 'e' ? 1.05 : .9; try { speechSynthesis.speak(talk); return 'gerät'; } catch(e){} }
     return 'stumm';
@@ -10402,10 +10478,12 @@ const Snd = (() => {
     untest(); unlock(); const me = test = {w, done};
     try {
       if (!ctx) throw 0; const r = await fetch(file(w, 'probe')); if (!r.ok) throw 0; const b = await unpack(await r.arrayBuffer()); if (test !== me) return;
-      me.src = ctx.createBufferSource(); me.src.buffer = b; me.src.connect(out); me.src.onended = () => { if (test === me){ test = null; done(true); } }; me.src.start(0);
+      me.src = ctx.createBufferSource(); me.src.buffer = b; me.src.connect(meter); me.src.onended = () => { if (test === me){ test = null; done(true); } }; me.src.start(0);
     } catch(e){ if (test === me){ test = null; done(false); } }
   }
-  return {unlock, ready, fetch1, say, bell, hush, gone, flush, probe, untest, file, get testing(){ return test && test.w; },
+  // how loud the voice is right now, from 0 to 1; the mouth of the coach follows it
+  function level(){ if (!meter) return 0; meter.getByteTimeDomainData(wave); let q = 0; for (const v of wave) q += (v - 128) * (v - 128); return Math.min(1, Math.max(0, Math.sqrt(q / wave.length) / 128 * 5.5 - .06)); }
+  return {unlock, ready, fetch1, say, bell, hush, gone, flush, probe, untest, file, level, get testing(){ return test && test.w; }, get sounding(){ return !!(test && test.src); },
     pause(){ if (ctx && ctx.state === 'running') ctx.suspend().catch(() => {}); if (talk) try { speechSynthesis.pause(); } catch(e){} },
     resume(){ if (ctx) ctx.resume().catch(() => {}); if (talk) try { speechSynthesis.resume(); } catch(e){} },
     get mute(){ return mute; }, set mute(v){ mute = v; if (v) hush(); }, get ctx(){ return ctx; }, has:f => !!buf[f]};
@@ -10438,17 +10516,28 @@ const bare = t => t.toLowerCase().replace(/^der |und|[^a-zäöüß]/g, ''), sub 
 const same = l => l.length === chosen.size && l.every(i => chosen.has(i));
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5.500v13l10-6.500z" fill="currentColor"/></svg>', STOP = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.500" fill="currentColor"/></svg>';
 // the four voices, each with a short sample; in the settings and in the sheet
-const voices = (name, long = true) => Object.entries(WHO).map(([k, [t, d]]) => `<div class="g-vo"><label class="opt"><input type="radio" name="${name}" value="${k}"${k === set.who ? ' checked' : ''}><span>${t}${long ? `<small>${d}</small>` : ''}</span></label><button type="button" class="tbtn" data-act="gd-probe" data-k="${k}" aria-label="${t} anhören">${PLAY}<span>Anhören</span></button></div>`).join('') + '<p class="pr-msg g-vomsg" role="status"></p>';
+const voices = (name, long = true) => Object.entries(WHO).map(([k, [t, d]]) => `<div class="g-vo"><label class="opt"><input type="radio" name="${name}" value="${k}"${k === set.who ? ' checked' : ''}>${long ? '' : `<i class="g-pic" data-who="${k}" style="--tint:${CREW[k].tint}"></i>`}<span>${t}${long ? `<small>${d}</small>` : ''}</span></label><button type="button" class="tbtn" data-act="gd-probe" data-k="${k}" aria-label="${t} anhören">${PLAY}<span>Anhören</span></button></div>`).join('') + '<p class="pr-msg g-vomsg" role="status"></p>';
 const voCard = document.getElementById('voCard');
+// the coaches in the sheet: the chosen one waves when it is chosen, and a sample is spoken with gestures
+let squad = {}, busy = false;
+function lineUp(){ squad = {}; pick.querySelectorAll('.g-pic').forEach(b => { squad[b.dataset.who] = new Coached(b, b.dataset.who, 'bust'); }); }
+function liven(w, hi){
+  const a = squad[w]; if (!a) return; if (hi) a.until = a.t + 2.2; if (busy) return; busy = true; let last = 0;
+  const go = now => {
+    const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now; let more = false; if (!pick.open){ busy = false; return; }
+    for (const k in squad){ const q = squad[k], on = Snd.testing === k && Snd.sounding, wave = q.until > q.t, c = q.c; q.pose(on ? c.say[Math.floor(q.t / c.pace) % c.say.length] : wave ? c.hi : c.rest); if (on || wave || q.k < 1 || q.o > .02 || Snd.testing === k){ q.tick(dt, on ? Snd.level() : 0); more = true; } }
+    if (more) requestAnimationFrame(go); else busy = false;
+  }; requestAnimationFrame(go);
+}
 function drawVoices(){ voCard.innerHTML = `<h3>Trainerstimme</h3><p>Diese Stimme führt dich durch Pilates, Mobility und den Kettlebell-Zirkel. Alle vier sind vom Computer erzeugt. Die Wahl gilt auf diesem Gerät.</p><div class="pf g-vos" role="radiogroup" aria-label="Trainerstimme">${voices('sWho')}</div>`; }
 function setWho(w){
   if (!WHO[w] || w === set.who) return; set.who = w; VOICE = viewOf(w); Snd.flush(); keep(); drawCard();
-  document.querySelectorAll('[name=sWho],[name=gWho]').forEach(r => { r.checked = r.value === w; }); document.querySelectorAll('[data-gd-who]').forEach(q => { q.value = w; }); if (pick.open) sum();
+  document.querySelectorAll('[name=sWho],[name=gWho]').forEach(r => { r.checked = r.value === w; }); document.querySelectorAll('[data-gd-who]').forEach(q => { q.value = w; }); if (pick.open){ sum(); liven(w, true); }
 }
 function probe(w, bt){
   const all = () => document.querySelectorAll('[data-act=gd-probe]').forEach(b => { const on = Snd.testing === b.dataset.k; b.classList.toggle('on', on); b.innerHTML = `${on ? STOP : PLAY}<span>${on ? 'Stopp' : 'Anhören'}</span>`; b.setAttribute('aria-label', `${WHO[b.dataset.k][0]} ${on ? 'stoppen' : 'anhören'}`); });
   const msg = bt.closest('.g-vos').querySelector('.g-vomsg'); msg.textContent = ''; if (Snd.testing === w){ Snd.untest(); return; }
-  Snd.probe(w, ok => { all(); if (!ok) msg.textContent = 'Die Hörprobe konnte nicht geladen werden. Beim ersten Mal brauchst du dafür Internet.'; }); all();
+  liven(w); Snd.probe(w, ok => { all(); if (!ok) msg.textContent = 'Die Hörprobe konnte nicht geladen werden. Beim ersten Mal brauchst du dafür Internet.'; }); all();
 }
 function drawPick(){
   const src = set.src, z = circ(), pl = src === 'plan', all = listed(), L = pl ? fromPlan() : [], now = pl ? planned() : null, some = L.filter(w => w.l.length), none = L.filter(w => w.key !== 'warm' && w.n && !w.l.length);
@@ -10463,7 +10552,7 @@ function drawPick(){
     ${pl ? some.length ? `<fieldset class="g-plans"><legend>Welches Workout?</legend>${some.map(w => `<label class="g-pl"><input type="radio" name="gPlan" value="${w.key}"${w === now || w.key === now.key ? ' checked' : ''}><span class="key" aria-hidden="true" style="--wc:${wc(w.key)}">${w.key === 'warm' ? FLAME : w.key}</span><span class="g-plt">${esc(w.t)}<small>${w.l.length < w.n ? `${w.l.length} von ${w.n} Übungen geführt` : countOf(w.n)}</small></span></label>`).join('')}</fieldset>` : `<p class="g-note g-empty">In deinem Plan steht noch keine Übung, durch die dich die App führen kann. Das geht mit Pilates, Mobility und dem Kettlebell-Zirkel. Mit „Zum Plan“ an einer Übung nimmst du sie in ein Workout auf.</p>` : ''}
     ${pl && some.length && none.length ? `<p class="g-note">Workout ${joinAnd(none.map(w => w.key))} ${none.length > 1 ? 'fehlen' : 'fehlt'} hier, weil es Kraft- und Sprungübungen nur im Kettlebell-Zirkel geführt gibt.</p>` : ''}
     ${all.length ? `<div class="g-quick" role="group" aria-label="Schnellauswahl">${quick.map(([k, t, l]) => `<button type="button" class="chip" data-act="gd-quick" data-k="${k}" data-l="${l.join()}" aria-pressed="${same(l)}">${t}</button>`).join('')}</div>` : ''}
-    <fieldset class="pf g-say"><legend>Sprecher</legend><div class="g-vos g-tiles" role="radiogroup" aria-label="Sprecher">${voices('gWho', false)}</div></fieldset>
+    <fieldset class="pf g-say"><legend>Wer trainiert dich?</legend><div class="g-vos g-tiles" role="radiogroup" aria-label="Trainerin oder Trainer">${voices('gWho', false)}</div></fieldset>
     ${z ? `<fieldset class="pf g-len"><legend>Belastung und Pause</legend>${seg('gLoad', Object.entries(LOAD).map(([k, l]) => [k, l.t]), set.z.load)}<p class="g-note" id="gLoadT"></p></fieldset>
     <fieldset class="pf g-len"><legend>Runden</legend>${seg('gRounds', [2, 3, 4, 5].map(n => [n, n]), set.z.rounds)}<p class="g-note">Nach jeder Runde hast du ${BREAK} Sekunden Pause.</p></fieldset>
     <div class="pf g-warm"><label class="opt g-sw"><input type="checkbox" data-z="warm"${set.z.warm ? ' checked' : ''}><span>Mit Aufwärmen beginnen<small>Drei leichte Übungen, knapp 3 Minuten</small></span></label></div>`
@@ -10473,7 +10562,7 @@ function drawPick(){
     ${hidden.length ? `<p class="g-note">Übungen mit ${esc(joinAnd(hidden.map(a => a.name)))} fehlen hier, weil du das abgewählt hast. Ändern kannst du das unter Infos.</p>` : ''}
     <fieldset class="pf g-snd"><legend>Ton</legend>${sw('voice', 'Trainerstimme', 'Sagt jede Übung an und gibt Hinweise')}${sw('tone', 'Klang zum Start und Ende', 'Eine leise Glocke, wenn eine Übung beginnt oder endet')}${sw('music', 'Eigene Musik weiterlaufen lassen', 'Auf iPhone und iPad muss dafür der Stummschalter aus sein.')}</fieldset>
     <div class="sh-foot g-foot"><p aria-live="polite"><b id="gSum"></b><span id="gNeed"></span></p><button type="button" class="tbtn solid" data-act="gd-go">Workout starten</button></div><button type="button" class="g-close" data-act="gd-close" aria-label="Schließen">${X}</button></div>`;
-  sum();
+  lineUp(); sum();
 }
 const X = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function sum(){
@@ -10503,14 +10592,14 @@ const digits = s => [...mmss(s)].map(c => `<i${c === ':' ? ' class="c"' : ''}>${
 function start(){
   const ids = picked(), C = plot(ids); if (!ids.length) return;
   Snd.untest(); Snd.unlock(); set.last = ids; if (set.src !== 'plan') set.ids = [...ORDER, ...ZORDER].filter(i => ids.includes(i) || !mine(i) && (set.ids || []).includes(i)); keep(); const from = set.src === 'plan' ? (planned() || {}).key : null; if (pick.open) pick.close();
-  dlg.innerHTML = `<div class="gd${C.circ ? ' circ' : ''}" data-k="in"><div class="gd-top"><button type="button" class="gd-ib" data-act="gd-quit" aria-label="Workout beenden">${X}</button><p class="gd-pos"></p><button type="button" class="gd-ib" data-act="gd-mute" aria-label="Ton" aria-pressed="true">${ICON.on}</button></div>
+  dlg.innerHTML = `<div class="gd${C.circ ? ' circ' : ''}" data-k="in" style="--tint:${CREW[set.who].tint}"><div class="gd-top"><button type="button" class="gd-ib" data-act="gd-quit" aria-label="Workout beenden">${X}</button><p class="gd-pos"></p><button type="button" class="gd-ib" data-act="gd-mute" aria-label="Ton" aria-pressed="true">${ICON.on}</button></div>
     <div class="gd-all" role="progressbar" aria-label="Fortschritt im Workout" aria-valuemin="0" aria-valuemax="100"><i></i></div><div class="gd-fig" role="img"></div>
     <div class="gd-side"><div class="gd-text"><p class="gd-kick"></p><h2 class="gd-name"></h2><p class="gd-cap"></p></div>
     <div class="gd-time"><p class="gd-t1"><b aria-hidden="true"></b><span></span></p><p class="gd-t2"><b aria-hidden="true"></b><span>noch insgesamt</span></p><div class="gd-bar"><i></i></div></div>
     <div class="gd-ctl"><button type="button" class="gd-ib" data-act="gd-back" aria-label="Zurück">${ICON.next}</button><button type="button" class="gd-play" data-act="gd-play" aria-label="Pause">${ICON.pause}</button><button type="button" class="gd-ib" data-act="gd-next" aria-label="Weiter">${ICON.next}</button></div></div>
     <p class="gd-live" id="gdLive" aria-live="polite"></p></div>`;
   guideOn = true; if (!dlg.open) dlg.showModal(); awake(true); Snd.mute = false;
-  R = {C, from, cnt:{}, i:0, t:0, on:true, stage:new P3D.Stage($('.gd-fig')), done:new Set(), secs:0, last:0, load:set.voice};
+  R = {C, from, cnt:{}, i:0, t:0, on:true, stage:new P3D.Stage($('.gd-fig')), host:hostIn($('.gd-fig'), onRf(ids[0])), done:new Set(), secs:0, last:0, load:set.voice};
   enter(); $('.gd-play').focus();
   // the first files must be there, the rest follows while you train
   const all = [...new Set(C.segs.map(s => s.id).filter(Boolean))], first = [...files(C), all[0]], go = () => { if (R && R.load){ R.load = false; draw(true); } };
@@ -10544,8 +10633,26 @@ function step(dir){
   enter();
 }
 function frame(now){
-  if (!R) return; requestAnimationFrame(frame); const dt = R.last ? Math.min(.25, (now - R.last)/1000) : 0; R.last = now; tick(dt);
+  if (!R) return; requestAnimationFrame(frame); const dt = R.last ? Math.min(.25, (now - R.last)/1000) : 0; R.last = now; tick(dt); hostTick(dt);
 }
+/* Your coach welcomes you: first as a whole, waving and talking. Before the first position is explained the picture of the exercise takes over and
+   the coach goes on talking from a small round picture; with the first exercise the coach steps aside. In a circuit there is no position to show. */
+function hostIn(box, rf){
+  const a = document.createElement('div'), b = document.createElement('div'); a.className = 'gd-co' + (CREW[set.who].pace < 3 ? ' live' : ''); b.className = 'gd-bub'; box.append(a, b); box.dataset.host = 'big'; box.classList.toggle('rf', rf);
+  return {big:new Coached(a, set.who), small:new Coached(b, set.who, 'face'), box, view:'big'};
+}
+const hostView = () => { const s = seg(); return s.k !== 'in' ? 'off' : R.C.circ || R.load || s.cues.length < 2 || R.t < s.cues[1].on - .45 ? 'big' : 'small'; };
+function gesture(c){
+  const s = seg(), L = R.C.circ ? s.cues : s.cues.slice(0, 1), t = R.t - L[0].on, z = L[L.length - 1]; if (R.load || t < -.3) return c.rest;
+  return t < 2.3 ? c.hi : R.t > z.on + z.d + .1 ? c.go : c.say[Math.floor((t - 2.3) / c.pace) % c.say.length];
+}
+function hostTick(dt){
+  if (!R || !R.host) return; const H = R.host, v = hostView();
+  if (v !== H.view){ H.view = v; H.box.dataset.host = v; nameFig(); } if (v === 'off' || !R.on) return;
+  const q = seg().cues[R.cue - 1], on = !R.load && q && R.t < q.on + q.d && !Snd.mute, lv = !on ? 0 : R.how === 'datei' ? Snd.level() : R.how === 'gerät' ? .4 + .4 * Math.sin(R.t * 17) * Math.sin(R.t * 5.3) : 0;
+  if (v === 'big') H.big.pose(gesture(H.big.c)); H[v].tick(dt, lv);
+}
+const nameFig = () => { const s = seg(), v = s.id ? VOICE[s.id] : null; $('.gd-fig').setAttribute('aria-label', v ? 'Figur: ' + v.name : s.k === 'in' ? WHO[set.who][0] + ' begrüßt dich' : 'Figur in Ruhe'); };
 function tick(dt){
   if (!R || !R.on || R.load) return;
   const s = seg(); R.t += dt; R.secs += dt;
@@ -10565,7 +10672,7 @@ function draw(all){
     put('.gd-pos', 'text', s.warm ? `Aufwärmen, ${s.n + 1} von ${ZWARM.length}` : s.r ? `Runde ${s.r} von ${C.rounds}, Übung ${s.n + 1} von ${C.ids.length}` : s.id ? `Übung ${s.n + 1} von ${C.ids.length}` : countOf(C.ids.length) + (C.circ ? `, ${C.rounds} Runden` : ''));
     put('.gd-name', 'text', v ? v.name : s.k === 'in' ? C.circ ? 'Gleich geht es los' : 'Ankommen' : C.circ ? 'Auslaufen' : 'Ausklang');
     put('.gd-t1 span', 'text', w ? 'diese Übung' : s.k === 'out' ? 'bis zum Schluss' : s.k === 'in' ? 'bis zur ersten Übung' : 'bis zum Start');
-    const label = R.on ? 'Pause' : 'Weiter trainieren'; put('.gd-play', 'html', R.on ? ICON.pause : ICON.play); $('.gd-play').setAttribute('aria-label', label); $('.gd-fig').setAttribute('aria-label', v ? 'Figur: ' + v.name : 'Figur in Ruhe');
+    const label = R.on ? 'Pause' : 'Weiter trainieren'; put('.gd-play', 'html', R.on ? ICON.pause : ICON.play); $('.gd-play').setAttribute('aria-label', label); nameFig();
     if (w || s.k === 'side') $('#gdLive').textContent = w ? `${v.name}${s.side ? ', ' + (s.side === 1 ? 'erste' : 'zweite') + ' Seite' : ''}, ${s.dur} Sekunden` : 'Seite wechseln';
   }
   put('.gd-kick', 'text', R.load ? 'Die Stimme wird geladen …' : !R.on ? 'Pause' : C.circ && s.id ? w ? (s.side ? (s.side === 1 ? 'Erste Seite' : 'Zweite Seite') : focusOf(s.id)) + kg : (R.t < 1 || !s.r || s.r === 1 && s.n === 0 ? 'Gleich kommt' : 'Pause, gleich kommt') + kg : w ? (s.side ? (s.side === 1 ? 'Erste Seite' : 'Zweite Seite') : byId[s.id].spring ? 'Federn: ' + byId[s.id].spring : byId[s.id].focus) : s.k === 'prep' ? byId[s.id].spring ? `Gleich kommt, Federn ${byId[s.id].spring}` : 'Gleich kommt' : s.k === 'side' ? 'Seite wechseln' : '');
@@ -10618,7 +10725,7 @@ function act(a, bt){
 drawCard(); drawVoices();
 return {act, course, circuit, open, openPlan, drawCard, usable, inCirc, zkg, ZORDER, ZWARM, LOAD, ORDER, LEN, WHO, Snd, tick, target, setWho, gear, get voice(){ return VOICE; }, get run(){ return R; }, get set(){ return set; }};
 })();
-window.__GD = Guide;
+window.__GD = Guide; window.__CREW = {CREW, Hero};
 
 document.addEventListener('click', ev => {
   const tab = ev.target.closest('.tabbar a[data-tab]');
