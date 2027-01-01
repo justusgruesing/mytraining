@@ -1160,6 +1160,10 @@ button.fb-main{cursor:pointer}
 .fr-plan ul{list-style:none;margin:0;padding:0 0 10px 44px}
 .fr-plan li{display:flex;justify-content:space-between;gap:14px;padding:4px 0;font-size:15px;line-height:1.35}
 .fr-plan li span{color:var(--iron-2);text-align:right;flex:none;max-width:50%}
+.tr-h{display:flex;align-items:center;gap:12px;padding:12px 0 6px}
+.tr-h .key .ci{width:20px;height:20px}
+.tr-list{border-bottom:1px solid var(--rule)}
+.tr-c{margin:0;padding:0 0 12px 44px;color:var(--iron-2);font-size:15px}
 /* a profile that is only looked at */
 .ro #calPlan,.ro [data-act=edit],.ro [data-act=edit-one],.ro [data-act=import],.ro [data-act=reset],.ro .cal-move,.ro .sh-opts,.ro .sh-hint,.ro .lg-acts,.ro .lg-ed,.ro [data-act=day-clear]{display:none!important}
 .ro .wsel,.ro .bs-chips,.ro .lg-chk{pointer-events:none}
@@ -6431,7 +6435,7 @@ if (!isCustom()) planStore.del();
 // New ready-made workouts are added once to a plan of your own. With the sync on this waits until the plan of your other devices is
 // here: one of them may have added the workout already.
 // DATA_VER goes up whenever exercises, sports, choices of the avatar, new fields of the plan or new kinds of entries are added. An older version drops what it does not know, so after an update everything is fetched again.
-const DATA_VER = 11;
+const DATA_VER = 12;
 function addWorkouts(){
   let added = false; const ADDONS = [{flag:'mytraining-mobility-v1', key:'D', group:'mobil'}, {flag:'mytraining-plyo-v1', key:'E', group:'plyo'}, {flag:'mytraining-pilates-v1', key:'F', group:'pilates'}, {flag:'mytraining-hiit-v1', key:'G', circ:true}];
   for (const a of RO ? [] : ADDONS){
@@ -6476,7 +6480,7 @@ let log = cleanLog(logStore.get());
 const saveLog = () => logStore.set(log);
 
 /* ---------- training details per calendar entry ---------- */
-// sessData[date][letter] = {n: title of the workout at that time, warm: true | false | null, items: [{id, s, r, kg:[…], done, add?, for?}]}
+// sessData[date][letter] = {n: title of the workout at that time (other training '+' only has one if it came from somebody else's plan), warm: true | false | null, items: [{id, s, r, kg:[…], done, add?, for?}]}
 // s × r are sets × reps (or seconds, metres), kg the bells used. `add` marks an exercise you added yourself,
 // `for` the planned exercise you swapped for this one. Entries made before details existed have no record here.
 const SESS_KEY = 'mytraining-sessions-v1', sessStore = dataStore(SESS_KEY);
@@ -6497,7 +6501,7 @@ function cleanSessions(o){
         return it;
       }).filter(Boolean);
       if (!out[d]) out[d] = {};
-      out[d][k] = {...(typeof s.n === 'string' && k !== '+' ? {n:s.n.slice(0, 160)} : {}), warm:typeof s.warm === 'boolean' ? s.warm : null, items};
+      out[d][k] = {...(typeof s.n === 'string' && (s.n || k !== '+') ? {n:s.n.slice(0, 160)} : {}), warm:typeof s.warm === 'boolean' ? s.warm : null, items};
     }
   }
   return out;
@@ -7057,7 +7061,7 @@ function sendFile(name, data, title, okMsg){
   try {
     const file = new File([data], name, {type:'application/json'});
     if (navigator.canShare && navigator.share && navigator.canShare({files:[file]})){
-      navigator.share({files:[file], title}).then(() => say(okMsg)).catch(() => {});
+      navigator.share({files:[file], title}).then(() => okMsg && say(okMsg)).catch(() => {});
       return;
     }
   } catch(e){}
@@ -7065,7 +7069,7 @@ function sendFile(name, data, title, okMsg){
   const a = document.createElement('a'); a.href = url; a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
-  say(okMsg + ' Datei: „' + name + '“.');
+  if (okMsg) say(okMsg + ' Datei: „' + name + '“.');
 }
 function exportData(kind, some){
   const exported = new Date().toISOString();
@@ -7083,6 +7087,7 @@ function importData(f){
   if (!f) return;
   f.text().then(txt => {
     let j = null; try { j = JSON.parse(txt); } catch(e){}
+    if (j && j.kind === 'training'){ const t = cleanPass(j.training); if (t) Pass.sheet({name:cleanName(j.from), t}); else say('Die Datei enthält kein Training, das diese App kennt.'); return; }
     const p = j && cleanPlan(j.plan ? j.plan : j);
     const l = j && j.log ? cleanLog(j.log) : null;
     const sx = l && j.sessions ? cleanSessions(j.sessions) : null;
@@ -7224,7 +7229,7 @@ const wName = k => {
   return `Workout ${k}${w && w.title ? ': ' + w.title : ''}`;
 };
 // the name of an entry of that day
-const nameOn = (d, k) => { const x = sessOf(d, k); return x && typeof x.n === 'string' ? `Workout ${k}${x.n ? ': ' + x.n : ''}` : wName(k); };
+const nameOn = (d, k) => { const x = sessOf(d, k); return x && typeof x.n === 'string' ? k === '+' ? x.n || wName(k) : `Workout ${k}${x.n ? ': ' + x.n : ''}` : wName(k); };
 function cellBg(ks){
   if (ks.length === 1) return `--wc:${wc(ks[0])}`;
   const n = ks.length, stops = ks.map((x, i) => `${wc(x)} ${(i*100/n).toFixed(1)}% ${((i+1)*100/n).toFixed(1)}%`).join(',');
@@ -7291,7 +7296,7 @@ function sectionHTML(day, key){
     ${S ? '' : '<p class="lg-note">Eingetragen, bevor es Details gab. Die Liste zeigt deinen Plan; sobald du etwas änderst, wird sie für diesen Tag gespeichert.</p>'}
     ${key === '+' && !n ? '<p class="lg-note">Füg die Übungen hinzu, die du gemacht hast. Dann zählen sie in der Statistik mit.</p>' : ''}
     ${warm || n ? `<ul class="lg-list">${warm}${s.items.map((x, i) => rowHTML(key, x, i)).join('')}</ul>` : ''}
-    <div class="lg-acts">${mv ? moveHTML(day, data) : ''}${add}${mv ? '' : `<button type="button" class="tlink" data-act="lg-move" ${data}>Auf anderen Tag verschieben</button>`}${done < n || s.warm === false ? `<button type="button" class="tlink" data-act="lg-all" ${data}>Alles abhaken</button>` : ''}</div>
+    <div class="lg-acts">${mv ? moveHTML(day, data) : ''}${add}${mv ? '' : `<button type="button" class="tlink" data-act="lg-move" ${data}>Auf anderen Tag verschieben</button>`}${done < n || s.warm === false ? `<button type="button" class="tlink" data-act="lg-all" ${data}>Alles abhaken</button>` : ''}${done ? `<button type="button" class="tlink" data-act="tr-open" ${data}>Training teilen</button>` : ''}</div>
   </section>`;
 }
 let moveErr = '';
@@ -7305,7 +7310,7 @@ function cardHTML(day, c, i){
     <div class="lg-head"><span class="key">${sportIcon(c.s)}</span><h4>${esc(S.n)}</h4></div><p class="lg-note k-sum" aria-live="polite">${cardLine(c)}</p>
     <div class="k-f">${S.f.map(field).join('')}</div>
     <div class="lg-f" role="group" aria-label="Anstrengung"><span class="lg-l">Wie anstrengend war es?</span>${[1, 2, 3].map(e => `<button type="button" class="wbtn" data-act="card-e" ${data} data-e="${e}" aria-pressed="${c.e === e}">${EFF[e]}</button>`).join('')}</div>
-    <div class="lg-acts">${mv ? `<div class="lg-f lg-mv"><span class="lg-l">Neuer Tag</span><input type="date" class="lg-date" data-i="${i}" value="${day}" aria-label="Neuer Tag"><button type="button" class="tbtn" data-act="card-moveto" ${data}>Verschieben</button><p class="err" role="alert">${esc(moveErr)}</p></div>` : `<button type="button" class="tlink" data-act="card-move" ${data}>Auf anderen Tag verschieben</button>`}<button type="button" class="tlink danger" data-act="card-del" ${data}>Entfernen</button></div>
+    <div class="lg-acts">${mv ? `<div class="lg-f lg-mv"><span class="lg-l">Neuer Tag</span><input type="date" class="lg-date" data-i="${i}" value="${day}" aria-label="Neuer Tag"><button type="button" class="tbtn" data-act="card-moveto" ${data}>Verschieben</button><p class="err" role="alert">${esc(moveErr)}</p></div>` : `<button type="button" class="tlink" data-act="card-move" ${data}>Auf anderen Tag verschieben</button>`}<button type="button" class="tlink" data-act="tr-open" data-k="K" ${data}>Training teilen</button><button type="button" class="tlink danger" data-act="card-del" ${data}>Entfernen</button></div>
   </section>`;
 }
 // brings the choice of the sport into view, above the bar with the buttons
@@ -8913,6 +8918,7 @@ const ALL = [
   {p:'kalender', el:'#cal .cal-grid', t:'Training eintragen', x:'Tipp auf einen Tag und wähl dein Workout. Die Übungen sind schon abgehakt. Lief etwas anders, änderst du dort Sätze, Wiederholungen, Gewicht oder die Übung.'},
   {p:'kalender', el:'#cal .cal-grid', t:'Training verschieben', x:'Am falschen Tag eingetragen? Halt das Training gedrückt und zieh es auf den richtigen Tag. Geplante Trainings verschiebst du genauso.'},
   {p:'kalender', el:'#cardToday', t:'Kardio eintragen', x:'Laufen, Radfahren, Schwimmen oder Ballsport trägst du hier für heute ein, für andere Tage tippst du den Tag an. Zeit, Strecke und alles Weitere sind freiwillig.'},
+  {p:'kalender', f:5, el:'#cal .cal-grid', t:'Training teilen', x:() => `Zusammen trainiert? Öffne den Tag und tipp beim Training auf „Training teilen“. ${Friends.on ? 'Ein Freund übernimmt es mit einem Tipp in seinen Kalender, in' : 'In'} ein anderes Profil auf diesem Gerät trägt die App es sofort ein.`},
   {p:'statistik', el:'#stHero', t:'Deine Serie', x:'Trainier jede Woche mindestens einmal, dann wächst deine Serie. Die Zahl steht auf dem Stirnband, und mit den Wochen sieht die Figur immer cooler aus. Tipp sie an, um alle Looks zu sehen.'},
   {p:'statistik', el:() => [q('#stAw h3'), q('#stAw .aw-next')], t:'Erfolge', x:'Hier sammelst du Auszeichnungen, zum Beispiel für dein 10. Training, für alle Muskelgruppen oder wenn du so weit geradelt bist wie die Tour de France. Unter „Als Nächstes“ steht, was dir noch fehlt.'},
   {p:'statistik', when:() => !has(), el:'#stMusCard h3', t:'Deine Auswertung', x:'Sobald du Trainings einträgst, siehst du hier, wie oft du trainierst, welche Muskeln dran waren und wie sich deine Übungen entwickeln.'},
@@ -9365,26 +9371,114 @@ if (on){
 return {on, start, act, render, changed, flush, halt, run:() => quiet(run(true)), get state(){ return {state, S, busy:!!busy}; }, get settled(){ return !S || (state === 'ok' && !S.dirty && !busy); }, get linked(){ return !!S; }, why,
   lib:{toCode, fromCode, findCode, derive, aes, hexOf, seal, open, call, print}, test:{toCode, fromCode, keysOfCode, seal, open}};
 })();
+/* ---------- a training from the calendar for somebody else ---------- */
+// One entry of the calendar goes to a friend, into another profile on this device or into a file. On its way it is
+// {d: date, k: its letter, n: title, warm, items as in sessData, w:1 if my weights come along} or {d, c: one cardio training}.
+// A letter only means something together with a plan: does the same workout stand in the plan of whoever gets it, it is entered
+// as that one, otherwise as other training with its title.
+function cleanPass(o){
+  if (!o || typeof o !== 'object' || typeof o.d !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(o.d) || keyOf(dOf(o.d)) !== o.d) return null;
+  if (o.c){ const c = (cleanCardio({[o.d]:[o.c]})[o.d] || [])[0]; return c ? {d:o.d, c} : null; }
+  const k = typeof o.k === 'string' && o.k.length === 1 && KEY_ORDER.includes(o.k) ? o.k : '+', s = (cleanSessions({[o.d]:{[k]:o}})[o.d] || {})[k];
+  return s && s.items.length ? {d:o.d, k, ...s, ...(o.w ? {w:1} : {})} : null;
+}
+const Pass = (() => {
+const $ = x => document.querySelector(x), ticked = n => [...document.querySelectorAll(`#profSheet [name=${n}]:checked`)].map(x => x.value), PRIV = ['bpm', 'pts', 'goal', 'ass', 'e'];
+let cur = null, got = null;
+function pack(day, k, i, kg){
+  if (k === 'K'){ const c = {...cardOf(day)[i]}; PRIV.forEach(f => delete c[f]); return cleanPass({d:day, c}); }      // what only concerns my own body or my own points stays here
+  const s = sessOf(day, k) || newSession(k); return cleanPass({d:day, k, n:s.n === undefined ? titleOf(k) : s.n, warm:s.warm, items:s.items.map(x => ({...x, kg:kg ? x.kg : []})), ...(kg ? {w:1} : {})});
+}
+// own: the data of whoever gets the training
+const mine = () => ({plan, log, sess:sessData, card, bells:BELLS});
+function ownOf(id){ const g = k => keyStore(pKey(k, id)).get(); return {plan:cleanPlan(g(PLAN_KEY)) || clone(DEFAULT_PLAN), log:cleanLog(g(LOG_KEY)), sess:cleanSessions(g(SESS_KEY)), card:cleanCardio(g(CARD_KEY)), bells:cleanBells(g(BELLS_KEY)) || STD_BELLS.slice()}; }
+function kgFor(id, own){ const me = [plan, BELLS]; [plan, BELLS] = [own.plan, own.bells]; try { return freshItem(id).kg; } finally { [plan, BELLS] = me; } }
+// how it will stand in that calendar
+function fit(t, own){
+  if (t.c) return {key:'K', c:{...t.c}};
+  const ids = t.items.filter(x => !x.add).map(x => x.for || x.id), w = t.k !== '+' && t.n && own.plan.workouts.find(w => w.title === t.n && ids.filter(i => w.items.some(x => x.id === i)).length * 2 >= ids.length), key = w ? w.key : '+', L = w ? t.items : t.items.filter(x => x.done);
+  const items = (L.length ? L : t.items).map(x => { const y = {...x, kg:t.w ? x.kg.slice() : kgFor(x.id, own)}; if (!w){ y.done = true; delete y.add; delete y.for; } return y; });
+  return {key, s:{...(t.n ? {n:t.n} : {}), warm:w && own.plan.warm.length ? t.warm : null, items}};
+}
+const there = (f, d, own) => f.c ? (own.card[d] || []).some(c => c.s === f.c.s) : keysOf(own.log[d]).includes(f.key);
+// how: 'add' keeps what stands there and adds what is missing, 'swap' replaces it. Returns false if the day is full
+function enter(f, d, own, how){
+  if (f.c){ const L = (own.card[d] || []).slice(), i = how === 'swap' ? L.findIndex(c => c.s === f.c.s) : -1; if (i >= 0) L[i] = f.c; else if (L.length < CARD_MAX) L.push(f.c); else return false; own.card[d] = L; return true; }
+  const day = own.sess[d] || (own.sess[d] = {}), old = how !== 'swap' && there(f, d, own) && day[f.key];
+  day[f.key] = old ? {...old, items:[...old.items, ...f.s.items.filter(x => !old.items.some(y => y.id === x.id))].slice(0, 40)} : f.s; own.log[d] = keysOf((own.log[d] || '') + f.key).join(''); return true;
+}
+// the profile of somebody else on this device; if the storage is full, nothing changes
+function into(id, t){
+  const own = ownOf(id), f = fit(t, own), was = there(f, t.d, own), S = (k, v) => { const s = keyStore(pKey(k, id)), old = s.get(); return s.set(v) || (old == null ? s.del() : s.set(old), false); }, name = esc(Prof.label(PROF.list.find(p => p.id === id)));
+  if (f.c && was) return `Bei ${name} steht an diesem Tag schon ${esc(cardName(f.c))}. Dort hat sich nichts geändert.`;
+  if (!enter(f, t.d, own, 'add')) return `Bei ${name} sind an diesem Tag schon ${CARD_MAX} Kardiotrainings eingetragen, mehr passen nicht.`;
+  if (!(f.c ? S(CARD_KEY, own.card) : S(SESS_KEY, own.sess) && S(LOG_KEY, own.log))) return 'Der Speicher auf diesem Gerät ist voll. Das Training wurde nicht eingetragen.';
+  return was ? `Bei ${name} stand an diesem Tag schon ${esc(f.key === '+' ? 'ein sonstiges Training' : 'Workout ' + f.key)}. Was gefehlt hat, ist ergänzt.` : `Im Kalender von ${name} eingetragen.`;
+}
+
+/* giving */
+const nameOf = (day, k, i) => k === 'K' ? cardName(cardOf(day)[i]) : nameOn(day, k), when = d => `${WD_LONG[dOf(d).getDay()]}, ${fmtLong(dOf(d))}`;
+function open(day, k, i){
+  const t = pack(day, k, i, true); if (!t) return; cur = {day, k, i};
+  const F = Friends.on ? Friends.list() : [], P = PROF.list.filter(p => p.id !== CUR && !p.view), one = F.length + P.length === 1, n = t.c ? 0 : t.items.filter(x => x.done).length;
+  const pick = (name, v, face, title, note) => `<label class="opt"><input type="checkbox" name="${name}" value="${v}"${one ? ' checked' : ''}>${face}<span>${esc(title)}<small>${note}</small></span></label>`;
+  const stays = t.c ? PRIV.filter(f => cardOf(day)[i][f] != null).map(f => ({bpm:'Puls', pts:'Punkte', goal:'Tore', ass:'Vorlagen', e:'Anstrengung'}[f])) : [];
+  Prof.sheet(`<h3 id="profTitle">Training teilen</h3><p class="sh-sub">${esc(nameOf(day, k, i))}, ${when(day)}${n ? `, ${n} ${n === 1 ? 'Übung' : 'Übungen'}` : ''}</p>
+    ${F.length + P.length ? `<fieldset class="pf"><legend>Mit wem?</legend>${F.map(f => pick('trF', f.id, Prof.av(f), f.name, 'bekommt es geschickt und übernimmt es mit einem Tipp')).join('')}${P.map(p => pick('trP', p.id, Prof.av(p), Prof.label(p), 'Profil auf diesem Gerät, wird sofort eingetragen')).join('')}</fieldset>` : `<p class="txt">${Friends.on ? 'Im Reiter Freunde verbindest du dich mit jemandem, dann schickst du Trainings direkt. Bis dahin geht es als Datei.' : 'Du bekommst eine Datei, die du zum Beispiel per Nachricht verschickst.'} In mytraining öffnet man sie in den Einstellungen über „Datei öffnen“.</p>`}
+    ${!t.c && t.items.some(x => x.done && x.kg.length) ? '<fieldset class="pf"><legend>Gewichte</legend><label class="opt"><input type="checkbox" id="trKg"><span>Meine Gewichte mitgeben<small>Sonst werden die eigenen Gewichte der anderen Person eingetragen</small></span></label></fieldset>' : ''}
+    ${F.length + P.length ? '<p class="txt">Jemand anderes? <button type="button" class="tlink" data-act="tr-file">Als Datei teilen</button></p>' : ''}
+    ${stays.length ? `<p class="txt">${joinAnd(stays)} ${stays.length > 1 || stays[0] === 'Punkte' || stays[0] === 'Tore' || stays[0] === 'Vorlagen' ? 'bleiben' : 'bleibt'} bei dir.</p>` : ''}
+    <p class="pr-err" role="alert"></p><div class="sh-foot"><button type="button" class="tlink" data-act="prof-close">Abbrechen</button><button type="button" class="tbtn solid" ${F.length + P.length ? 'data-act="tr-give">Teilen' : 'data-act="tr-file">Als Datei teilen'}</button></div>`);
+}
+const chosen = () => cur && pack(cur.day, cur.k, cur.i, !!($('#trKg') || {}).checked);
+function file(){ const t = chosen(); if (!t) return; Prof.close(); sendFile(`mytraining-training-${t.d}.json`, JSON.stringify({app:'mytraining', v:4, kind:'training', from:ME.name, exported:new Date().toISOString(), training:t}, null, 1), 'mytraining: Training', ''); }
+function give(){
+  const t = chosen(), F = ticked('trF').filter(id => Friends.list().some(f => f.id === id)), P = ticked('trP').filter(id => PROF.list.some(p => p.id === id && id !== CUR)); if (!t) return;
+  if (!F.length && !P.length){ Prof.fail('Wähl aus, mit wem du das Training teilen möchtest.'); return; }
+  const L = P.map(id => into(id, t)), names = esc(joinAnd(F.map(Friends.name))), off = navigator.onLine === false; if (F.length) Friends.sendT(F, t);
+  if (F.length) L.push(off ? `Du bist offline. An ${names} geht es, sobald du wieder online bist.` : `${names} ${F.length > 1 ? 'sehen' : 'sieht'} es beim nächsten Öffnen der App und ${F.length > 1 ? 'können' : 'kann'} es in den eigenen Kalender übernehmen. Die Antwort findest du im Reiter Freunde.`);
+  Prof.sheet(`<h3 id="profTitle">Training geteilt</h3>${L.map(x => `<p class="txt">${x}</p>`).join('')}<div class="sh-foot"><span></span><button type="button" class="tbtn solid" data-act="prof-close">Fertig</button></div>`);
+}
+
+/* getting: x = {t, name, id and oid if it came from a friend} */
+function sheet(x){
+  got = x; const t = x.t, own = mine(), f = fit(t, own), d = t.d, has = there(f, d, own), what = f.c ? cardName(f.c) : f.key === '+' ? t.n || 'Sonstiges Training' : `Workout ${f.key}: ${t.n}`, kg = !t.w && !f.c && f.s.items.some(y => y.kg.length);
+  Prof.sheet(`<h3 id="profTitle">Training${x.name ? ' von ' + esc(x.name) : ''}</h3><p class="sh-sub">${when(d)}</p>
+    <div class="fr-plan tr-list"><div class="tr-h"><span class="key" style="--wc:${wc(f.key)}">${f.c ? sportIcon(f.c.s) : f.key}</span><b>${esc(what)}</b></div>${f.c ? (cardSum(f.c) ? `<p class="tr-c">${esc(cardSum(f.c))}</p>` : '') : `<ul>${f.s.items.map(y => `<li>${esc(byId[y.id].name)}<span>${y.done ? '' : 'nicht gemacht · '}${itemSum(y)}</span></li>`).join('')}</ul>`}</div>
+    ${has ? `<fieldset class="pf"><legend>An diesem Tag steht schon ${f.c ? esc(cardName(f.c)) : f.key === '+' ? 'ein sonstiges Training' : 'Workout ' + f.key} in deinem Kalender</legend><label class="opt"><input type="radio" name="trHow" value="add" checked><span>${f.c ? 'Zusätzlich eintragen' : 'Fehlende Übungen ergänzen'}<small>${f.c ? 'Dann stehen beide im Kalender' : 'Was schon dort steht, bleibt'}</small></span></label><label class="opt"><input type="radio" name="trHow" value="swap"><span>Vorhandenes ersetzen<small>Deine bisherigen Angaben dazu gehen verloren</small></span></label></fieldset>` : ''}
+    <p class="txt">${kg ? 'Eingetragen werden deine eigenen Gewichte aus der App. ' : ''}Danach kannst du im Kalender alles ändern.</p>
+    <p class="pr-err" role="alert"></p><div class="sh-foot">${x.id ? `<button type="button" class="tlink" data-act="fr-no" data-id="${x.id}" data-o="${x.oid}">Ablehnen</button>` : ''}<button type="button" class="tlink" data-act="prof-close">${x.id ? 'Später' : 'Abbrechen'}</button><button type="button" class="tbtn solid" data-act="tr-ok">Eintragen</button></div>`);
+}
+function take(){
+  const x = got; if (!x || x.id && !Friends.waits(x.id, x.oid)) return; const d = x.t.d, own = mine(), f = fit(x.t, own), old = clone([log[d] || null, sessData[d] || null, card[d] || null]);
+  if (!enter(f, d, own, ticked('trHow')[0] || 'add')){ Prof.fail(`An diesem Tag sind schon ${CARD_MAX} Kardiotrainings eingetragen, mehr passen nicht.`); return; }
+  if (!(f.c ? saveCard() : saveSess() && saveLog())){ [log, sessData, card].forEach((o, i) => { if (old[i]) o[d] = old[i]; else delete o[d]; }); saveSess(); saveLog(); saveCard(); Prof.fail('Der Speicher auf diesem Gerät ist voll. Das Training wurde nicht eingetragen.'); return; }
+  got = null; if (x.id) Friends.answer(x.id, x.oid, 'y'); Prof.close(); if (sheetDate) closeDay(); [calY, calM] = [dOf(d).getFullYear(), dOf(d).getMonth()]; moveNote = null; showTab('kalender', true); renderCal(); openDay(d);
+}
+function act(a, bt){ if (a === 'tr-open'){ if (sheetDate) open(sheetDate, bt.dataset.k, +bt.dataset.i); } else if (a === 'tr-give') give(); else if (a === 'tr-file') file(); else if (a === 'tr-ok') take(); }
+return {act, sheet, clean:cleanPass};
+})();
+
 /* ---------- friends ---------- */
 // A friendship is a pair of mailboxes on the same storage the sync uses: each side writes into its own one and reads the other.
 // What lies in mine is what I allow this friend to see, and plans I sent. Both boxes follow from one secret only the two know.
 // The invitation code only leads to the meeting point: whoever accepts leaves the real secret there, then the meeting point is
 // deleted. So an old message with a code opens nothing. FR.l[id] is one friend: {n name, c colour, sh what I share (0 nothing,
 // 1 without weights, 2 everything), s secret + side, or inv = open invitation, out plans on their way, got answered plans,
-// done the last answer to mine}; {gone:1} stays behind so that my other devices drop the friend as well.
+// done the last answer to mine}; a parcel in out is a whole plan, single workouts (part) or a training from the calendar (t); {gone:1} stays behind so that my other devices drop the friend as well.
 const Friends = (() => {
 const $ = x => document.querySelector(x), {toCode, fromCode, findCode, derive, aes, hexOf, seal, open, call, print} = Sync.lib;
 const on = Sync.on && !RO, FKEY = 'mytraining-friends-v1', CKEY = 'mytraining-friends-cache-v1', box = dataStore(FKEY), raw = keyStore(pKey(FKEY)), cacheBox = keyStore(pKey(CKEY)), bak = keyStore(pKey('mytraining-planbak-v1'));
 const is = (v, n) => typeof v === 'string' && v.length === n && /^[0-9a-f]+$/.test(v), num = v => Number.isFinite(+v) ? +v : 0, rnd = n => hexOf(crypto.getRandomValues(new Uint8Array(n))), bytes = h => Uint8Array.from(h.match(/../g), x => parseInt(x, 16));
-const cleanPlans = l => (Array.isArray(l) ? l : []).slice(-6).map(o => o && is(o.id, 8) && {id:o.id, at:num(o.at), plan:cleanPlan(o.plan), ...(o.part ? {part:1} : {})}).filter(o => o && o.plan);      // part: only some workouts, they are added to a plan instead of replacing it
+const cleanPlans = l => (Array.isArray(l) ? l : []).slice(-12).map(o => o && is(o.id, 8) && (o.t ? {id:o.id, at:num(o.at), t:cleanPass(o.t)} : {id:o.id, at:num(o.at), plan:cleanPlan(o.plan), ...(o.part ? {part:1} : {})})).filter(o => o && (o.plan || o.t));      // t: a training from the calendar; part: only some workouts, they are added to a plan instead of replacing it
 const cleanGot = g => Object.fromEntries(Object.entries(g && typeof g === 'object' ? g : {}).filter(([k, v]) => is(k, 8) && (v === 'y' || v === 'n')).slice(-20));
 function cleanEntry(o){
   if (!o || typeof o !== 'object') return null;
   const way = typeof o.inv === 'string' ? {inv:o.inv.slice(0, 40)} : is(o.s, 26) && (o.side === 'a' || o.side === 'b') ? {s:o.s, side:o.side} : null;
   if (o.gone) return {gone:1, ...way}; if (!way) return null;
-  return {n:cleanName(o.n), c:PCOL[o.c] ? o.c : 0, sh:[0, 1, 2].includes(o.sh) ? o.sh : 0, at:num(o.at), ...way, up:o.up ? 1 : 0, out:cleanPlans(o.out), got:cleanGot(o.got), done:o.done && (o.done.r === 'y' || o.done.r === 'n') ? {r:o.done.r, at:num(o.done.at), ...(o.done.part ? {part:1} : {})} : null};
+  return {n:cleanName(o.n), c:PCOL[o.c] ? o.c : 0, sh:[0, 1, 2].includes(o.sh) ? o.sh : 0, at:num(o.at), ...way, up:o.up ? 1 : 0, out:cleanPlans(o.out), got:cleanGot(o.got), done:o.done && (o.done.r === 'y' || o.done.r === 'n') ? {r:o.done.r, at:num(o.done.at), ...(o.done.t ? {t:1} : o.done.part ? {part:1} : {})} : null};
 }
-const cleanDoc = d => ({n:cleanName(d.n), c:PCOL[d.c] ? d.c : 0, a:d.a && typeof d.a === 'object' ? Hero.clean(d.a) : null, sh:[0, 1, 2].includes(d.sh) ? d.sh : 0, st:d.st && typeof d.st === 'object' ? {log:cleanLog(d.st.log), sess:cleanSessions(d.st.sess), car:cleanCardio(d.st.car), plan:cleanPlan(d.st.plan) || clone(DEFAULT_PLAN), look:Awards.cleanLook(d.st.look)} : null, out:cleanPlans([...(Array.isArray(d.out) ? d.out : []), ...(Array.isArray(d.parts) ? d.parts : []).map(o => o && {...o, part:1})]), got:cleanGot(d.got)});
+const cleanDoc = d => ({n:cleanName(d.n), c:PCOL[d.c] ? d.c : 0, a:d.a && typeof d.a === 'object' ? Hero.clean(d.a) : null, sh:[0, 1, 2].includes(d.sh) ? d.sh : 0, st:d.st && typeof d.st === 'object' ? {log:cleanLog(d.st.log), sess:cleanSessions(d.st.sess), car:cleanCardio(d.st.car), plan:cleanPlan(d.st.plan) || clone(DEFAULT_PLAN), look:Awards.cleanLook(d.st.look)} : null, out:cleanPlans([...(Array.isArray(d.out) ? d.out : []), ...(Array.isArray(d.parts) ? d.parts : []).map(o => o && {...o, part:1}), ...(Array.isArray(d.tr) ? d.tr : [])]), got:cleanGot(d.got)});
 const load = o => Object.fromEntries(Object.entries(o && o.l && typeof o.l === 'object' ? o.l : {}).filter(([k]) => is(k, 12)).map(([k, v]) => [k, cleanEntry(v)]).filter(([, v]) => v));
 const FR = {l:on ? load(raw.get()) : {}}, C = on && cacheBox.get() || {}, news = [], later = new Set(), lost = new Set();
 if (C._v !== DATA_VER) for (const id in C) if (C[id] && C[id].rev) C[id].rev = 0; delete C._v;
@@ -9405,7 +9499,7 @@ const wipe = k => call(k, 'DELETE', {headers:{'x-write':k.write}}).catch(e => { 
 function sendable(keys){ const P = keys ? {...plan, sets:null, warm:[], week:[], workouts:plan.workouts.filter(w => keys.includes(w.key))} : plan, ids = new Set([...P.warm, ...P.workouts.flatMap(w => w.items)].map(x => x.id)); return cleanPlan({...P, weights:{}, doses:Object.fromEntries(Object.entries(plan.doses).filter(([id]) => ids.has(id)))}); }
 function mine(e){
   const bare = () => Object.fromEntries(Object.entries(sessData).map(([d, day]) => [d, Object.fromEntries(Object.entries(day).map(([k, s]) => [k, {...s, items:s.items.map(x => ({...x, kg:[]}))}]))]));
-  return JSON.parse(JSON.stringify({n:ME.name, c:ME.c, sh:e.sh, st:e.sh ? {log, sess:e.sh === 2 ? sessData : bare(), ...(Object.keys(card).length ? {car:card} : {}), plan:sendable(), look:Avatar.toOld(Avatar.look())} : null, ...(Avatar.get() ? {a:Hero.clean(Avatar.get())} : {}), out:e.out.filter(o => !o.part), ...(e.out.some(o => o.part) ? {parts:e.out.filter(o => o.part)} : {}), got:e.got}));      // single workouts travel apart: an app that does not know them yet would replace the whole plan
+  return JSON.parse(JSON.stringify({n:ME.name, c:ME.c, sh:e.sh, st:e.sh ? {log, sess:e.sh === 2 ? sessData : bare(), ...(Object.keys(card).length ? {car:card} : {}), plan:sendable(), look:Avatar.toOld(Avatar.look())} : null, ...(Avatar.get() ? {a:Hero.clean(Avatar.get())} : {}), out:e.out.filter(o => !o.part && !o.t), ...(e.out.some(o => o.part) ? {parts:e.out.filter(o => o.part)} : {}), ...(e.out.some(o => o.t) ? {tr:e.out.filter(o => o.t)} : {}), got:e.got}));      // single workouts and trainings travel apart: an app that does not know them yet would replace the whole plan
 }
 async function publish(id){
   const e = FR.l[id], c = cache(id), u = mine(e), h = print(u); if (c.pub && c.pub.h === h) return;
@@ -9436,7 +9530,7 @@ async function visit(id){
     const d = cleanDoc((await open(k, await res.text())).u), was = FR.l[id]; if (!was || was.s !== e.s || was.gone) return;
     c.rev = +res.headers.get('x-rev') || 0; c.doc = d; keepCache();
     const answered = was.out.filter(o => d.got[o.id]), ids = d.out.map(o => o.id), a = answered[answered.length - 1];
-    const nx = {...was, up:1, n:d.n || was.n, c:d.c, out:was.out.filter(o => !d.got[o.id]), got:Object.fromEntries(Object.entries(was.got).filter(([i]) => ids.includes(i))), done:a ? {r:d.got[a.id], at:a.at, ...(a.part ? {part:1} : {})} : was.done};
+    const nx = {...was, up:1, n:d.n || was.n, c:d.c, out:was.out.filter(o => !d.got[o.id]), got:Object.fromEntries(Object.entries(was.got).filter(([i]) => ids.includes(i))), done:a ? {r:d.got[a.id], at:a.at, ...(a.t ? {t:1} : a.part ? {part:1} : {})} : was.done};
     if (print(cleanEntry(nx)) !== print(was)) put(id, nx);
     if (stWho === id) renderStatsTab();
   }
@@ -9474,13 +9568,13 @@ const look = id => { const i = news.findIndex(n => n.id === id); if (i >= 0){ ne
 function say2(t, id){ news.push({t, id}); drawNote(); }
 function drawNote(){
   const el = $('#frNote'), p = inbox().find(x => !later.has(x.o.id)), n = news[0]; el.hidden = !p && !n; if (el.hidden){ el.innerHTML = ''; return; }
-  el.innerHTML = `<div class="frnote">${p ? `${Prof.av(p)}<p><b>${esc(p.name)}</b> hat dir ${p.o.part ? (p.o.plan.workouts.length === 1 ? 'ein Workout' : p.o.plan.workouts.length + ' Workouts') : 'einen Trainingsplan'} geschickt.</p><span class="pr-acts"><button type="button" class="tbtn" data-act="fr-plan" data-id="${p.id}" data-o="${p.o.id}">Ansehen</button><button type="button" class="tlink" data-act="fr-later" data-o="${p.o.id}">Später</button></span>`
+  el.innerHTML = `<div class="frnote">${p ? `${Prof.av(p)}<p><b>${esc(p.name)}</b> hat dir ${p.o.t ? `ein Training vom ${dayText(p.o.t.d)}` : p.o.part ? (p.o.plan.workouts.length === 1 ? 'ein Workout' : p.o.plan.workouts.length + ' Workouts') : 'einen Trainingsplan'} geschickt.</p><span class="pr-acts"><button type="button" class="tbtn" data-act="fr-plan" data-id="${p.id}" data-o="${p.o.id}">Ansehen</button><button type="button" class="tlink" data-act="fr-later" data-o="${p.o.id}">Später</button></span>`
     : `<p>${esc(n.t)}</p><span class="pr-acts">${n.id && FR.l[n.id] && !FR.l[n.id].gone ? `<button type="button" class="tbtn" data-act="fr-stat" data-id="${n.id}">Statistik ansehen</button>` : ''}<button type="button" class="tlink" data-act="fr-read">Schließen</button></span>`}</div>`;
 }
 function lastDay(id){ const d = data(id), t = keyOf(todayD()), k = d && [...Object.keys(d.log), ...Object.keys(d.car || {})].filter(x => x <= t).sort().pop(); return k ? `Letztes Training ${ago(dayDiff(dOf(k), todayD()))}` : 'Noch kein Training eingetragen'; }
 function lineOf(id, e){
   if (e.inv) return lost.has(id) ? 'Diese Einladung gilt nicht mehr' : `Einladung ${ago(dayDiff(dOf(keyOf(new Date(e.at))), todayD()))} erstellt, noch nicht angenommen`;
-  const d = (C[id] || {}).doc, plan1 = e.out.length ? (e.out.every(o => o.part) ? 'dein Workout wartet' : 'dein Plan wartet') + ' auf eine Antwort' : e.done ? `hat ${e.done.part ? 'dein Workout' : 'deinen Plan'} ${e.done.r === 'y' ? 'übernommen' : 'abgelehnt'}` : '';
+  const d = (C[id] || {}).doc, o = e.out[e.out.length - 1], plan1 = o ? `dein ${o.t ? 'Training' : o.part ? 'Workout' : 'Plan'} wartet auf eine Antwort` : e.done ? `hat ${e.done.t ? 'dein Training' : e.done.part ? 'dein Workout' : 'deinen Plan'} ${e.done.r === 'y' ? 'übernommen' : 'abgelehnt'}` : '';
   return [d ? d.sh ? lastDay(id) : 'Teilt gerade keine Statistik' : `Wartet, bis ${show(e)} die App öffnet`, plan1].filter(Boolean).join(', ');
 }
 // what a board shows: trainings of the last 30 days, and the sets of the last 7 days as colours of the body
@@ -9497,7 +9591,7 @@ function board(id, e, waiting){
   const tag = f ? ['button type="button" data-act="fr-stat"', 'button'] : ['div', 'div'];
   return `<li class="fb" data-id="${id}"><${tag[0]} class="fb-main" data-id="${id}"><span class="fb-head">${Prof.av({name:e.n, c:hue(e), a:face2(id)})}<span class="pr-t"><span class="pr-name">${esc(n)}</span><small>${esc(lineOf(id, e))}</small></span></span>
     ${f ? `<span class="fb-in"><span class="fb-body" data-c="${escA(JSON.stringify(f.colors))}" role="img" aria-label="Körper mit den Muskeln, die ${escA(n)} in den letzten 7 Tagen trainiert hat, und Herz${f.car ? `, ${f.car}-mal Kardio` : ' ohne Kardio'}"><i></i><i></i></span><span class="fb-num"><b>${f.month}</b><span>${trainings(f.month)}<small>in den letzten 30&nbsp;Tagen</small></span><span class="fb-wk">${f.week || 'Keins'} in den letzten 7&nbsp;Tagen${f.car ? `, ${f.car === f.week ? (f.week === 1 ? 'und zwar' : 'alle') : 'davon ' + f.car} Kardio` : ''}${f.streak ? `<br>Serie: ${f.streak} ${f.streak === 1 ? 'Woche' : 'Wochen'}` : ''}</span></span></span><span class="fb-go">Ganze Statistik ansehen</span>` : ''}</${tag[1]}>
-    <div class="fb-acts">${p ? `<button type="button" class="tbtn solid" data-act="fr-plan" data-id="${id}" data-o="${p.o.id}">${p.o.part ? 'Workout ansehen' : 'Plan ansehen'}</button>` : ''}${b('share', 'Plan schicken')}${b('fr-edit', 'Mehr', ` aria-label="Mehr zu ${escA(n)}"`)}</div></li>`;
+    <div class="fb-acts">${p ? `<button type="button" class="tbtn solid" data-act="fr-plan" data-id="${id}" data-o="${p.o.id}">${p.o.t ? 'Training ansehen' : p.o.part ? 'Workout ansehen' : 'Plan ansehen'}</button>` : ''}${b('share', 'Plan schicken')}${b('fr-edit', 'Mehr', ` aria-label="Mehr zu ${escA(n)}"`)}</div></li>`;
 }
 function render(){
   const card = $('#frCard'), off = $('#frOff'); card.hidden = !on; off.hidden = on;
@@ -9522,7 +9616,7 @@ function bodies(){
 }
 const card3 = () => document.querySelectorAll('#frCard .fb-body:not(.ok)');
 const open2 = () => { render(); if (on && Date.now() - last > 15000) run(); };
-const SHARE = [[2, 'Statistik mit Gewichten', 'Trainingstage, Übungen, Sätze, Wiederholungen, Gewichte, Kardio und dein Plan'], [1, 'Statistik ohne Gewichte', 'Dasselbe, nur ohne die Kilogramm'], [0, 'Nichts', 'Pläne könnt ihr euch trotzdem schicken']];
+const SHARE = [[2, 'Statistik mit Gewichten', 'Trainingstage, Übungen, Sätze, Wiederholungen, Gewichte, Kardio und dein Plan'], [1, 'Statistik ohne Gewichte', 'Dasselbe, nur ohne die Kilogramm'], [0, 'Nichts', 'Pläne und Trainings könnt ihr euch trotzdem schicken']];
 const shareField = (who, cur) => `<fieldset class="pf"><legend>${who} sieht von dir</legend>${SHARE.map(([v, t, d]) => `<label class="opt"><input type="radio" name="frSh" value="${v}"${v === cur ? ' checked' : ''}><span>${t}<small>${d}</small></span></label>`).join('')}</fieldset>`;
 const shareVal = () => +(($('[name=frSh]:checked') || {}).value || 0);
 const myNameField = () => ME.name ? '' : Prof.nameField('frMe', 'Dein Name, so sieht dich dein Freund', '');
@@ -9595,13 +9689,16 @@ function shareFile(){ const k = chosen(); if (k === undefined) return; const p =
 function give(){
   const k = chosen(); if (k === undefined) return; const to = ticked('shF').filter(id => FR.l[id] && !FR.l[id].gone); if (!to.length){ Prof.fail('Wähl aus, wer den Plan bekommen soll.'); return; }
   const what = k ? (k.length === 1 ? 'Workout' : 'Workouts') : 'Plan', names = joinAnd(to.map(id => show(FR.l[id])));
-  for (const id of to){ const e = FR.l[id]; put(id, {...e, out:[...e.out.filter(o => o.part), {id:rnd(4), at:Date.now(), plan:sendable(k), ...(k ? {part:1} : {})}], done:null}); } render(); soon(100);
+  for (const id of to){ const e = FR.l[id]; put(id, {...e, out:[...e.out.filter(o => o.part || o.t), {id:rnd(4), at:Date.now(), plan:sendable(k), ...(k ? {part:1} : {})}], done:null}); } render(); soon(100);
   const it = k && k.length > 1 ? 'sie' : k ? 'es' : 'ihn';
   Prof.sheet(`<h3 id="profTitle">${what} ${navigator.onLine === false ? (k && k.length > 1 ? 'werden' : 'wird') + ' geschickt' : 'geschickt'}</h3><p class="txt">${navigator.onLine === false ? `Du bist offline. Das geht an ${esc(names)}, sobald du wieder online bist.` : `${esc(names)} ${to.length > 1 ? 'sehen' : 'sieht'} ${it} beim nächsten Öffnen der App und ${to.length > 1 ? 'können' : 'kann'} ${it} übernehmen oder ablehnen.`} Die Antwort findest du im Reiter Freunde.</p><div class="sh-foot"><span></span><button type="button" class="tbtn solid" data-act="prof-close">Fertig</button></div>`);
 }
 // a plan from a friend or from a file: either it replaces mine, or single workouts are added to it
 let got = null;
-function planSheet(id, oid){ const x = inbox().find(y => y.id === id && y.o.id === oid); if (x) takeSheet({id, oid, name:x.name, plan:x.o.plan, part:!!x.o.part}); }
+function planSheet(id, oid){ const x = inbox().find(y => y.id === id && y.o.id === oid); if (!x) return; if (x.o.t) Pass.sheet({id, oid, name:x.name, t:x.o.t}); else takeSheet({id, oid, name:x.name, plan:x.o.plan, part:!!x.o.part}); }
+const waits = (id, oid) => inbox().some(y => y.id === id && y.o.id === oid);
+// a training from the calendar goes to these friends
+function sendT(to, t){ for (const id of to){ const e = FR.l[id]; if (e && !e.gone) put(id, {...e, out:[...e.out, {id:rnd(4), at:Date.now(), t}], done:null}); } render(); soon(100); }
 const fileSheet = (p, name) => takeSheet({name:name || '', plan:p, part:true});
 function takeSheet(x){
   got = x; const p = x.plan, free = LETTERS.length - plan.workouts.length, W = p.workouts;
@@ -9679,7 +9776,7 @@ function start(){
   addEventListener('online', () => soon(Sync.linked ? 1500 : 100));
   setInterval(() => { if (!document.hidden && !busy && Date.now() - last > (stWho && curTab === 'statistik' || curTab === 'freunde' && live().some(([i, e]) => e.inv || !(C[i] || {}).doc) ? 20000 : 180000)) run(); }, 5000);
 }
-return {on, start, act, render, changed, flush, synced:() => { if (want) soon(200); }, units, take, forget, count, drop, list, data, name, noKg, empty, look, look2, shareSheet, shareFile, fileSheet, open:open2, undoHTML, stash, redraw, run, get state(){ return {FR, C, state, busy:!!busy, want, timer:!!timer}; }, test:{chan, meeting, message, figures}};
+return {on, start, act, render, changed, flush, synced:() => { if (want) soon(200); }, units, take, forget, count, drop, list, data, name, noKg, empty, look, look2, shareSheet, shareFile, fileSheet, sendT, waits, answer, open:open2, undoHTML, stash, redraw, run, get state(){ return {FR, C, state, busy:!!busy, want, timer:!!timer}; }, test:{chan, meeting, message, figures}};
 })();
 
 if (RO){
@@ -10864,6 +10961,7 @@ document.addEventListener('click', ev => {
   else if (act.startsWith('gd-')) Guide.act(act, bt);
   else if (act.startsWith('sync-')) Sync.act(act, bt);
   else if (act.startsWith('fr-')) Friends.act(act, bt);
+  else if (act.startsWith('tr-')) Pass.act(act, bt);
   else if (act.startsWith('aw-')) Awards.act(act, bt);
   else if (act.startsWith('av-')) Avatar.act(act, bt);
   else if (act === 'st-who') showWho(bt.dataset.id || null);
@@ -10962,7 +11060,7 @@ if (!reduce) ensureLoop();
 setTimeout(makeRest, 300);
 Prof.render(); Sync.start(); Friends.start();
 window.__AV = Avatar; window.__AW = Awards; window.__HERO = Hero; window.__B3 = B3; window.__SYNC = Sync; window.__FR = Friends; window.__CA = {clean:cleanCardio, read:cardRead, sum:cardSum, SPORTS, icon:sportIcon, HSTEPS, get data(){ return card; }};
-window.__CO = Coach; window.__PL = {newSession, setDose(id, s, r){ plan.doses[id] = {s, r}; persist(); }}; window.__WK = {clean:cleanPlan, planOn, weekPlan:d => { const w = weekPlan(dOf(d)); return {...w, keys:[...w.keys]}; }, get ahead(){ return ahead; }};
+window.__TR = Pass; window.__CO = Coach; window.__PL = {newSession, setDose(id, s, r){ plan.doses[id] = {s, r}; persist(); }}; window.__WK = {clean:cleanPlan, planOn, weekPlan:d => { const w = weekPlan(dOf(d)); return {...w, keys:[...w.keys]}; }, get ahead(){ return ahead; }};
 window.__KB = {EX, prepareFrames, Figure, interp, get players(){ return window.__P3D.players(); }};
 })();
 </script>
