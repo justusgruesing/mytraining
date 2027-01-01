@@ -3,7 +3,8 @@
 Kettlebell-Homegym als Web-App für iPhone, iPad und Browser. Sechs Reiter:
 
 - **Plan:** Trainingsplan mit drei Workouts pro Woche, einer Mobility- und einer Sprungkraft-Einheit, direkt in der App bearbeitbar: über „Plan bearbeiten“ ganz, über den Stift neben einem Workout nur dieses eine. Aufwärmen und Workouts sind eingeklappt; ein Tipp auf ein Workout oder auf einen Tag in der Woche klappt es auf. Übungen zum Hinzufügen oder Tauschen findest du über ein Suchfeld und Filter nach Bereich, Muskel und Gerät, mit Blick auf die Figur; dieselbe Auswahl erscheint auch im Kalender
-  - **Wochen planen:** Der Plan hat einen festen Wochenrhythmus. Über „Wochen planen“ legst du für diese Woche und bis zu ein Jahr im Voraus für einzelne Tage fest, was dran ist: ein oder mehrere Workouts und Kardio nach Sportart, oder einen freien Tag. Du kannst die Vorwoche übernehmen, alle Tage frei machen oder zum Rhythmus zurückkehren. Im Kalender siehst du die geplanten Trainings blass, verschiebst sie per Ziehen und trägst sie am Tag selbst mit einem Tipp ein
+  - **Plan erstellen lassen:** Fünf kurze Fragen zu Zielen, Ort und Material, Kardio, Tagen und Erfahrung, daraus entsteht ein Wochenplan nach festen, mit Studien belegten Regeln. Gefällt dir eine Übung nicht, tippst du sie an und bekommst passende Alternativen; auch für den ganzen Plan gibt es Rückmeldungen wie „Kürzere Trainings“ oder „Andere Übungen“. Der bisherige Plan lässt sich 30 Tage lang zurückholen. „Alternativen zeigen“ gibt es auch bei jeder Übung in einem Plan, den du schon benutzt
+  - **Wochen planen:** Der Plan hat einen festen Wochenrhythmus, auch mit festen Tagen für Kardio. Über „Wochen planen“ legst du für diese Woche und bis zu ein Jahr im Voraus für einzelne Tage fest, was dran ist: ein oder mehrere Workouts und Kardio nach Sportart, oder einen freien Tag. Du kannst die Vorwoche übernehmen, alle Tage frei machen oder zum Rhythmus zurückkehren. Im Kalender siehst du die geplanten Trainings blass, verschiebst sie per Ziehen und trägst sie am Tag selbst mit einem Tipp ein
 - **Kalender:** Trainingstage eintragen, auch mehrere Workouts an einem Tag; jedes Workout hat eine eigene Farbe. Zu jedem Eintrag gehören die Übungen des Workouts mit deinen Werten für Sätze, Wiederholungen und Gewicht. Du hakst ab, was du gemacht hast, änderst Werte, tauschst Übungen oder nimmst weitere dazu. Falsch eingetragen? Training gedrückt halten und auf den richtigen Tag ziehen; Sätze, Gewichte und Haken ziehen mit um. In einen anderen Monat geht es im Tag über „Auf anderen Tag verschieben“
   - **Kardio:** Laufen, Radfahren, Schwimmen, Beachvolleyball, Volleyball, Basketball, Fußball oder Sonstiges, jede Sportart mit eigenem Symbol im Kalender. Eingetragen ist das Training mit einem Tipp auf die Sportart; Zeit, Strecke, Puls, Höhenmeter, Sätze, Punkte, Tore, Vorlagen und Anstrengung sind freiwillig und richten sich nach der Sportart. Aus Zeit und Strecke rechnet die App das Tempo aus
 - **Statistik:** deine Serie, deine Erfolge und deine Auswertung.
@@ -91,7 +92,7 @@ Alles, was die App ausmacht, steht in dieser einen Datei: Aussehen, Inhalte, Ani
 | `3D figures (drag to rotate)` | Motor der drehbaren 3D-Figuren, gekapselt in `P3D` (siehe unten) |
 | `body map` | die Muskelkarte vorn und hinten als SVG-Pfade |
 | `build page` | baut aus `EX` die Übungskarten; den Knopf „Zum Plan“ beschriftet `markPlan` bei jeder Änderung am Plan, seine Auswahl zeichnet `drawInto` |
-| `app: tabs, plan, weights, calendar` | Trainingsplan zum Aufklappen (`foldHead`, `unfold`) und Plan-Editor, Auswahl der Übungen mit Suche und Filtern (`Pick`), Gewicht und Sätze × Wiederholungen pro Übung (`dRow`, `setDose`), „Meine Glocken“, einzeln geplante Wochen (`ahead`, `planOn`, `Weeks`), Kalender mit Trainingsdetails (`sessData`, `renderSheet`) und Kardio (`card`, `SPORTS`, `cardHTML`), Statistik (`renderStatsTab`), 3D-Körper (`B3`), Rundgang (`Tour`), Teilen, Sichern, Importieren, Reiter, Offline-Modus und Update-Hinweis |
+| `app: tabs, plan, weights, calendar` | Trainingsplan zum Aufklappen (`foldHead`, `unfold`) und Plan-Editor, Auswahl der Übungen mit Suche und Filtern (`Pick`), Gewicht und Sätze × Wiederholungen pro Übung (`dRow`, `setDose`), „Meine Glocken“, einzeln geplante Wochen (`ahead`, `planOn`, `Weeks`), Wochenplan aus ein paar Antworten (`Coach`), Kalender mit Trainingsdetails (`sessData`, `renderSheet`) und Kardio (`card`, `SPORTS`, `cardHTML`), Statistik (`renderStatsTab`), 3D-Körper (`B3`), Rundgang (`Tour`), Teilen, Sichern, Importieren, Reiter, Offline-Modus und Update-Hinweis |
 
 ### Der 3D-Körper in der Statistik
 
@@ -197,7 +198,8 @@ Nicht im Repository, sondern im Browser-Speicher (`localStorage`) deines Geräts
 
 | Schlüssel | Inhalt |
 |---|---|
-| `kb-homegym-plan-v1` | dein Trainingsplan mit Gewichten (`weights`) und Sätzen × Wiederholungen (`doses`) pro Übung |
+| `kb-homegym-plan-v1` | dein Trainingsplan mit Gewichten (`weights`) und Sätzen × Wiederholungen (`doses`) pro Übung, dem Wochenrhythmus (`week`) und festen Kardiotagen (`sport`) |
+| `mytraining-coach-v1` | „Plan erstellen lassen“: deine Antworten, der Entwurf, Übungen, die du nicht magst (`no`), und woraus der übernommene Plan entstanden ist (`done`). Bleibt auf diesem Gerät, geht weder in den Abgleich noch in die Sicherung noch an Freunde |
 | `mytraining-log-v1` | der Kalender, pro Tag die Buchstaben der Workouts, zum Beispiel `AE` |
 | `mytraining-sessions-v1` | die Details zu jedem Kalendereintrag: pro Tag und Workout die Übungen mit Sätzen, Wiederholungen, Gewicht und ob sie gemacht wurden, dazu getauschte (`for`) und zusätzliche (`add`) Übungen. Einträge von vor diesem Update haben keine Details und zählen in der Statistik mit den Übungen aus dem aktuellen Plan |
 | `mytraining-kardio-v1` | Kardio: pro Tag eine Liste, zum Beispiel `[{"s":"run","min":32,"km":5.2,"e":2}]`; `s` ist die Sportart aus `SPORTS`, `e` die Anstrengung von 1 bis 3, alles außer `s` kann fehlen |
@@ -206,7 +208,7 @@ Nicht im Repository, sondern im Browser-Speicher (`localStorage`) deines Geräts
 | `mytraining-sync-v1` | der Code und der Stand des Abgleichs, nur wenn er eingeschaltet ist |
 | `mytraining-friends-v1` | deine Freunde und offene Einladungen mit der jeweiligen Freigabe |
 | `mytraining-friends-cache-v1` | der zuletzt geladene Stand deiner Freunde |
-| `mytraining-planbak-v1` | dein Plan von vor der letzten Übernahme |
+| `mytraining-planbak-v1` | dein Plan von vor der letzten Übernahme, mit den einzeln geplanten Wochen von damals |
 | `mytraining-avatar-v1` | der Avatar des Profils als kleine Liste von Zahlen, siehe `Hero.OPT` |
 | `mytraining-erfolge-v1` | was sich nicht aus dem Kalender berechnen lässt: welche Erfolge schon gefeiert sind, volle Wochen mit dem Ziel von damals, Tag des ersten geführten Workouts |
 | `mytraining-tab` | der zuletzt geöffnete Reiter |
@@ -215,6 +217,35 @@ Nicht im Repository, sondern im Browser-Speicher (`localStorage`) deines Geräts
 | `mytraining-aids-v1` | welche Pilates-Hilfsmittel du abgewählt hast (`off`) |
 | `mytraining-guide-v1` | die letzte Auswahl im geführten Workout: woraus du gewählt hast (`src`, beim eigenen Plan auch welches Workout), Übungen, Zeit pro Übung, Trainerstimme (`who`), Klänge und beim Zirkel Belastung, Runden, Aufwärmen und Gewichte (`z`); gilt nur auf diesem Gerät |
 | `mytraining-mobility-v1`, `mytraining-plyo-v1`, `mytraining-pilates-v1`, `mytraining-hiit-v1` | Merker, dass die Workouts D, E, F und G einmalig in einen eigenen Plan übernommen wurden |
+
+### Plan erstellen lassen
+
+Der Abschnitt `a weekly plan from a few answers` (Objekt `Coach`) macht aus den Antworten einen Wochenplan. Es gibt dabei keine künstliche Intelligenz und keinen Server: Dieselben Antworten ergeben immer denselben Plan.
+
+1. **Trainings der Woche:** `tokens` wählt nach den Zielen (`WANT`), wie viele Einheiten Kraft (`K`), Kardio (`C`), Sprung (`J`), Mobility (`M`) und Pilates (`P`) hineinkommen. `spread` legt sie auf die Tage, probiert dafür alle Reihenfolgen durch und lässt zwischen anstrengenden Einheiten und um feste Sporttermine herum möglichst Abstand.
+2. **Übungen:** In der Tabelle `K` steht zu jeder Übung die Art der Bewegung, die Schwierigkeit von 0 bis 2 und was sie stark belastet. `strength` füllt damit die Vorlagen `FB` (Ganzkörper), `UP` und `LOW` (Ober- und Unterkörper). Nach den vier großen Übungen kommt zuerst dran, was in der Woche am weitesten zurückliegt. Eine neue Übung in `EX` braucht auch einen Eintrag in `K`.
+3. **Sätze:** `doseFor` legt Sätze, Wiederholungen und Pause fest, `timeOf` schätzt die Dauer, und `build` ergänzt Sätze, bis jede Muskelgruppe genug hat oder die Zeit voll ist.
+4. **Alternativen:** `others` sucht Übungen mit ähnlicher Bewegung und denselben Muskeln, die zum Material passen, und berücksichtigt den Grund („Zu schwer“, „Tut mir weh“ …).
+
+Worauf die Regeln beruhen (in der App unter „Warum der Plan so aussieht“, Liste `SRC`; gefunden über PubMed, Stand Januar 2027):
+
+| Regel | Grundlage |
+|---|---|
+| Richtwert 10 Sätze pro Muskel und Woche beim Ziel Muskelaufbau, sonst mindestens 4; Mithelfen zählt halb | [Currier u. a. 2026](https://doi.org/10.1249/MSS.0000000000003897), [Pelland u. a. 2026](https://doi.org/10.1007/s40279-025-02344-w) (als Vorabversion gelesen), [Iversen u. a. 2021](https://doi.org/10.1007/s40279-021-01490-1) |
+| Ziel Kraft: schwer, 3 Sätze, mindestens zwei Einheiten, große Übungen zuerst | [Currier u. a. 2026](https://doi.org/10.1249/MSS.0000000000003897), [Lopez u. a. 2021](https://doi.org/10.1249/MSS.0000000000002585) |
+| Ganzkörper oder aufgeteilt, je nachdem, was besser zu den Tagen passt | [Ramos-Campo u. a. 2024](https://doi.org/10.1519/JSC.0000000000004774)\* |
+| Muskelaufbau geht auch mit leichteren Gewichten, wenn der Satz nah an die Grenze geht | [Lopez u. a. 2021](https://doi.org/10.1249/MSS.0000000000002585), [Robinson u. a. 2024](https://doi.org/10.1007/s40279-024-02069-2)\* |
+| Pausen von 60 bis 90 Sekunden, bei schweren Sätzen für Kraft 2 bis 3 Minuten | [Singer u. a. 2024](https://doi.org/10.3389/fspor.2024.1429789), [Iversen u. a. 2021](https://doi.org/10.1007/s40279-021-01490-1) |
+| Supersätze, wenn die Zeit knapp ist | [Zhang u. a. 2025](https://doi.org/10.1007/s40279-025-02176-8) |
+| Kardio neben Krafttraining ist kein Problem, Sprünge und Kardio kommen auf verschiedene Tage | [Schumann u. a. 2022](https://doi.org/10.1007/s40279-021-01587-7) |
+| Körperfett verringern: Kardio und Krafttraining zusammen | [Lafontant u. a. 2025](https://doi.org/10.1080/15502783.2025.2507949) |
+| 150 Minuten Kardio und zwei Krafttage als Ziel für die Gesundheit | [Bull u. a. 2020](https://doi.org/10.1136/bjsports-2020-102955) |
+| Ausdauer: ruhige Einheiten und eine mit schnellen Abschnitten | [Milanović u. a. 2015](https://doi.org/10.1007/s40279-015-0365-0)\* |
+| Höchstens zwei Sprungeinheiten mit wenigen Sprüngen | [Ramirez-Campillo u. a. 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7429440/) |
+| Dehnen: Umfang pro Woche zählt, nicht die Häufigkeit | [Ingram u. a. 2025](https://doi.org/10.1007/s40279-024-02143-9)\*, [Afonso u. a. 2021](https://doi.org/10.3390/healthcare9040427) |
+| Pilates für die Ausdauer der Bauchmuskeln | [Campos u. a. 2016](https://pubmed.ncbi.nlm.nih.gov/26004043/)\* |
+
+\* Davon lag nur die Zusammenfassung vor. Die Studien geben Richtwerte für gesunde Erwachsene. Wie die App daraus einen bestimmten Plan baut (Reihenfolge der Ziele, Punkte für Übungen, geschätzte Dauer, Einstufung nach Schwierigkeit und Belastung), ist eine eigene Festlegung und nicht einzeln untersucht.
 
 ### Geführtes Workout
 

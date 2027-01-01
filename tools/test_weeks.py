@@ -72,7 +72,7 @@ with sync_playwright() as p:
     tab(q, 'statistik'); t = q.inner_text('.st-tiles'); now_ = sum(len(on(q, wk(0, i))) for i in range(T.weekday() + 1)); ok('statistics: planned and done', f'2 von {2 + now_} geplanten Trainings' in t, t)
 
     # 6) editing the plan
-    q = page({AHEAD:{wk(2, 1):['D', 'run'], wk(2, 3):['D']}}); q.click('[data-act=edit]'); ok('while editing the strip is the fixed rhythm', q.locator('#week select').count() == 7 and 'normale Woche' in q.inner_text('#weekPlan') and not q.locator('#weekPlan button').count()); q.select_option('[data-act=day][data-d="5"]', 'E'); q.click('.card[data-k=D] .wk-t'); q.once('dialog', lambda x: x.accept()); q.click('.card[data-k=D] [data-act=delw]'); q.click('[data-act=edit]')
+    q = page({AHEAD:{wk(2, 1):['D', 'run'], wk(2, 3):['D']}}); q.click('[data-act=edit]'); ok('while editing the strip is the fixed rhythm', q.locator('#week select[data-act=day]').count() == 7 and q.locator('#week select[data-act=sport]').count() == 7 and 'normale Woche' in q.inner_text('#weekPlan') and not q.locator('#weekPlan button').count()); q.select_option('[data-act=day][data-d="5"]', 'E'); q.click('.card[data-k=D] .wk-t'); q.once('dialog', lambda x: x.accept()); q.click('.card[data-k=D] [data-act=delw]'); q.click('[data-act=edit]')
     ok('a deleted workout leaves the weeks to come, the rest stays', ls(q, AHEAD) == {wk(2, 1):['run']}, ls(q, AHEAD)); ok('a new rhythm reaches the weeks that are not planned', on(q, wk(3, 5)) == ['E'] and on(q, wk(2, 5)) == ['E'])
 
     # 7) backup
