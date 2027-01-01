@@ -30,7 +30,7 @@ with sync_playwright() as p:
         hint = pg.is_visible('#tourHint'); ok(f'{name}: hint on the first start only without data', hint == (not full))
         pg.click('.tabbar a[data-tab=infos]'); pg.wait_for_timeout(300); before = pg.evaluate(STORE); pg.click('#tourCard .tourgo'); V = []
         while pg.locator('.tour-card').count() and len(V) < 40: wait(pg); V.append(pg.evaluate(VIEW)); next_(pg)
-        ok(f'{name}: all steps', len(V) == (32 if full else 30), len(V)); ok(f'{name}: card always on the screen', all(v['inside'] for v in V), str([v['title'] for v in V if not v['inside']]))
+        ok(f'{name}: all steps', len(V) == (33 if full else 31), len(V)); ok(f'{name}: card always on the screen', all(v['inside'] for v in V), str([v['title'] for v in V if not v['inside']]))
         ok(f'{name}: every place is visible and not covered by the card', all(v['none'] or (v['hole'][2] > 40 and v['hole'][3] > 30 and v['over'] < 2) for v in V[1:]) and not any(v['none'] for v in V[1:]), str([(v['title'], v['hole'], v['over']) for v in V[1:] if v['none'] or v['over'] >= 2 or v['hole'][3] <= 30]))
         tabs = [v['tab'] for v in V]; ok(f'{name}: goes through all tabs in order', list(dict.fromkeys(tabs[1:])) == ['plan', 'kalender', 'statistik', 'uebungen', 'infos', 'einstellungen'], str(list(dict.fromkeys(tabs[1:]))))
         ok(f'{name}: nothing changed', pg.evaluate(STORE) == before); ok(f'{name}: back at the start', pg.is_visible('#tab-infos') and not pg.evaluate("document.querySelector('main').inert || !!document.querySelector('.tour, .tour-run, .tour-free')")); ok(f'{name}: opened exercise is closed again', pg.locator('#planTables details[open], .fold.open').count() == 0)
@@ -55,6 +55,6 @@ with sync_playwright() as p:
     pg.click('#tourParts [data-p=uebungen]'); wait(pg); next_(pg); wait(pg); next_(pg); wait(pg); TH = "__P3D.players().find(x => x.ex.id === 'swing' && !x.root.closest('.xp')).theta"; t0 = pg.evaluate(TH); swipe(pg.evaluate(VIEW), 100); ok('figures can be turned during the tour', abs(pg.evaluate(TH) - t0) > 20, f'{t0:.0f} to {pg.evaluate(TH):.0f} degrees')
     pg.screenshot(path=out('tour_phone_step.png')); pg.click('.tour-top button')
     # a plan being edited, and a filter that hides exercises, do not stop it
-    pg.click('.tabbar a[data-tab=plan]'); pg.click('[data-act=edit]'); pg.click('.tabbar a[data-tab=infos]'); pg.click('#tourParts [data-p=plan]'); wait(pg); next_(pg); wait(pg); next_(pg); wait(pg); next_(pg); wait(pg); ok('works while the plan is being edited', pg.evaluate(VIEW)['title'].startswith('Gewicht') and not pg.evaluate(VIEW)['none']); pg.keyboard.press('Escape')
+    pg.click('.tabbar a[data-tab=plan]'); pg.click('[data-act=edit]'); pg.click('.tabbar a[data-tab=infos]'); pg.click('#tourParts [data-p=plan]'); wait(pg); next_(pg); wait(pg); next_(pg); wait(pg); next_(pg); wait(pg); next_(pg); wait(pg); ok('works while the plan is being edited', pg.evaluate(VIEW)['title'].startswith('Gewicht') and not pg.evaluate(VIEW)['none']); pg.keyboard.press('Escape')
     ok('no errors', not er, str(er)); b.close()
 print(f'{len(done) - len(errors)} of {len(done)} checks passed'); sys.exit(bool(errors))

@@ -30,6 +30,7 @@ Für die App selbst ist dieser Ordner nicht nötig: Sie läuft allein aus `index
 | `check_smooth.py` | findet ruckelnde Stellen in einer Animation |
 | `test_add_to_plan.py` | prüft den Knopf „Zum Plan“ auf den Übungskarten: aufnehmen, wieder herausnehmen, neues Workout, Aufwärmen, Beschriftung, Sprung aus der Suche, vier Bildschirmbreiten (Exit-Code 1 bei Fehlern) |
 | `test_plan.py` | prüft den Reiter Plan: Workouts auf- und zuklappen, Wochenstreifen, Übungen suchen, filtern, hinzufügen und tauschen, auch im Kalender, fünf Bildschirmgrößen (Exit-Code 1 bei Fehlern) |
+| `test_weeks.py` | prüft das Planen einzelner Wochen: Auswahl je Tag, ganze Wochen übernehmen oder leeren, Wochenstreifen, Kalender mit Ziehen, Eintragen des Geplanten, Statistik und Erfolge, Sicherung, fünf Bildschirmgrößen (Exit-Code 1 bei Fehlern) |
 | `test_areas.py` | prüft die Ordnung der App: sechs Reiter, Bereiche und Suche im Reiter Übungen, Einstellungen, einzelne Workouts als Datei teilen und übernehmen, vier Bildschirmbreiten (Exit-Code 1 bei Fehlern) |
 | `test_avatar.py` | prüft die Avatare: jede Auswahl zeichnet sauber, keine Frisur verdeckt Hals oder Brust, Baukasten, Speichern und Abbrechen, je Profil ein eigener, Porträt statt Buchstabe, Sicherung, vier Bildschirmgrößen (Exit-Code 1 bei Fehlern) |
 | `test_awards.py` | prüft die Wochen-Serie mit Pausenwochen und Looks und die Erfolge: Zählung, große Strecken, Glückwunsch nur einmal, ältere Trainings, Sicherung, Profile, vier Bildschirmbreiten (Exit-Code 1 bei Fehlern) |
