@@ -252,11 +252,22 @@ svg.fig{contain:layout paint}
 .ib.del:hover{border-color:#A8382C;color:#A8382C}
 .ch-ed{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;flex:1;min-width:0}
 .delw{margin:4px 0 14px}
+.ps{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:18px 0 0;padding:0 2px}
+.ps:first-child{margin-top:0}
+.ps-t{flex:1 1 220px;min-width:0}
+.ps h3{margin:0;font:800 25px/1.1 var(--display);overflow-wrap:anywhere}
+.ps p{margin:3px 0 0;font-size:15px;line-height:1.35;color:var(--iron-2)}
+.ps .tbtn{min-height:44px;padding:0 18px}
+.ps-on{display:inline-flex;align-items:center;gap:5px;font-weight:650;font-size:15.5px}
+.ps-on svg{width:20px;height:20px}
+.ps label span{display:block;margin-bottom:3px;font-size:12.5px;color:var(--iron-2)}
+.ps input{width:100%;max-width:420px;padding:9px 10px;border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--iron);font:500 16px/1.3 var(--text)}
 .addw{min-height:64px;border:1.5px dashed var(--iron-2);border-radius:6px;background:transparent;font:600 16px var(--text);color:var(--iron);cursor:pointer}
 .addw:hover{background:var(--paper)}
 .editing .plan .card{border-color:var(--iron-2)}
 /* workouts of the plan fold up: the whole head is the switch, pencil and share lie above it */
 .fold .ch{position:relative}
+.fold .ch>.key{flex:none;min-width:30px;text-align:center}
 .fold .wk-x{flex:1;min-width:0}
 .fold .ch h3{font-size:19px;line-height:1.2}
 .fold .ch .sub{font-size:14.5px;line-height:1.35;text-wrap:pretty}
@@ -1090,6 +1101,9 @@ fieldset.pf{border:0;padding:0;min-width:0}
   .hc-fig .h-stars path,.ch-fig .h-stars path{animation:twinkle 1.6s ease-in-out infinite alternate} .h-stars path:nth-child(2n){animation-delay:.8s!important}
 }
 @media (prefers-reduced-motion:no-preference){
+  .gd-win.live .h-up{animation:breathe .55s ease-in-out infinite alternate}
+  .gd-win .h-tail{transform-origin:146px 56px;animation:wave 1s ease-in-out infinite alternate}
+  .gd-win .h-eyes{transform-origin:120px 77px;animation:blink 4.6s linear infinite}
   .gd-co .h-up,.g-pic .h-up{animation:breathe 2.9s ease-in-out infinite alternate}
   .gd-co.live .h-up{animation-duration:.55s}
   .gd-co .h-tail,.gd-bub .h-tail{transform-origin:146px 56px;animation:wave 1s ease-in-out infinite alternate}
@@ -1250,18 +1264,34 @@ main.tour-run{padding-bottom:75vh}
 .g-vo .tbtn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px}
 .g-vo .tbtn svg{width:20px;height:20px;flex:none}
 /* the coaches */
+.g-mate{display:flex;align-items:center;gap:14px;margin:12px 0 14px}
+.g-mate .g-pic{flex:none;width:96px;height:104px;border-radius:12px}
+.g-mate .g-pic .hero{height:126px}
+.g-mate .g-cw{flex:1;min-width:0;flex-direction:column;align-items:stretch;flex-wrap:nowrap;margin:0}
+.g-mate .g-cw select{flex:none;max-width:320px;width:100%}
+.g-pic.face{flex:none;width:58px;height:58px;border-radius:50%}
+.g-pic.face .hero{height:100%;margin:0}
+.pcard .g-vo label.opt{align-items:center}
+.g-vo small i{font-style:normal}
+@media (max-width:520px){ .g-vo small i{display:none} }
+@media (max-width:480px){ .pcard .g-vo .tbtn span{display:none} .pcard .g-vo .tbtn{padding:0 11px} }
+@media (max-width:370px){ .pcard .g-pic.face{width:48px;height:48px} .pcard .g-vo small{font-size:13px} }
+.g-tiles .g-vo label.opt small{font-weight:500;font-size:13px;line-height:1.25;opacity:.85;color:inherit}
+.gd-win{width:min(520px,100%);height:clamp(130px,27vh,260px);border-radius:18px;background:var(--tint);overflow:hidden}
+.gd-win .hero{height:118%}
 .g-pic{display:block;height:112px;background:var(--tint);overflow:hidden;pointer-events:none}
 .g-pic .hero{height:136px;margin-top:-2px}
 .pf .g-tiles .g-vo{display:block;padding:0;overflow:hidden}
 .pf .g-tiles .g-vo label.opt{display:block;padding:0;min-height:0}
-.pf .g-tiles .g-vo label.opt>span{display:flex;align-items:center;min-height:50px;padding:6px 10px}
+.pf .g-tiles .g-vo label.opt>span{display:flex;flex-direction:column;justify-content:center;min-height:50px;padding:6px 10px}
 .g-tiles .g-vo .tbtn{position:absolute;right:0;top:66px;width:46px;min-height:46px;color:var(--iron)}
 .g-tiles .g-vo .tbtn svg{box-sizing:content-box;padding:5px;margin:-5px;border-radius:50%;background:var(--paper)}
 @media (max-width: 345px){ .pf .g-tiles .g-vo label.opt{font-size:13.5px} }
-.gd.gd[data-k="in"]{background:var(--tint,#DDE6E1)}
-.gd-co,.gd-bub{position:absolute;opacity:0;pointer-events:none;transition:opacity .4s,transform .5s cubic-bezier(.3,.9,.4,1)}
+.gd.gd[data-k="in"],.gd.gd.hosted{background:var(--tint,#DDE6E1)}
+.gd-co,.gd-bub{position:absolute;opacity:0;pointer-events:none;transition:opacity .4s,transform .5s cubic-bezier(.3,.9,.4,1),left .5s}
 .gd-co{inset:0;transform:scale(.55) translate(-30%,-20%);transform-origin:50% 60%}
 .gd-bub{left:8px;top:6px;height:max(50px,min(32%,24vw,140px));aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--tint) 55%,#fff);border:3px solid var(--paper);overflow:hidden;transform:scale(.5);transform-origin:20% 20%}
+.gd-bub.right{left:calc(100% - 8px);margin-left:calc(-1*max(50px,min(32%,24vw,140px)))}
 .gd-fig.rf .gd-bub{height:max(46px,min(23%,19vw,104px));left:2px;top:0}
 .gd-fig[data-host] .gfig{transition:opacity .4s}
 .gd-fig[data-host=big] .gd-co,.gd-fig[data-host=small] .gd-bub{opacity:1;transform:none}
@@ -1315,7 +1345,8 @@ main.tour-run{padding-bottom:75vh}
 .gd-ask>div{background:var(--paper);border-radius:14px;padding:20px 20px 18px;width:min(420px,100%)}
 .gd-ask h3{margin:0 0 4px;font-size:23px}
 .gd-ask p{margin:0 0 14px;font-size:16px}
-.gd.gd-done{display:grid;grid-template:1fr / 1fr;justify-items:center;align-items:safe center;overflow-y:auto}
+.gd.gd-done{display:grid;grid-template:auto auto / minmax(0,1fr);justify-items:center;align-content:safe center;overflow-y:auto}
+@media (orientation:landscape) and (max-height:560px){ .gd.gd-done{grid-template:auto / minmax(0,250px) minmax(0,520px);gap:28px;justify-content:center;align-items:center} .gd-win{height:min(300px,78vh)} }
 .gd-fin{width:min(520px,100%);padding:20px 0}
 .gd-fin h2{margin:0;font:900 72px/.95 var(--display)}
 .gd-sum{margin:8px 0 16px;font-size:20px;font-weight:600}
@@ -6273,9 +6304,9 @@ const LOCAL = location.protocol === 'file:';
 const ALL_W = [4,6,8,10,12,14,16,18,20,22,24,28,32,36,40,48];
 const STD_BELLS = [8,16,24];
 const BELLS_KEY = 'mytraining-bells-v1';
-const LETTERS = 'ABCDEFGH';
+const LETTERS = 'ABCDEFGHJLMNPQRSTUVWXYZ';      // without I and O, which look like digits, and without K, which stands for cardio
 // one colour per workout letter; '+' is any other training
-const WCOL = {A:'#CF4338', B:'#2F6EB8', C:'#B26E0C', D:'#00897B', E:'#8357C5', F:'#C93F86', G:'#55822A', H:'#8A5A3B', '+':'#68707A', K:'#8E1B3A'};      // K: cardio
+const WCOL = {A:'#CF4338', B:'#2F6EB8', C:'#B26E0C', D:'#00897B', E:'#8357C5', F:'#C93F86', G:'#55822A', H:'#8A5A3B', J:'#1E7F9C', L:'#B4472A', M:'#5D63C9', N:'#7B7412', P:'#A23FA8', Q:'#2F7D52', R:'#B03A5B', S:'#47708F', T:'#96622B', U:'#6A4FA3', V:'#0F7F88', W:'#9C4A7C', X:'#6B7A1E', Y:'#A4503F', Z:'#3E6F6A', '+':'#68707A', K:'#8E1B3A'};      // K: cardio
 const wc = k => WCOL[k] || '#22262C';
 const DAYS = ['Mo','Di','Mi','Do','Fr','Sa','So'];
 const MONTHS = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
@@ -6350,6 +6381,9 @@ const isSport = k => Object.prototype.hasOwnProperty.call(SPORTS, k);
 const inLoop = w => typeof w.loop === 'string';
 // the exercises of the circuit stay together
 function tidyLoop(w){ if (!inLoop(w)) return; const L = w.items, i = L.findIndex(x => x.rd); if (i >= 0) L.splice(0, L.length, ...L.slice(0, i), ...L.slice(i).filter(x => x.rd), ...L.slice(i).filter(x => !x.rd)); for (const x of L) if (x.rd) x.ss = false; L.forEach((x, n) => { if (x.ss && (n === 0 || L[n - 1].rd)) x.ss = false; }); }
+/* Several plans can stand side by side: sets = [{i: number, n: name, w: its week, sp: its cardio days, d: its sets and repetitions}], p in a
+   workout says to which one it belongs. Only the plan that is on makes the week: its days are plan.week and plan.sport, its numbers plan.doses,
+   and w, sp and d keep those of the others until they are switched on again. With a single plan there are no sets at all. */
 function cleanPlan(p){
   if (!p || typeof p !== 'object' || !Array.isArray(p.workouts)) return null;
   const str = v => typeof v === 'string' ? v.slice(0, 160) : '';
@@ -6369,20 +6403,17 @@ function cleanPlan(p){
     const items = (w && Array.isArray(w.items) ? w.items : []).map(x => item(x, false)).filter(Boolean);
     if (items[0]) items[0].ss = false;
     const loop = w && w.circ !== true && inLoop(w); if (!loop) for (const x of items) delete x.rd;
-    const o = {key, title:str(w && w.title), time:str(w && w.time), items, ...(w && w.circ === true ? {circ:true} : {}), ...(loop ? {loop:str(w.loop)} : {})};      // circ: done as a circuit in the guided workout
+    const o = {key, ...(w && Number.isInteger(w.p) ? {p:w.p} : {}), title:str(w && w.title), time:str(w && w.time), items, ...(w && w.circ === true ? {circ:true} : {}), ...(loop ? {loop:str(w.loop)} : {})};      // circ: done as a circuit in the guided workout
     tidyLoop(o); return o;
   });
-  const week = DAYS.map((d, i) => { const k = Array.isArray(p.week) ? p.week[i] : ''; return used.has(k) ? k : ''; });
+  const weekOf = v => DAYS.map((d, i) => { const k = Array.isArray(v) ? v[i] : ''; return used.has(k) ? k : ''; }), week = weekOf(p.week);
   const warm = (Array.isArray(p.warm) ? p.warm : []).map(x => item(x, true)).filter(Boolean);
-  const doses = {};
-  if (p.doses && typeof p.doses === 'object')
-    for (const [id, d] of Object.entries(p.doses)){
-      const s1 = d && Math.round(+d.s), r1 = d && Math.round(+d.r);
-      if (byId[id] && s1 >= 1 && s1 <= 20 && r1 >= 1 && r1 <= 999) doses[id] = {s:s1, r:r1};
-    }
+  const dosesOf = v => { const o = {}; if (v && typeof v === 'object') for (const [id, d] of Object.entries(v)){ const s1 = d && Math.round(+d.s), r1 = d && Math.round(+d.r); if (byId[id] && s1 >= 1 && s1 <= 20 && r1 >= 1 && r1 <= 999) o[id] = {s:s1, r:r1}; } return o; }, doses = dosesOf(p.doses);
   // sport: cardio with a fixed day, beside the workout of that day
-  const sport = DAYS.map((d, i) => [...new Set(Array.isArray(p.sport) && Array.isArray(p.sport[i]) ? p.sport[i] : [])].filter(isSport).slice(0, 3));
-  return {v:2, week, warm, workouts, weights, doses, ...(sport.some(l => l.length) ? {sport} : {})};
+  const sportOf = v => { const l = DAYS.map((d, i) => [...new Set(Array.isArray(v) && Array.isArray(v[i]) ? v[i] : [])].filter(isSport).slice(0, 3)); return l.some(x => x.length) ? l : null; }, sport = sportOf(p.sport);
+  const sets = []; for (const x of Array.isArray(p.sets) ? p.sets : []) if (x && Number.isInteger(x.i) && x.i > 0 && !sets.some(q => q.i === x.i) && workouts.some(w => w.p === x.i)){ const sp = sportOf(x.sp), d = dosesOf(x.d); sets.push({i:x.i, n:str(x.n), w:weekOf(x.w), ...(sp ? {sp} : {}), ...(Object.keys(d).length ? {d} : {})}); }
+  const many = sets.length > 1 || sets.length === 1 && workouts.some(w => w.p !== sets[0].i); for (const w of workouts) if (!many || !sets.some(q => q.i === w.p)) delete w.p;
+  return {v:2, week, warm, workouts, weights, doses, ...(sport ? {sport} : {}), ...(many ? {sets, on:sets.some(q => q.i === p.on) ? p.on : sets[0].i} : {})};
 }
 const canon = p => JSON.stringify({...p, weights:Object.keys(p.weights).sort().map(k => [k, p.weights[k]]), doses:Object.keys(p.doses || {}).sort().map(k => [k, p.doses[k].s, p.doses[k].r])});
 let RAW_DEFAULT = null;
@@ -6400,7 +6431,7 @@ if (!isCustom()) planStore.del();
 // New ready-made workouts are added once to a plan of your own. With the sync on this waits until the plan of your other devices is
 // here: one of them may have added the workout already.
 // DATA_VER goes up whenever exercises, sports, choices of the avatar, new fields of the plan or new kinds of entries are added. An older version drops what it does not know, so after an update everything is fetched again.
-const DATA_VER = 10;
+const DATA_VER = 11;
 function addWorkouts(){
   let added = false; const ADDONS = [{flag:'mytraining-mobility-v1', key:'D', group:'mobil'}, {flag:'mytraining-plyo-v1', key:'E', group:'plyo'}, {flag:'mytraining-pilates-v1', key:'F', group:'pilates'}, {flag:'mytraining-hiit-v1', key:'G', circ:true}];
   for (const a of RO ? [] : ADDONS){
@@ -6425,7 +6456,7 @@ const lastPick = {};
 const figKg = id => { const w = wOf(id); return isMach(id) || byId[id].pair || w.length < 2 ? w : [w.includes(lastPick[id]) ? lastPick[id] : w[w.length - 1]]; };
 function syncFigs(){ for (const p of players) if (p.setKg && showW(p.ex.id)) p.setKg(figKg(p.ex.id)); }
 function persist(){
-  syncFigs();
+  syncFigs(); stampNames();
   if (isCustom()) saveOK = planStore.set(plan); else { planStore.del(); saveOK = true; }
   toolMsg = '';
   renderTools();
@@ -6438,14 +6469,14 @@ const keysOf = v => [...new Set(typeof v === 'string' ? v : '')].filter(c => KEY
 function cleanLog(l){
   if (!l || typeof l !== 'object') return {};
   const out = {};
-  for (const [d, k] of Object.entries(l)) if (/^\d{4}-\d{2}-\d{2}$/.test(d) && typeof k === 'string' && /^[A-H+]{1,9}$/.test(k)) out[d] = keysOf(k).join('');
+  for (const [d, k] of Object.entries(l)) if (/^\d{4}-\d{2}-\d{2}$/.test(d) && typeof k === 'string' && /^[A-Z+]{1,24}$/.test(k)) out[d] = keysOf(k).join('');
   return out;
 }
 let log = cleanLog(logStore.get());
 const saveLog = () => logStore.set(log);
 
 /* ---------- training details per calendar entry ---------- */
-// sessData[date][letter] = {warm: true | false | null, items: [{id, s, r, kg:[…], done, add?, for?}]}
+// sessData[date][letter] = {n: title of the workout at that time, warm: true | false | null, items: [{id, s, r, kg:[…], done, add?, for?}]}
 // s × r are sets × reps (or seconds, metres), kg the bells used. `add` marks an exercise you added yourself,
 // `for` the planned exercise you swapped for this one. Entries made before details existed have no record here.
 const SESS_KEY = 'mytraining-sessions-v1', sessStore = dataStore(SESS_KEY);
@@ -6466,7 +6497,7 @@ function cleanSessions(o){
         return it;
       }).filter(Boolean);
       if (!out[d]) out[d] = {};
-      out[d][k] = {warm:typeof s.warm === 'boolean' ? s.warm : null, items};
+      out[d][k] = {...(typeof s.n === 'string' && k !== '+' ? {n:s.n.slice(0, 160)} : {}), warm:typeof s.warm === 'boolean' ? s.warm : null, items};
     }
   }
   return out;
@@ -6484,14 +6515,20 @@ function pruneSessions(){
 pruneSessions();
 const sessOf = (d, k) => (sessData[d] && sessData[d][k]) || null;
 const planItemsOf = k => { const w = plan.workouts.find(x => x.key === k); return w ? w.items.map(x => x.id) : []; };
-function freshItem(id){
-  const d = doseOf(id), w = showW(id) ? wOf(id) : [];
+function freshItem(id, k){      // k: the workout it is entered for
+  const d = k ? doseIn(id, k) : doseOf(id), w = showW(id) ? wOf(id) : [];
   // a single-bell exercise starts with your heaviest chosen bell, an exercise with two bells with both
   return {id, s:d.s, r:d.r, kg:byId[id].pair ? w.slice() : w.slice(-1), done:true};
 }
 // a circuit has lighter bells of its own, they are chosen in the sheet of the guided workout
 const isCirc = k => plan.workouts.some(w => w.key === k && w.circ), circKg = id => { const w = Guide.inCirc(id) && Guide.zkg(id); return w ? {kg:[w]} : {}; };
-const newSession = k => ({warm:k !== '+' && plan.warm.length ? true : null, items:k === '+' ? [] : planItemsOf(k).map(id => ({...freshItem(id), ...(isCirc(k) ? circKg(id) : {})}))});
+const titleOf = k => (plan.workouts.find(w => w.key === k) || {}).title;
+const newSession = k => ({...(titleOf(k) === undefined ? {} : {n:titleOf(k)}), warm:k !== '+' && plan.warm.length ? true : null, items:k === '+' ? [] : planItemsOf(k).map(id => ({...freshItem(id, k), ...(isCirc(k) ? circKg(id) : {})}))});
+// Older entries have no name yet. They get the one they were entered with as soon as the workout is renamed, deleted or replaced.
+let titles = {};
+const seeTitles = () => { titles = Object.fromEntries(plan.workouts.map(w => [w.key, w.title])); };
+function stampNames(){ let any = false; for (const k in titles) if (titleOf(k) !== titles[k]) for (const d in sessData){ const x = sessData[d][k]; if (x && typeof x.n !== 'string'){ x.n = titles[k]; any = true; } } seeTitles(); if (any) saveSess(); }
+seeTitles();
 function setSession(d, k, s){ if (!sessData[d]) sessData[d] = {}; sessData[d][k] = s; }
 function dropSession(d, k){
   if (!sessData[d]) return;
@@ -6642,6 +6679,7 @@ function doseOf0(id){
   return (dose0Memo[id] = d);
 }
 const doseOf = id => Object.assign({}, doseOf0(id), plan.doses[id] || {});
+const doseIn = (id, k) => { const w = plan.sets && plan.workouts.find(x => x.key === k), q = w && w.p && w.p !== plan.on && plan.sets.find(x => x.i === w.p); return q && q.d && q.d[id] ? Object.assign({}, doseOf0(id), q.d[id]) : doseOf(id); };
 const unitLab = d => UNITS[d.unit].lab + (d.side ? ' ' + d.side : '');
 const doseText = d => `${d.s}\u00a0×\u00a0${d.r}${d.unit === 'r' ? '' : ' ' + UNITS[d.unit].lab}${d.side ? ' ' + d.side : ''}`;
 const limOf = (d, f) => f === 's' ? SETS : UNITS[d.unit];
@@ -6894,6 +6932,29 @@ function loopEdit(w, wi){
   const on = inLoop(w), r = on ? roundsOf(w.items) : '', better = on && Coach.round(w.items);
   return `<div class="e-loop"><label class="e-ss"><input type="checkbox" data-act="loop" data-wi="${wi}"${on ? ' checked' : ''}><span>Im Zirkel trainieren<small>Jede Übung einmal, dann wieder von vorn</small></span></label>${on ? `<div class="e-f"><label><span>Runden</span><select data-act="rounds" data-wi="${wi}">${[...new Set([...(/^\d$/.test(r) ? [] : r ? [r] : []), 1, 2, 3, 4, 5, 6, 7, 8].map(String))].map(n => `<option${n === r ? ' selected' : ''}>${n}</option>`).join('')}</select></label><label><span>Pause nach jeder Runde</span><input type="text" data-act="lap" data-wi="${wi}" value="${escA(w.loop)}"></label></div>${better ? `<button type="button" class="tlink" data-act="ringsort" data-wi="${wi}">Reihenfolge verbessern</button><p class="e-hint">Dann folgen Übungen aufeinander, die verschiedene Muskeln trainieren, und 30 bis 40 Sekunden Pause dazwischen reichen.</p>` : ''}` : ''}</div>`;
 }
+/* ---------- several plans side by side ---------- */
+const setOf = i => (plan.sets || []).find(q => q.i === i), inSet = i => plan.workouts.filter(w => w.p === i), dosesFor = L => Object.fromEntries([...new Set(L.flatMap(w => w.items.map(x => x.id)))].map(id => { const {s, r} = doseOf(id); return [id, {s, r}]; }));
+// what the plan that is on needs when it comes back
+function restSet(){ const q = setOf(plan.on); if (!q) return; q.w = [...plan.week]; if (plan.sport) q.sp = clone(plan.sport); else delete q.sp; q.d = dosesFor(inSet(q.i)); }
+function wakeSet(i){
+  const q = setOf(i); if (!q) return; plan.on = i; plan.week = [...q.w]; if (q.sp) plan.sport = clone(q.sp); else delete plan.sport;
+  for (const id in q.d || {}){ const b = doseOf0(id), d = q.d[id]; if (d.s === b.s && d.r === b.r) delete plan.doses[id]; else plan.doses[id] = d; } delete q.d; q.w = DAYS.map(() => ''); delete q.sp;
+}
+// workouts that are gone are not planned any more either
+function unplan(keys){ const t = keyOf(todayD()); let any = false; for (const d in ahead) if (d >= t && ahead[d].some(k => keys.includes(k))){ setDue(d, ahead[d].filter(k => !keys.includes(k))); any = true; } if (any) saveAhead(); }
+function dropSet(i){
+  const keys = inSet(i).map(w => w.key), was = plan.on === i; plan.workouts = plan.workouts.filter(w => w.p !== i); plan.week = plan.week.map(k => keys.includes(k) ? '' : k); keys.forEach(k => unfold(k, false));
+  const next = plan.sets.find(q => q.i !== i && inSet(q.i).length); if (was && next){ if (plan.week.some(Boolean)) next.w = next.w.map((k, d) => k || plan.week[d]); wakeSet(next.i); } plan = cleanPlan(plan); unplan(keys); return was && next ? next.n : '';
+}
+// free letters, first those that no entry of the calendar uses
+function freeKeys(n, P = plan){ const used = new Set(Object.values(log).join('')), L = [...LETTERS].filter(k => !P.workouts.some(w => w.key === k)); return [...L.filter(k => !used.has(k)), ...L.filter(k => used.has(k))].slice(0, n).sort((a, b) => LETTERS.indexOf(a) - LETTERS.indexOf(b)); }
+const daysOf = (wk, L) => joinAnd(DAYS.filter((d, i) => wk[i] && L.some(w => w.key === wk[i])));
+function setHead(q, L){
+  const on = q && q.i === plan.on, when = q ? daysOf(on ? plan.week : q.w, L) : '', n = `${L.length} ${L.length === 1 ? 'Workout' : 'Workouts'}`;
+  if (!q) return `<div class="ps"><div class="ps-t"><h3>Weitere Workouts</h3><p>${n}</p></div></div>`;
+  return `<div class="ps${on ? ' on' : ''}" data-p="${q.i}"><div class="ps-t">${editing ? `<label><span>Name des Plans</span><input type="text" data-act="set-n" data-p="${q.i}" value="${escA(q.n)}"></label>` : `<h3>${esc(q.n || 'Ohne Namen')}</h3>`}<p>${n}${on ? `. Dieser Plan gilt gerade${when ? ': ' + when : ''}` : when ? `, gedacht für ${when}` : ''}</p></div>${editing ? `<button type="button" class="tlink danger" data-act="set-del" data-p="${q.i}">Ganzen Plan löschen</button>` : on ? `<span class="ps-on">${CHECK}Aktiv</span>` : RO ? '' : `<button type="button" class="tbtn" data-act="set-on" data-p="${q.i}">Aktivieren</button>`}</div>`;
+}
+
 // what the workouts looked like before the circuit was switched on, so that switching it off brings everything back
 const unringed = {};
 // the calendar starts with as many sets as there are rounds
@@ -6910,7 +6971,7 @@ const restShort = t => { const m = /^(\d+)\s*s/.exec(t || ''); return !!m && +m[
 const newItem = (w, id) => { const rd = w && inLoop(w) && byId[id].group !== 'mobil' ; return {id, dose:rd ? inRounds(byId[id].dose, roundsOf(w.items) || 3) : byId[id].dose, pause:w ? rd ? '30 s' : '60 s' : '', ss:false, ...(rd ? {rd:true} : {})}; };
 function renderCards(){
   const W = weekPlan(monOf(todayD()));
-  cardsEl.innerHTML = plan.workouts.map((w, wi) => {
+  const html = plan.workouts.map((w, wi) => {
     const k = w.key, lab = labels(w.items), one = !editing && k === edKey, ed = editing || one, days = DAYS.filter((d, i) => editing ? plan.week[i] === k : W.days[i].L.includes(k));
     const fields = `<div class="ch-ed"><label><span>Name von Workout ${k}</span><input type="text" data-act="title" data-wi="${wi}" value="${escA(w.title)}"></label><label><span>Dauer</span><input type="text" data-act="time" data-wi="${wi}" value="${escA(w.time)}" placeholder="ca. 45 Minuten"></label></div>`;
     const list = () => `${w.circ ? '' : loopEdit(w, wi)}<ol class="pl">${w.items.map((x, i) => editItem(x, lab[i], wi, i, w.items.length)).join('')}${addRow(wi)}</ol><button type="button" class="tlink danger delw" data-act="delw" data-wi="${wi}">Workout ${k} löschen</button>`;
@@ -6919,7 +6980,9 @@ function renderCards(){
     const guided = !ed && w.items.filter(x => byId[x.id] && (w.circ ? Guide.inCirc(x.id) : byId[x.id].group === 'mobil' || PIL.includes(byId[x.id].group) && hasAid(byId[x.id].group))).length > (w.circ ? 1 : 2) ? `<button type="button" class="tbtn gd-plan" data-act="gd-plan" data-k="${k}">Geführt trainieren</button>${w.circ ? '<p class="circ-n">Der Zirkel hat eigene, leichtere Gewichte. Du stellst sie über „Geführt trainieren“ ein.</p>' : ''}` : '';
     const body = ed ? fields + list() : w.items.length ? `${guided}<ol class="pl">${inLoop(w) ? listRing(w.items, (x, i, r, last) => viewItem(x, lab[i], false, r, last), w.loop) : w.items.map((x, i) => viewItem(x, lab[i], w.circ)).join('')}</ol>` : `<p class="empty">Noch keine Übungen. Tipp auf den Stift, um welche hinzuzufügen.</p>`;
     return `<div class="card fold${unfolded().has(k) ? ' open' : ''}" data-k="${k}">${foldHead(k, k, wTitle(w), [esc(w.time), countEx(w.items.length) + (inLoop(w) ? countRing(w.items) : ''), joinAnd(days)].filter(Boolean).join(', '), buttons)}${foldBody(k, body)}</div>`;
-  }).join('') + (editing && plan.workouts.length < LETTERS.length ? `<button type="button" class="addw" data-act="addw">+ Workout hinzufügen</button>` : '');
+  }), more = p => editing && plan.workouts.length < LETTERS.length ? `<button type="button" class="addw" data-act="addw"${p ? ` data-p="${p}"` : ''}>+ Workout hinzufügen</button>` : '';
+  // the plan that is on comes first
+  cardsEl.innerHTML = plan.sets ? [...[...plan.sets].sort((a, b) => (b.i === plan.on) - (a.i === plan.on)), null].map(q => { const at = plan.workouts.map((w, i) => i).filter(i => q ? plan.workouts[i].p === q.i : !plan.workouts[i].p); return at.length ? setHead(q, at.map(i => plan.workouts[i])) + at.map(i => html[i]).join('') + (q ? more(q.i) : '') : ''; }).join('') : html.join('') + more();
   renderAll();
 }
 /* ---------- an exercise into the plan, straight from its card ---------- */
@@ -6954,8 +7017,8 @@ function intoAct(act, bt){
   if (act === 'pl-go'){ const k = placesOf(id).find(x => x !== 'warm'); Prof.close(); into = null; showTab('plan'); goWorkout(k || 'warm'); return; }
   let k = bt.dataset.k;
   if (act === 'pl-new'){
-    k = [...LETTERS].find(l => !plan.workouts.some(w => w.key === l)); if (!k) return;
-    plan.workouts.push({key:k, title:'', time:'', items:[newItem({}, id)]}); into.made = k; into.now = `Workout ${k} angelegt. Name und Wochentag gibst du ihm im Plan über den Stift.`;
+    k = freeKeys(1)[0]; if (!k) return;
+    plan.workouts.push({key:k, ...(plan.sets ? {p:plan.on} : {}), title:'', time:'', items:[newItem({}, id)]}); into.made = k; into.now = `Workout ${k} angelegt. Name und Wochentag gibst du ihm im Plan über den Stift.`;
   } else if (act === 'pl-set'){
     const w = plan.workouts.find(x => x.key === k), L = k === 'warm' ? plan.warm : w && w.items, was = into.was[k]; if (!L) return;
     if (L.some(x => x.id === id)){ const keep = L.filter(x => x.id !== id); L.splice(0, L.length, ...keep); into.now = `${name} ist nicht mehr ${placeName(k)}.`; if (into.made === k && !L.length){ plan.workouts.splice(plan.workouts.indexOf(w), 1); into.made = null; into.now = `Workout ${k} ist wieder weg.`; k = ''; } }
@@ -7070,16 +7133,23 @@ planEl.addEventListener('click', ev => {
     focusSel('[data-act="edit"]'); return;
   }
   if (act === 'addw'){
-    const key = [...LETTERS].find(l => !plan.workouts.some(w => w.key === l)); if (!key) return;
-    plan.workouts.push({key, title:'', time:'', items:[]}); persist(); unfold(key, true); renderPlan();
+    const key = freeKeys(1)[0]; if (!key) return;
+    plan.workouts.push({key, ...(setOf(+bt.dataset.p) ? {p:+bt.dataset.p} : {}), title:'', time:'', items:[]}); persist(); unfold(key, true); renderPlan();
     focusSel(`[data-act="title"][data-wi="${plan.workouts.length - 1}"]`); return;
+  }
+  if (act === 'set-on'){
+    const q = setOf(+bt.dataset.p); if (!q) return; restSet(); wakeSet(q.i); persist(); renderPlan(); renderCardWeights(); renderCal(); toolMsg = `„${q.n}“ bestimmt jetzt deine Woche.`; renderTools(); focusSel(`.ps[data-p="${q.i}"] + .card .wk-t`); window.scrollTo({top:0, behavior:'instant'}); return;
+  }
+  if (act === 'set-del'){
+    const q = setOf(+bt.dataset.p), n = q ? inSet(q.i).length : 0; if (!q || !confirm(`Den Plan „${q.n}“ mit ${n === 1 ? 'seinem Workout' : `allen ${n} Workouts`} löschen? Deine Einträge im Kalender bleiben.`)) return;
+    const now = dropSet(q.i); edKey = null; persist(); renderPlan(); renderCardWeights(); renderCal(); toolMsg = `„${q.n}“ ist gelöscht.${now ? ` Jetzt gilt „${now}“.` : ''}`; renderTools(); focusSel('[data-act="edit"]'); return;
   }
   if (act === 'delw'){
     const w = plan.workouts[+bt.dataset.wi];
     if (!w || !confirm(`Workout ${w.key}${w.title ? ' (' + w.title + ')' : ''} löschen?`)) return;
     plan.workouts.splice(+bt.dataset.wi, 1); plan.week = plan.week.map(k => k === w.key ? '' : k); if (edKey === w.key) edKey = null; unfold(w.key, false);
     // it is gone from the weeks to come as well; another workout may get the same letter later
-    { const t = keyOf(todayD()); let any = false; for (const d in ahead) if (d >= t && ahead[d].includes(w.key)){ setDue(d, ahead[d].filter(k => k !== w.key)); any = true; } if (any) saveAhead(); }
+    unplan([w.key]); if (plan.sets){ const i = w.p; if (i && !inSet(i).length && plan.on === i){ const n = plan.sets.find(q => q.i !== i && inSet(q.i).length); if (n) wakeSet(n.i); } plan = cleanPlan(plan); }
     persist(); renderPlan(); focusSel('[data-act="edit"]'); return;
   }
   if (act === 'add'){ addTo(bt.dataset.wi); return; }
@@ -7132,6 +7202,7 @@ planEl.addEventListener('change', ev => {
 });
 planEl.addEventListener('input', ev => {
   const t = ev.target, act = t.dataset.act;
+  if (act === 'set-n'){ const q = setOf(+t.dataset.p); if (q){ q.n = t.value.slice(0, 80); persist(); } return; }
   if (act === 'title' || act === 'time'){ const w = plan.workouts[+t.dataset.wi]; if (w){ w[act] = t.value.slice(0, 160); persist(); const h = t.closest('.card').querySelector('.wk-t'); if (h && act === 'title') h.innerHTML = wTitle(w); } return; }
   if (act === 'lap'){ const w = plan.workouts[+t.dataset.wi]; if (w && inLoop(w)){ w.loop = t.value.slice(0, 160); persist(); } return; }
   if (act === 'dose' || act === 'pause'){
@@ -7152,6 +7223,8 @@ const wName = k => {
   const w = plan.workouts.find(x => x.key === k);
   return `Workout ${k}${w && w.title ? ': ' + w.title : ''}`;
 };
+// the name of an entry of that day
+const nameOn = (d, k) => { const x = sessOf(d, k); return x && typeof x.n === 'string' ? `Workout ${k}${x.n ? ': ' + x.n : ''}` : wName(k); };
 function cellBg(ks){
   if (ks.length === 1) return `--wc:${wc(ks[0])}`;
   const n = ks.length, stops = ks.map((x, i) => `${wc(x)} ${(i*100/n).toFixed(1)}% ${((i+1)*100/n).toFixed(1)}%`).join(',');
@@ -7163,7 +7236,7 @@ function renderCal(){
   for (let i = 0; i < lead; i++) cells += '<span class="cd empty" aria-hidden="true"></span>';
   for (let d = 1; d <= days; d++){
     const k = dkey(calY, calM, d), ks = dayKeys(k), cs = cardOf(k), done = ks.length > 0, due = done ? [] : planOn(k), ahd = due.length && k >= tk;
-    const label = `${d}. ${MONTHS[calM]}` + (done ? `: ${joinAnd([...keysOf(log[k]).map(wName), ...cs.map(cardName)])}` : due.length ? `, geplant: ${joinAnd(due.map(dueName))}` : '');
+    const label = `${d}. ${MONTHS[calM]}` + (done ? `: ${joinAnd([...keysOf(log[k]).map(x => nameOn(k, x)), ...cs.map(cardName)])}` : due.length ? `, geplant: ${joinAnd(due.map(dueName))}` : '');
     const st = done ? cellBg(ks) : '';
     cells += `<button type="button" class="cd${done ? ' done' : ''}${ks.length > 2 ? ' many' : ''}${ks.length > 1 && cs.length ? ' mix' : ''}${k === tk ? ' today' : ''}${k > tk ? ' future' : ''}${ahd ? ' due' : ''}"${st ? ` style="${st}"` : ''} data-act="day-open" data-date="${k}" aria-label="${escA(label)}"><span class="dn">${d}</span>${done ? `<span class="dk">${keysOf(log[k]).join('')}${cs.slice(0, ks.length > 1 ? 1 : 2).map(c => sportIcon(c.s)).join('')}</span>` : due.length ? `<span class="pk${due.length > 1 ? ' few' : ''}" aria-hidden="true">${due.slice(0, due.length > 3 ? 2 : 3).map(x => `<i style="--wc:${wc(isSport(x) ? 'K' : x)}">${isSport(x) ? sportIcon(x) : x}</i>`).join('')}${due.length > 3 ? '<i>…</i>' : ''}</span>` : ''}</button>`;
   }
@@ -7213,8 +7286,8 @@ function sectionHTML(day, key){
   const warm = s.warm === null ? '' : `<li class="lg-row lg-warm${s.warm ? '' : ' off'}"><button type="button" class="lg-chk" data-act="lg-warm" ${data} aria-pressed="${s.warm}" aria-label="Aufwärmen gemacht">${CHECK}</button><span class="lg-main"><span class="lg-t"><span class="nm">Aufwärmen</span><span class="lg-sum">${s.warm ? '' : 'nicht gemacht · '}${nw} ${nw === 1 ? 'Übung' : 'Übungen'}</span></span></span></li>`;
   const add = `<button type="button" class="tlink" data-act="lg-add" ${data}>Übung hinzufügen</button>`;
   const mv = openRow === `${key}:move`;
-  return `<section class="lg-sec" style="--wc:${wc(key)}" aria-label="${escA(wName(key))}">
-    <div class="lg-head"><span class="key">${key}</span><h4>${esc(wName(key))}</h4>${n ? `<span class="lg-cnt">${done} von ${n} erledigt</span>` : ''}</div>
+  return `<section class="lg-sec" style="--wc:${wc(key)}" aria-label="${escA(nameOn(day, key))}">
+    <div class="lg-head"><span class="key">${key}</span><h4>${esc(nameOn(day, key))}</h4>${n ? `<span class="lg-cnt">${done} von ${n} erledigt</span>` : ''}</div>
     ${S ? '' : '<p class="lg-note">Eingetragen, bevor es Details gab. Die Liste zeigt deinen Plan; sobald du etwas änderst, wird sie für diesen Tag gespeichert.</p>'}
     ${key === '+' && !n ? '<p class="lg-note">Füg die Übungen hinzu, die du gemacht hast. Dann zählen sie in der Statistik mit.</p>' : ''}
     ${warm || n ? `<ul class="lg-list">${warm}${s.items.map((x, i) => rowHTML(key, x, i)).join('')}</ul>` : ''}
@@ -7270,7 +7343,7 @@ function renderSheet(){
   const opt = (key, title, note) => `<button type="button" class="sh-opt${cur.includes(key) ? ' on' : ''}" style="--wc:${wc(key)}" data-act="day-set" data-k="${key}" aria-pressed="${cur.includes(key)}"><span class="key">${key}</span><span class="sh-t">${esc(title)}${note ? `<small>${note}</small>` : ''}</span>${cur.includes(key) ? check : ''}</button>`;
   sheet.innerHTML = `<div class="sh-in"><h3 id="sheetTitle">${WD_LONG[dt.getDay()]}, ${d}. ${MONTHS[m - 1]} ${y}</h3>
     <p class="sh-sub">${cur.length ? 'Hak ab, was du gemacht hast. Tipp eine Übung an, um Sätze, Wiederholungen, Gewicht oder die Übung selbst zu ändern.' : any ? 'Schon eingetragen. Alle Angaben unten sind freiwillig.' : 'Welches Training hast du an diesem Tag gemacht?'}</p>
-    <div class="sh-opts${any ? ' compact' : ''}" role="group" aria-label="Trainings an diesem Tag">${due.filter(x => isSport(x) && !cs.some(c => c.s === x) && cs.length < CARD_MAX).map(x => `<button type="button" class="sh-opt sh-k" style="--wc:${wc('K')}" data-act="card-add" data-s="${x}"><span class="key">${sportIcon(x)}</span><span class="sh-t">${dueSport(x)}<small>geplant</small></span></button>`).join('')}${[...plan.workouts].sort((a, b) => due.includes(b.key) - due.includes(a.key)).map(w => opt(w.key, w.title || 'Workout ' + w.key, due.includes(w.key) ? 'geplant' : '')).join('')}${opt('+', any ? 'Sonstiges' : 'Sonstiges Training', '')}<button type="button" class="sh-opt sh-k" style="--wc:${wc('K')}" data-act="card-pick" aria-expanded="${openRow === 'K:pick'}"${cs.length >= CARD_MAX ? ' disabled' : ''}><span class="key">${heartIcon}</span><span class="sh-t">Kardio<small>Laufen, Radfahren, Schwimmen, Ballsport und mehr</small></span></button></div>
+    <div class="sh-opts${any ? ' compact' : ''}" role="group" aria-label="Trainings an diesem Tag">${due.filter(x => isSport(x) && !cs.some(c => c.s === x) && cs.length < CARD_MAX).map(x => `<button type="button" class="sh-opt sh-k" style="--wc:${wc('K')}" data-act="card-add" data-s="${x}"><span class="key">${sportIcon(x)}</span><span class="sh-t">${dueSport(x)}<small>geplant</small></span></button>`).join('')}${[...cur.filter(x => x !== '+' && titleOf(x) === undefined).map(x => ({key:x, gone:true})), ...[...plan.workouts].sort((a, b) => due.includes(b.key) - due.includes(a.key))].map(w => opt(w.key, (cur.includes(w.key) ? nameOn(k, w.key).replace(/^Workout .: /, '') : w.title) || 'Workout ' + w.key, w.gone ? 'nicht mehr im Plan' : due.includes(w.key) ? 'geplant' : '')).join('')}${opt('+', any ? 'Sonstiges' : 'Sonstiges Training', '')}<button type="button" class="sh-opt sh-k" style="--wc:${wc('K')}" data-act="card-pick" aria-expanded="${openRow === 'K:pick'}"${cs.length >= CARD_MAX ? ' disabled' : ''}><span class="key">${heartIcon}</span><span class="sh-t">Kardio<small>Laufen, Radfahren, Schwimmen, Ballsport und mehr</small></span></button></div>
     ${openRow === 'K:pick' && cs.length < CARD_MAX ? `<div class="k-grid" role="group" aria-label="Welche Sportart?">${Object.entries(SPORTS).map(([id, S]) => `<button type="button" data-act="card-add" data-s="${id}">${sportIcon(id)}<span>${S.n}</span></button>`).join('')}</div>` : ''}
     ${now && !any && !RO ? '<p class="sh-hint"><button type="button" class="tlink" data-act="wp-open" data-d="' + k + '">Für heute etwas anderes planen</button></p>' : ''}
     ${cur.length ? '<p class="sh-hint">Tipp ein weiteres Training an, um es dazuzunehmen, oder ein markiertes, um es zu entfernen.</p>' : ''}
@@ -7322,8 +7395,8 @@ function lgType(t){
 // other exercises than planned: the same sheet with search and filters as in the plan
 function lgPick(act, day, key, i){
   const s0 = sessOf(day, key) || newSession(key), old = act === 'lg-swap' && s0.items[i] ? s0.items[i].id : null, had = s0.items.map(x => x.id); if (act === 'lg-swap' && !old) return;
-  Pick.open({one:!!old, old, had, title:old ? 'Andere Übung wählen' : 'Übungen hinzufügen', sub:`${old ? `Statt „${byId[old].name}“ in ` : ''}${wName(key)}, ${fmtD(dOf(day))}`, take(id, on){
-    const s = editSession(day, key), x = s.items[i], nx = freshItem(id);
+  Pick.open({one:!!old, old, had, title:old ? 'Andere Übung wählen' : 'Übungen hinzufügen', sub:`${old ? `Statt „${byId[old].name}“ in ` : ''}${nameOn(day, key)}, ${fmtD(dOf(day))}`, take(id, on){
+    const s = editSession(day, key), x = s.items[i], nx = freshItem(id, key);
     if (old){ if (!x || x.id !== old || id === old) return; nx.done = x.done; if (x.add) nx.add = true; else { const orig = x.for || x.id; if (orig !== id) nx.for = orig; } s.items[i] = nx; }
     else if (on){ nx.add = true; s.items.push(nx); } else { const j = s.items.map(x => x.id).lastIndexOf(id); if (j >= 0) s.items.splice(j, 1); }
     saveSess();
@@ -8835,7 +8908,7 @@ const ALL = [
   {p:'plan', wk:true, el:() => { const d = firstEx(); return d ? [d.querySelector('summary')] : []; }, t:'Übung aufklappen', x:'Tipp auf eine Übung, dann klappt sie auf und zeigt Animation, Muskeln und Hinweise.'},
   {p:'plan', wk:true, open:true, el:() => { const d = firstEx(); return d ? [...d.querySelectorAll('.xp-text .wsel')] : []; }, t:'Gewicht, Sätze, Wiederholungen', x:'In der aufgeklappten Übung stellst du dein Gewicht und deine Vorgabe ein. Das gilt überall in der App, auch die Figur zeigt dein Gewicht.'},
   {p:'plan', el:'#planTools', t:'Plan anpassen', x:'Mit „Plan bearbeiten“ tauschst du Übungen (mit Suche und Filter), änderst die Reihenfolge, legst eigene Workouts an und gibst ihnen feste Tage. Der Stift neben einem Workout ändert nur dieses eine.'},
-  {p:'plan', el:'#planTools [data-act=co-open]', t:'Plan erstellen lassen', x:'Du beantwortest sechs kurze Fragen, zum Beispiel zu deinen Zielen, zum Ort und ob du gern im Zirkel trainierst. Daraus entsteht ein Wochenplan nach aktuellen Studien. Gefällt dir eine Übung nicht, tippst du sie an und bekommst Alternativen.'},
+  {p:'plan', el:'#planTools [data-act=co-open]', t:'Plan erstellen lassen', x:'Du beantwortest sechs kurze Fragen, zum Beispiel zu deinen Zielen, zum Ort und ob du gern im Zirkel trainierst. Daraus entsteht ein Wochenplan nach aktuellen Studien. Gefällt dir eine Übung nicht, tippst du sie an und bekommst Alternativen. Der neue Plan ersetzt deinen bisherigen oder kommt dazu; dann wechselst du mit „Aktivieren“ zwischen beiden.'},
   {p:'plan', f:4, el:'#planTools [data-act=share]', t:'Plan teilen', x:() => Friends.on ? 'Hier schickst du den ganzen Plan oder einzelne Workouts an Freunde. Sie sehen eine Vorschau und können sie übernehmen oder ablehnen. Deine Gewichte und dein Kalender gehen nicht mit.' : 'Damit gibst du den ganzen Plan oder einzelne Workouts als Datei weiter, nicht deinen Kalender.'},
   {p:'kalender', el:'#cal .cal-grid', t:'Training eintragen', x:'Tipp auf einen Tag und wähl dein Workout. Die Übungen sind schon abgehakt. Lief etwas anders, änderst du dort Sätze, Wiederholungen, Gewicht oder die Übung.'},
   {p:'kalender', el:'#cal .cal-grid', t:'Training verschieben', x:'Am falschen Tag eingetragen? Halt das Training gedrückt und zieh es auf den richtigen Tag. Geplante Trainings verschiebst du genauso.'},
@@ -9158,6 +9231,7 @@ function take(list){
   if (list.aw && list.aw.v) Awards.take(list.aw.v); if (list.aw || days.length || sport.length) Awards.quiet(!list.aw);
   const fr = Object.keys(list).filter(k => k.startsWith('f:')); if (fr.length) Friends.take(fr.map(k => [k.slice(2), list[k].v]));
   const u = parts(); for (const k in list){ S.t[k] = list[k].t; S.h[k] = k === 'aw' ? print(list[k].v) : k in u ? print(u[k]) : '-'; }      // awards are joined, not replaced: what only this device has goes back
+  if (list.plan) stampNames();
   if (list.plan || list.bells){ renderBells(); renderRack(); renderPlan(); renderCardWeights(); syncFigs(); } else if (due.length){ renderWeek(); renderCards(); }
   if (days.length || sport.length || due.length || list.plan) renderCal(); if ((days.length || sport.length || due.length || list.plan || list.av) && curTab === 'statistik') renderStatsTab();
   if (list.meta || list.bells || list.av) Prof.render();
@@ -9328,7 +9402,7 @@ const meeting = async code => { const c = await fromCode(code); return c && c.ki
 const post = async (k, rev, u) => call(k, 'PUT', {body:await seal(k, {v:1, u}), headers:{'x-rev':String(rev), 'x-write':k.write, 'content-type':'text/plain'}});
 const wipe = k => call(k, 'DELETE', {headers:{'x-write':k.write}}).catch(e => { if (e.kind !== 'gone') throw e; });
 // the plan as somebody else gets it: no weights, and only the sets × reps that belong to its exercises
-function sendable(keys){ const P = keys ? {...plan, warm:[], week:[], workouts:plan.workouts.filter(w => keys.includes(w.key))} : plan, ids = new Set([...P.warm, ...P.workouts.flatMap(w => w.items)].map(x => x.id)); return cleanPlan({...P, weights:{}, doses:Object.fromEntries(Object.entries(plan.doses).filter(([id]) => ids.has(id)))}); }
+function sendable(keys){ const P = keys ? {...plan, sets:null, warm:[], week:[], workouts:plan.workouts.filter(w => keys.includes(w.key))} : plan, ids = new Set([...P.warm, ...P.workouts.flatMap(w => w.items)].map(x => x.id)); return cleanPlan({...P, weights:{}, doses:Object.fromEntries(Object.entries(plan.doses).filter(([id]) => ids.has(id)))}); }
 function mine(e){
   const bare = () => Object.fromEntries(Object.entries(sessData).map(([d, day]) => [d, Object.fromEntries(Object.entries(day).map(([k, s]) => [k, {...s, items:s.items.map(x => ({...x, kg:[]}))}]))]));
   return JSON.parse(JSON.stringify({n:ME.name, c:ME.c, sh:e.sh, st:e.sh ? {log, sess:e.sh === 2 ? sessData : bare(), ...(Object.keys(card).length ? {car:card} : {}), plan:sendable(), look:Avatar.toOld(Avatar.look())} : null, ...(Avatar.get() ? {a:Hero.clean(Avatar.get())} : {}), out:e.out.filter(o => !o.part), ...(e.out.some(o => o.part) ? {parts:e.out.filter(o => o.part)} : {}), got:e.got}));      // single workouts travel apart: an app that does not know them yet would replace the whole plan
@@ -9550,7 +9624,8 @@ function adopt(){
     if (take.length - swap.length > free){ Prof.fail(`Für so viele neue Workouts ist kein Platz, frei ${free === 1 ? 'ist eines' : free ? `sind ${free}` : 'ist keines'}. Lass die anderen ein vorhandenes ersetzen.`); return; }
     next = clone(plan); const stay = idsOf(next.workouts.filter(w => !swap.includes(w.key)), next.warm);
     for (const t of take){
-      if (t.to === 'new'){ t.w.key = [...LETTERS].find(l => !next.workouts.some(w => w.key === l)); next.workouts.push(t.w); }
+      delete t.w.p; if (t.to !== 'new'){ const old = next.workouts.find(w => w.key === t.to); if (old && old.p) t.w.p = old.p; } else if (next.sets) t.w.p = next.on;
+      if (t.to === 'new'){ t.w.key = freeKeys(1, next)[0]; next.workouts.push(t.w); }
       else { t.w.key = t.to; next.workouts[next.workouts.findIndex(w => w.key === t.to)] = t.w; }
       // sets × reps come along, except for exercises that stay in one of my own workouts
       for (const i of t.w.items) if (!stay.has(i.id)){ if (p.doses[i.id]) next.doses[i.id] = p.doses[i.id]; else delete next.doses[i.id]; }
@@ -10173,6 +10248,7 @@ let openW = new Set();
 function draw(focus, top){
   const y = dlg.scrollTop, big = lift();
   if (view === 'plan') dlg.innerHTML = result();
+  else if (view === 'take') dlg.innerHTML = takeHTML();
   else if (view === 'why') dlg.innerHTML = aboutHTML();
   else if (view === 'one') dlg.innerHTML = oneHTML();
   else {
@@ -10203,29 +10279,54 @@ function show(sel){ const e = $(sel), li = e && (e.closest('.co-e') || e); if (!
 const textOf = x => `${x.s} × ${x.t}`;
 // sets and the lower number of repetitions, as the calendar needs them
 function numbers(id, text){ const m = DOSE_RE.exec(text), b = doseOf0(id); if (!m || (m[3] || 'r') !== (b.unit === 'w' ? 'r' : b.unit)) return null; const d = {s:+m[1], r:+m[2]}; return d.s === b.s && d.r === b.r ? null : d; }
+// add: beside the workouts that are there, otherwise instead of them; newWeek: the new plan makes the week
+let way = {add:true, newWeek:true};
+const keysFor = add => add ? freeKeys(R.W.length) : [...LETTERS].slice(0, R.W.length);
+const weekText = (wk, sp) => DAYS.map((d, i) => { const l = [...(wk[i] ? [wk[i]] : []), ...((sp || [])[i] || []).map(dueSport)]; return l.length ? `${d}\u00a0${l.join('\u00a0+\u00a0')}` : ''; }).filter(Boolean).join(', ') || 'noch nichts geplant';
+const draftWeek = keys => { const week = DAYS.map(() => ''), sport = DAYS.map(() => []); R.days.forEach((L, d) => { for (const x of L) if (x.sport) sport[d].push(x.sport); else week[d] = keys[x.w]; }); return {week, sport}; };
+function takeHTML(){
+  const n = plan.workouts.length, room = LETTERS.length - n >= R.W.length, add = way.add && room, keys = keysFor(add), N = draftWeek(keys), had = plan.week.some(Boolean) || !!plan.sport;
+  const row = (f, v, t, sub, on, more = '') => `<button type="button" class="sh-opt${on ? ' on' : ''}" data-co="way" data-f="${f}" data-v="${v}" aria-pressed="${on}"${more}><span class="co-m">${on ? CHECK : ''}</span><span class="sh-t">${t}<small>${sub}</small></span></button>`;
+  return `<div class="sh-in">${closeX}<h3 id="coT" tabindex="-1">Plan übernehmen</h3><p class="sh-sub">${esc(goalText(S.A))}, ${R.W.length} ${R.W.length === 1 ? 'Workout' : 'Workouts'}.</p>
+    <div class="sh-opts">${row('add', 1, 'Zu meinen Workouts dazunehmen', room ? `Deine ${n === 1 ? 'bisherige bleibt' : `${n} bisherigen bleiben`}. ${R.W.length === 1 ? 'Das neue heißt' : 'Die neuen heißen'} ${joinAnd(keysFor(true))}.` : `Dafür ist kein Platz. Mehr als ${LETTERS.length} Workouts passen nicht in den Plan.`, add, room ? '' : ' disabled')}
+      ${row('add', 0, 'Meinen bisherigen Plan ersetzen', 'Du kannst ihn 30 Tage lang zurückholen.', !add)}</div>
+    ${add && had ? `<div class="co-g"><p class="co-l">Welche Woche soll gelten?<small>Im Reiter Plan kannst du jederzeit zum anderen Plan wechseln.</small></p><div class="sh-opts">${row('week', 1, 'Die neue', weekText(N.week, N.sport), way.newWeek)}${row('week', 0, 'Meine bisherige', weekText(plan.week, plan.sport), !way.newWeek)}</div></div>` : ''}
+    <p class="pr-err" role="alert">${esc(err)}</p><div class="sh-foot"><button type="button" class="tbtn" data-co="back">Zurück</button><button type="button" class="tbtn solid" data-co="adopt">Übernehmen</button></div></div>`;
+}
 function adopt(){
-  const A = S.A, next = {v:2, week:DAYS.map(() => ''), warm:[], workouts:[], weights:clone(plan.weights), doses:clone(plan.doses)}, sport = DAYS.map(() => []), fresh = new Set();
-  R.W.forEach((w, n) => {
-    next.workouts.push({key:LETTERS[n], title:w.title, time:`etwa ${w.min} Minuten`, items:w.items.map(x => ({id:x.id, dose:textOf(x), pause:x.pause, ss:x.ss, ...(x.rd ? {rd:true} : {})})), ...(w.circ ? {circ:true} : {}), ...(w.loop ? {loop:w.loop} : {})});
-    if (!w.circ) for (const x of w.items){ if (!fresh.has(x.id)){ fresh.add(x.id); const d = numbers(x.id, textOf(x)); if (d) next.doses[x.id] = d; else delete next.doses[x.id]; } if (bare(x, w) && !(x.id in next.weights)) next.weights[x.id] = []; }
-  });
-  R.days.forEach((L, d) => { for (const x of L) if (x.sport) sport[d].push(x.sport); else next.week[d] = LETTERS[x.w]; });
+  const A = S.A, add = way.add && plan.workouts.length > 0 && LETTERS.length - plan.workouts.length >= R.W.length, keys = keysFor(add), fresh = new Set(), D = {}, weights = clone(plan.weights), doses = clone(plan.doses);
+  const workouts = R.W.map((w, n) => {
+    if (!w.circ) for (const x of w.items){ if (!fresh.has(x.id)){ fresh.add(x.id); const d = numbers(x.id, textOf(x)), b = doseOf0(x.id); D[x.id] = d || {s:b.s, r:b.r}; } if (bare(x, w) && !(x.id in weights)) weights[x.id] = []; }
+    return {key:keys[n], title:w.title, time:`etwa ${w.min} Minuten`, items:w.items.map(x => ({id:x.id, dose:textOf(x), pause:x.pause, ss:x.ss, ...(x.rd ? {rd:true} : {})})), ...(w.circ ? {circ:true} : {}), ...(w.loop ? {loop:w.loop} : {})};
+  }), {week, sport} = draftWeek(keys);
   const hard = R.W.filter(w => 'KJZ'.includes(w.kind)), spots = [...new Set(hard.map(w => w.place))];
-  next.warm = hard.length ? [['catcow', '1 × 8'], ['wgs', '1 × 3 / Seite'], ['slbridge', '1 × 8 / Seite'], ['halo', '1 × 5 pro Richtung'], ['pullapart', '1 × 15'], ['hipairplane', '1 × 4 / Seite']].filter(([id]) => spots.every(p => usable(id, p, A)) && !careful(id, A.care) && !S.no.includes(id)).slice(0, 4).map(([id, dose]) => ({id, dose, pause:'', ss:false})) : [];
-  const clean = cleanPlan({...next, sport}); if (!clean) return;
+  const warm = hard.length ? [['catcow', '1 × 8'], ['wgs', '1 × 3 / Seite'], ['slbridge', '1 × 8 / Seite'], ['halo', '1 × 5 pro Richtung'], ['pullapart', '1 × 15'], ['hipairplane', '1 × 4 / Seite']].filter(([id]) => spots.every(p => usable(id, p, A)) && !careful(id, A.care) && !S.no.includes(id)).slice(0, 4).map(([id, dose]) => ({id, dose, pause:'', ss:false})) : [];
   if (!Friends.stash(ahead)){ err = 'Der Speicher auf diesem Gerät ist voll. Dein Plan wurde nicht geändert.'; draw(); $('.pr-err').scrollIntoView({block:'nearest'}); return; }
-  // single weeks planned ahead named workouts of the old plan; free days and sports stay as they are
-  const t = keyOf(todayD()); let any = false; for (const d in ahead) if (d >= t && ahead[d].some(k => k.length === 1 && k !== '+')){ delete ahead[d]; any = true; }
-  plan = clean; if (any) saveAhead();
+  let id = 0;
+  if (add){
+    // what was there becomes a plan of its own the first time; its numbers stay as they are while another plan is on
+    plan = clone(plan); if (!plan.sets){ plan.sets = [{i:1, n:mine() ? goalText(done.S.A) : 'Mein bisheriger Plan', w:DAYS.map(() => '')}]; plan.on = 1; for (const w of plan.workouts) w.p = 1; }
+    id = Math.max(...plan.sets.map(q => q.i)) + 1; const base = goalText(A); let n = base; for (let k = 2; plan.sets.some(q => q.n === n); k++) n = `${base} ${k}`;
+    plan.sets.push({i:id, n, w:week, ...(sport.some(l => l.length) ? {sp:sport} : {}), d:D}); plan.workouts.push(...workouts.map(w => ({...w, p:id}))); plan.weights = weights; if (!plan.warm.length) plan.warm = warm;
+    if (way.newWeek || !plan.week.some(Boolean) && !plan.sport){ restSet(); wakeSet(id); } plan = cleanPlan(plan);
+  } else {
+    for (const k in D){ const b = doseOf0(k); if (D[k].s === b.s && D[k].r === b.r) delete doses[k]; else doses[k] = D[k]; }
+    plan = cleanPlan({v:2, week, sport, warm, workouts, weights, doses});
+    // single weeks planned ahead named workouts of the old plan; free days and sports stay as they are
+    const t = keyOf(todayD()); let any = false; for (const d in ahead) if (d >= t && ahead[d].some(k => k.length === 1 && k !== '+')){ delete ahead[d]; any = true; } if (any) saveAhead();
+  }
   const need = AIDS.map(a => a.id).filter(id => MYAIDS.off.includes(id) && plan.workouts.some(w => w.items.some(x => byId[x.id].group === id))); if (need.length){ MYAIDS = {...MYAIDS, off:MYAIDS.off.filter(id => !need.includes(id))}; aidStore.set(MYAIDS); renderAids(); renderPil(); }
-  done = {at:Date.now(), S:clone(S), keys:plan.workouts.map(w => [w.key, w.title])}; R = null; page = 0; back = []; save();
-  dlg.close(); showTab('plan'); Friends.redraw('Dein neuer Plan ist da. Den alten kannst du 30 Tage lang zurückholen.'); window.scrollTo({top:0, behavior:'instant'}); focusSel('[data-act="edit"]');
+  done = {at:Date.now(), S:clone(S), keys:workouts.map(w => [w.key, w.title])}; R = null; page = 0; back = []; view = 'ask'; save();
+  dlg.close(); showTab('plan'); Friends.redraw(add ? 'Dein neuer Plan ist dazugekommen.' : 'Dein neuer Plan ist da. Den alten kannst du 30 Tage lang zurückholen.');
+  const head = add && document.querySelector(`.ps[data-p="${id}"]`); if (head && plan.on !== id) head.scrollIntoView({block:'start', behavior:'instant'}); else window.scrollTo({top:0, behavior:'instant'}); focusSel(head ? `.ps[data-p="${id}"] + .card .wk-t` : '[data-act="edit"]');
 }
 
 /* ---------- later: why the plan is as it is, and another exercise for one of its workouts ---------- */
 function living(){      // the plan in use, in the form in which it was built
-  const P = plan.workouts.map(w => { const o = (done && done.keys.find(k => k[0] === w.key)), pl = / \(Studio\)/.test(w.title) ? 'studio' : / \(zu Hause\)/.test(w.title) ? 'heim' : done ? done.S.A.pl[0] : 'heim', f = w.items.map(x => K[x.id] ? famOf(K[x.id].p) : 'k'), most = c => f.filter(x => x === c).length * 2 > f.length; return {title:w.title, kind:w.circ ? 'Z' : most('m') ? 'M' : most('p') ? 'P' : f[0] === 'j' ? 'J' : 'K', place:pl, items:w.items.map(x => ({id:x.id, s:(DOSE_RE.exec(x.dose) || [0, doseOf(x.id).s])[1] * 1, t:x.dose, ss:x.ss, ...(x.rd ? {rd:true} : {})})), ...(inLoop(w) ? {loop:w.loop || '2 min'} : {}), own:!!o}; });
-  return {W:P, days:DAYS.map((_, d) => [...(plan.week[d] ? [{w:plan.workouts.findIndex(w => w.key === plan.week[d])}] : []), ...((plan.sport || [])[d] || []).map(s => ({sport:s}))])};
+  // with several plans only the one that was made here
+  const at = done && plan.sets ? (plan.workouts.find(w => w.key === (done.keys[0] || [])[0]) || {}).p : 0, q = at && setOf(at), on = !q || plan.on === at, mineW = plan.workouts.filter(w => !at || w.p === at), wk = on ? plan.week : q.w, sp = on ? plan.sport : q.sp;
+  const P = mineW.map(w => { const o = (done && done.keys.find(k => k[0] === w.key)), pl = / \(Studio\)/.test(w.title) ? 'studio' : / \(zu Hause\)/.test(w.title) ? 'heim' : done ? done.S.A.pl[0] : 'heim', f = w.items.map(x => K[x.id] ? famOf(K[x.id].p) : 'k'), most = c => f.filter(x => x === c).length * 2 > f.length; return {key:w.key, title:w.title, kind:w.circ ? 'Z' : most('m') ? 'M' : most('p') ? 'P' : f[0] === 'j' ? 'J' : 'K', place:pl, items:w.items.map(x => ({id:x.id, s:(DOSE_RE.exec(x.dose) || [0, doseOf(x.id).s])[1] * 1, t:x.dose, ss:x.ss, ...(x.rd ? {rd:true} : {})})), ...(inLoop(w) ? {loop:w.loop || '2 min'} : {}), own:!!o}; });
+  return {W:P, days:DAYS.map((_, d) => [...(mineW.some(w => w.key === wk[d]) ? [{w:mineW.findIndex(w => w.key === wk[d])}] : []), ...((sp || [])[d] || []).map(s => ({sport:s}))])};
 }
 function aboutHTML(){
   const S1 = done.S, R1 = living(), G = goalSets(S1), A = S1.A, when = new Date(done.at);
@@ -10236,7 +10337,7 @@ function aboutHTML(){
 }
 // one: {k: letter, i: place in the workout, id}; what may come instead is what you use in this workout anyway
 function oneCtx(){ const w = plan.workouts.find(x => x.key === one.k), known = mine() && done.keys.some(([k, t]) => k === w.key && t === w.title), S1 = known ? {...done.S, no:S.no} : {A:{care:S.A.care}, no:S.no, like:[], seed:0}, have = w.items.map(x => x.id), ring = w.items.filter(x => x.rd), n = ring.indexOf(w.items[one.i]), next = n < 0 ? [] : [ring[(n + 1) % ring.length].id, ring[(n + ring.length - 1) % ring.length].id];
-  return {next, place:known ? living().W[plan.workouts.indexOf(w)].place : [...new Set(['bell', 'band', ...plan.workouts.flatMap(x => x.items.flatMap(y => gearsOf(byId[y.id])))])], S:S1, have}; }
+  return {next, place:known ? (living().W.find(x => x.key === w.key) || {place:'heim'}).place : [...new Set(['bell', 'band', ...plan.workouts.flatMap(x => x.items.flatMap(y => gearsOf(byId[y.id])))])], S:S1, have}; }
 const oneHTML = () => { const w = plan.workouts.find(x => x.key === one.k); return `<div class="sh-in">${closeX}<h3 id="coT" tabindex="-1">${esc(title(one.id))}</h3><p class="sh-sub">In Workout ${one.k}${w.title ? ': ' + esc(w.title) : ''}</p>${feedback(one.id, oneCtx())}<div class="sh-foot"><span></span><button type="button" class="tbtn" data-co="close">Abbrechen</button></div></div>`; };
 function takeOne(to, dislike){
   const w = plan.workouts.find(x => x.key === one.k), x = w && w.items[one.i]; if (!x || x.id !== one.id) return; const old = x.id; if (dislike && !S.no.includes(old)) S.no.push(old); if (to) S.no = S.no.filter(k => k !== to); save();
@@ -10248,7 +10349,7 @@ function takeOne(to, dislike){
 /* ---------- the sheet ---------- */
 function start(){ dlg.showModal(); dlg.scrollTop = 0; $('#coT').focus({preventScroll:true}); }
 function openSheet(what){
-  if (RO) return; load(); from = document.activeElement; err = ''; note = ''; back = []; open = null; one = null; openW = new Set([0]);
+  if (RO) return; load(); from = document.activeElement; err = ''; note = ''; back = []; open = null; one = null; openW = new Set([0]); way = {add:true, newWeek:true};
   view = what === 'why' && mine() ? 'why' : R ? 'plan' : 'ask'; if (view === 'ask') page = 0; draw(); start();
 }
 function openOne(k, i, id){ if (RO) return; load(); from = null; one = {k, i, id}; open = {why:''}; view = 'one'; err = ''; draw(); start(); }
@@ -10281,7 +10382,9 @@ dlg.addEventListener('click', ev => {
     make(say); draw('#coT', true);
   }
   else if (a === 'undo'){ const b = JSON.parse(back.pop()); S = cleanS(b.S); R = cleanR(b.R); open = null; note = 'Wieder wie vorher.'; save(); draw(back.length ? '[data-co=undo]' : '#coT'); }
-  else if (a === 'adopt') adopt();
+  else if (a === 'adopt'){ if (view === 'plan' && plan.workouts.length){ view = 'take'; err = ''; draw('#coT', true); } else adopt(); }
+  else if (a === 'back'){ view = 'plan'; err = ''; draw('[data-co=adopt]', true); }
+  else if (a === 'way'){ if (bt.dataset.f === 'add') way.add = v === '1'; else way.newWeek = v === '1'; draw(`[data-co=way][data-f="${bt.dataset.f}"][data-v="${v}"]`); }
 });
 dlg.addEventListener('toggle', ev => { const d = ev.target; if (!d.matches || !d.matches('details.co-w') || d.dataset.twin) return; const w = +d.dataset.w; if (d.open) openW.add(w); else openW.delete(w); }, true);
 dlg.addEventListener('close', () => { dropPlayers(figs); dropPlayers(minis); spare.clear(); wanted = []; if (near) near.disconnect(); dlg.innerHTML = ''; const f = from; from = null; one = null; if (f && f.dataset && f.dataset.act && f.isConnected) f.focus({preventScroll:true}); });
@@ -10325,7 +10428,7 @@ const SETS1 = {zirkel:{rund:['Ganzer Körper', ['swing', 'pushup', 'goblet', 'ro
   rund:['Ganzer Körper', ['pirffoot', 'pirfrun', 'pirfbridge', 'pirfhundred', 'pirffrog', 'pirfcircle', 'pirfknee', 'pirfelephant', 'pirfhug', 'pirfchest', 'pirfscooter', 'pirfmermaid']]}};
 const SRC = {pilates:'Pilates', mobil:'Mobility', zirkel:'Kettlebell-Zirkel', reformer:'Reformer', plan:'Mein Plan'};
 /* the four voices to choose from; VOICE holds the texts with the times of the chosen one */
-const WHO = {rw:['Ruhige Trainerin', 'Langsam und sanft'], rm:['Ruhiger Trainer', 'Tief und gelassen'], ew:['Energiegeladene Trainerin', 'Feuert dich an und macht gute Laune'], em:['Energiegeladener Trainer', 'Treibt dich an und motiviert']};
+const WHO = {rw:['Nora', 'Ruhige Trainerin', 'langsam und sanft'], rm:['Elias', 'Ruhiger Trainer', 'tief und gelassen'], ew:['Romy', 'Energiegeladene Trainerin', 'feuert dich an und macht gute Laune'], em:['Marlon', 'Energiegeladener Trainer', 'treibt dich an und motiviert']};
 const viewOf = w => {
   const T = SPEECH.texte, S = SPEECH.stimmen[w], o = {};
   for (const [f, calm, live] of [['allgemein', T.allgemein, T.energisch], ['zirkel', T.zirkel, T.zirkel_e]]){ o[f] = {v:S[f][0], c:{}}; Object.entries({...calm, ...(w[0] === 'e' ? live : {})}).forEach(([k, t], i) => { o[f].c[k] = [...S[f][i + 1], t]; }); }
@@ -10492,12 +10595,13 @@ let lock = null; const awake = async on => { try { if (on && navigator.wakeLock 
 
 /* ---------- choosing the exercises ---------- */
 const cards = [card, document.getElementById('guideCardM'), document.getElementById('guideCardK')];
-const whoSel = () => `<label class="g-cw"><span>Sprecher</span><select data-gd-who>${Object.entries(WHO).map(([k, [t]]) => `<option value="${k}"${k === set.who ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`;
+const picOf = (k, view = 'bust') => `<i class="g-pic${view === 'face' ? ' face' : ''}" data-who="${k}" data-view="${view}" style="--tint:${CREW[k].tint}"></i>`;
+const whoSel = () => `<div class="g-mate">${picOf(set.who)}<label class="g-cw"><span>Dein Coach</span><select data-gd-who>${Object.entries(WHO).map(([k, [n, t]]) => `<option value="${k}"${k === set.who ? ' selected' : ''}>${n}, ${k[0] === 'r' ? 'ruhig' : 'energiegeladen'}</option>`).join('')}</select></label></div>`;
 function drawCard(){
   const l = set.last.filter(i => inCirc(i) || usable(i)), n = l.length, z = n && inCirc(l[0]);
   cards.forEach((c, i) => {
     const k = i === 2, last = n && !!z === k ? `<p class="g-last">Beim letzten Mal: ${countOf(n)}${k ? `, ${set.z.rounds} Runden` : onRf(l[0]) ? ' auf dem Reformer' : ''}, ${about((k ? circuit(l) : course(l, set.len)).total)}</p>` : '';
-    c.innerHTML = `<h3>${k ? 'Kettlebell-Zirkel (HIIT)' : 'Geführtes Workout'}</h3><p>${k ? 'Hartes Intervalltraining für den ganzen Körper: kurze, zügige Belastung, kurze Pause, mehrere Runden. Die App zeigt jede Übung groß auf dem Bildschirm und zählt Belastung und Pausen herunter. Eine Stimme sagt dir, was kommt und worauf du achten musst.' : 'Such dir Übungen aus und starte. Die App zeigt jede Übung groß auf dem Bildschirm und zählt die Zeit herunter. Eine Trainerstimme sagt dir, worauf du achten musst und wie du in die nächste Übung kommst.'}</p>${whoSel()}<button type="button" class="tbtn solid" data-act="gd-open" data-v="${['pilates', 'mobil', 'zirkel'][i]}">${k ? 'Zirkel' : 'Workout'} zusammenstellen</button>${last}`;
+    c.innerHTML = `<h3>${k ? 'Kettlebell-Zirkel (HIIT)' : 'Geführtes Workout'}</h3><p>${k ? 'Hartes Intervalltraining für den ganzen Körper: kurze, zügige Belastung, kurze Pause, mehrere Runden. Die App zeigt jede Übung groß auf dem Bildschirm und zählt Belastung und Pausen herunter. Eine Stimme sagt dir, was kommt und worauf du achten musst.' : 'Such dir Übungen aus und starte. Die App zeigt jede Übung groß auf dem Bildschirm und zählt die Zeit herunter. Eine Trainerstimme sagt dir, worauf du achten musst und wie du in die nächste Übung kommst.'}</p>${whoSel()}<button type="button" class="tbtn solid" data-act="gd-open" data-v="${['pilates', 'mobil', 'zirkel'][i]}">${k ? 'Zirkel' : 'Workout'} zusammenstellen</button>${last}`; lineUp(c);
   });
 }
 // what is ticked at first: a workout of the plan as a whole, otherwise the same as last time or a mixed set
@@ -10516,28 +10620,28 @@ const bare = t => t.toLowerCase().replace(/^der |und|[^a-zäöüß]/g, ''), sub 
 const same = l => l.length === chosen.size && l.every(i => chosen.has(i));
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5.500v13l10-6.500z" fill="currentColor"/></svg>', STOP = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.500" fill="currentColor"/></svg>';
 // the four voices, each with a short sample; in the settings and in the sheet
-const voices = (name, long = true) => Object.entries(WHO).map(([k, [t, d]]) => `<div class="g-vo"><label class="opt"><input type="radio" name="${name}" value="${k}"${k === set.who ? ' checked' : ''}>${long ? '' : `<i class="g-pic" data-who="${k}" style="--tint:${CREW[k].tint}"></i>`}<span>${t}${long ? `<small>${d}</small>` : ''}</span></label><button type="button" class="tbtn" data-act="gd-probe" data-k="${k}" aria-label="${t} anhören">${PLAY}<span>Anhören</span></button></div>`).join('') + '<p class="pr-msg g-vomsg" role="status"></p>';
+const voices = (name, long = true) => Object.entries(WHO).map(([k, [n, t, d]]) => `<div class="g-vo"><label class="opt"><input type="radio" name="${name}" value="${k}"${k === set.who ? ' checked' : ''}>${picOf(k, long ? 'face' : 'bust')}<span>${n}<small>${t}${long ? `<i>, ${d}</i>` : ''}</small></span></label><button type="button" class="tbtn" data-act="gd-probe" data-k="${k}" aria-label="${n} anhören">${PLAY}<span>Anhören</span></button></div>`).join('') + '<p class="pr-msg g-vomsg" role="status"></p>';
 const voCard = document.getElementById('voCard');
-// the coaches in the sheet: the chosen one waves when it is chosen, and a sample is spoken with gestures
-let squad = {}, busy = false;
-function lineUp(){ squad = {}; pick.querySelectorAll('.g-pic').forEach(b => { squad[b.dataset.who] = new Coached(b, b.dataset.who, 'bust'); }); }
+// all coaches on the page, in the sheet, on the cards and in the settings: the chosen one waves, and a sample is spoken with gestures
+let troupe = [], busy = false;
+function lineUp(root){ troupe = troupe.filter(q => q.box.isConnected && !root.contains(q.box)); root.querySelectorAll('.g-pic').forEach(box => troupe.push({box, w:box.dataset.who, a:new Coached(box, box.dataset.who, box.dataset.view), until:0})); }
 function liven(w, hi){
-  const a = squad[w]; if (!a) return; if (hi) a.until = a.t + 2.2; if (busy) return; busy = true; let last = 0;
+  if (hi) for (const q of troupe) if (q.w === w) q.until = q.a.t + 2.2; if (busy) return; busy = true; let last = 0;
   const go = now => {
-    const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now; let more = false; if (!pick.open){ busy = false; return; }
-    for (const k in squad){ const q = squad[k], on = Snd.testing === k && Snd.sounding, wave = q.until > q.t, c = q.c; q.pose(on ? c.say[Math.floor(q.t / c.pace) % c.say.length] : wave ? c.hi : c.rest); if (on || wave || q.k < 1 || q.o > .02 || Snd.testing === k){ q.tick(dt, on ? Snd.level() : 0); more = true; } }
+    const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now; let more = Snd.testing === w && !Snd.sounding;      // the sample is still on its way
+    for (const q of troupe){ if (!q.box.offsetParent) continue; const {a} = q, c = a.c, on = Snd.testing === q.w && Snd.sounding, wave = q.until > a.t; a.pose(on ? c.say[Math.floor(a.t / c.pace) % c.say.length] : wave ? c.hi : c.rest); if (on || wave || a.k < 1 || a.o > .02){ a.tick(dt, on ? Snd.level() : 0); more = true; } }
     if (more) requestAnimationFrame(go); else busy = false;
   }; requestAnimationFrame(go);
 }
-function drawVoices(){ voCard.innerHTML = `<h3>Trainerstimme</h3><p>Diese Stimme führt dich durch Pilates, Mobility und den Kettlebell-Zirkel. Alle vier sind vom Computer erzeugt. Die Wahl gilt auf diesem Gerät.</p><div class="pf g-vos" role="radiogroup" aria-label="Trainerstimme">${voices('sWho')}</div>`; }
+function drawVoices(){ voCard.innerHTML = `<h3>Dein Coach</h3><p>Nora, Elias, Romy oder Marlon führt dich durch Pilates, Mobility und den Kettlebell-Zirkel. Alle vier Stimmen sind vom Computer erzeugt. Die Wahl gilt auf diesem Gerät.</p><div class="pf g-vos" role="radiogroup" aria-label="Dein Coach">${voices('sWho')}</div>`; lineUp(voCard); }
 function setWho(w){
-  if (!WHO[w] || w === set.who) return; set.who = w; VOICE = viewOf(w); Snd.flush(); keep(); drawCard();
-  document.querySelectorAll('[name=sWho],[name=gWho]').forEach(r => { r.checked = r.value === w; }); document.querySelectorAll('[data-gd-who]').forEach(q => { q.value = w; }); if (pick.open){ sum(); liven(w, true); }
+  if (!WHO[w] || w === set.who) return; const at = cards.findIndex(c => c.contains(document.activeElement)); set.who = w; VOICE = viewOf(w); Snd.flush(); keep(); drawCard(); if (at >= 0) cards[at].querySelector('select').focus({preventScroll:true});
+  document.querySelectorAll('[name=sWho],[name=gWho]').forEach(r => { r.checked = r.value === w; }); document.querySelectorAll('[data-gd-who]').forEach(q => { q.value = w; }); if (pick.open) sum(); liven(w, true);
 }
 function probe(w, bt){
   const all = () => document.querySelectorAll('[data-act=gd-probe]').forEach(b => { const on = Snd.testing === b.dataset.k; b.classList.toggle('on', on); b.innerHTML = `${on ? STOP : PLAY}<span>${on ? 'Stopp' : 'Anhören'}</span>`; b.setAttribute('aria-label', `${WHO[b.dataset.k][0]} ${on ? 'stoppen' : 'anhören'}`); });
   const msg = bt.closest('.g-vos').querySelector('.g-vomsg'); msg.textContent = ''; if (Snd.testing === w){ Snd.untest(); return; }
-  liven(w); Snd.probe(w, ok => { all(); if (!ok) msg.textContent = 'Die Hörprobe konnte nicht geladen werden. Beim ersten Mal brauchst du dafür Internet.'; }); all();
+  Snd.probe(w, ok => { all(); if (!ok) msg.textContent = 'Die Hörprobe konnte nicht geladen werden. Beim ersten Mal brauchst du dafür Internet.'; }); liven(w); all();
 }
 function drawPick(){
   const src = set.src, z = circ(), pl = src === 'plan', all = listed(), L = pl ? fromPlan() : [], now = pl ? planned() : null, some = L.filter(w => w.l.length), none = L.filter(w => w.key !== 'warm' && w.n && !w.l.length);
@@ -10562,7 +10666,7 @@ function drawPick(){
     ${hidden.length ? `<p class="g-note">Übungen mit ${esc(joinAnd(hidden.map(a => a.name)))} fehlen hier, weil du das abgewählt hast. Ändern kannst du das unter Infos.</p>` : ''}
     <fieldset class="pf g-snd"><legend>Ton</legend>${sw('voice', 'Trainerstimme', 'Sagt jede Übung an und gibt Hinweise')}${sw('tone', 'Klang zum Start und Ende', 'Eine leise Glocke, wenn eine Übung beginnt oder endet')}${sw('music', 'Eigene Musik weiterlaufen lassen', 'Auf iPhone und iPad muss dafür der Stummschalter aus sein.')}</fieldset>
     <div class="sh-foot g-foot"><p aria-live="polite"><b id="gSum"></b><span id="gNeed"></span></p><button type="button" class="tbtn solid" data-act="gd-go">Workout starten</button></div><button type="button" class="g-close" data-act="gd-close" aria-label="Schließen">${X}</button></div>`;
-  lineUp(); sum();
+  lineUp(pick); sum();
 }
 const X = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function sum(){
@@ -10641,18 +10745,35 @@ function hostIn(box, rf){
   const a = document.createElement('div'), b = document.createElement('div'); a.className = 'gd-co' + (CREW[set.who].pace < 3 ? ' live' : ''); b.className = 'gd-bub'; box.append(a, b); box.dataset.host = 'big'; box.classList.toggle('rf', rf);
   return {big:new Coached(a, set.who), small:new Coached(b, set.who, 'face'), box, view:'big'};
 }
-const hostView = () => { const s = seg(); return s.k !== 'in' ? 'off' : R.C.circ || R.load || s.cues.length < 2 || R.t < s.cues[1].on - .45 ? 'big' : 'small'; };
+const hostView = () => { const s = seg();
+  if (s.k === 'out') return 'big';
+  if (s.k === 'side') return R.hide ? 'off' : 'small';
+  if (s.k === 'prep' && s.r > 1 && s.n === 0) return R.t < s.fig[1].on - .5 ? 'big' : 'off';      // the break between two rounds, until the exercise is shown
+  return s.k !== 'in' ? 'off' : R.C.circ || R.load || s.cues.length < 2 || R.t < s.cues[1].on - .45 ? 'big' : 'small'; };
 function gesture(c){
+  if (seg().k !== 'in'){
+    const s = seg(), t = R.t, q = s.cues[R.cue - 1], talk = q && t < q.on + q.d + .2, say = c.say[Math.floor(t / c.pace) % c.say.length], z = s.cues[s.cues.length - 1];
+    if (s.k === 'out') return t < s.cues[0].on + 3.2 ? c.go : t > z.on + z.d + .3 && t < z.on + z.d + 4 ? c.hi : talk ? say : c.rest;
+    return talk ? t < 3.6 ? c.go : say : t % 11 < 2.4 ? c.go : c.rest;
+  }
   const s = seg(), L = R.C.circ ? s.cues : s.cues.slice(0, 1), t = R.t - L[0].on, z = L[L.length - 1]; if (R.load || t < -.3) return c.rest;
   return t < 2.3 ? c.hi : R.t > z.on + z.d + .1 ? c.go : c.say[Math.floor((t - 2.3) / c.pace) % c.say.length];
 }
 function hostTick(dt){
   if (!R || !R.host) return; const H = R.host, v = hostView();
-  if (v !== H.view){ H.view = v; H.box.dataset.host = v; nameFig(); } if (v === 'off' || !R.on) return;
+  if (v !== H.view){ H.view = v; H.box.dataset.host = v; H.at = 0; nameFig(); }
+  $('.gd').classList.toggle('hosted', v === 'big');
+  if (seg().k !== 'side') R.hide = false; if (v === 'small' || R.hide){ if ((H.at = (H.at || 0) - dt) <= 0){ H.at = .3; corner(H); } } if (v === 'off' || !R.on) return;
   const q = seg().cues[R.cue - 1], on = !R.load && q && R.t < q.on + q.d && !Snd.mute, lv = !on ? 0 : R.how === 'datei' ? Snd.level() : R.how === 'gerät' ? .4 + .4 * Math.sin(R.t * 17) * Math.sin(R.t * 5.3) : 0;
   if (v === 'big') H.big.pose(gesture(H.big.c)); H[v].tick(dt, lv);
 }
-const nameFig = () => { const s = seg(), v = s.id ? VOICE[s.id] : null; $('.gd-fig').setAttribute('aria-label', v ? 'Figur: ' + v.name : s.k === 'in' ? WHO[set.who][0] + ' begrüßt dich' : 'Figur in Ruhe'); };
+// the small picture takes the corner in which it covers nothing of the figure; if there is none, it stays away
+function corner(H){
+  const b = H.box.querySelector('.gd-bub'), f = H.box.getBoundingClientRect(), d = b.offsetHeight, y = f.top + b.offsetTop + d / 2, L = [...H.box.querySelectorAll('.gfig:not(.off) .p3-ol')].map(e => e.getBoundingClientRect()).filter(r => r.width);
+  const room = x => Math.min(...L.map(r => Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom)) - d / 2)), l = room(f.left + 8 + d / 2), r = room(f.right - 8 - d / 2), right = b.classList.contains('right');
+  if (right ? r < 6 && l > r + 8 : l < 6 && r > l + 8) b.classList.toggle('right', !right); R.hide = seg().k === 'side' && Math.max(l, r) < -4;
+}
+const nameFig = () => { const s = seg(), v = s.id ? VOICE[s.id] : null; $('.gd-fig').setAttribute('aria-label', R.host && R.host.view === 'big' && s.k === 'prep' ? WHO[set.who][0] + ' in der Pause' : v ? 'Figur: ' + v.name : s.k === 'in' ? WHO[set.who][0] + ' begrüßt dich' : s.k === 'out' ? WHO[set.who][0] + ' verabschiedet sich' : 'Figur in Ruhe'); };
 function tick(dt){
   if (!R || !R.on || R.load) return;
   const s = seg(); R.t += dt; R.secs += dt;
@@ -10675,7 +10796,7 @@ function draw(all){
     const label = R.on ? 'Pause' : 'Weiter trainieren'; put('.gd-play', 'html', R.on ? ICON.pause : ICON.play); $('.gd-play').setAttribute('aria-label', label); nameFig();
     if (w || s.k === 'side') $('#gdLive').textContent = w ? `${v.name}${s.side ? ', ' + (s.side === 1 ? 'erste' : 'zweite') + ' Seite' : ''}, ${s.dur} Sekunden` : 'Seite wechseln';
   }
-  put('.gd-kick', 'text', R.load ? 'Die Stimme wird geladen …' : !R.on ? 'Pause' : C.circ && s.id ? w ? (s.side ? (s.side === 1 ? 'Erste Seite' : 'Zweite Seite') : focusOf(s.id)) + kg : (R.t < 1 || !s.r || s.r === 1 && s.n === 0 ? 'Gleich kommt' : 'Pause, gleich kommt') + kg : w ? (s.side ? (s.side === 1 ? 'Erste Seite' : 'Zweite Seite') : byId[s.id].spring ? 'Federn: ' + byId[s.id].spring : byId[s.id].focus) : s.k === 'prep' ? byId[s.id].spring ? `Gleich kommt, Federn ${byId[s.id].spring}` : 'Gleich kommt' : s.k === 'side' ? 'Seite wechseln' : '');
+  put('.gd-kick', 'text', R.load ? 'Die Stimme wird geladen …' : !R.on ? 'Pause' : C.circ && s.id ? w ? (s.side ? (s.side === 1 ? 'Erste Seite' : 'Zweite Seite') : focusOf(s.id)) + kg : (R.t < 1 || !s.r || s.r === 1 && s.n === 0 ? 'Gleich kommt' : 'Pause, gleich kommt') + kg : w ? (s.side ? (s.side === 1 ? 'Erste Seite' : 'Zweite Seite') : byId[s.id].spring ? 'Federn: ' + byId[s.id].spring : byId[s.id].focus) : s.k === 'prep' ? byId[s.id].spring ? `Gleich kommt, Federn ${byId[s.id].spring}` : 'Gleich kommt' : s.k === 'side' ? 'Seite wechseln' : s.k === 'in' ? 'Dein Coach: ' + WHO[set.who][0] : '');
   put('.gd-cap', 'text', R.cap || (v && w ? v.h[0][2] : ''));
   put('.gd-t1 b', 'html', digits(left)); put('.gd-t2 b', 'html', digits(rest));
   $('.gd-bar i').style.transform = `scaleX(${clampN(left/s.dur, 0, 1).toFixed(4)})`; const k = 1 - rest/R.C.total; $('.gd-all i').style.transform = `scaleX(${clampN(k, 0, 1).toFixed(4)})`; put('.gd-all', 'aria-valuenow', String(Math.round(k*100)));
@@ -10689,9 +10810,14 @@ function finish(whole){
   const C = R.C, done = C.ids.filter(i => R.done.has(i)), secs = R.secs, from = R.from; fin = C.circ ? {cnt:R.cnt, r:Object.fromEntries(C.ids.map(i => [i, pace(i, LOAD[set.z.load].on)]))} : null; if (!done.length){ close(); return; }
   if (whole) Awards.guided();
   Snd.hush(); awake(false); R = null; const today = keyOf(new Date()), t = target(done, from);
-  dlg.innerHTML = `<div class="gd gd-done"><div class="gd-fin"><h2>${whole ? 'Geschafft!' : 'Gut trainiert'}</h2><p class="gd-sum">${countOf(done.length)} in ${secs < 90 ? `${Math.round(secs)} Sekunden` : `${Math.round(secs/60)} Minuten`}</p><ul>${done.map(i => `<li>${esc(VOICE[i].name)}${fin ? `, ${fin.cnt[i] > 1 ? fin.cnt[i] + ' Runden' : '1 Runde'}` : ''}</li>`).join('')}</ul>
+  dlg.innerHTML = `<div class="gd gd-done" style="--tint:${CREW[set.who].tint}"><div class="gd-win" aria-hidden="true"></div><div class="gd-fin"><h2>${whole ? 'Geschafft!' : 'Gut trainiert'}</h2><p class="gd-sum">${countOf(done.length)} in ${secs < 90 ? `${Math.round(secs)} Sekunden` : `${Math.round(secs/60)} Minuten`}</p><ul>${done.map(i => `<li>${esc(VOICE[i].name)}${fin ? `, ${fin.cnt[i] > 1 ? fin.cnt[i] + ' Runden' : '1 Runde'}` : ''}</li>`).join('')}</ul>
     <div class="pr-acts">${RO ? '' : `<button type="button" class="tbtn solid" data-act="gd-book" data-l="${done.join()}" data-k="${from || ''}">In den Kalender eintragen</button>`}<button type="button" class="tbtn" data-act="gd-shut">Schließen</button></div><p class="g-note" id="gdBook" role="status">${RO ? '' : `Eingetragen wird es heute als ${t.key === '+' ? '„Sonstiges Training“' : esc(wName(t.key))}.${fin ? ' Die Wiederholungen sind nach dem Tempo der Figur geschätzt, du kannst sie im Kalender ändern.' : ''}`}</p></div></div>`;
-  dlg.querySelector('button').focus();
+  dlg.querySelector('button').focus(); cheer(dlg.querySelector('.gd-win'), whole);
+}
+// at the end: cheering after the whole workout, waving after a part of it
+function cheer(box, whole){
+  const a = new Coached(box, set.who, 'bust'), c = a.c; if (c.pace < 3) box.classList.add('live'); let last = 0;
+  const go = now => { if (!box.isConnected || !dlg.open) return; const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now; const k = a.t % 12; a.pose(whole ? a.t < 4.5 || k > 8 && k < 11 ? c.go : k > 5 && k < 7.5 ? c.hi : c.rest : a.t > .4 && a.t < 3.4 ? c.hi : c.rest); a.tick(dt, 0); requestAnimationFrame(go); }; requestAnimationFrame(go);
 }
 // the workout of your plan it belongs to, if every exercise is part of it and at least half of it was done; otherwise "Sonstiges"
 // several workouts can fit; the one you chose from your plan comes first. A circuit only belongs to a workout that is one
@@ -10699,9 +10825,9 @@ function target(ids, from){ const w = plan.workouts.filter(w => !!w.circ === !!f
 // after a circuit: how many rounds of each exercise were done and about how many repetitions one round had, by the pace of the figure
 let fin = null; const pace = (id, T) => Math.max(1, Math.round(T/(VOICE[id].two ? 2 : 1)/new P3D.test.Move3(P3D.test.A3[id]).total));
 function book(ids, from){
-  const d = keyOf(new Date()), {key} = target(ids, from), cur = keysOf(log[d]), had = cur.includes(key), one = id => ({...freshItem(id), s:1, ...(fin ? {s:fin.cnt[id] || 1, r:fin.r[id], kg:zkg(id) ? [zkg(id)] : []} : {}), done:true});
+  const d = keyOf(new Date()), {key} = target(ids, from), cur = keysOf(log[d]), had = cur.includes(key), one = id => ({...freshItem(id, key), s:1, ...(fin ? {s:fin.cnt[id] || 1, r:fin.r[id], kg:zkg(id) ? [zkg(id)] : []} : {}), done:true});
   if (!had) log[d] = keysOf(cur.join('') + key).join('');
-  let s = had ? editSession(d, key) : key === '+' ? newSession('+') : {...newSession(key), warm:null, items:planItemsOf(key).map(id => ids.includes(id) ? one(id) : {...freshItem(id), done:false})};
+  let s = had ? editSession(d, key) : key === '+' ? newSession('+') : {...newSession(key), warm:null, items:planItemsOf(key).map(id => ids.includes(id) ? one(id) : {...freshItem(id, key), done:false})};
   if (had) for (const id of ids){ const x = s.items.find(i => i.id === id); if (x) Object.assign(x, fin ? one(id) : {done:true}); else s.items.push(one(id)); } else if (key === '+') s.items = ids.map(one);
   setSession(d, key, s); saveLog(); saveSess(); renderCal(); return key;
 }
@@ -10836,7 +10962,7 @@ if (!reduce) ensureLoop();
 setTimeout(makeRest, 300);
 Prof.render(); Sync.start(); Friends.start();
 window.__AV = Avatar; window.__AW = Awards; window.__HERO = Hero; window.__B3 = B3; window.__SYNC = Sync; window.__FR = Friends; window.__CA = {clean:cleanCardio, read:cardRead, sum:cardSum, SPORTS, icon:sportIcon, HSTEPS, get data(){ return card; }};
-window.__CO = Coach; window.__WK = {clean:cleanPlan, planOn, weekPlan:d => { const w = weekPlan(dOf(d)); return {...w, keys:[...w.keys]}; }, get ahead(){ return ahead; }};
+window.__CO = Coach; window.__PL = {newSession, setDose(id, s, r){ plan.doses[id] = {s, r}; persist(); }}; window.__WK = {clean:cleanPlan, planOn, weekPlan:d => { const w = weekPlan(dOf(d)); return {...w, keys:[...w.keys]}; }, get ahead(){ return ahead; }};
 window.__KB = {EX, prepareFrames, Figure, interp, get players(){ return window.__P3D.players(); }};
 })();
 </script>
