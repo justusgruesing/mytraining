@@ -1032,8 +1032,8 @@ fieldset.pf{border:0;padding:0;min-width:0}
 .pcols button[aria-label="Weiß"],.pcols button[aria-label="Hellblond"]{background-image:radial-gradient(circle,var(--c) 58%,var(--rule) 60%)}
 .frnote .tbtn{border-color:var(--paper);color:var(--paper)}
 .frnote .tlink{color:var(--paper);text-decoration-color:rgba(255,255,255,.45)}
-.topbar+#frNote .frnote{margin-top:calc(22px + env(safe-area-inset-top));margin-right:58px}
-.topbar:has(.who:not([hidden]))+#frNote .frnote{margin-top:26px;margin-right:0}
+.topbar+#frNote .frnote,#frNote[hidden]+#gdNote .frnote{margin-top:calc(22px + env(safe-area-inset-top));margin-right:58px}
+.topbar:has(.who:not([hidden]))+#frNote .frnote,.topbar:has(.who:not([hidden]))+#frNote[hidden]+#gdNote .frnote{margin-top:26px;margin-right:0}
 .topbar+#frNote:not([hidden])~.tabpanel>section:first-child{margin-top:24px}
 .av.wait{background:var(--chalk);color:var(--iron-2);box-shadow:inset 0 0 0 1.5px var(--rule)}
 .fr-b{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 14px;flex:none}
@@ -1349,15 +1349,28 @@ main.tour-run{padding-bottom:75vh}
 .gd-ask>div{background:var(--paper);border-radius:14px;padding:20px 20px 18px;width:min(420px,100%)}
 .gd-ask h3{margin:0 0 4px;font-size:23px}
 .gd-ask p{margin:0 0 14px;font-size:16px}
-.gd.gd-done{display:grid;grid-template:auto auto / minmax(0,1fr);justify-items:center;align-content:safe center;overflow-y:auto}
-@media (orientation:landscape) and (max-height:560px){ .gd.gd-done{grid-template:auto / minmax(0,250px) minmax(0,520px);gap:28px;justify-content:center;align-items:center} .gd-win{height:min(300px,78vh)} }
+.gd.gd-done{display:flex;flex-direction:column}
+.gd-res{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template:auto auto / minmax(0,1fr);justify-items:center;align-content:safe center}
+.gd-foot{flex:none;align-self:center;width:min(520px,100%);padding-top:12px;border-top:1px solid var(--rule)}
+.gd-foot .pr-acts{margin:0;flex-wrap:nowrap}
+.gd-foot .tbtn{min-height:50px;padding:0 18px;font-size:17px}
+.gd-foot .solid{flex:1}
+.gd-foot .g-note{margin:0 0 10px}
+@media (max-width:480px){ .gd-foot .pr-acts{flex-direction:column;align-items:stretch;gap:8px} .gd-foot [data-act=gd-shut]{min-height:42px;border-color:transparent;font-size:16px} }
+@media (orientation:landscape) and (max-height:560px){ .gd-res{grid-template:auto / minmax(0,250px) minmax(0,520px);gap:28px;justify-content:center;align-items:center} .gd-foot{display:flex;align-items:center;gap:8px 20px;width:min(800px,100%);padding-top:8px} .gd-foot .g-note{flex:1;margin:0} .gd-foot .solid{flex:none} .gd-win{height:min(300px,78vh)} }
 .gd-fin{width:min(520px,100%);padding:20px 0}
 .gd-fin h2{margin:0;font:900 72px/.95 var(--display)}
 .gd-sum{margin:8px 0 16px;font-size:20px;font-weight:600}
-.gd-fin ul{list-style:none;margin:0 0 22px;padding:0;columns:2;column-gap:24px;font-size:16px;line-height:1.35}
-.gd-fin li{padding:4px 0;break-inside:avoid}
-.gd-fin .tbtn{min-height:48px;padding:0 20px;font-size:16px}
-.gd-fin .tbtn:disabled{opacity:.55}
+.gd-fin h2:focus{outline:0}
+.gd-fin ul{list-style:none;margin:0;padding:0;columns:2;column-gap:24px;font-size:16px;line-height:1.35}
+.gd-fin li{break-inside:avoid}
+.gd-fin label{display:flex;align-items:center;gap:10px;min-height:42px;padding:3px 0;cursor:pointer}
+.gd-fin input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--iron)}
+.gd-fin label span{min-width:0;hyphens:auto;overflow-wrap:break-word}
+@media (max-width:350px){ .gd-fin ul{columns:1} }
+.gd-fin label:has(input:not(:checked)) span{color:var(--iron-2)}
+.gd-foot .tbtn:disabled{opacity:.55}
+@media (orientation:portrait) and (max-height:700px){ .gd-win{height:112px} .gd-fin{padding:12px 0} .gd-fin h2{font-size:46px} .gd-sum{margin:4px 0 8px;font-size:18px} }
 @media (max-width: 380px), (max-height: 700px) and (orientation: portrait){ .gd-time b{font-size:76px} .gd-time .gd-t2 b{font-size:42px} .gd-name{font-size:29px} .gd-cap{font-size:16.5px} .gd-play{width:66px;height:66px;padding:17px} }
 @media (min-width: 700px) and (orientation: portrait){ .gd{padding-left:40px;padding-right:40px} .gd-name{font-size:52px} .gd-cap{font-size:23px} .gd-time b{font-size:150px} .gd-time .gd-t2 b{font-size:78px} .gd-time span,.gd-kick,.gd-pos{font-size:19px} .gd-play{width:92px;height:92px;padding:25px} .gd-ctl .gd-ib{width:68px;height:68px} }
 @media (orientation: landscape){
@@ -1419,6 +1432,7 @@ svg.fig.gfig{position:absolute;inset:0;width:100%;height:100%;overflow:visible;c
 <main id="app">
 <div class="wrap topbar"><div class="who" id="who" hidden></div><button type="button" class="setbtn" data-act="settings" aria-label="Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M19.2 13.6a7.5 7.5 0 0 0 0-3.2l1.9-1.5-1.9-3.3-2.3.9a7.6 7.6 0 0 0-2.7-1.6L13.8 2.5h-3.6l-.4 2.4a7.6 7.6 0 0 0-2.7 1.6l-2.3-.9-1.9 3.3 1.9 1.5a7.5 7.5 0 0 0 0 3.2l-1.9 1.5 1.9 3.3 2.3-.9a7.6 7.6 0 0 0 2.7 1.6l.4 2.4h3.6l.4-2.4a7.6 7.6 0 0 0 2.7-1.6l2.3.9 1.9-3.3z"/></svg></button></div>
 <div class="wrap" id="frNote" role="status" hidden></div>
+<div class="wrap" id="gdNote" role="status" hidden></div>
 <div class="tabpanel" id="tab-plan" data-tab="plan">
 <section class="wrap" id="plan">
   <h2 id="planTitle">Trainingsplan: 3 Workouts pro Woche</h2>
@@ -9031,7 +9045,7 @@ return {start, seen, get on(){ return !!box; }, steps: ALL.length};
 })();
 
 /* ---------- profiles: choose, add, change ---------- */
-const DATA_KEYS = [PLAN_KEY, LOG_KEY, SESS_KEY, CARD_KEY, AHEAD_KEY, BELLS_KEY, AIDS_KEY, Awards.KEY, Avatar.KEY, 'mytraining-mobility-v1', 'mytraining-plyo-v1', 'mytraining-pilates-v1', 'mytraining-hiit-v1', 'mytraining-sync-v1', 'mytraining-friends-v1', 'mytraining-friends-cache-v1', 'mytraining-planbak-v1'];
+const DATA_KEYS = [PLAN_KEY, LOG_KEY, SESS_KEY, CARD_KEY, AHEAD_KEY, BELLS_KEY, AIDS_KEY, Awards.KEY, Avatar.KEY, 'mytraining-mobility-v1', 'mytraining-plyo-v1', 'mytraining-pilates-v1', 'mytraining-hiit-v1', 'mytraining-sync-v1', 'mytraining-friends-v1', 'mytraining-friends-cache-v1', 'mytraining-planbak-v1', 'mytraining-guide-offen-v1'];
 const Prof = (() => {
 const $ = x => document.querySelector(x), dlg = $('#profSheet'), fileIn = $('#profFile'), many = () => PROF.list.length > 1;
 const label = p => p.name || (many() ? 'Ohne Namen' : 'Mein Profil');
@@ -10800,7 +10814,7 @@ function start(){
     <div class="gd-ctl"><button type="button" class="gd-ib" data-act="gd-back" aria-label="Zurück">${ICON.next}</button><button type="button" class="gd-play" data-act="gd-play" aria-label="Pause">${ICON.pause}</button><button type="button" class="gd-ib" data-act="gd-next" aria-label="Weiter">${ICON.next}</button></div></div>
     <p class="gd-live" id="gdLive" aria-live="polite"></p></div>`;
   guideOn = true; if (!dlg.open) dlg.showModal(); awake(true); Snd.mute = false;
-  R = {C, from, cnt:{}, i:0, t:0, on:true, stage:new P3D.Stage($('.gd-fig')), host:hostIn($('.gd-fig'), onRf(ids[0])), done:new Set(), secs:0, last:0, load:set.voice};
+  R = {C, from, cnt:{}, i:0, t:0, on:true, stage:new P3D.Stage($('.gd-fig')), host:hostIn($('.gd-fig'), onRf(ids[0])), done:new Set(), seen:new Set(), day:keyOf(new Date()), secs:0, last:0, load:set.voice};
   enter(); $('.gd-play').focus();
   // the first files must be there, the rest follows while you train
   const all = [...new Set(C.segs.map(s => s.id).filter(Boolean))], first = [...files(C), all[0]], go = () => { if (R && R.load){ R.load = false; draw(true); } };
@@ -10815,11 +10829,12 @@ const held = d => d && (d.props || d.band || (d.frames || []).some(x => x.bells 
 function pose(f, jump){ const S = R.stage, was = S.cur && S.cur.def; if (R.fig && R.fig.id === f.id && R.fig.flip === f.flip) return; R.fig = f; S.go(f.id, f.pos, f.flip, byId[f.id] ? kgOf(f.id) : null, {jump:jump || reduce, wait:held(was) ? .35 : 0}); S.keep([f.id, R.stage.cur && R.stage.cur.id].filter(Boolean)); }
 function enter(){
   const s = seg(); R.t = 0; R.cue = 0; R.fi = 0; R.stage.dir = R.dirTo = 1; R.cap = '';
+  if (s.k === 'work' && !s.warm){ R.seen.add(s.id); if (R.done.size) draft.set(soFar(0)); }
   if (s.k === 'work'){ Snd.bell('start'); pose(s.fig[0]); if (navigator.vibrate) try { navigator.vibrate(60); } catch(e){} } else if (s.k === 'in') pose(s.fig[0], true);
   need(); draw(true);
 }
 function leave(full){
-  const s = seg(), n = R.C.segs[R.i + 1]; if (s.k !== 'work') return; if ((full || R.t >= s.dur*.6) && !s.warm){ R.done.add(s.id); if (s.side !== 1) R.cnt[s.id] = (R.cnt[s.id] || 0) + 1; }
+  const s = seg(), n = R.C.segs[R.i + 1]; if (s.k !== 'work') return; if ((full || R.t >= s.dur/3) && !s.warm){ R.done.add(s.id); if (s.side !== 1) R.cnt[s.id] = (R.cnt[s.id] || 0) + 1; draft.set(soFar(0)); }      // who is done with the repetitions early and goes on has done the exercise, too
   if (full && !(n && n.k === 'work')) Snd.bell('end');      // the second side follows at once
 }
 function step(dir){
@@ -10903,13 +10918,39 @@ function ask(){
   const was = R.on; run(false); const b = document.createElement('div'); b.className = 'gd-ask'; b.setAttribute('role', 'alertdialog'); b.setAttribute('aria-label', 'Workout beenden?');
   b.innerHTML = `<div><h3>Workout beenden?</h3><p>${R.done.size ? `${countOf(R.done.size)} hast du schon geschafft.` : 'Du hast noch keine Übung abgeschlossen.'}</p><div class="pr-acts"><button type="button" class="tbtn solid" data-act="gd-stay" data-was="${+was}">Weiter trainieren</button><button type="button" class="tbtn" data-act="gd-end">Beenden</button></div></div>`; $('.gd').append(b); b.querySelector('button').focus();
 }
+/* The last page: everything you got to, ticked what counts as done, and the way into the calendar. What you did is also kept on this device until you
+   entered it or said no, because a phone may close the app in the middle of a workout. {d day of the start, at, ids what you got to, done, cnt rounds,
+   circ seconds per exercise in a circuit or 0, from the workout of the plan you chose, secs, whole} */
+const draft = (() => { const s = keyStore(pKey('mytraining-guide-offen-v1', CUR)), L = l => Array.isArray(l) ? l : [], N = (x, m) => Number.isFinite(x) ? Math.min(m, Math.max(0, Math.round(x))) : 0;
+  return {set:o => s.set(o), del:() => s.del(), get(){
+    const o = s.get(); if (!o || typeof o !== 'object' || typeof o.d !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(o.d) || keyOf(dOf(o.d)) !== o.d || !(Date.now() - o.at < 7*864e5)) return null;
+    const ids = [...new Set(L(o.ids))].filter(i => typeof i === 'string' && byId[i] && VOICE[i]), done = ids.filter(i => L(o.done).includes(i)); return done.length ? {d:o.d, at:o.at, ids, done, cnt:Object.fromEntries(ids.map(i => [i, N((o.cnt || {})[i], 9)])), circ:N(o.circ, 99), from:typeof o.from === 'string' ? o.from : '', secs:N(o.secs, 36000), whole:o.whole ? 1 : 0} : null; }}; })();
+const soFar = whole => ({d:R.day, at:Date.now(), ids:R.C.ids.filter(i => R.seen.has(i)), done:R.C.ids.filter(i => R.done.has(i)), cnt:{...R.cnt}, circ:R.C.circ ? LOAD[set.z.load].on : 0, from:R.from || '', secs:Math.round(R.secs), whole:whole ? 1 : 0});
 function finish(whole){
-  const C = R.C, done = C.ids.filter(i => R.done.has(i)), secs = R.secs, from = R.from; fin = C.circ ? {cnt:R.cnt, r:Object.fromEntries(C.ids.map(i => [i, pace(i, LOAD[set.z.load].on)]))} : null; if (!done.length){ close(); return; }
-  if (whole) Awards.guided();
-  Snd.hush(); awake(false); R = null; const today = keyOf(new Date()), t = target(done, from);
-  dlg.innerHTML = `<div class="gd gd-done" style="--tint:${CREW[set.who].tint}"><div class="gd-win" aria-hidden="true"></div><div class="gd-fin"><h2>${whole ? 'Geschafft!' : 'Gut trainiert'}</h2><p class="gd-sum">${countOf(done.length)} in ${secs < 90 ? `${Math.round(secs)} Sekunden` : `${Math.round(secs/60)} Minuten`}</p><ul>${done.map(i => `<li>${esc(VOICE[i].name)}${fin ? `, ${fin.cnt[i] > 1 ? fin.cnt[i] + ' Runden' : '1 Runde'}` : ''}</li>`).join('')}</ul>
-    <div class="pr-acts">${RO ? '' : `<button type="button" class="tbtn solid" data-act="gd-book" data-l="${done.join()}" data-k="${from || ''}">In den Kalender eintragen</button>`}<button type="button" class="tbtn" data-act="gd-shut">Schließen</button></div><p class="g-note" id="gdBook" role="status">${RO ? '' : `Eingetragen wird es heute als ${t.key === '+' ? '„Sonstiges Training“' : esc(wName(t.key))}.${fin ? ' Die Wiederholungen sind nach dem Tempo der Figur geschätzt, du kannst sie im Kalender ändern.' : ''}`}</p></div></div>`;
-  dlg.querySelector('button').focus(); cheer(dlg.querySelector('.gd-win'), whole);
+  const o = soFar(whole); if (!o.ids.length){ close(); return; }      // ended before the first exercise
+  if (whole && o.done.length) Awards.guided();
+  if (o.done.length) draft.set(o);
+  Snd.hush(); awake(false); R = null; result(o);
+}
+let res = null; const ticks = () => [...dlg.querySelectorAll('.gd-fin input:checked')].map(x => x.value), onDay = d => d === keyOf(new Date()) ? 'heute' : 'am ' + dayText(d), asWhat = k => k === '+' ? '„Sonstiges Training“' : wName(k);
+function result(o){
+  res = o; fin = o.circ ? {cnt:o.cnt, r:Object.fromEntries(o.ids.map(i => [i, pace(i, o.circ)]))} : null; guideOn = true; if (!dlg.open) dlg.showModal();
+  const text = i => esc(VOICE[i].name) + (fin && o.cnt[i] ? `, ${o.cnt[i] > 1 ? o.cnt[i] + ' Runden' : '1 Runde'}` : ''), on = i => o.done.includes(i);
+  dlg.innerHTML = `<div class="gd gd-done" style="--tint:${CREW[set.who].tint}"><div class="gd-res"><div class="gd-win" aria-hidden="true"></div><div class="gd-fin"><h2 tabindex="-1">${o.whole && o.done.length ? 'Geschafft!' : 'Gut trainiert'}</h2><p class="gd-sum"></p>
+    <ul>${o.ids.map(i => `<li><label><input type="checkbox" value="${i}"${on(i) ? ' checked' : ''}><span>${text(i)}</span></label></li>`).join('')}</ul></div></div>
+    <div class="gd-foot"><p class="g-note" id="gdBook" role="status"></p><div class="pr-acts"><button type="button" class="tbtn solid" data-act="gd-book">In den Kalender eintragen</button><button type="button" class="tbtn" data-act="gd-shut">Nicht eintragen</button></div></div></div>`;
+  where(); $('.gd-fin h2').focus({preventScroll:true}); cheer($('.gd-win'), o.whole && o.done.length);
+}
+function where(){
+  const l = ticks(), m = res.secs < 90 ? `${res.secs} Sekunden` : `${Math.round(res.secs/60)} Minuten`; $('.gd-sum').textContent = l.length ? `${countOf(l.length)} in ${m}` : 'Was hast du gemacht?';
+  $('[data-act=gd-book]').disabled = !l.length;
+  $('#gdBook').textContent = l.length ? `Eingetragen wird es ${onDay(res.d)} als ${asWhat(target(l, res.from).key)}.${fin ? ' Die Wiederholungen sind geschätzt, du kannst sie im Kalender ändern.' : ''}` : 'Hak die Übungen ab, die du gemacht hast. Dann kannst du sie eintragen.';
+}
+dlg.addEventListener('change', ev => { if (res && ev.target.closest('.gd-fin')) where(); });
+// a workout that was interrupted or closed without an answer
+function drawDraft(){
+  const el = document.querySelector('#gdNote'), o = draft.get(); el.hidden = !o; if (!o){ el.innerHTML = ''; return; }
+  el.innerHTML = `<div class="frnote"><p>Dein geführtes Workout ${o.d === keyOf(new Date()) ? 'von heute' : 'vom ' + dayText(o.d)} steht noch nicht im Kalender (${countOf(o.done.length)}).</p><span class="pr-acts"><button type="button" class="tbtn" data-act="gd-late">Ansehen und eintragen</button><button type="button" class="tlink" data-act="gd-drop">Verwerfen</button></span></div>`;
 }
 // at the end: cheering after the whole workout, waving after a part of it
 function cheer(box, whole){
@@ -10921,14 +10962,14 @@ function cheer(box, whole){
 function target(ids, from){ const w = plan.workouts.filter(w => !!w.circ === !!fin).sort((a, b) => (b.key === from) - (a.key === from)).find(w => { const l = w.items.map(x => x.id); return l.length && ids.every(i => l.includes(i)) && ids.length >= l.length/2; }); return {key:w ? w.key : '+'}; }
 // after a circuit: how many rounds of each exercise were done and about how many repetitions one round had, by the pace of the figure
 let fin = null; const pace = (id, T) => Math.max(1, Math.round(T/(VOICE[id].two ? 2 : 1)/new P3D.test.Move3(P3D.test.A3[id]).total));
-function book(ids, from){
-  const d = keyOf(new Date()), {key} = target(ids, from), cur = keysOf(log[d]), had = cur.includes(key), one = id => ({...freshItem(id, key), s:1, ...(fin ? {s:fin.cnt[id] || 1, r:fin.r[id], kg:zkg(id) ? [zkg(id)] : []} : {}), done:true});
+function book(ids, from, d){
+  const {key} = target(ids, from), cur = keysOf(log[d]), had = cur.includes(key), one = id => ({...freshItem(id, key), s:1, ...(fin ? {s:fin.cnt[id] || 1, r:fin.r[id], kg:zkg(id) ? [zkg(id)] : []} : {}), done:true});
   if (!had) log[d] = keysOf(cur.join('') + key).join('');
   let s = had ? editSession(d, key) : key === '+' ? newSession('+') : {...newSession(key), warm:null, items:planItemsOf(key).map(id => ids.includes(id) ? one(id) : {...freshItem(id, key), done:false})};
   if (had) for (const id of ids){ const x = s.items.find(i => i.id === id); if (x) Object.assign(x, fin ? one(id) : {done:true}); else s.items.push(one(id)); } else if (key === '+') s.items = ids.map(one);
   setSession(d, key, s); saveLog(); saveSess(); renderCal(); return key;
 }
-function close(){ R = null; Snd.hush(); Snd.pause(); awake(false); try { if (navigator.audioSession) navigator.audioSession.type = 'auto'; } catch(e){} if (dlg.open) dlg.close(); dlg.innerHTML = ''; guideOn = false; drawCard(); ensureLoop(); const b = cards.map(c => c.querySelector('.tbtn')).find(b => b.offsetParent); if (b) b.focus(); Awards.soon(); }
+function close(){ R = null; res = null; Snd.hush(); Snd.pause(); awake(false); try { if (navigator.audioSession) navigator.audioSession.type = 'auto'; } catch(e){} if (dlg.open) dlg.close(); dlg.innerHTML = ''; guideOn = false; drawCard(); drawDraft(); ensureLoop(); const b = cards.map(c => c.querySelector('.tbtn')).find(b => b.offsetParent); if (b) b.focus(); Awards.soon(); }
 dlg.addEventListener('cancel', ev => { ev.preventDefault(); if (!R) close(); else if ($('.gd-ask')) act('gd-stay', $('.gd-ask .solid')); else ask(); });
 dlg.addEventListener('keydown', ev => { if (!R || $('.gd-ask')) return; if (ev.key === ' ' && !ev.target.closest('button:not(.gd-play)')){ ev.preventDefault(); run(!R.on); } else if (ev.key === 'ArrowRight') step(1); else if (ev.key === 'ArrowLeft') step(-1); });
 // a phone that is put away or a call pauses the workout
@@ -10937,15 +10978,18 @@ function act(a, bt){
   if (a === 'gd-open') openArea(bt.dataset.v); else if (a === 'gd-plan') openPlan(bt.dataset.k); else if (a === 'gd-probe') probe(bt.dataset.k, bt); else if (a === 'gd-close') pick.close();
   else if (a === 'gd-quick'){ chosen = new Set(bt.dataset.l ? bt.dataset.l.split(',') : []); pick.querySelectorAll('.g-ex input').forEach(c => { c.checked = chosen.has(c.dataset.id); }); sum(); }
   else if (a === 'gd-go') start();
-  else if (a === 'gd-shut') close();
-  else if (a === 'gd-book'){ const k = book(bt.dataset.l.split(','), bt.dataset.k); bt.textContent = 'Eingetragen'; bt.disabled = true; $('#gdBook').textContent = `Steht heute im Kalender als ${k === '+' ? '„Sonstiges Training“' : wName(k)}. Dort kannst du es ändern.`; dlg.querySelector('[data-act=gd-shut]').focus(); }
+  else if (a === 'gd-shut'){ draft.del(); close(); }
+  else if (a === 'gd-book'){ const l = ticks(); if (!res || !l.length) return; const k = book(l, res.from, res.d); draft.del(); dlg.querySelectorAll('.gd-fin input').forEach(x => { x.disabled = true; }); $('#gdBook').textContent = `Steht ${onDay(res.d)} im Kalender als ${asWhat(k)}. Dort kannst du alles ändern.`; bt.textContent = 'Im Kalender ansehen'; bt.dataset.act = 'gd-day'; $('[data-act=gd-shut]').textContent = 'Fertig'; }
+  else if (a === 'gd-day'){ const d = res && res.d; close(); if (d){ [calY, calM] = [dOf(d).getFullYear(), dOf(d).getMonth()]; moveNote = null; showTab('kalender', true); renderCal(); openDay(d); } }
+  else if (a === 'gd-late'){ const o = draft.get(); if (o && !R) result(o); else drawDraft(); }
+  else if (a === 'gd-drop'){ draft.del(); drawDraft(); }
   else if (!R) return;
   else if (a === 'gd-play') run(!R.on); else if (a === 'gd-next') step(1); else if (a === 'gd-back') step(-1); else if (a === 'gd-quit') ask();
   else if (a === 'gd-mute'){ Snd.mute = !Snd.mute; bt.innerHTML = Snd.mute ? ICON.off : ICON.on; bt.setAttribute('aria-pressed', String(!Snd.mute)); }
   else if (a === 'gd-stay'){ $('.gd-ask').remove(); if (+bt.dataset.was) run(true); $('.gd-play').focus(); }
   else if (a === 'gd-end') finish(false);
 }
-drawCard(); drawVoices();
+drawCard(); drawVoices(); drawDraft();
 return {act, course, circuit, open, openPlan, drawCard, usable, inCirc, zkg, ZORDER, ZWARM, LOAD, ORDER, LEN, WHO, Snd, tick, target, setWho, gear, get voice(){ return VOICE; }, get run(){ return R; }, get set(){ return set; }};
 })();
 window.__GD = Guide; window.__CREW = {CREW, Hero};
