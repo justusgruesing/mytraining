@@ -2334,6 +2334,36 @@ const EX = [
    FS_({aN:[180,180], aF:[180,180], bells:[], hold:.3, dur:.8, label:'Auf dem Band stehen, Arme hängen locker'}),
    FS_({aN:[268,262], aF:[92,98], bells:[], hold:.35, dur:.9, label:'Seitlich bis Schulterhöhe heben, Arme leicht gebeugt'})
  ]}},
+/* ---------------- Broad back muscle at home ----------------
+   The figures are in tools/3d/lat3d.js. */
+{id:'bandpullover', name:'Überzug mit Band (Straight-Arm Pulldown)', group:'ruecken', equip:'band', focus:'Breiter Rückenmuskel, ohne Bizeps', bells:[], dose:'3 × 12–15',
+ prim:['lats'], sec:['triceps','abs','upperback'],
+ cues:['Das Band oben an der Tür befestigen, mit Türanker oder einem Knoten oben im Türspalt, und die Tür schließen. In jede Hand ein Ende nehmen und zwei Schritte zurückgehen.',
+   'Die Hüfte leicht nach hinten schieben, die Arme lang schräg nach oben. Das Band zieht jetzt schon.',
+   'Mit fast gestreckten Armen im Bogen bis an die Oberschenkel ziehen und zwei Sekunden halten.',
+   'In etwa drei Sekunden zurück nach oben, bis du die Dehnung an der Seite des Rückens spürst.'],
+ warn:'Die Ellbogen bleiben fast gestreckt, sonst arbeitet der Trizeps. Der Bauch bleibt fest, kein Hohlkreuz. Schwerer wird es mit einem Schritt mehr Abstand. Prüf vor dem ersten Satz, ob das Band und die Tür sicher halten.'},
+{id:'bandlat1', name:'Einarmiger Latzug mit doppeltem Band', group:'ruecken', equip:'band', focus:'Breiter Rückenmuskel über den ganzen Weg', bells:[], dose:'3 × 8–12 pro Seite',
+ prim:['lats'], sec:['biceps','upperback','obliques'],
+ cues:['Das Band oben an der Tür befestigen und beide Enden in eine Hand nehmen: So zieht es an diesem Arm doppelt so stark wie beim Latzug mit beiden Armen.',
+   'Halb knien, das Knie der arbeitenden Seite am Boden. Der Arm ist ganz lang, die Schulter darf mit nach oben gehen.',
+   'Erst die Schulter nach unten ziehen, dann den Ellbogen eng am Körper in die hintere Hosentasche.',
+   'Kurz halten und in etwa drei Sekunden wieder ganz nach oben.'],
+ warn:'Dreh den Oberkörper nicht mit und lehn dich nicht zurück. Schaffst du 12 saubere Wiederholungen, knie dich ein Stück weiter weg. Prüf vor dem ersten Satz, ob das Band und die Tür sicher halten.'},
+{id:'tablerow', name:'Rudern unter dem Tisch (Inverted Row)', group:'ruecken', equip:'table', focus:'Ganzer Rücken mit dem eigenen Körpergewicht', noW:true, bells:[], dose:'3 × 6–12',
+ prim:['lats','upperback'], sec:['biceps','delts','forearms','abs','glutes'],
+ cues:['Mit dem Rücken unter einen schweren Tisch legen, die Brust unter der Kante. Die Kante etwa schulterbreit greifen.',
+   'Den Körper von den Fersen bis zu den Schultern fest machen, er schwebt knapp über dem Boden.',
+   'Die Brust zur Kante ziehen, die Ellbogen bleiben eng am Körper.',
+   'Oben kurz halten und langsam ablassen, bis die Arme lang sind.'],
+ warn:'Nimm nur einen schweren Tisch mit vier Beinen, der nicht kippen oder rutschen kann, greif nah an den Tischbeinen und probier ihn zuerst mit wenig Gewicht. Kein Glastisch, kein Klapptisch, kein Tisch mit Mittelfuß. Leichter wird es mit angewinkelten Knien.'},
+{id:'floorpull', name:'Boden-Latzug auf dem Handtuch', group:'ruecken', equip:'towel', focus:'Breiter Rückenmuskel ohne Gerät', noW:true, bells:[], dose:'3 × 6–10',
+ prim:['lats'], sec:['upperback','biceps','triceps','abs'],
+ cues:['Auf glattem Boden, zum Beispiel Laminat, bäuchlings auf ein Handtuch legen. Es liegt unter Brust und Hüfte.',
+   'Die Arme lang nach vorn, die Handflächen fest auf den Boden drücken.',
+   'Den Körper nach vorn ziehen, bis die Hände neben den Schultern sind. Die Ellbogen gehen Richtung Rippen.',
+   'Langsam zurückschieben, bis die Arme wieder lang sind.'],
+ warn:'Die Schultern bleiben weg von den Ohren, der Blick geht zum Boden. Rutschen die Hände, mach sie leicht feucht. Zu schwer? Hilf mit den Zehen mit oder zieh nur den halben Weg.'},
 /* ---------------- Loop band: a closed mini band ----------------
    str: the band to begin with. The figures are in tools/3d/loop3d.js. */
 {id:'loopcrab', name:'Krebsgang mit Loop-Band (Crab Walk)', group:'beine', equip:'loop', str:'leicht (orange)', focus:'Seitliches Gesäß, stabile Hüfte und Knie', bells:[], dose:'3 × 10–15 pro Seite',
@@ -3434,7 +3464,7 @@ const el = (tag, attrs = {}, parent) => {
 function kbIcon(w, size = 16){
   return `<svg width="${size}" height="${Math.round(size*1.08)}" viewBox="0 0 24 26" aria-hidden="true"><path d="M6.5 11 C5 5 8 2.2 12 2.2 C16 2.2 19 5 17.5 11" fill="none" stroke="#3A3F47" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="16" r="8.6" fill="${KBHEX[w]}"/><rect x="7" y="23" width="10" height="2.4" rx="1" fill="${KBHEX[w]}"/></svg>`;
 }
-const EQ = {mat:'Matte', band:'Band', loop:'Loop-Band', box:'Kiste', plate:'Flache Erhöhung', bench:'Bank oder Stuhl', step:'Stufe', rball:'Redondo-Ball', pband:'Pilatesband', pring:'Pilates-Ring', phantel:'Kleine Hanteln', pcuff:'Gewichtsmanschetten', reformer:'Reformer'};
+const EQ = {mat:'Matte', band:'Band', loop:'Loop-Band', table:'Stabiler Tisch', towel:'Handtuch auf glattem Boden', box:'Kiste', plate:'Flache Erhöhung', bench:'Bank oder Stuhl', step:'Stufe', rball:'Redondo-Ball', pband:'Pilatesband', pring:'Pilates-Ring', phantel:'Kleine Hanteln', pcuff:'Gewichtsmanschetten', reformer:'Reformer'};
 function eqIcon(t, size = 16){
   if (t === 'mat') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="10" width="15" height="7" rx="1.5" fill="#9AA79E"/><circle cx="18" cy="13.5" r="5" fill="#7C897F"/><circle cx="18" cy="13.5" r="1.8" fill="#C3CCC5"/></svg>`;
   if (t === 'box') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v14H3z" fill="#D8C3A0"/><path d="M15 6l6-2v13l-6 3z" fill="#B89F78"/><path d="M3 6l6-2h12l-6 2z" fill="#E8D9BE"/></svg>`;
@@ -3446,6 +3476,8 @@ function eqIcon(t, size = 16){
   if (t === 'phantel') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8" stroke="#D9622B" stroke-width="2.6" stroke-linecap="round"/><path d="M6 7.5v9M18 7.5v9" stroke="#5C646D" stroke-width="5" stroke-linecap="round"/></svg>`;
   if (t === 'pcuff') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="4" fill="#D9622B"/><path d="M8 7v10M14 7v10" stroke="#fff" stroke-opacity=".7" stroke-width="1.6"/><rect x="17" y="9.5" width="5" height="5" rx="1" fill="#22262C"/></svg>`;
   if (t === 'reformer') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9v11M21 5.500l-2 9M21.500 20v-4" fill="none" stroke="#5C646D" stroke-width="2" stroke-linecap="round"/><rect x="1.500" y="14.800" width="21" height="2.600" rx="1" fill="#9AA39D"/><rect x="5" y="11.200" width="10" height="3.200" rx="1.200" fill="#7C95BF"/><path d="M15.500 13l1-1.400 1 2 1-2" fill="none" stroke="#D9622B" stroke-width="1.400"/></svg>`;
+  if (t === 'table') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v11M19 9v11" stroke="#B89F78" stroke-width="2.600" stroke-linecap="round"/><rect x="1.500" y="5.500" width="21" height="4.200" rx="1.200" fill="#C9B28C"/></svg>`;
+  if (t === 'towel') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="1.500" fill="#7C95BF"/><path d="M5.500 7v10M18.500 7v10" stroke="#fff" stroke-opacity=".75" stroke-width="1.500"/></svg>`;
   if (t === 'loop') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.500v7c0 5 20 5 20 0v-7z" fill="#1F8A62"/><ellipse cx="12" cy="8.500" rx="10" ry="3.800" fill="#14604A"/></svg>`;
   if (t === 'plate') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12.5v3c0 2.2 4.5 4 10 4s10-1.8 10-4v-3z" fill="#4A515B"/><ellipse cx="12" cy="12.5" rx="10" ry="4" fill="#7A828D"/></svg>`;
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.5" ry="6" fill="none" stroke="#D9622B" stroke-width="3.2"/></svg>`;
@@ -6002,6 +6034,35 @@ A3.loopplank = {theta:60, pitch:10, angles:true, mat:{x0:14, x1:200, w:44}, loop
   {...lpF(1, 21, 1.5), hold:.2, dur:.55, label:'Die andere Seite'}
 ]};
 
+/* ---------- the broad back muscle at home ---------- */
+// Straight-arm pulldown with the band over the top of a door: the arms stay almost straight and swing down to the thighs
+const DTOP = [212, -33, 0], doorLeaf = [slab([[215, -40], [220, -40], [220, 187], [215, 187]], 30, 'm-fr', {dz:-10}), {a:[212, -35, -6], b:[212, -35, 6], r:3}];
+A3.bandpullover = {theta:325, angles:true, band:[[DTOP, 'haR'], [DTOP, 'haL']], props:doorLeaf, note:'Dreh auf „Seite“: Dann siehst du den Bogen der gestreckten Arme, von schräg oben bis an die Oberschenkel.', frames:[
+  {hip:[97, 98, 0], t:30, h:22, ...stand(104, 14, 8), ...arms(50, 60, 3), bells:[], hold:.3, dur:1, label:'Leicht vorgebeugt, die Arme lang schräg nach oben, das Band zieht schon'},
+  {hip:[97, 98, 0], t:24, h:16, ...stand(104, 14, 8), ...arms(186, 176, 3), bells:[], hold:.5, dur:1.6, label:'Mit langen Armen im Bogen an die Oberschenkel ziehen, kurz halten, langsam zurück'}
+]};
+
+// one arm, the band taken double: twice the pull, and the arm can go all the way up. The knee of the working side is on the floor
+const LTOP = [172, -33, 14], twin = k => J => off(mid(J.haR, J.fiR), 0, 0, 2.2*k), l1F = (o, a) => ({hip:[104, 134, 0], lL:{ik:[148, GM, -12], k:[1, 0, -.1], ft:FT}, lR:{a:[180, 278], b:[0, 0], ft:228, fs:.6}, aL:{ik:[143, 128, -13], k:[-.3, 1, -.6]}, aR:a, bells:[], ...o});
+A3.bandlat1 = {theta:322, angles:true, mat:{x0:44, x1:172, w:32}, band:[[off(LTOP, 0, 0, 3), twin(1)], [off(LTOP, 0, 0, -3), twin(-1)]], props:[slab([[175.5, -40], [180, -40], [180, 187], [175.5, 187]], 30, 'm-fr', {dz:-10}), {a:[172, -35, 8], b:[172, -35, 20], r:3}], note:'Das Band liegt doppelt, deshalb zieht es doppelt so stark. Dreh auf „Seite“: Dann siehst du, wie weit der Arm nach oben geht.', frames:[
+  {...l1F({t:10, h:6, lean:-3}, {a:[24, 24], b:[1, 1]}), hold:.3, dur:1, label:'Der Arm ist ganz lang nach oben, die Schulter darf mit hochgehen: Dehnung an der Seite des Rückens'},
+  {...l1F({t:1, h:0, lean:2}, {a:[190, 44], b:[8, -2]}), hold:.5, dur:1.5, label:'Den Ellbogen nach unten in die hintere Hosentasche ziehen, kurz halten, langsam zurück'}
+]};
+
+// row under a table: the body is one line from the heels to the shoulders and turns around the heels; d is its angle to the floor
+const TBA = [206, 180.5], tbF = (d, o) => { const c = Math.cos(d*D2R), s = Math.sin(d*D2R); return {hip:[TBA[0] - 87*c, TBA[1] - 87*s, 0], t:270 + d, h:276 + d, lR:{a:[90 + d, 90 + d], b:[0, 0], ft:14}, lL:{a:[90 + d, 90 + d], b:[0, 0], ft:14}, aR:{ik:[80, 105, 21], k:[.6, .8, .45]}, aL:{ik:[80, 105, -21], k:[.6, .8, -.45]}, bells:[], ...o}; };
+A3.tablerow = {theta:25, props:[{box:[78, 226, 100, 105, -42, 42], dz:-14}, ...[[86, 90], [216, 220]].flatMap(([a, b]) => [[34, 38], [-38, -34]].map(([p, q]) => ({box:[a, b, 105, 188.2, p, q]})))], note:'Dreh auf „Seite“: Der Körper bleibt von den Fersen bis zu den Schultern eine gerade Linie.', frames:[
+  {...tbF(5.2), hold:.3, dur:1, label:'Unter dem Tisch liegen, die Kante schulterbreit greifen, der Körper ist gespannt und schwebt knapp über dem Boden'},
+  {...tbF(23.4), hold:.45, dur:1.4, label:'Die Brust zur Tischkante ziehen, die Ellbogen eng am Körper, langsam ablassen'}
+]};
+
+// floor pulldown: the hands stay where they are, the body slides forward on a towel
+const fpF = (x, o) => ({hip:[x, 172.5, 0], t:89, h:82, lR:{a:[270, 270], b:[1, 1], ft:185, fs:.5}, lL:{a:[270, 270], b:[1, 1], ft:185, fs:.5}, aR:{ik:[206, 180, 28], k:[-1, -.35, .5]}, aL:{ik:[206, 180, -28], k:[-1, -.35, -.5]}, bells:[], ...o});
+A3.floorpull = {theta:30, props:[{a:J => [J.hip[0] - 12, 184.6, 0], b:J => [J.sc[0] - 4, 184.6, 0], r:2.6, cls:'m-pa', dz:-4}], note:'Dreh auf „Seite“: Die Hände bleiben am Platz, der Körper rutscht nach vorn und wieder zurück.', frames:[
+  {...fpF(93), hold:.3, dur:1, label:'Bauchlage auf dem Handtuch, die Arme lang nach vorn, die Handflächen fest am Boden'},
+  {...fpF(147), hold:.4, dur:1.5, label:'Den Körper nach vorn ziehen, bis die Hände neben den Schultern sind, dann langsam zurückschieben'}
+]};
+
 /* ================= the big figure of the guided workout ================= */
 // Between two exercises the figure does not jump: it moves from its last pose to the first pose of the next exercise, if necessary by way
 // of a few resting poses (lying, sitting, on the side, on all fours …). For that every pose is taken apart into directions seen from the
@@ -6681,7 +6742,7 @@ if (!isCustom()) planStore.del();
 // New ready-made workouts are added once to a plan of your own. With the sync on this waits until the plan of your other devices is
 // here: one of them may have added the workout already.
 // DATA_VER goes up whenever exercises, sports, choices of the avatar, new fields of the plan or new kinds of entries are added. An older version drops what it does not know, so after an update everything is fetched again.
-const DATA_VER = 13;
+const DATA_VER = 14;
 function addWorkouts(){
   let added = false; const ADDONS = [{flag:'mytraining-mobility-v1', key:'D', group:'mobil'}, {flag:'mytraining-plyo-v1', key:'E', group:'plyo'}, {flag:'mytraining-pilates-v1', key:'F', group:'pilates'}, {flag:'mytraining-hiit-v1', key:'G', circ:true}];
   for (const a of RO ? [] : ADDONS){
@@ -9027,8 +9088,8 @@ function showArea(a){
 const exFind = document.getElementById('exFind'), exHits = document.getElementById('exHits');
 const plain = t => t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').normalize('NFD').replace(/[^a-z0-9 ]/g, '');
 // what an exercise needs, as the filter names it
-const GEAR = {bell:'Kettlebell', band:'Band', loop:'Loop-Band', none:'Ohne Gerät', step:'Kiste, Bank oder Stufe', kurzhantel:'Kurzhantel', langhantel:'Langhantel', landmine:'Landmine', kabel:'Kabelturm', geraet:'Maschine', ...Object.fromEntries(AIDS.map(a => [a.id, a.name]))};
-const gearsOf = e => { if (GYM.includes(e.group) || GEAR[e.group]) return [e.group]; const g = [...(e.bells.length ? ['bell'] : []), ...(e.equip === 'band' || e.equip === 'loop' ? [e.equip] : []), ...(['box', 'plate', 'bench', 'step'].includes(e.equip) ? ['step'] : [])]; return g.length ? g : ['none']; };
+const GEAR = {bell:'Kettlebell', band:'Band', loop:'Loop-Band', none:'Ohne Gerät', table:'Stabiler Tisch', towel:'Handtuch, glatter Boden', step:'Kiste, Bank oder Stufe', kurzhantel:'Kurzhantel', langhantel:'Langhantel', landmine:'Landmine', kabel:'Kabelturm', geraet:'Maschine', ...Object.fromEntries(AIDS.map(a => [a.id, a.name]))};
+const gearsOf = e => { if (GYM.includes(e.group) || GEAR[e.group]) return [e.group]; const g = [...(e.bells.length ? ['bell'] : []), ...(['band', 'loop', 'table', 'towel'].includes(e.equip) ? [e.equip] : []), ...(['box', 'plate', 'bench', 'step'].includes(e.equip) ? ['step'] : [])]; return g.length ? g : ['none']; };
 const INDEX = EX.map(e => ({e, g:gearsOf(e), n:plain(e.name), m:plain([...gearsOf(e).filter(g => g !== 'none').map(g => GEAR[g]), ...e.prim.map(m => MUSCLES[m]), GROUPS.find(g => g.id === e.group).name, e.equip ? EQ[e.equip] || '' : '', e.equip === 'loop' ? 'Miniband Fitnessband' : '', e.focus || ''].join(' ')), x:plain(e.sec.map(m => MUSCLES[m]).join(' '))}));
 // how well an exercise fits the words: 0 the name begins with it … 3 only a supporting muscle, 9 not at all
 const rankOf = (i, w) => { let r = 0; for (const x of w){ const k = i.n.startsWith(x) || i.n.includes(' ' + x) ? 0 : i.n.includes(x) ? 1 : i.m.includes(x) ? 2 : i.x.includes(x) ? 3 : 9; if (k === 9) return 9; r = Math.max(r, k); } return r; };
@@ -10042,7 +10103,7 @@ const Coach = (() => {
 const K = Object.fromEntries(`swing po1b,tgu fu2swk,clean po2bw,americanswing po2bs,thruster fu1bsk,gorillaswing po1b,goblet sq0,lunge lu1,crosslunge lu1k,deadlift hi0b,sldl hi1b,stepup lu0,stepdown lu1k,boxpistol lu2k,sidelunge ad1k,slbridge gl0,
 calfraise ca0,calfboth ca0,copenhagen ad2k,floorpress ph0,pullover li1s,press pv1s,halo wu0s,uprightrow sl1sn,row lh0,gorillarow lh1b,curl bi0,triceps tr0s,windmill cr2bs,carry cr0,woodchop cr0,pushup ph0w,situp co0bn,russiantwist cr0b,deadbug co0,sideplank cr0s,
 loopcrab ab0,loopduck sq1k,loopsquat sq0,loopbridge gl0,loopkick gl0w,loophydrant ab0w,loophamcurl hc0,loopoverhead sl0s,looprotate sr0,looparcher lh0,looplat lv0,looppushup ph1w,loopbiceps bi0,looptriceps tr0,loopdeadbug co0,loopplank cr0w,
-pullapart sr0,facepull sr0,pronepulldown lv0,bandpulldown lv0,latraise sl0,catcow mt0w,threadneedle mt0,wgs mh0w,hip9090 mh0k,hipflexor mf0,ankle ma0,pry mh0,passthrough mu0s,swimmer mu0,hipairplane mh1,goodmorning hi1b,reversenordic qe1k,nordic hc2,
+pullapart sr0,facepull sr0,pronepulldown lv0,bandpulldown lv0,bandpullover li0,bandlat1 lv1,tablerow lh1,floorpull lv1s,latraise sl0,catcow mt0w,threadneedle mt0,wgs mh0w,hip9090 mh0k,hipflexor mf0,ankle ma0,pry mh0,passthrough mu0s,swimmer mu0,hipairplane mh1,goodmorning hi1b,reversenordic qe1k,nordic hc2,
 snapdown pj0k,pogo pj0k,squatjump pj0k,cmj pj0k,boxjump pj1k,tuckjump pj2k,broadjump pj1k,skater pj1k,splitjump pj2k,kneedrive pj1k,singlehop pj2k,
 legpress sq0,sllegpress lu1,legext qe0k,legcurl hc0,adductor ad0,abductor ab0,latpull lv0,rowmachine lh0,chestpress ph0,butterfly fl0s,shoulderpress pv0s,pulloverm li0s,backextm be0b,abmachine co0bn,rotationm cr0b,hyperext be0b,calfmachine ca0,
 cablepush tr0,cablecurl bi0,cableface sr0,cablefly fl0s,cablereverse sr1,cablerow lh0,cablepullover li0,cablelateral sl0,cablechop cr0,pallof cr0,cablekick gl0,
@@ -10066,7 +10127,7 @@ const MAIN = ['sq', 'lu', 'hi', 'ph', 'pv', 'lh', 'lv', 'fu'], LEGS = ['sq', 'lu
 const BENCH = ['dbbench', 'dbincline', 'dbfly', 'dbskull', 'dbrow', 'dbsplit'], HOMEBAR = ['bbdeadlift', 'bbrdl', 'bbrow', 'bbpress'], BODY = ['goblet', 'lunge', 'crosslunge', 'sidelunge', 'sldl', 'stepup', 'boxpistol', 'calfraise'];      // BODY: work without a bell as well
 const CARE = {knie:['k', 'Knie'], ruecken:['b', 'Unterer Rücken'], schulter:['s', 'Schultern'], hand:['w', 'Handgelenke'], nacken:['n', 'Nacken'], sprung:['', 'Keine Sprünge']};
 const REG = [['brust', 'Brust', ['chest']], ['ruecken', 'Rücken', ['lats', 'upperback']], ['schulter', 'Schultern', ['delts']], ['bizeps', 'Bizeps', ['biceps']], ['trizeps', 'Trizeps', ['triceps']], ['vorn', 'Oberschenkel vorn', ['quads']], ['hinten', 'Oberschenkel hinten', ['hamstrings']], ['po', 'Gesäß', ['glutes']], ['rumpf', 'Bauch und Rumpf', ['abs', 'obliques']], ['waden', 'Waden', ['calves']]];
-const FOCUS = {brust:['Brust', ['brust'], 'ph fl'], ruecken:['Rücken', ['ruecken'], 'lh lv li'], schulter:['Schultern', ['schulter'], 'pv sl sr'], arme:['Arme', ['bizeps', 'trizeps'], 'bi tr'], beine:['Beine', ['vorn', 'hinten', 'waden'], 'sq lu hc qe ca'], po:['Gesäß', ['po'], 'gl hi ab'], bauch:['Bauch', ['rumpf'], 'co cr']};
+const FOCUS = {brust:['Brust', ['brust'], 'ph fl'], ruecken:['Rücken', ['ruecken'], 'lh lv li'], lat:['Latissimus', ['ruecken'], 'lv li'], schulter:['Schultern', ['schulter'], 'pv sl sr'], arme:['Arme', ['bizeps', 'trizeps'], 'bi tr'], beine:['Beine', ['vorn', 'hinten', 'waden'], 'sq lu hc qe ca'], po:['Gesäß', ['po'], 'gl hi ab'], bauch:['Bauch', ['rumpf'], 'co cr']};
 const TIMES = [20, 30, 45, 60, 75], ENDU = ['run', 'bike', 'swim'], JUMPY = ['beach', 'volley', 'basket'];
 // the order in which each goal wants its trainings: K strength, C cardio, J jumping, M mobility, P Pilates; and what a second goal adds
 const WANT = {muskel:['KKKKCK', 'K'], kraft:['KKKKCK', 'K'], fit:['KKCCKM', 'C'], fett:['KCKCKC', 'C'], ausdauer:['CKCCKC', 'C'], sprung:['JKJKCK', 'J'], beweglich:['MKMKCM', 'M'], mitte:['PKPKCP', 'P']};
@@ -10078,13 +10139,13 @@ const clampN = (v, a, b) => Math.max(a, Math.min(b, v)), sumOf = L => L.reduce((
 function usable(id, place, A){
   const e = byId[id], g = gearsOf(e), c = K[id]; if (!c) return false;
   if (Array.isArray(place)) return g.every(x => x === 'none' || place.includes(x)) && (!PIL.includes(e.group) || hasAid(e.group));
-  const have = (A.gear || {})[place] || [], free = !e.bells.length && e.equip !== 'band' && e.equip !== 'loop';
+  const have = (A.gear || {})[place] || [], free = !e.bells.length && !['band', 'loop', 'table', 'towel'].includes(e.equip);
   if (e.pair && BELLS.length < 2) return false;
   if (place === 'pilates') return e.group === 'pilates' || e.group === 'pireformer' ? have.includes(e.group === 'pilates' ? 'mat' : 'reformer') : ['piball', 'piband', 'piring'].includes(e.group) && have.includes('mat');
   if (PIL.includes(e.group)) return e.group === 'pilates' || place === 'heim' && have.includes(e.group);
   if (place === 'studio') return GYM.includes(e.group) ? have.includes(e.group) : free;
   if (GYM.includes(e.group)) return e.group === 'kurzhantel' ? have.includes('kurzhantel') && (!BENCH.includes(id) || have.includes('step')) : e.group === 'langhantel' && have.includes('langhantel') && HOMEBAR.includes(id);
-  if (e.equip === 'band' || e.equip === 'loop') return have.includes(e.equip); if (['box', 'bench', 'plate'].includes(e.equip) && !have.includes('step')) return false;
+  if (['band', 'loop', 'table', 'towel'].includes(e.equip)) return have.includes(e.equip); if (['box', 'bench', 'plate'].includes(e.equip) && !have.includes('step')) return false;
   return !e.bells.length || have.includes('bell') || BODY.includes(id);
 }
 const careful = (id, care) => (care || []).some(c => c === 'sprung' ? K[id].p === 'pj' : CARE[c] && K[id].r.includes(CARE[c][0]));
@@ -10096,7 +10157,7 @@ function suits(id, place, S){
   if (place === 'studio') v += (lv === 0 ? {geraet:1.6, kurzhantel:1, kabel:.9, landmine:.3, langhantel:0} : main === 'kraft' ? {langhantel:2, kurzhantel:1, geraet:.8, kabel:.5, landmine:.4} : {langhantel:1.1, kurzhantel:1.3, geraet:1.1, kabel:1, landmine:.4})[g] ?? (/^c[or]$/.test(K[id].p) ? .8 : -.8);
   if (place === 'heim' && main === 'kraft' && !e.bells.length && !e.mach) v -= .8;
   if (e.equip === 'loop' && MAIN.includes(K[id].p)) v -= 3;      // for the big movements a loop band is only the way out if there is nothing heavier
-  for (const f of A.focus || []) if (e.prim.some(m => REG.some(r => FOCUS[f][1].includes(r[0]) && r[2].includes(m)))) v += 1.2;
+  for (const f of A.focus || []) if (f === 'lat'){ if (e.prim.includes('lats')) v += FOCUS.lat[2].includes(K[id].p) ? 1.2 : .4; } else if (e.prim.some(m => REG.some(r => FOCUS[f][1].includes(r[0]) && r[2].includes(m)))) v += 1.2;
   if (S.like.includes(id)) v += 4;
   // a circuit in a gym works best with things that stay with you
   if (place === 'studio' && inRing(S, place)) v += {geraet:-1, langhantel:-1.8, landmine:-1, kabel:-.3, kurzhantel:1}[g] ?? .9;
@@ -10304,6 +10365,8 @@ function build(S){
       const [f, v] = forms[kn++ % forms.length]; let slots = (f === 'F' ? FB : f === 'U' ? UP : LOW)[v].map(x => [...x]);
       if (f === 'L' && inRing(S, place)){ slots.splice(1, 0, ['co', 'cr']); slots.splice(3, 0, ['cr', 'co', 'be']); }      // between the legs something else
       if (f === 'F' && place === 'heim' && (A.gear.heim || []).includes('bell') && g.some(x => ['fit', 'fett', 'ausdauer', 'sprung'].includes(x)) && v !== 1) slots.splice(3, 1, ['po', 'hi', 'gl']);
+      // broad back muscle in front: one more pull from above or with long arms on every day that has only a row so far; the whole back: one more a week
+      const fo = A.focus || []; if (f !== 'L' && (fo.includes('lat') ? v !== 1 : fo.includes('ruecken') && v === 0)) slots.splice(3, 0, ['li', 'lv']);
       const w = strength(slots, place, S, used, {jump:jumps > 0 && f !== 'U' && hop(d) ? 2 : 0, stretch, core, full:kn - 1, sofar}); if (w.base.some(x => x.block)) jumps--;
       count[f] = (count[f] || 0) + 1; w.title = name[f]; w.n = count[f]; w.f = f; put(d, w);
     } else if (t === 'J'){
@@ -10447,7 +10510,7 @@ function cleanA(a){
   a = a && typeof a === 'object' ? a : {}; const aid = AIDS.map(x => x.id), gear = a.gear || {};
   const pl = only(a.pl, x => PLACE[x]), fix = {}; for (const s in a.fix || {}) if (isSport(s) && (a.sports || []).includes(s)){ const l = only(a.fix[s], isDay); if (l.length) fix[s] = l; }
   return {g:only(a.g, x => WANT[x], 2), lvl:[0, 1, 2].includes(a.lvl) ? a.lvl : -1, way:WAY[a.way] ? a.way : 'egal', hard:clampN(Math.round(+a.hard) || 0, -2, 2), pl, days:only(a.days, isDay).sort((x, y) => x - y), at:Object.fromEntries(Object.entries(a.at || {}).filter(([d, p]) => isDay(+d) && PLACE[p])),
-    gear:{heim:only(gear.heim || ['bell', 'band'], x => ['bell', 'band', 'loop', 'step', 'kurzhantel', 'langhantel', ...aid].includes(x) && x !== 'pireformer'), studio:only(gear.studio || ['geraet', 'kabel', 'kurzhantel', 'langhantel'], x => GYM.includes(x)), pilates:only(gear.pilates || ['reformer', 'mat'], x => ['reformer', 'mat'].includes(x))},
+    gear:{heim:only(gear.heim || ['bell', 'band'], x => ['bell', 'band', 'loop', 'table', 'towel', 'step', 'kurzhantel', 'langhantel', ...aid].includes(x) && x !== 'pireformer'), studio:only(gear.studio || ['geraet', 'kabel', 'kurzhantel', 'langhantel'], x => GYM.includes(x)), pilates:only(gear.pilates || ['reformer', 'mat'], x => ['reformer', 'mat'].includes(x))},
     t:TIMES.includes(a.t) ? a.t : 45, sports:only(a.sports, x => x === 'none' || x === 'zirkel' || isSport(x) && x !== 'other'), fix, focus:only(a.focus, x => FOCUS[x], 2), care:only(a.care, x => CARE[x])};
 }
 const cleanS = s => { s = s || {}; return {A:cleanA(s.A), no:only(s.no, x => K[x]), like:only(s.like, x => K[x]), seed:Math.abs(Math.round(+s.seed)) || 0}; };
@@ -10473,7 +10536,7 @@ const week7 = (f, on, v = '') => `<div class="co-7" role="group" aria-label="${v
 const ASK = {
   goal:() => ['Was möchtest du erreichen?', 'Wähl ein oder zwei Ziele. Das erste zählt am meisten.', `<div class="sh-opts">${Object.entries(GOALS).map(([k, t]) => { const i = S.A.g.indexOf(k); return opt('g', k, t, i >= 0, i >= 0 ? String(i + 1) : ''); }).join('')}</div>`],
   place:() => { const A = S.A, G = A.gear, c = (p, v, t) => chip('gear.' + p, v, t, G[p].includes(v));
-    const more = {heim:group('Das habe ich zu Hause', c('heim', 'bell', `Kettlebells (${BELLS.join(', ')} kg)`) + c('heim', 'band', 'Widerstandsband') + c('heim', 'loop', 'Loop-Bänder') + c('heim', 'kurzhantel', 'Kurzhanteln') + c('heim', 'langhantel', 'Langhantel') + c('heim', 'step', 'Bank oder Kiste') + (A.g.includes('mitte') ? AIDS.filter(a => a.id !== 'pireformer').map(a => c('heim', a.id, a.id === 'piband' ? 'Pilatesband' : a.name)).join('') : ''), 'Ohne alles geht es auch.'),
+    const more = {heim:group('Das habe ich zu Hause', c('heim', 'bell', `Kettlebells (${BELLS.join(', ')} kg)`) + c('heim', 'band', 'Widerstandsband') + c('heim', 'loop', 'Loop-Bänder') + c('heim', 'kurzhantel', 'Kurzhanteln') + c('heim', 'langhantel', 'Langhantel') + c('heim', 'step', 'Bank oder Kiste') + c('heim', 'table', 'Stabiler Tisch') + c('heim', 'towel', 'Glatter Boden und Handtuch') + (A.g.includes('mitte') ? AIDS.filter(a => a.id !== 'pireformer').map(a => c('heim', a.id, a.id === 'piband' ? 'Pilatesband' : a.name)).join('') : ''), 'Ohne alles geht es auch.'),
       studio:group('Damit trainiere ich im Studio', GYM.map(g => c('studio', g, {geraet:'Maschinen', kabel:'Kabelturm', kurzhantel:'Kurzhanteln', langhantel:'Langhantel', landmine:'Landmine'}[g])).join('')), pilates:group('Das gibt es im Pilatesstudio', c('pilates', 'reformer', 'Reformer') + c('pilates', 'mat', 'Matte'))};
     return ['Wo trainierst du?', 'Du kannst mehrere Orte wählen.', `<div class="sh-opts">${Object.entries(PLACE).map(([k, t]) => opt('pl', k, t, A.pl.includes(k)) + (A.pl.includes(k) ? more[k] : '')).join('')}</div>`]; },
   cardio:() => { const A = S.A, L = A.sports.filter(isSport), ring = A.pl.includes('heim') && A.gear.heim.includes('bell');
@@ -10682,7 +10745,7 @@ function aboutHTML(){
 }
 // one: {k: letter, i: place in the workout, id}; what may come instead is what you use in this workout anyway
 function oneCtx(){ const w = plan.workouts.find(x => x.key === one.k), known = mine() && done.keys.some(([k, t]) => k === w.key && t === w.title), S1 = known ? {...done.S, no:S.no} : {A:{care:S.A.care}, no:S.no, like:[], seed:0}, have = w.items.map(x => x.id), ring = w.items.filter(x => x.rd), n = ring.indexOf(w.items[one.i]), next = n < 0 ? [] : [ring[(n + 1) % ring.length].id, ring[(n + ring.length - 1) % ring.length].id];
-  return {next, place:known ? (living().W.find(x => x.key === w.key) || {place:'heim'}).place : [...new Set(['bell', 'band', ...(S1.A.gear.heim.includes('loop') ? ['loop'] : []), ...plan.workouts.flatMap(x => x.items.flatMap(y => gearsOf(byId[y.id])))])], S:S1, have}; }
+  return {next, place:known ? (living().W.find(x => x.key === w.key) || {place:'heim'}).place : [...new Set(['bell', 'band', ...S1.A.gear.heim.filter(x => ['loop', 'table', 'towel'].includes(x)), ...plan.workouts.flatMap(x => x.items.flatMap(y => gearsOf(byId[y.id])))])], S:S1, have}; }
 const oneHTML = () => { const w = plan.workouts.find(x => x.key === one.k); return `<div class="sh-in">${closeX}<h3 id="coT" tabindex="-1">${esc(title(one.id))}</h3><p class="sh-sub">In Workout ${one.k}${w.title ? ': ' + esc(w.title) : ''}</p>${feedback(one.id, oneCtx())}<div class="sh-foot"><span></span><button type="button" class="tbtn" data-co="close">Abbrechen</button></div></div>`; };
 function takeOne(to, dislike){
   const w = plan.workouts.find(x => x.key === one.k), x = w && w.items[one.i]; if (!x || x.id !== one.id) return; const old = x.id; if (dislike && !S.no.includes(old)) S.no.push(old); if (to) S.no = S.no.filter(k => k !== to); save();

@@ -27,7 +27,7 @@ with sync_playwright() as p:
     q = page(); ok('six tabs in this order', q.locator('.tabbar a').all_inner_texts() == ['Plan', 'Kalender', 'Statistik', 'Übungen', 'Infos', 'Freunde'], q.locator('.tabbar a').all_inner_texts())
     n = {}
     for a in AREAS: tab(q, a); n[a] = len(seen(q))
-    ok('every exercise is in exactly one area', n == {'heim':60, 'geraete':51, 'sprung':11, 'mobility':10, 'pilates':47} and sum(n.values()) == 179, n); ok('the number at the top fits', q.inner_text('#uebungen h2') == '179 Übungen')
+    ok('every exercise is in exactly one area', n == {'heim':64, 'geraete':51, 'sprung':11, 'mobility':10, 'pilates':47} and sum(n.values()) == 183, n); ok('the number at the top fits', q.inner_text('#uebungen h2') == '183 Übungen')
     ok('the rules of an area are folded away', q.locator('#pilates .know[open]').count() == 0 and not q.is_visible('#pilates .plyo-rules')); q.click('#pilates .know summary'); ok('and open with a tap', q.is_visible('#pilates .plyo-rules'))
     tab(q, 'plan'); q.click('.tabbar a[data-tab=uebungen]'); ok('comes back to the area you left', q.is_visible('#area-pilates') and not q.is_visible('#area-heim'))
     for h, a in (('#pilates', 'pilates'), ('#geraete', 'geraete'), ('#sprung', 'sprung'), ('#ex-latpull', 'geraete'), ('#ex-pirffoot', 'pilates'), ('#uebungen', 'heim')):
