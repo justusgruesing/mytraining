@@ -43,7 +43,7 @@ class Player3D extends Move3 {
   constructor(ex, root){
     const def = A3[ex.id]; super(def); this.ex = ex; this.root = root;
     const svg = root.querySelector('svg.fig'); svg.classList.add('f3');
-    this.fig3 = new Fig3(svg, {mat:def.mat, band:def.band, props:def.props, walk:def.walk, pitch:def.pitch, top:def.top, wide:def.wide}); this.tick = 0; this.tickT = 0;
+    this.fig3 = new Fig3(svg, {mat:def.mat, band:def.band, loop:def.loop, props:def.props, walk:def.walk, pitch:def.pitch, top:def.top, wide:def.wide}); this.tick = 0; this.tickT = 0;
     this.theta = def.theta ?? 35; this.tween = null;
     this.fig3.w0 = [...new Set([...this.frames, ...(def.loaded || [])].flatMap(f => (f.bells || []).map(b => b.w)))].sort((a, b) => a - b);
     // the app draws a still frame through fig.draw; a jump resets the elbow memory so the pose is shown exactly

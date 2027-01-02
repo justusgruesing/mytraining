@@ -5,6 +5,8 @@ const RAD = {th:[8, 5.9], sh:[5.7, 3.9], ua:[5.4, 4.2], fa:[4.2, 3.2], hand:[3.4
 // kettlebell colours and their number colour, as in the app
 const KBHEX = {4:'#C3C9CF',6:'#B4BBC2',8:'#EE7BB0',10:'#A6ADB5',12:'#2D6CD2',14:'#98A0A8',16:'#F0B400',18:'#8B939C',20:'#7A4CC3',22:'#7E8790',24:'#2E9A55',28:'#E8782A',32:'#D5392B',36:'#6B727A',40:'#5E656D',48:'#C9A227'},
   KBTEXT = {4:'#22262C',6:'#22262C',8:'#22262C',10:'#22262C',12:'#fff',14:'#22262C',16:'#22262C',18:'#fff',20:'#fff',22:'#fff',24:'#fff',28:'#22262C',32:'#fff',36:'#fff',40:'#fff',48:'#22262C'};
+// what a loop band can lie around: the two joints, the drawn part, its half-widths at both ends; a fist is held upright
+const LIMB = {th:['hp', 'kn', 'th', RAD.th], sh:['kn', 'an', 'sh', RAD.sh], ft:['he', 'to', 'sh', RAD.ft], fa:['el', 'ha', 'fa', RAD.fa], hd:['ha', 'fi', 'fa', [2.4, 2.4], [0, 1, 0]]};
 const NEAR = [46, 51, 59], FAR = [166, 173, 182];
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
@@ -299,6 +301,9 @@ class Fig3 {
       this.items.push(it); };
     // parts that only appear at some weights (on) are created when they are needed for the first time
     this.build = build; this.props = (opts.props || []).map(p => { const it = Object.assign({}, p); if (!p.on) build(it); return it; });
+    // loops: a closed band around two limbs, {a:'thR', b:'thL', u:how far down the limb}. Six pieces, each with its own place in the drawing order:
+    // for both limbs the half you see and the half behind, and the two straight runs between them
+    this.loops = (opts.loop || []).map(l => ({...l, parts:Object.fromEntries(['na', 'fa', 'nb', 'fb', 'c0', 'c1'].map(k => { const ln = el('path', {class:'band'}), it = {grp:ln, ln, z:0}; this.items.push(it); return [k, it]; }))}));
     this.bands = (opts.band || []).map(ends => { const ln = el('line', {class:'band pr'}); const it = {grp:ln, ln, ends, z:0}; this.items.push(it); return it; });
   }
   // the weight you chose for the exercise. The poses name the usual bells (w0, light to heavy); with two bells of different
@@ -344,6 +349,21 @@ class Fig3 {
     for (const p of this.props) if (p.bar && p.seg && p.cyl && on(p)) place(p, false);
     // over: a part that wraps around a limb, such as an ankle strap
     for (const p of this.props) if (p.over) p.z = this.it[p.over].z + .04;
+  }
+  loop(l, J, pr, dp){
+    const end = (name, u) => { const t = name.slice(0, 2), s = name.slice(2), [p, q, item, r, ax] = LIMB[t], A = J[p + s], B = J[q + s];
+      return {c:V.add(V.lerp(A, B, u), l.at || [0, 0, 0]), x:l.ax || ax || V.norm(V.sub(B, A)), r:lerp(r[0], r[1], clamp(u, 0, 1)) + 1.3, it:this.it[item + s]}; };
+    const a = end(l.a, l.u), b = end(l.b, l.v ?? l.u), run = V.sub(b.c, a.c);
+    // out: away from the other limb, n: to the side on which the band leaves the limb; both lie across the limb
+    const side = (e, d) => { let w = V.sub(d, V.scale(e.x, V.dot(d, e.x))); w = V.len(w) < 1 ? V.norm(d) : V.norm(w); return {w, n:V.norm(V.cross(e.x, w))}; };
+    const sa = side(a, run), sb = side(b, run); if (V.dot(sa.n, sb.n) < 0) sb.n = V.scale(sb.n, -1);
+    const wd = clamp(6.4 - V.len(run)/26, 3.6, 5.6).toFixed(2), N = 8;
+    const arc = (e, o, out, near, far) => { const P = Array.from({length:N + 1}, (_, i) => { const q = i/N*Math.PI; return V.add(V.add(e.c, o.n, e.r*Math.cos(q)), o.w, out*e.r*Math.sin(q)); }), d0 = dp(e.c), d = ['', ''], last = [-2, -2];
+      for (let i = 0; i < N; i++){ const k = (dp(P[i]) + dp(P[i + 1]))/2 >= d0 ? 0 : 1; d[k] += (last[k] === i - 1 ? '' : 'M' + f2(pr(P[i]))) + 'L' + f2(pr(P[i + 1])); last[k] = i; }
+      [near, far].forEach((it, k) => { SA(it.ln, 'd', d[k]); SA(it.ln, 'stroke-width', wd); it.z = e.it.z + (k ? -.3 : .3); });
+      return [0, N].map(i => ({p:P[i], s:Math.sign(Math.abs(dp(P[i]) - d0) < .8 ? 0 : dp(P[i]) - d0)})); };
+    const A = arc(a, sa, -1, l.parts.na, l.parts.fa), B = arc(b, sb, 1, l.parts.nb, l.parts.fb), za = a.it.z, zb = b.it.z;
+    [l.parts.c0, l.parts.c1].forEach((it, i) => { SA(it.ln, 'd', 'M' + f2(pr(A[i].p)) + 'L' + f2(pr(B[i].p))); SA(it.ln, 'stroke-width', wd); const k = A[i].s + B[i].s; it.z = k > 0 ? Math.max(za, zb) + .35 : k < 0 ? Math.min(za, zb) - .35 : (za + zb)/2; });
   }
   draw(P, theta){
     const c = Math.cos(theta*D2R), s = Math.sin(theta*D2R);
@@ -516,6 +536,7 @@ class Fig3 {
       SA(b.ln, 'stroke-width', clamp(6 - Math.hypot(q[0] - a[0], q[1] - a[1])/30, 2.4, 5).toFixed(2));
       b.z = (dp(A) + dp(Bq))/2 + .3 + (b.ends[2] || 0);
     }
+    for (const l of this.loops) this.loop(l, J, pr, dp);
     if (this.mat && this.pitch){
       const m = this.matR, q = [[m.x0, -m.w], [m.x1, -m.w], [m.x1, m.w], [m.x0, m.w]].map(([x, z]) => pr([x, 182.5, z]));
       SA(this.mat, 'd', 'M' + q.map(f2).join('L') + 'Z');
